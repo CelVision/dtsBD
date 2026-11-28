@@ -1,213 +1,213 @@
 {
-  "id": 23,
-  "name": "幻想世界",
-  "tag": "seed",
-  "branches": [
-    {
-      "branchId": 0,
-      "name": "幻想世界",
-      "gridCoord": "A-8",
-      "description": "被白雪笼罩，一片荒芜的空间……\n时空错乱了吗？为什么我会在这里？",
-      "bg": "23",
-      "isIndoor": true,
-      "tag": "seed",
-      "itemSpawns": [
-        {
-          "areaStage": 0,
-          "count": 1,
-          "spawnTier": "ground",
-          "item": {
-            "name": "幻之盔",
-            "kind": "DH",
-            "effect": 70,
-            "stack": 40
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 1,
-          "spawnTier": "ground",
-          "item": {
-            "name": "幻之甲",
-            "kind": "DB",
-            "effect": 70,
-            "stack": 40,
-            "flags": [
-              "q"
-            ]
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 1,
-          "spawnTier": "ground",
-          "item": {
-            "name": "幻之手镯",
-            "kind": "DA",
-            "effect": 70,
-            "stack": 40
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 1,
-          "spawnTier": "ground",
-          "item": {
-            "name": "幻之靴",
-            "kind": "DF",
-            "effect": 70,
-            "stack": 40
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 1,
-          "spawnTier": "ground",
-          "item": {
-            "name": "幻之刃",
-            "kind": "WK",
-            "effect": 80,
-            "stack": 40
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 3,
-          "spawnTier": "ground",
-          "item": {
-            "name": "幻之使魔",
-            "kind": "X",
-            "effect": 70,
-            "stack": 1
-          }
-        },
-        {
-          "areaStage": 1,
-          "count": 1,
-          "spawnTier": "ground",
-          "item": {
-            "name": "幻之盔",
-            "kind": "DH",
-            "effect": 80,
-            "stack": 40
-          }
-        },
-        {
-          "areaStage": 1,
-          "count": 1,
-          "spawnTier": "ground",
-          "item": {
-            "name": "幻之甲",
-            "kind": "DB",
-            "effect": 80,
-            "stack": 40
-          }
-        },
-        {
-          "areaStage": 1,
-          "count": 1,
-          "spawnTier": "ground",
-          "item": {
-            "name": "幻之手镯",
-            "kind": "DA",
-            "effect": 80,
-            "stack": 40
-          }
-        },
-        {
-          "areaStage": 1,
-          "count": 1,
-          "spawnTier": "ground",
-          "item": {
-            "name": "幻之靴",
-            "kind": "DF",
-            "effect": 80,
-            "stack": 40
-          }
-        },
-        {
-          "areaStage": 1,
-          "count": 1,
-          "spawnTier": "ground",
-          "item": {
-            "name": "幻之刃",
-            "kind": "WK",
-            "effect": 80,
-            "stack": 40
-          }
-        },
-        {
-          "areaStage": 1,
-          "count": 1,
-          "spawnTier": "ground",
-          "item": {
-            "name": "幻之使魔",
-            "kind": "WD",
-            "effect": 80,
-            "stack": 40,
-            "flags": [
-              "d"
-            ]
-          }
-        }
-      ],
-      "npcSpawns": {
-        "92": 1
-      },
-      "spatial": {
-        "width": 60,
-        "height": 60,
-        "landmarks": [
-          {
-            "name": "幻想世界中心",
-            "kind": "zone_center",
-            "x": 30,
-            "y": 30
-          }
-        ],
-        "chestPoints": [
-          {
-            "x": 15,
-            "y": 15
-          },
-          {
-            "x": 45,
-            "y": 45
-          }
-        ]
-      }
-    },
-    {
-      "branchId": 1,
-      "name": "幻想世界",
-      "bg": "23",
-      "isIndoor": false,
-      "tag": "seed",
-      "npcSpawns": {
-        "92": 1
-      },
-      "spatial": {
-        "width": 60,
-        "height": 60,
-        "landmarks": [
-          {
-            "name": "幻想世界中心",
-            "kind": "zone_center",
-            "x": 30,
-            "y": 30
-          }
-        ],
-        "chestPoints": [
-          {
-            "x": 15,
-            "y": 15
-          },
-          {
-            "x": 45,
-            "y": 45
-          }
-        ]
-      }
-    }
-  ]
+    "id":  23,
+    "name":  "幻想世界",
+    "tag":  "seed",
+    "branches":  [
+                     {
+                         "branchId":  0,
+                         "name":  "幻想世界",
+                         "gridCoord":  "A-8",
+                         "description":  "被白雪笼罩，一片荒芜的空间……\n时空错乱了吗？为什么我会在这里？",
+                         "bg":  "23",
+                         "isIndoor":  true,
+                         "tag":  "seed",
+                         "itemSpawns":  [
+                                            {
+                                                "areaStage":  0,
+                                                "count":  1,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "幻之盔",
+                                                             "kind":  "DH",
+                                                             "effect":  70,
+                                                             "stack":  40
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  1,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "幻之甲",
+                                                             "kind":  "DB",
+                                                             "effect":  70,
+                                                             "stack":  40,
+                                                             "flags":  [
+                                                                           "q"
+                                                                       ]
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  1,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "幻之手镯",
+                                                             "kind":  "DA",
+                                                             "effect":  70,
+                                                             "stack":  40
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  1,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "幻之靴",
+                                                             "kind":  "DF",
+                                                             "effect":  70,
+                                                             "stack":  40
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  1,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "幻之刃",
+                                                             "kind":  "WK",
+                                                             "effect":  80,
+                                                             "stack":  40
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  3,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "幻之使魔",
+                                                             "kind":  "X",
+                                                             "effect":  70,
+                                                             "stack":  1
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  1,
+                                                "count":  1,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "幻之盔",
+                                                             "kind":  "DH",
+                                                             "effect":  80,
+                                                             "stack":  40
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  1,
+                                                "count":  1,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "幻之甲",
+                                                             "kind":  "DB",
+                                                             "effect":  80,
+                                                             "stack":  40
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  1,
+                                                "count":  1,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "幻之手镯",
+                                                             "kind":  "DA",
+                                                             "effect":  80,
+                                                             "stack":  40
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  1,
+                                                "count":  1,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "幻之靴",
+                                                             "kind":  "DF",
+                                                             "effect":  80,
+                                                             "stack":  40
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  1,
+                                                "count":  1,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "幻之刃",
+                                                             "kind":  "WK",
+                                                             "effect":  80,
+                                                             "stack":  40
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  1,
+                                                "count":  1,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "幻之使魔",
+                                                             "kind":  "WD",
+                                                             "effect":  80,
+                                                             "stack":  40,
+                                                             "flags":  [
+                                                                           "d"
+                                                                       ]
+                                                         }
+                                            }
+                                        ],
+                         "npcSpawns":  {
+                                           "92":  1
+                                       },
+                         "spatial":  {
+                                         "width":  90,
+                                         "height":  90,
+                                         "landmarks":  [
+                                                           {
+                                                               "name":  "幻想世界中心",
+                                                               "kind":  "zone_center",
+                                                               "x":  45,
+                                                               "y":  45
+                                                           }
+                                                       ],
+                                         "chestPoints":  [
+                                                             {
+                                                                 "x":  22,
+                                                                 "y":  22
+                                                             },
+                                                             {
+                                                                 "x":  68,
+                                                                 "y":  68
+                                                             }
+                                                         ]
+                                     }
+                     },
+                     {
+                         "branchId":  1,
+                         "name":  "",
+                         "bg":  "23",
+                         "isIndoor":  false,
+                         "tag":  "seed",
+                         "npcSpawns":  {
+                                           "92":  1
+                                       },
+                         "spatial":  {
+                                         "width":  90,
+                                         "height":  90,
+                                         "landmarks":  [
+                                                           {
+                                                               "name":  "幻想世界中心",
+                                                               "kind":  "zone_center",
+                                                               "x":  45,
+                                                               "y":  45
+                                                           }
+                                                       ],
+                                         "chestPoints":  [
+                                                             {
+                                                                 "x":  22,
+                                                                 "y":  22
+                                                             },
+                                                             {
+                                                                 "x":  68,
+                                                                 "y":  68
+                                                             }
+                                                         ]
+                                     }
+                     }
+                 ]
 }

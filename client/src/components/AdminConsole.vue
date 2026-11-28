@@ -60,6 +60,10 @@
                 <span>活跃房间管理与禁区调度</span>
                 <div class="flex items-center gap-2 font-normal">
                   <input v-model="newRoomName" type="text" maxlength="32" placeholder="新房间名称" class="w-40" />
+                  <select v-model="newRoomMode" class="bg-[#0e0e0e] border border-[#333] px-2 py-1 text-xs">
+                    <option value="quick">正式快速 (10分禁·无调试)</option>
+                    <option value="demo">开发者沙盒 (Demo模式)</option>
+                  </select>
                   <button type="button" class="dts-classic-btn" @click="createRoom">+ 创建房间</button>
                 </div>
               </div>
@@ -77,7 +81,7 @@
           <tr v-for="rm in data?.rooms ?? []" :key="rm.id">
             <td class="b3 text-left">
               <span class="yellow b">{{ rm.name }}</span>
-              <span class="grey ml-1">({{ rm.id }})</span>
+              <span class="grey ml-1">({{ rm.id }} · {{ rm.mode === 'demo' ? '沙盒Demo' : '正式快速' }})</span>
             </td>
             <td class="b3">
               <span :class="rm.phase === 'ended' ? 'red b' : 'clan'">{{ rm.restrictStage }}/{{ rm.maxRestrictStages }}禁 ({{ rm.phase }})</span>
@@ -149,6 +153,7 @@ const props = defineProps<{
 const data = ref<AdminOverview | null>(null);
 const noticeText = ref('');
 const newRoomName = ref('');
+const newRoomMode = ref<'quick' | 'demo'>('quick');
 const statusMsg = ref('');
 const errorMsg = ref('');
 
@@ -183,9 +188,9 @@ async function saveNotice(): Promise<void> {
 async function createRoom(): Promise<void> {
   errorMsg.value = '';
   try {
-    await apiCreateRoom(props.token, { name: newRoomName.value.trim(), mode: 'quick' });
+    await apiCreateRoom(props.token, { name: newRoomName.value.trim(), mode: newRoomMode.value });
     newRoomName.value = '';
-    statusMsg.value = '新房间已开启';
+    statusMsg.value = `新房间已开启（${newRoomMode.value === 'demo' ? '开发者沙盒' : '正式快速'}）`;
     await loadOverview();
   } catch (e: any) {
     errorMsg.value = e?.message || '创建房间失败';

@@ -20,8 +20,8 @@ func TestLoadMigratedGameData(t *testing.T) {
 	}
 	for _, m := range gd.Maps {
 		for _, br := range m.Branches {
-			if br.Spatial.Width != 60 || br.Spatial.Height != 60 {
-				t.Fatalf("map %d branch %d spatial = %vx%v, want 60x60", m.ID, br.BranchID, br.Spatial.Width, br.Spatial.Height)
+			if br.Spatial.Width != 90 || br.Spatial.Height != 90 {
+				t.Fatalf("map %d branch %d spatial = %vx%v, want 90x90", m.ID, br.BranchID, br.Spatial.Width, br.Spatial.Height)
 			}
 			if strings.Contains(br.Description, "<span") || strings.Contains(br.Description, "<br") {
 				t.Fatalf("map %d description still contains HTML tags: %q", m.ID, br.Description)
@@ -69,7 +69,7 @@ func TestLoadMigratedGameData(t *testing.T) {
 	}
 
 	// Verify clubs_base6 exact numerical specs from agreed design.
-	if gd.Clubs.MapSizeMeters != 60.0 || gd.Clubs.BaseMoveSpeedMps != 3.0 {
+	if gd.Clubs.MapSizeMeters != 90.0 || gd.Clubs.BaseMoveSpeedMps != 3.0 {
 		t.Fatalf("unexpected world constants: mapSize=%v baseSpeed=%v", gd.Clubs.MapSizeMeters, gd.Clubs.BaseMoveSpeedMps)
 	}
 	if gd.ClubsByID[2].Mobility.DistanceM != 2.5 {

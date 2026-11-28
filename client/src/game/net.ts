@@ -20,7 +20,7 @@ export interface NetCallbacks {
   onWelcome: (
     actorId: number,
     clubs: ClubInfoSummary[],
-    roomInfo?: { roomId: string; roomName: string; sessionToken?: string; resumed?: boolean },
+    roomInfo?: { roomId: string; roomName: string; roomMode?: string; sessionToken?: string; resumed?: boolean },
   ) => void;
   onSnapshot: (snap: WorldSnapshot) => void;
   onLog: (entry: LogEntry) => void;
@@ -40,7 +40,18 @@ export class GameNetClient {
   private reconnectTimer: number | null = null;
   private pingTimer: number | null = null;
 
-  private lastParams: { roomId?: string; token?: string; name: string; club: number; avatar: string } | null = null;
+  private lastParams: {
+    roomId?: string;
+    token?: string;
+    name: string;
+    club: number;
+    avatar: string;
+    ticketId?: string;
+    spawnMapId?: number;
+    motto?: string;
+    killMsg?: string;
+    lastWord?: string;
+  } | null = null;
   private lastCb: NetCallbacks | null = null;
   private sessionToken = '';
 
@@ -49,7 +60,18 @@ export class GameNetClient {
   }
 
   connect(
-    params: { roomId?: string; token?: string; name: string; club: number; avatar: string },
+    params: {
+      roomId?: string;
+      token?: string;
+      name: string;
+      club: number;
+      avatar: string;
+      ticketId?: string;
+      spawnMapId?: number;
+      motto?: string;
+      killMsg?: string;
+      lastWord?: string;
+    },
     cb: NetCallbacks,
   ): void {
     this.intentionalClose = false;
@@ -75,6 +97,11 @@ export class GameNetClient {
     });
     if (params.roomId) qs.set('roomId', params.roomId);
     if (params.token) qs.set('token', params.token);
+    if (params.ticketId) qs.set('ticketId', params.ticketId);
+    if (params.spawnMapId && params.spawnMapId > 0) qs.set('spawnMapId', String(params.spawnMapId));
+    if (params.motto) qs.set('motto', params.motto);
+    if (params.killMsg) qs.set('killMsg', params.killMsg);
+    if (params.lastWord) qs.set('lastWord', params.lastWord);
     if (this.sessionToken) qs.set('sessionToken', this.sessionToken);
 
     const url = `${proto}//${location.host}/ws?${qs.toString()}`;
@@ -113,6 +140,7 @@ export class GameNetClient {
           cb.onWelcome(msg.payload.actorId, msg.payload.clubs?.clubs ?? [], {
             roomId: msg.payload.roomId || params.roomId || 'room-1',
             roomName: msg.payload.roomName || '',
+            roomMode: msg.payload.roomMode || 'quick',
             sessionToken: msg.payload.sessionToken,
             resumed: Boolean(msg.payload.resumed),
           });

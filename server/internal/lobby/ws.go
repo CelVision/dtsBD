@@ -64,6 +64,14 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 		clubID = c
 	}
 	sessionToken := strings.TrimSpace(q.Get("sessionToken"))
+	ticketID := strings.TrimSpace(q.Get("ticketId"))
+	motto := strings.TrimSpace(q.Get("motto"))
+	killMsg := strings.TrimSpace(q.Get("killMsg"))
+	lastWord := strings.TrimSpace(q.Get("lastWord"))
+	spawnMapID := 0
+	if sm, err := strconv.Atoi(q.Get("spawnMapId")); err == nil {
+		spawnMapID = sm
+	}
 
 	conn, err := websocket.Accept(w, r, &websocket.AcceptOptions{
 		InsecureSkipVerify: true,
@@ -74,7 +82,10 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 	}
 	defer conn.CloseNow()
 
-	sub, resumed := room.JoinOrResume(sessionToken, userID, name, avatar, clubID)
+	sub, resumed := room.JoinOrResumeWithEntry(sessionToken, userID, name, avatar, clubID, ticketID, spawnMapID)
+	if !resumed && (motto != "" || killMsg != "" || lastWord != "") {
+		room.Sim.SetPlayerDeclarations(sub.ActorID, motto, killMsg, lastWord)
+	}
 	explicitLeave := false
 	detachedToLobby := false
 	defer func() {
@@ -95,6 +106,7 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 		"actorId":      sub.ActorID,
 		"roomId":       room.ID,
 		"roomName":     room.Name,
+		"roomMode":     room.Mode,
 		"sessionToken": sub.SessionToken,
 		"resumed":      resumed,
 		"clubs":        s.GameData.Clubs,
@@ -182,6 +194,9 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 				room.Sim.SetInput(sub.ActorID, frame)
 			}
 		case "switch_club":
+			if room.Mode != "demo" {
+				continue
+			}
 			var p struct {
 				ClubID int `json:"clubId"`
 			}
@@ -191,6 +206,9 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 		case "stance_cycle":
 			room.Sim.CycleStance(sub.ActorID)
 		case "toggle_talent":
+			if room.Mode != "demo" {
+				continue
+			}
 			room.Sim.ToggleUnbrokenTalent(sub.ActorID)
 		case "interact":
 			room.Sim.Interact(sub.ActorID)
@@ -198,10 +216,12 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 			room.Sim.DetonateMines(sub.ActorID)
 		case "use_slot":
 			var p struct {
-				Slot int `json:"slot"`
+				Slot       int    `json:"slot"`
+				TargetSlot int    `json:"targetSlot"`
+				TextArg    string `json:"textArg"`
 			}
 			if err := json.Unmarshal(env.Payload, &p); err == nil {
-				room.Sim.UseBagSlot(sub.ActorID, p.Slot)
+				room.Sim.UseBagSlotWithTarget(sub.ActorID, p.Slot, p.TargetSlot, p.TextArg)
 			}
 		case "equip_slot":
 			var p struct {
@@ -235,6 +255,14 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 			if err := json.Unmarshal(env.Payload, &p); err == nil {
 				room.Sim.UpgradeSkill(sub.ActorID, p.SkillID)
 			}
+		case "use_skill":
+			var p struct {
+				SkillID string `json:"skillId"`
+				Choice  string `json:"choice,omitempty"`
+			}
+			if err := json.Unmarshal(env.Payload, &p); err == nil {
+				room.Sim.UseSkill(sub.ActorID, p.SkillID, p.Choice)
+			}
 		case "buy_item":
 			var p struct {
 				ItemIdx int `json:"itemIdx"`
@@ -250,11 +278,17 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 				room.Sim.StartTeleport(sub.ActorID, p.MapID)
 			}
 		case "demo_inflict":
-			room.Sim.ApplyDemoStatus(sub.ActorID)
+			if room.Mode == "demo" {
+				room.Sim.ApplyDemoStatus(sub.ActorID)
+			}
 		case "respawn_bots":
-			room.Sim.RespawnBots(sub.ActorID)
+			if room.Mode == "demo" {
+				room.Sim.RespawnBots(sub.ActorID)
+			}
 		case "advance_restrict":
-			room.Sim.AdvanceRestrictionStage(sub.ActorID)
+			if room.Mode == "demo" {
+				room.Sim.AdvanceRestrictionStage(sub.ActorID)
+			}
 		case "reload":
 			room.Sim.ManualReload(sub.ActorID)
 		case "loot_corpse":
@@ -265,6 +299,15 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 			}
 			if err := json.Unmarshal(env.Payload, &p); err == nil {
 				room.Sim.StartLootCorpse(sub.ActorID, p.CorpseID, p.ItemIdx, p.TargetSlot)
+			}
+		case "loot_chest":
+			var p struct {
+				ChestID    uint64 `json:"chestId"`
+				ItemIdx    int    `json:"itemIdx"`
+				TargetSlot int    `json:"targetSlot"`
+			}
+			if err := json.Unmarshal(env.Payload, &p); err == nil {
+				room.Sim.LootChestItem(sub.ActorID, p.ChestID, p.ItemIdx, p.TargetSlot)
 			}
 		case "pickup_item":
 			var p struct {

@@ -1,6 +1,6 @@
 import type { ObstacleView, WorldSnapshot } from './types';
 
-const MAP_SIZE = 60.0;
+const MAP_SIZE = 90.0;
 const ACTOR_RADIUS = 0.45;
 const BASE_MOVE_SPEED = 4.6;
 const FIXED_DT = 1 / 30;

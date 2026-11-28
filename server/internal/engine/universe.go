@@ -10,14 +10,17 @@ import (
 
 // ActiveMapMeta represents one of the 11 maps drawn for a Quick Mode match.
 type ActiveMapMeta struct {
-	ID          int
-	Name        string
-	Tag         string
-	Description string
-	BranchIdx   int
-	IsDeepZone  bool
-	Restricted  bool
-	IsShop      bool
+	ID           int
+	Name         string
+	Tag          string
+	Description  string
+	BranchIdx    int
+	IsDeepZone   bool
+	NoRandomDrop bool
+	NoRandomNPC  bool
+	NoEscTP      bool
+	Restricted   bool
+	IsShop       bool
 }
 
 // DrawQuickModeMaps mirrors PHPDTS rs_game_active_maps() while ensuring both
@@ -91,16 +94,23 @@ func DrawQuickModeMaps(gd *config.GameData, rng *rand.Rand) []ActiveMapMeta {
 			}
 		}
 		if !hasLock && len(m.Branches) > 1 && rng.Intn(100) >= 50 {
-			if m.Branches[1].Name != "" {
+			b1 := m.Branches[1]
+			if b1.Name != "" && (b1.Name != m.Branches[0].Name || len(b1.ItemSpawns) > 0) {
 				brIdx = 1
 			}
 		}
 		br := m.Branches[brIdx]
-		isDeep := false
+		isDeep, noRandDrop, noRandNpc, noEscTp := false, false, false, false
 		for _, f := range br.Flags {
-			if f == "deepzone" {
+			switch f {
+			case "deepzone":
 				isDeep = true
-				break
+			case "norandom_drop":
+				noRandDrop = true
+			case "norandom_npc":
+				noRandNpc = true
+			case "noesc_tp":
+				noEscTp = true
 			}
 		}
 		tag := br.Tag
@@ -108,23 +118,33 @@ func DrawQuickModeMaps(gd *config.GameData, rng *rand.Rand) []ActiveMapMeta {
 			tag = m.Tag
 		}
 		out = append(out, ActiveMapMeta{
-			ID:          mid,
-			Name:        br.Name,
-			Tag:         tag,
-			Description: br.Description,
-			BranchIdx:   brIdx,
-			IsDeepZone:  isDeep,
-			Restricted:  false, // M2 starts with entry + all drawn zones open; M3 will close areas on timer
-			IsShop:      mid == 0 || tag == "shop",
+			ID:           mid,
+			Name:         br.Name,
+			Tag:          tag,
+			Description:  br.Description,
+			BranchIdx:    brIdx,
+			IsDeepZone:   isDeep,
+			NoRandomDrop: noRandDrop,
+			NoRandomNPC:  noRandNpc,
+			NoEscTP:      noEscTp,
+			Restricted:   false,
+			IsShop:       mid == 0 || tag == "shop",
 		})
 	}
 	return out
 }
 
-// SplitMapLoot separates rare / high-value items (for fixed chests) from common ground drops.
+// SplitMapLoot separates Stage-0/99 rare/high-value items (for fixed chests) from common ground drops.
 func SplitMapLoot(gd *config.GameData, m *config.MapDef, branchIdx int) (chestLoot []config.ItemSpec, groundLoot []config.ItemSpec) {
 	if m != nil && branchIdx >= 0 && branchIdx < len(m.Branches) {
-		for _, sp := range m.Branches[branchIdx].ItemSpawns {
+		spawns := m.Branches[branchIdx].ItemSpawns
+		if len(spawns) == 0 && len(m.Branches) > 0 {
+			spawns = m.Branches[0].ItemSpawns
+		}
+		for _, sp := range spawns {
+			if sp.AreaStage != 0 && sp.AreaStage != 99 {
+				continue
+			}
 			if isRareChestItem(sp) {
 				chestLoot = append(chestLoot, sp.Item)
 			} else {

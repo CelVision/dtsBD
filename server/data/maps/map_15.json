@@ -1,353 +1,353 @@
 {
-  "id": 15,
-  "name": "守矢神社",
-  "tag": "equip",
-  "branches": [
-    {
-      "branchId": 0,
-      "name": "守矢神社",
-      "gridCoord": "G-1",
-      "description": "高大的御柱环绕在山中湖泊周围。尽管景色美丽，却找不见本应在此的巫女。",
-      "bg": "15",
-      "events": [
-        "youkai"
-      ],
-      "isIndoor": true,
-      "tag": "equip",
-      "itemSpawns": [
-        {
-          "areaStage": 0,
-          "count": 3,
-          "spawnTier": "ground",
-          "item": {
-            "name": "蓝白巫女服",
-            "kind": "DB",
-            "effect": 10,
-            "stack": 20
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 5,
-          "spawnTier": "ground",
-          "item": {
-            "name": "蛇发饰",
-            "kind": "DH",
-            "effect": 125,
-            "stack": 15,
-            "flags": [
-              "c"
-            ]
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 5,
-          "spawnTier": "ground",
-          "item": {
-            "name": "青蛙发卡",
-            "kind": "DH",
-            "effect": 125,
-            "stack": 15,
-            "flags": [
-              "I"
-            ]
-          }
-        },
-        {
-          "areaStage": 1,
-          "count": 3,
-          "spawnTier": "ground",
-          "item": {
-            "name": "御柱",
-            "kind": "WP",
-            "effect": 180,
-            "stack": 20
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 5,
-          "spawnTier": "ground",
-          "item": {
-            "name": "弹幕符札",
-            "kind": "WF",
-            "effect": 50,
-            "stack": 10
-          }
-        },
-        {
-          "areaStage": 1,
-          "count": 5,
-          "spawnTier": "ground",
-          "item": {
-            "name": "弹幕符札",
-            "kind": "WF",
-            "effect": 50,
-            "stack": 10
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 3,
-          "spawnTier": "ground",
-          "item": {
-            "name": "御币",
-            "kind": "WP",
-            "effect": 150,
-            "stack": 10
-          }
-        },
-        {
-          "areaStage": 99,
-          "count": 20,
-          "spawnTier": "ground",
-          "item": {
-            "name": "御神签",
-            "kind": "Y",
-            "effect": 1,
-            "stack": 1
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 2,
-          "spawnTier": "ground",
-          "item": {
-            "name": "☆东方电气笛☆",
-            "kind": "WP",
-            "effect": 128,
-            "stack": 16,
-            "flags": [
-              "w"
-            ]
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 30,
-          "spawnTier": "ground",
-          "item": {
-            "name": "空白符卡",
-            "kind": "X",
-            "effect": 1,
-            "stack": 1
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 7,
-          "spawnTier": "ground",
-          "item": {
-            "name": "☆守矢神签☆",
-            "kind": "X",
-            "effect": 1,
-            "stack": 1
-          }
-        },
-        {
-          "areaStage": 1,
-          "count": 3,
-          "spawnTier": "ground",
-          "item": {
-            "name": "☆守矢神签☆",
-            "kind": "X",
-            "effect": 1,
-            "stack": 1
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 5,
-          "spawnTier": "ground",
-          "item": {
-            "name": "蛇符【神代大蛇】",
-            "kind": "WF",
-            "effect": 180,
-            "stack": 8
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 5,
-          "spawnTier": "ground",
-          "item": {
-            "name": "蛙符【操控群蛙】",
-            "kind": "WF",
-            "effect": 150,
-            "stack": 8,
-            "flags": [
-              "d"
-            ]
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 2,
-          "spawnTier": "ground",
-          "item": {
-            "name": "开海【海水分开之日】",
-            "kind": "WF",
-            "effect": 200,
-            "stack": 10,
-            "flags": [
-              "i"
-            ]
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 2,
-          "spawnTier": "ground",
-          "item": {
-            "name": "天流【天水奇迹】",
-            "kind": "WF",
-            "effect": 240,
-            "stack": 5
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 2,
-          "spawnTier": "ground",
-          "item": {
-            "name": "神具【洩矢的铁轮】",
-            "kind": "WF",
-            "effect": 150,
-            "stack": 20,
-            "flags": [
-              "r"
-            ]
-          }
-        },
-        {
-          "areaStage": 1,
-          "count": 2,
-          "spawnTier": "ground",
-          "item": {
-            "name": "奇迹【神之风】",
-            "kind": "WF",
-            "effect": 220,
-            "stack": 10
-          }
-        },
-        {
-          "areaStage": 1,
-          "count": 2,
-          "spawnTier": "ground",
-          "item": {
-            "name": "【信仰之山】",
-            "kind": "WF",
-            "effect": 400,
-            "stack": 5
-          }
-        },
-        {
-          "areaStage": 1,
-          "count": 2,
-          "spawnTier": "ground",
-          "item": {
-            "name": "祟符【诹访明神】",
-            "kind": "WF",
-            "effect": 270,
-            "stack": 5,
-            "flags": [
-              "d"
-            ]
-          }
-        },
-        {
-          "areaStage": 1,
-          "count": 1,
-          "spawnTier": "ground",
-          "item": {
-            "name": "乱入【御社神的作祟】",
-            "kind": "WF",
-            "effect": 500,
-            "stack": 1
-          }
-        },
-        {
-          "areaStage": 99,
-          "count": 1,
-          "spawnTier": "ground",
-          "item": {
-            "name": "【风神的神德】",
-            "kind": "EW",
-            "effect": 1,
-            "stack": 1,
-            "meta": "6"
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 5,
-          "spawnTier": "ground",
-          "item": {
-            "name": "☆残页的魔导书☆",
-            "kind": "X",
-            "effect": 1,
-            "stack": 1
-          }
-        }
-      ],
-      "npcSpawns": {
-        "92": 1
-      },
-      "spatial": {
-        "width": 60,
-        "height": 60,
-        "landmarks": [
-          {
-            "name": "守矢神社中心",
-            "kind": "zone_center",
-            "x": 30,
-            "y": 30
-          }
-        ],
-        "chestPoints": [
-          {
-            "x": 15,
-            "y": 15
-          },
-          {
-            "x": 45,
-            "y": 45
-          }
-        ]
-      }
-    },
-    {
-      "branchId": 1,
-      "name": "守矢神社",
-      "bg": "15",
-      "isIndoor": false,
-      "tag": "equip",
-      "npcSpawns": {
-        "92": 1
-      },
-      "spatial": {
-        "width": 60,
-        "height": 60,
-        "landmarks": [
-          {
-            "name": "守矢神社中心",
-            "kind": "zone_center",
-            "x": 30,
-            "y": 30
-          }
-        ],
-        "chestPoints": [
-          {
-            "x": 15,
-            "y": 15
-          },
-          {
-            "x": 45,
-            "y": 45
-          }
-        ]
-      }
-    }
-  ]
+    "id":  15,
+    "name":  "守矢神社",
+    "tag":  "equip",
+    "branches":  [
+                     {
+                         "branchId":  0,
+                         "name":  "守矢神社",
+                         "gridCoord":  "G-1",
+                         "description":  "高大的御柱环绕在山中湖泊周围。尽管景色美丽，却找不见本应在此的巫女。",
+                         "bg":  "15",
+                         "events":  [
+                                        "youkai"
+                                    ],
+                         "isIndoor":  true,
+                         "tag":  "equip",
+                         "itemSpawns":  [
+                                            {
+                                                "areaStage":  0,
+                                                "count":  3,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "蓝白巫女服",
+                                                             "kind":  "DB",
+                                                             "effect":  10,
+                                                             "stack":  20
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  5,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "蛇发饰",
+                                                             "kind":  "DH",
+                                                             "effect":  125,
+                                                             "stack":  15,
+                                                             "flags":  [
+                                                                           "c"
+                                                                       ]
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  5,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "青蛙发卡",
+                                                             "kind":  "DH",
+                                                             "effect":  125,
+                                                             "stack":  15,
+                                                             "flags":  [
+                                                                           "I"
+                                                                       ]
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  1,
+                                                "count":  3,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "御柱",
+                                                             "kind":  "WP",
+                                                             "effect":  180,
+                                                             "stack":  20
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  5,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "弹幕符札",
+                                                             "kind":  "WF",
+                                                             "effect":  50,
+                                                             "stack":  10
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  1,
+                                                "count":  5,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "弹幕符札",
+                                                             "kind":  "WF",
+                                                             "effect":  50,
+                                                             "stack":  10
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  3,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "御币",
+                                                             "kind":  "WP",
+                                                             "effect":  150,
+                                                             "stack":  10
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  99,
+                                                "count":  20,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "御神签",
+                                                             "kind":  "Y",
+                                                             "effect":  1,
+                                                             "stack":  1
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  2,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "☆东方电气笛☆",
+                                                             "kind":  "WP",
+                                                             "effect":  128,
+                                                             "stack":  16,
+                                                             "flags":  [
+                                                                           "w"
+                                                                       ]
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  30,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "空白符卡",
+                                                             "kind":  "X",
+                                                             "effect":  1,
+                                                             "stack":  1
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  7,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "☆守矢神签☆",
+                                                             "kind":  "X",
+                                                             "effect":  1,
+                                                             "stack":  1
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  1,
+                                                "count":  3,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "☆守矢神签☆",
+                                                             "kind":  "X",
+                                                             "effect":  1,
+                                                             "stack":  1
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  5,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "蛇符【神代大蛇】",
+                                                             "kind":  "WF",
+                                                             "effect":  180,
+                                                             "stack":  8
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  5,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "蛙符【操控群蛙】",
+                                                             "kind":  "WF",
+                                                             "effect":  150,
+                                                             "stack":  8,
+                                                             "flags":  [
+                                                                           "d"
+                                                                       ]
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  2,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "开海【海水分开之日】",
+                                                             "kind":  "WF",
+                                                             "effect":  200,
+                                                             "stack":  10,
+                                                             "flags":  [
+                                                                           "i"
+                                                                       ]
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  2,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "天流【天水奇迹】",
+                                                             "kind":  "WF",
+                                                             "effect":  240,
+                                                             "stack":  5
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  2,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "神具【洩矢的铁轮】",
+                                                             "kind":  "WF",
+                                                             "effect":  150,
+                                                             "stack":  20,
+                                                             "flags":  [
+                                                                           "r"
+                                                                       ]
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  1,
+                                                "count":  2,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "奇迹【神之风】",
+                                                             "kind":  "WF",
+                                                             "effect":  220,
+                                                             "stack":  10
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  1,
+                                                "count":  2,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "【信仰之山】",
+                                                             "kind":  "WF",
+                                                             "effect":  400,
+                                                             "stack":  5
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  1,
+                                                "count":  2,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "祟符【诹访明神】",
+                                                             "kind":  "WF",
+                                                             "effect":  270,
+                                                             "stack":  5,
+                                                             "flags":  [
+                                                                           "d"
+                                                                       ]
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  1,
+                                                "count":  1,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "乱入【御社神的作祟】",
+                                                             "kind":  "WF",
+                                                             "effect":  500,
+                                                             "stack":  1
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  99,
+                                                "count":  1,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "【风神的神德】",
+                                                             "kind":  "EW",
+                                                             "effect":  1,
+                                                             "stack":  1,
+                                                             "meta":  "6"
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  5,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "☆残页的魔导书☆",
+                                                             "kind":  "X",
+                                                             "effect":  1,
+                                                             "stack":  1
+                                                         }
+                                            }
+                                        ],
+                         "npcSpawns":  {
+                                           "92":  1
+                                       },
+                         "spatial":  {
+                                         "width":  90,
+                                         "height":  90,
+                                         "landmarks":  [
+                                                           {
+                                                               "name":  "守矢神社中心",
+                                                               "kind":  "zone_center",
+                                                               "x":  45,
+                                                               "y":  45
+                                                           }
+                                                       ],
+                                         "chestPoints":  [
+                                                             {
+                                                                 "x":  22,
+                                                                 "y":  22
+                                                             },
+                                                             {
+                                                                 "x":  68,
+                                                                 "y":  68
+                                                             }
+                                                         ]
+                                     }
+                     },
+                     {
+                         "branchId":  1,
+                         "name":  "",
+                         "bg":  "15",
+                         "isIndoor":  false,
+                         "tag":  "equip",
+                         "npcSpawns":  {
+                                           "92":  1
+                                       },
+                         "spatial":  {
+                                         "width":  90,
+                                         "height":  90,
+                                         "landmarks":  [
+                                                           {
+                                                               "name":  "守矢神社中心",
+                                                               "kind":  "zone_center",
+                                                               "x":  45,
+                                                               "y":  45
+                                                           }
+                                                       ],
+                                         "chestPoints":  [
+                                                             {
+                                                                 "x":  22,
+                                                                 "y":  22
+                                                             },
+                                                             {
+                                                                 "x":  68,
+                                                                 "y":  68
+                                                             }
+                                                         ]
+                                     }
+                     }
+                 ]
 }

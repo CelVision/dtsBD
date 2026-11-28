@@ -7,10 +7,16 @@
     :player-name="activePlayerName"
     :avatar="activeAvatar"
     :club-id="activeClubId"
+    :ticket-id="activeTicketId"
+    :spawn-map-id="activeSpawnMapId"
+    :motto="activeMotto"
+    :kill-msg="activeKillMsg"
+    :last-word="activeLastWord"
     :token="token"
     @session-ready="onSessionReady"
     @detach-lobby="onDetachToLobby"
     @exit-lobby="onExitLobby"
+    @re-entry="onOpenEntry(activeRoomId)"
   />
 
   <!-- Classic PHPDTS App Shell (Top Title, Navigation Bar, Main Page, Classic Footer) -->
@@ -31,13 +37,14 @@
       :active-session="activeSession"
       @auth-success="onAuthSuccess"
       @logout="onLogout"
-      @enter-room="onEnterRoom"
+      @select-entry-room="onOpenEntry"
       @resume-game="onResumeGame"
       @forfeit-game="onForfeitGame"
     />
 
     <EntryView
       v-else-if="currentPath === '/entry'"
+      :token="token"
       :user="user"
       :initial-room-id="activeRoomId"
       :initial-name="activePlayerName"
@@ -158,9 +165,14 @@ const user = ref<AuthUser | null>(null);
 
 const activeRoomId = ref('room-1');
 const activeRoomName = ref('1号快速房 · 无月之影');
-const activePlayerName = ref('无月测试者');
+const activePlayerName = ref('常磐参战者');
 const activeAvatar = ref('f_0.gif');
 const activeClubId = ref(2);
+const activeTicketId = ref('');
+const activeSpawnMapId = ref(0);
+const activeMotto = ref('');
+const activeKillMsg = ref('');
+const activeLastWord = ref('');
 
 let sessionPollTimer: number | null = null;
 let sessionTickTimer: number | null = null;
@@ -198,12 +210,26 @@ function onSessionReady(payload: {
   });
 }
 
+function onOpenEntry(roomId: string): void {
+  if (roomId) {
+    activeRoomId.value = roomId;
+  }
+  activeTicketId.value = '';
+  activeSpawnMapId.value = 0;
+  navigateTo('/entry');
+}
+
 function onEnterRoom(payload: {
   roomId: string;
   roomName: string;
   playerName: string;
   avatar: string;
   clubId: number;
+  ticketId?: string;
+  spawnMapId?: number;
+  motto?: string;
+  killMsg?: string;
+  lastWord?: string;
 }): void {
   if (activeSession.value && activeSession.value.roomId !== payload.roomId) {
     clearActiveSession(activeSession.value.roomId);
@@ -213,6 +239,11 @@ function onEnterRoom(payload: {
   activePlayerName.value = payload.playerName;
   activeAvatar.value = payload.avatar;
   activeClubId.value = payload.clubId;
+  activeTicketId.value = payload.ticketId || '';
+  activeSpawnMapId.value = payload.spawnMapId || 0;
+  activeMotto.value = payload.motto || '';
+  activeKillMsg.value = payload.killMsg || '';
+  activeLastWord.value = payload.lastWord || '';
   navigateTo('/game');
 }
 

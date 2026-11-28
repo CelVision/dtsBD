@@ -1,230 +1,230 @@
 {
-  "id": 4,
-  "name": "索拉利斯",
-  "tag": "growth",
-  "branches": [
-    {
-      "branchId": 0,
-      "name": "索拉利斯",
-      "gridCoord": "F-10",
-      "description": "柔软的大地不断变化，在人眼前生长成巨大而诡异的形状，然后在海水的冲刷下四散崩溃。\n这究竟是什么地方？",
-      "bg": "4",
-      "isIndoor": true,
-      "tag": "growth",
-      "itemSpawns": [
-        {
-          "areaStage": 0,
-          "count": 5,
-          "spawnTier": "ground",
-          "item": {
-            "name": "手榴弹",
-            "kind": "WC",
-            "effect": 40,
-            "stack": 5,
-            "flags": [
-              "d"
-            ]
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 2,
-          "spawnTier": "ground",
-          "item": {
-            "name": "【宇航服】",
-            "kind": "DB",
-            "effect": 80,
-            "stack": 30,
-            "flags": [
-              "a"
-            ]
-          }
-        },
-        {
-          "areaStage": 1,
-          "count": 2,
-          "spawnTier": "ground",
-          "item": {
-            "name": "【宇航服】",
-            "kind": "DB",
-            "effect": 160,
-            "stack": 30,
-            "flags": [
-              "a"
-            ]
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 10,
-          "spawnTier": "ground",
-          "item": {
-            "name": "索拉利斯之雨",
-            "kind": "HB",
-            "effect": 15,
-            "stack": 15
-          }
-        },
-        {
-          "areaStage": 99,
-          "count": 4,
-          "spawnTier": "ground",
-          "item": {
-            "name": "索拉利斯之雨",
-            "kind": "PB",
-            "effect": 15,
-            "stack": 15
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 5,
-          "spawnTier": "ground",
-          "item": {
-            "name": "辐射IED",
-            "kind": "WD",
-            "effect": 120,
-            "stack": 5,
-            "flags": [
-              "e",
-              "d"
-            ]
-          }
-        },
-        {
-          "areaStage": 1,
-          "count": 5,
-          "spawnTier": "ground",
-          "item": {
-            "name": "辐射IED",
-            "kind": "WD",
-            "effect": 120,
-            "stack": 5,
-            "flags": [
-              "e",
-              "d"
-            ]
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 1,
-          "spawnTier": "ground",
-          "item": {
-            "name": "天气控制器",
-            "kind": "EW",
-            "effect": 1,
-            "stack": 1,
-            "meta": "99"
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 5,
-          "spawnTier": "ground",
-          "item": {
-            "name": "生命探测器",
-            "kind": "ER",
-            "effect": 1,
-            "stack": 1
-          }
-        },
-        {
-          "areaStage": 2,
-          "count": 5,
-          "spawnTier": "ground",
-          "item": {
-            "name": "生命探测器",
-            "kind": "ER",
-            "effect": 1,
-            "stack": 1
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 4,
-          "spawnTier": "ground",
-          "item": {
-            "name": "钢琴线",
-            "kind": "TN",
-            "effect": 140,
-            "stack": 1
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 4,
-          "spawnTier": "ground",
-          "item": {
-            "name": "钢琴线",
-            "kind": "TO",
-            "effect": 140,
-            "stack": 1
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 5,
-          "spawnTier": "ground",
-          "item": {
-            "name": "枪械电池",
-            "kind": "GBe",
-            "effect": 1,
-            "stack": 20
-          }
-        }
-      ],
-      "spatial": {
-        "width": 60,
-        "height": 60,
-        "landmarks": [
-          {
-            "name": "索拉利斯中心",
-            "kind": "zone_center",
-            "x": 30,
-            "y": 30
-          }
-        ],
-        "chestPoints": [
-          {
-            "x": 15,
-            "y": 15
-          },
-          {
-            "x": 45,
-            "y": 45
-          }
-        ]
-      }
-    },
-    {
-      "branchId": 1,
-      "name": "索拉利斯",
-      "bg": "4",
-      "isIndoor": false,
-      "tag": "growth",
-      "spatial": {
-        "width": 60,
-        "height": 60,
-        "landmarks": [
-          {
-            "name": "索拉利斯中心",
-            "kind": "zone_center",
-            "x": 30,
-            "y": 30
-          }
-        ],
-        "chestPoints": [
-          {
-            "x": 15,
-            "y": 15
-          },
-          {
-            "x": 45,
-            "y": 45
-          }
-        ]
-      }
-    }
-  ]
+    "id":  4,
+    "name":  "索拉利斯",
+    "tag":  "growth",
+    "branches":  [
+                     {
+                         "branchId":  0,
+                         "name":  "索拉利斯",
+                         "gridCoord":  "F-10",
+                         "description":  "柔软的大地不断变化，在人眼前生长成巨大而诡异的形状，然后在海水的冲刷下四散崩溃。\n这究竟是什么地方？",
+                         "bg":  "4",
+                         "isIndoor":  true,
+                         "tag":  "growth",
+                         "itemSpawns":  [
+                                            {
+                                                "areaStage":  0,
+                                                "count":  5,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "手榴弹",
+                                                             "kind":  "WC",
+                                                             "effect":  40,
+                                                             "stack":  5,
+                                                             "flags":  [
+                                                                           "d"
+                                                                       ]
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  2,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "【宇航服】",
+                                                             "kind":  "DB",
+                                                             "effect":  80,
+                                                             "stack":  30,
+                                                             "flags":  [
+                                                                           "a"
+                                                                       ]
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  1,
+                                                "count":  2,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "【宇航服】",
+                                                             "kind":  "DB",
+                                                             "effect":  160,
+                                                             "stack":  30,
+                                                             "flags":  [
+                                                                           "a"
+                                                                       ]
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  10,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "索拉利斯之雨",
+                                                             "kind":  "HB",
+                                                             "effect":  15,
+                                                             "stack":  15
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  99,
+                                                "count":  4,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "索拉利斯之雨",
+                                                             "kind":  "PB",
+                                                             "effect":  15,
+                                                             "stack":  15
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  5,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "辐射IED",
+                                                             "kind":  "WD",
+                                                             "effect":  120,
+                                                             "stack":  5,
+                                                             "flags":  [
+                                                                           "e",
+                                                                           "d"
+                                                                       ]
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  1,
+                                                "count":  5,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "辐射IED",
+                                                             "kind":  "WD",
+                                                             "effect":  120,
+                                                             "stack":  5,
+                                                             "flags":  [
+                                                                           "e",
+                                                                           "d"
+                                                                       ]
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  1,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "天气控制器",
+                                                             "kind":  "EW",
+                                                             "effect":  1,
+                                                             "stack":  1,
+                                                             "meta":  "99"
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  5,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "生命探测器",
+                                                             "kind":  "ER",
+                                                             "effect":  1,
+                                                             "stack":  1
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  2,
+                                                "count":  5,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "生命探测器",
+                                                             "kind":  "ER",
+                                                             "effect":  1,
+                                                             "stack":  1
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  4,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "钢琴线",
+                                                             "kind":  "TN",
+                                                             "effect":  140,
+                                                             "stack":  1
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  4,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "钢琴线",
+                                                             "kind":  "TO",
+                                                             "effect":  140,
+                                                             "stack":  1
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  5,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "枪械电池",
+                                                             "kind":  "GBe",
+                                                             "effect":  1,
+                                                             "stack":  20
+                                                         }
+                                            }
+                                        ],
+                         "spatial":  {
+                                         "width":  90,
+                                         "height":  90,
+                                         "landmarks":  [
+                                                           {
+                                                               "name":  "索拉利斯中心",
+                                                               "kind":  "zone_center",
+                                                               "x":  45,
+                                                               "y":  45
+                                                           }
+                                                       ],
+                                         "chestPoints":  [
+                                                             {
+                                                                 "x":  22,
+                                                                 "y":  22
+                                                             },
+                                                             {
+                                                                 "x":  68,
+                                                                 "y":  68
+                                                             }
+                                                         ]
+                                     }
+                     },
+                     {
+                         "branchId":  1,
+                         "name":  "",
+                         "bg":  "4",
+                         "isIndoor":  false,
+                         "tag":  "growth",
+                         "spatial":  {
+                                         "width":  90,
+                                         "height":  90,
+                                         "landmarks":  [
+                                                           {
+                                                               "name":  "索拉利斯中心",
+                                                               "kind":  "zone_center",
+                                                               "x":  45,
+                                                               "y":  45
+                                                           }
+                                                       ],
+                                         "chestPoints":  [
+                                                             {
+                                                                 "x":  22,
+                                                                 "y":  22
+                                                             },
+                                                             {
+                                                                 "x":  68,
+                                                                 "y":  68
+                                                             }
+                                                         ]
+                                     }
+                     }
+                 ]
 }

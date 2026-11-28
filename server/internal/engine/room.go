@@ -5,6 +5,8 @@ import (
 	"crypto/rand"
 	"encoding/hex"
 	"fmt"
+	mrand "math/rand"
+	"strings"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -79,17 +81,21 @@ type Room struct {
 	sessions     map[string]uint64
 	actorSession map[uint64]string
 	sessionSeq   atomic.Uint64
+
+	entryMu      sync.Mutex
+	entryTickets map[string]EntryRollTicket
+	userTickets  map[int64]string
 }
 
 func NewRoom(id string, gd *config.GameData) *Room {
-	return NewRoomWithMeta(id, id, "quick", "system", 20261128, gd)
+	return NewRoomWithMeta(id, id, "demo", "system", 20261128, gd)
 }
 
 func NewRoomWithMeta(id, name, mode, createdBy string, seed int64, gd *config.GameData) *Room {
 	if name == "" {
 		name = id
 	}
-	if mode == "" {
+	if mode != "quick" && mode != "demo" {
 		mode = "quick"
 	}
 	if createdBy == "" {
@@ -102,10 +108,12 @@ func NewRoomWithMeta(id, name, mode, createdBy string, seed int64, gd *config.Ga
 		CreatedBy:    createdBy,
 		CreatedAt:    time.Now().UTC(),
 		GameData:     gd,
-		Sim:          NewSimWorldWithSeed(gd, seed),
+		Sim:          NewSimWorldWithMode(gd, seed, mode),
 		subs:         make(map[uint64]*Subscriber),
 		sessions:     make(map[string]uint64),
 		actorSession: make(map[uint64]string),
+		entryTickets: make(map[string]EntryRollTicket),
+		userTickets:  make(map[int64]string),
 	}
 }
 
@@ -201,9 +209,120 @@ func (r *Room) JoinWithUser(userID int64, name, avatar string, clubID int) *Subs
 	return sub
 }
 
+// PrepareEntry issues (or reuses an active unconsumed) server-rolled starter loadout ticket
+// together with live map restriction state and club choices for the valid registration page.
+func (r *Room) PrepareEntry(userID int64, ticketHint, gender string) EntryRoomPreviewDTO {
+	if gender != "m" && gender != "f" {
+		gender = "f"
+	}
+	nowUnix := time.Now().Unix()
+	ms := r.Sim.MatchSnapshot()
+
+	r.entryMu.Lock()
+	var ticket EntryRollTicket
+	var found bool
+	if userID > 0 {
+		if tid, ok := r.userTickets[userID]; ok {
+			if existing, exists := r.entryTickets[tid]; exists && existing.ExpiresAt > nowUnix {
+				ticket = existing
+				found = true
+			}
+		}
+	}
+	if !found && ticketHint != "" {
+		if existing, exists := r.entryTickets[ticketHint]; exists && existing.ExpiresAt > nowUnix {
+			if existing.UserID == 0 || existing.UserID == userID {
+				ticket = existing
+				found = true
+			}
+		}
+	}
+	if found {
+		if ticket.Gender != gender {
+			ticket.Gender = gender
+			if gender == "m" {
+				ticket.Body.Name = "男生校服"
+			} else {
+				ticket.Body.Name = "女生校服"
+			}
+			_ = ticket.Body.Compile()
+			r.entryTickets[ticket.TicketID] = ticket
+		}
+	} else {
+		rng := mrand.New(mrand.NewSource(time.Now().UnixNano() ^ userID*104729))
+		ticket = RollEntryStarterLoadout(r.GameData, rng, r.ID, userID, gender, ms.RestrictStage, ms.Rules.AreaAdd)
+		r.entryTickets[ticket.TicketID] = ticket
+		if userID > 0 {
+			r.userTickets[userID] = ticket.TicketID
+		}
+	}
+	r.entryMu.Unlock()
+
+	return EntryRoomPreviewDTO{
+		Room:       r.Summary(),
+		Ticket:     ticket,
+		Maps:       r.Sim.MapsStatusSnapshot(),
+		Clubs:      r.GameData.Clubs.Clubs,
+		StoryLines: r.Sim.StoryOpeningLines(),
+	}
+}
+
+func clampEntryDeclText(s string, maxRunes int) string {
+	s = strings.TrimSpace(s)
+	if s == "" || maxRunes <= 0 {
+		return ""
+	}
+	rs := []rune(s)
+	if len(rs) > maxRunes {
+		return string(rs[:maxRunes])
+	}
+	return s
+}
+
+// SetEntryDeclarations stores/updates the player's motto, kill message, and last word on an active entry ticket.
+func (r *Room) SetEntryDeclarations(userID int64, ticketID string, motto, killMsg, lastWord *string) (EntryRollTicket, bool) {
+	if ticketID == "" {
+		return EntryRollTicket{}, false
+	}
+	r.entryMu.Lock()
+	defer r.entryMu.Unlock()
+	tkt, ok := r.entryTickets[ticketID]
+	if !ok {
+		return EntryRollTicket{}, false
+	}
+	if tkt.UserID > 0 && userID > 0 && tkt.UserID != userID {
+		return EntryRollTicket{}, false
+	}
+	if motto != nil {
+		tkt.Motto = clampEntryDeclText(*motto, 80)
+	}
+	if killMsg != nil {
+		tkt.KillMsg = clampEntryDeclText(*killMsg, 80)
+	}
+	if lastWord != nil {
+		tkt.LastWord = clampEntryDeclText(*lastWord, 80)
+	}
+	r.entryTickets[ticketID] = tkt
+	return tkt, true
+}
+
+// ClearEntryTickets removes unconsumed pre-roll tickets (e.g. on match reset).
+func (r *Room) ClearEntryTickets() {
+	r.entryMu.Lock()
+	r.entryTickets = make(map[string]EntryRollTicket)
+	r.userTickets = make(map[int64]string)
+	r.entryMu.Unlock()
+}
+
 // JoinOrResume resumes a disconnected actor when sessionToken matches an active session in this room,
 // or creates a fresh player actor and assigns a new sessionToken.
 func (r *Room) JoinOrResume(sessionToken string, userID int64, name, avatar string, clubID int) (*Subscriber, bool) {
+	return r.JoinOrResumeWithEntry(sessionToken, userID, name, avatar, clubID, "", 0)
+}
+
+// JoinOrResumeWithEntry validates & consumes an optional EntryRollTicket + chosen open spawn map
+// on initial player entry, or resumes an active disconnected/AFK session seamlessly.
+func (r *Room) JoinOrResumeWithEntry(sessionToken string, userID int64, name, avatar string, clubID int, ticketID string, spawnMapID int) (*Subscriber, bool) {
 	if sessionToken != "" {
 		r.subMu.Lock()
 		actorID, exists := r.sessions[sessionToken]
@@ -233,7 +352,29 @@ func (r *Room) JoinOrResume(sessionToken string, userID int64, name, avatar stri
 		r.subMu.Unlock()
 	}
 
-	actorID := r.Sim.AddPlayerWithUser(userID, name, avatar, clubID)
+	var ticketPtr *EntryRollTicket
+	if ticketID != "" || userID > 0 {
+		r.entryMu.Lock()
+		lookupID := ticketID
+		if lookupID == "" && userID > 0 {
+			lookupID = r.userTickets[userID]
+		}
+		if lookupID != "" {
+			if tkt, ok := r.entryTickets[lookupID]; ok && tkt.ExpiresAt > time.Now().Unix() {
+				if tkt.UserID == 0 || userID == 0 || tkt.UserID == userID {
+					cp := tkt
+					ticketPtr = &cp
+					delete(r.entryTickets, lookupID)
+					if tkt.UserID > 0 {
+						delete(r.userTickets, tkt.UserID)
+					}
+				}
+			}
+		}
+		r.entryMu.Unlock()
+	}
+
+	actorID := r.Sim.AddPlayerWithEntrySpec(userID, name, avatar, clubID, ticketPtr, spawnMapID)
 	tok := r.newSessionToken()
 	r.Sim.SetPlayerSessionToken(actorID, tok)
 	sub := &Subscriber{

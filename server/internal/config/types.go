@@ -4,17 +4,24 @@ package config
 // recipes, shops, loot pools, and special crafting.
 // Stack == -1 represents infinite durability/uses (legacy "∞").
 type ItemSpec struct {
-	Name      string   `json:"name"`
-	Kind      string   `json:"kind"`
-	Effect    int      `json:"effect"`
-	Stack     int      `json:"stack"`
-	Flags     []string `json:"flags,omitempty"`
-	Meta      string   `json:"meta,omitempty"`
-	FlagsMask uint64   `json:"-"`
+	ItemID     string   `json:"itemId,omitempty"`
+	Name       string   `json:"name"`
+	Kind       string   `json:"kind"`
+	Effect     int      `json:"effect"`
+	Stack      int      `json:"stack"`
+	Flags      []string `json:"flags,omitempty"`
+	Meta       string   `json:"meta,omitempty"`
+	FlagsMask  uint64   `json:"-"`
+	BehaviorID string   `json:"-"`
 }
 
-// Compile recursively builds FlagsMask from Flags.
+// Compile recursively builds FlagsMask from Flags and binds canonical BehaviorID / ItemID.
 func (it *ItemSpec) Compile() error {
+	meta := ResolveItemBehavior(it)
+	it.BehaviorID = meta.BehaviorID
+	if it.ItemID == "" {
+		it.ItemID = meta.DefaultItemID
+	}
 	if len(it.Flags) == 0 {
 		it.FlagsMask = 0
 		return nil
@@ -397,6 +404,23 @@ type UniversalSkill struct {
 	MaxLevel    int    `json:"maxLevel"`
 }
 
+type ClubTreeSkill struct {
+	ID            string   `json:"id"`
+	Name          string   `json:"name"`
+	Description   string   `json:"description"`
+	Kind          string   `json:"kind"` // "passive" | "battle" | "active" | "switch"
+	SlotKey       string   `json:"slotKey,omitempty"`
+	UnlockLevel   int      `json:"unlockLevel,omitempty"`
+	MaxLevel      int      `json:"maxLevel,omitempty"`
+	Costs         []int    `json:"costs,omitempty"`
+	RageCost      int      `json:"rageCost,omitempty"`
+	CooldownSec   float64  `json:"cooldownSec,omitempty"`
+	MaxUses       int      `json:"maxUses,omitempty"`
+	MutexWith     string   `json:"mutexWith,omitempty"`
+	PrereqDesc    string   `json:"prereqDesc,omitempty"`
+	SwitchChoices []string `json:"switchChoices,omitempty"`
+}
+
 type ClubSpec struct {
 	ID               int              `json:"id"`
 	Name             string           `json:"name"`
@@ -405,6 +429,7 @@ type ClubSpec struct {
 	Mobility         ClubMobilitySpec `json:"mobility"`
 	Passive          ClubSkillSpec    `json:"passive"`
 	Active           ClubSkillSpec    `json:"active"`
+	SkillTree        []ClubTreeSkill  `json:"skillTree,omitempty"`
 }
 
 type ClubMobilitySpec struct {
@@ -475,6 +500,7 @@ type GameData struct {
 	CombatMath   CombatMath
 	Weapons      WeaponActionsCatalog
 	Clubs        ClubsBase6Catalog
-	ClubsByID    map[int]*ClubSpec
+	ClubsByID      map[int]*ClubSpec
+	ClubSkillsByID map[int]map[string]*ClubTreeSkill
 	Items        ItemsBehaviorCatalog
 }

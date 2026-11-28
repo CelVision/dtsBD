@@ -266,86 +266,13 @@ func (w *SimWorld) CraftRecipe(id uint64, recipeIdx int) {
 	} else {
 		if z := w.zones[a.MapID]; z != nil {
 			gid := w.allocID()
-			z.Items[gid] = &GroundItem{ID: gid, Item: res, X: a.X, Y: a.Y, Tier: "ground"}
+			w.addGroundItemLocked(z, &GroundItem{ID: gid, Item: res, X: a.X, Y: a.Y, Tier: "ground"})
 		}
 		w.pushLog(id, "loot", fmt.Sprintf("合成成功！「%s」因包裹已满掉落在脚下。", res.Name))
 	}
 }
 
-// UpgradeSkill spends 1 skill point on universal essential skills (s_hp/s_ad/f_heal)
-// or the player's current club mobility/passive/active skills.
-func (w *SimWorld) UpgradeSkill(id uint64, skillID string) {
-	w.mu.Lock()
-	defer w.mu.Unlock()
-	a, ok := w.actors[id]
-	if !ok || !a.Alive {
-		return
-	}
-	if a.SkillPoints <= 0 {
-		w.pushLog(id, "system", "技能点不足。")
-		return
-	}
-	if a.SkillLevels == nil {
-		a.SkillLevels = make(map[string]int)
-	}
-
-	switch skillID {
-	case "s_hp":
-		if a.SkillLevels[skillID] >= 5 {
-			w.pushLog(id, "system", "生命强化已达上限。")
-			return
-		}
-		a.SkillPoints--
-		a.SkillLevels[skillID]++
-		a.MaxHP += 60
-		a.HP = minInt(a.MaxHP, a.HP+60)
-		w.pushLog(id, "system", fmt.Sprintf("升级「生命强化 Lv.%d」，最大生命 +60！", a.SkillLevels[skillID]))
-	case "s_ad":
-		if a.SkillLevels[skillID] >= 5 {
-			w.pushLog(id, "system", "攻防强化已达上限。")
-			return
-		}
-		a.SkillPoints--
-		a.SkillLevels[skillID]++
-		a.BaseAtt += 12
-		a.BaseDef += 12
-		w.pushLog(id, "system", fmt.Sprintf("升级「攻防强化 Lv.%d」，基础攻防 +12！", a.SkillLevels[skillID]))
-	case "f_heal":
-		a.SkillPoints--
-		a.SkillLevels[skillID]++
-		a.HP = a.MaxHP
-		a.SP = a.MaxSP
-		a.Injuries = ""
-		a.Ailments = ""
-		w.pushLog(id, "system", "发动「自愈」，生命与体力全满并清除伤势/异常！")
-	default:
-		club := w.gd.ClubsByID[a.ClubID]
-		if club == nil {
-			return
-		}
-		valid := skillID == club.Mobility.ID || skillID == club.Passive.ID || skillID == club.Active.ID
-		if !valid {
-			w.pushLog(id, "system", fmt.Sprintf("技能 %s 不属于当前社团。", skillID))
-			return
-		}
-		if a.SkillLevels[skillID] >= 5 {
-			w.pushLog(id, "system", "该社团技能已满级。")
-			return
-		}
-		a.SkillPoints--
-		a.SkillLevels[skillID]++
-		if skillID == club.Mobility.ID {
-			a.BaseAtt += 4
-		} else {
-			a.BaseAtt += 6
-		}
-		if skillID == "wd_multi_mine" {
-			w.pushLog(id, "system", fmt.Sprintf("社团技能「多雷同步部署」提升至 Lv.%d，最大同时部署爆炸物上限提升至 %d 枚！", a.SkillLevels[skillID], w.maxDeployedMines(a)))
-		} else {
-			w.pushLog(id, "system", fmt.Sprintf("社团技能「%s」提升至 Lv.%d！", skillID, a.SkillLevels[skillID]))
-		}
-	}
-}
+// UpgradeSkill is implemented in skills.go alongside UseSkill for the full 6-club skill tree.
 
 // BuyShopItem starts a 0.6s short channel to purchase an item from shop_catalog.
 func (w *SimWorld) BuyShopItem(id uint64, itemIdx int) {
@@ -461,7 +388,7 @@ func (w *SimWorld) PickupGroundItem(id uint64, itemID uint64, targetSlot int) {
 			w.pushLog(id, "loot", fmt.Sprintf("「%s」不是武器，无法直接拖入 [1] 主武器槽位。", gi.Item.Name))
 			return
 		}
-		delete(z.Items, itemID)
+		w.removeGroundItemLocked(z, itemID)
 		if a.Equipment == nil {
 			a.Equipment = make(map[string]*config.ItemSpec)
 		}
@@ -476,7 +403,7 @@ func (w *SimWorld) PickupGroundItem(id uint64, itemID uint64, targetSlot int) {
 				return
 			}
 			dropID := w.allocID()
-			z.Items[dropID] = &GroundItem{ID: dropID, Item: *prev, X: a.X, Y: a.Y, Tier: "ground"}
+			w.addGroundItemLocked(z, &GroundItem{ID: dropID, Item: *prev, X: a.X, Y: a.Y, Tier: "ground"})
 			w.pushLog(id, "loot", fmt.Sprintf("直接装备地面武器「%s」，原武器「%s」因包裹已满掉落在脚下。", copied.Name, prev.Name))
 			return
 		}
@@ -485,12 +412,12 @@ func (w *SimWorld) PickupGroundItem(id uint64, itemID uint64, targetSlot int) {
 	}
 
 	if targetSlot >= 2 && targetSlot <= 7 {
-		delete(z.Items, itemID)
+		w.removeGroundItemLocked(z, itemID)
 		if existing, hasOld := w.bagSlotPtrLocked(a, targetSlot); hasOld {
 			oldItem := *existing
 			w.setBagSlotLocked(a, targetSlot, gi.Item)
 			dropID := w.allocID()
-			z.Items[dropID] = &GroundItem{ID: dropID, Item: oldItem, X: a.X, Y: a.Y, Tier: "ground"}
+			w.addGroundItemLocked(z, &GroundItem{ID: dropID, Item: oldItem, X: a.X, Y: a.Y, Tier: "ground"})
 			w.pushLog(id, "loot", fmt.Sprintf("用「%s」替换 %d 号位并将「%s」丢在脚边。", gi.Item.Name, targetSlot, oldItem.Name))
 		} else {
 			w.setBagSlotLocked(a, targetSlot, gi.Item)
@@ -501,7 +428,7 @@ func (w *SimWorld) PickupGroundItem(id uint64, itemID uint64, targetSlot int) {
 
 	// Smart auto-pickup (targetSlot == 0): only fill empty slot; never overwrite slot 7 when full.
 	if slot := w.addBagItemLocked(a, gi.Item); slot > 0 {
-		delete(z.Items, itemID)
+		w.removeGroundItemLocked(z, itemID)
 		w.pushLog(id, "loot", fmt.Sprintf("拾取「%s」放入背包 %d 号位。", gi.Item.Name, slot))
 		return
 	}
@@ -555,7 +482,7 @@ func (w *SimWorld) DropBagSlot(id uint64, hotbarSlot int) {
 	w.clearBagSlotLocked(a, hotbarSlot)
 	if z := w.zones[a.MapID]; z != nil {
 		gid := w.allocID()
-		z.Items[gid] = &GroundItem{ID: gid, Item: dropped, X: a.X, Y: a.Y, Tier: "ground"}
+		w.addGroundItemLocked(z, &GroundItem{ID: gid, Item: dropped, X: a.X, Y: a.Y, Tier: "ground"})
 	}
 	w.pushLog(id, "loot", fmt.Sprintf("已将 [%d]「%s」丢弃至脚边地面。", hotbarSlot, dropped.Name))
 }
@@ -584,6 +511,7 @@ func (w *SimWorld) finishChannel(a *Actor) {
 		if !okSlot {
 			return
 		}
+		_ = it.Compile()
 		switch {
 		case strings.HasPrefix(it.Kind, "HH"):
 			a.HP = minInt(a.MaxHP, a.HP+it.Effect)
@@ -596,12 +524,32 @@ func (w *SimWorld) finishChannel(a *Actor) {
 			a.SP = minInt(a.MaxSP, a.SP+it.Effect)
 			w.pushLog(a.ID, "loot", fmt.Sprintf("使用「%s」回复 +%d HP / +%d SP！", it.Name, it.Effect, it.Effect))
 		case strings.HasPrefix(it.Kind, "P"):
-			dmg := maxInt(20, it.Effect/2)
-			a.HP = maxInt(1, a.HP-dmg)
+			dmg := maxInt(20, it.Effect)
+			a.HP = maxInt(0, a.HP-dmg)
 			if !strings.Contains(a.Ailments, "p") {
 				a.Ailments += "p"
 			}
-			w.pushLog(a.ID, "combat", fmt.Sprintf("误食毒物「%s」！受到 %d 伤害并陷入中毒！", it.Name, dmg))
+			poisoner := ""
+			if strings.HasPrefix(it.Meta, "poisoner:") {
+				parts := strings.SplitN(it.Meta, ":", 3)
+				if len(parts) == 3 && parts[2] != "" {
+					poisoner = parts[2]
+				}
+			}
+			if poisoner != "" {
+				w.pushLog(a.ID, "combat", fmt.Sprintf("糟了！「%s」中被「%s」掺入了毒药，受到 %d 伤害并陷入中毒！", it.Name, poisoner, dmg))
+			} else {
+				w.pushLog(a.ID, "combat", fmt.Sprintf("误食毒物「%s」！受到 %d 伤害并陷入中毒！", it.Name, dmg))
+			}
+			if a.HP <= 0 {
+				a.Alive = false
+				if a.Player != nil {
+					a.Player.Eliminated = true
+				}
+				w.spawnCorpseLocked(a)
+				w.broadcastGlobalLog("broadcast", fmt.Sprintf("【战况快报】「%s」误食剧毒补给「%s」毒发身亡！", a.Name, it.Name))
+				w.recountPlayersLocked()
+			}
 		case strings.HasPrefix(it.Kind, "C") || strings.Contains(it.Name, "绷带"):
 			if len(a.Injuries) > 0 {
 				a.Injuries = a.Injuries[1:]
@@ -617,10 +565,8 @@ func (w *SimWorld) finishChannel(a *Actor) {
 			a.Exp += expGain
 			w.pushLog(a.ID, "loot", fmt.Sprintf("服用经验药物「%s」，获得 +%d 经验！", it.Name, expGain))
 			w.checkLevelUpLocked(a)
-		case strings.HasPrefix(it.Kind, "M"):
-			a.BaseAtt += 4
-			a.BaseDef += 4
-			w.pushLog(a.ID, "loot", fmt.Sprintf("服用强化药「%s」，基础攻防各 +4！", it.Name))
+		case w.applyDiminishingStatOrBookLocked(a, it):
+			// Handled inside applyDiminishingStatOrBookLocked (MA/MD/MH/MS/MV & VP/VK/VG/VC/VD/VF/VV)
 		default:
 			return
 		}
@@ -645,11 +591,12 @@ func (w *SimWorld) finishChannel(a *Actor) {
 		}
 		a.Money -= entry.Price
 		bought := entry.Item
+		_ = bought.Compile()
 		if slot := w.addBagItemLocked(a, bought); slot > 0 {
 			w.pushLog(a.ID, "loot", fmt.Sprintf("完成购买「%s」(-%d元)，放入背包 %d 号位。", bought.Name, entry.Price, slot))
 		} else {
 			gid := w.allocID()
-			z.Items[gid] = &GroundItem{ID: gid, Item: bought, X: a.X, Y: a.Y, Tier: "ground"}
+			w.addGroundItemLocked(z, &GroundItem{ID: gid, Item: bought, X: a.X, Y: a.Y, Tier: "ground"})
 			w.pushLog(a.ID, "loot", fmt.Sprintf("完成购买「%s」(-%d元)，因包裹满掉落在地面。", bought.Name, entry.Price))
 		}
 
@@ -675,7 +622,7 @@ func (w *SimWorld) finishChannel(a *Actor) {
 					oldItem := *existing
 					w.setBagSlotLocked(a, ch.TargetSlot, item)
 					gid := w.allocID()
-					z.Items[gid] = &GroundItem{ID: gid, Item: oldItem, X: a.X, Y: a.Y, Tier: "ground"}
+					w.addGroundItemLocked(z, &GroundItem{ID: gid, Item: oldItem, X: a.X, Y: a.Y, Tier: "ground"})
 					w.pushLog(a.ID, "loot", fmt.Sprintf("从尸体摸取「%s」替换 %d 号位，「%s」掉落在脚边。", item.Name, ch.TargetSlot, oldItem.Name))
 				} else {
 					w.setBagSlotLocked(a, ch.TargetSlot, item)
@@ -685,7 +632,7 @@ func (w *SimWorld) finishChannel(a *Actor) {
 				w.pushLog(a.ID, "loot", fmt.Sprintf("从尸体摸取「%s」放入背包 %d 号位。", item.Name, slot))
 			} else {
 				gid := w.allocID()
-				z.Items[gid] = &GroundItem{ID: gid, Item: item, X: a.X, Y: a.Y, Tier: "ground"}
+				w.addGroundItemLocked(z, &GroundItem{ID: gid, Item: item, X: a.X, Y: a.Y, Tier: "ground"})
 				w.pushLog(a.ID, "loot", fmt.Sprintf("包裹已满，「%s」掉落在地面。", item.Name))
 			}
 		}
@@ -702,7 +649,7 @@ func (w *SimWorld) channelRuleForItem(it config.ItemSpec) (float64, bool, bool, 
 		}
 		return 2.2, true, true, true
 	}
-	for _, prefix := range []string{"HH", "HS", "HB", "HR", "PB", "PH", "PS", "C", "M"} {
+	for _, prefix := range []string{"HH", "HS", "HB", "HR", "PB", "PH", "PS", "PR", "P", "C", "M", "VP", "VK", "VG", "VC", "VD", "VF", "VV"} {
 		if strings.HasPrefix(it.Kind, prefix) {
 			if r, ok := w.gd.Items.Rules[prefix]; ok && r.ChannelSec > 0 {
 				return r.ChannelSec, r.MoveCancels, r.DamageCancels, true

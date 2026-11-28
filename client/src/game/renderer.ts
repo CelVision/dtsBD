@@ -10,7 +10,7 @@ import {
 import { getBiomeForMap, getOrLoadPortrait, loadDemoTextures, type BiomeId, type SpriteRegistry } from './assets';
 import type { ActorView, CombatFloatView, GroundItemView, WorldSnapshot } from './types';
 
-export const MAP_SIZE = 60.0;
+export const MAP_SIZE = 90.0;
 const BASE_PPM = 28;
 const MIN_PPM = 16;
 const MAX_PPM = 48;
@@ -25,6 +25,29 @@ export function wrapDelta(delta: number, size: number): number {
   while (delta > half) delta -= size;
   while (delta <= -half) delta += size;
   return delta;
+}
+
+function drawArcProgress(
+  gfx: Graphics,
+  cx: number,
+  cy: number,
+  r: number,
+  rawPct: number,
+  stroke: { color: number; width: number; alpha?: number },
+): void {
+  const pct = Math.max(0, Math.min(1, Number.isFinite(rawPct) ? rawPct : 0));
+  if (pct <= 0.01) return;
+  gfx.beginPath();
+  if (pct >= 0.999) {
+    gfx.circle(cx, cy, r).stroke(stroke);
+    gfx.beginPath();
+    return;
+  }
+  const start = -Math.PI / 2;
+  const end = start + Math.PI * 2 * pct;
+  gfx.moveTo(cx + Math.cos(start) * r, cy + Math.sin(start) * r);
+  gfx.arc(cx, cy, r, start, end).stroke(stroke);
+  gfx.beginPath();
 }
 
 const CLUB_COLORS: Record<number, number> = {
@@ -78,7 +101,12 @@ export class ArenaRenderer {
   private ringGfx = new Graphics();
 
   private crateSprites = new Map<string, Sprite>();
-  private chestSprites = new Map<number, Sprite>();
+  private chestNodes = new Map<number, {
+    root: Container;
+    ring: Graphics;
+    sprite: Sprite;
+    badge: Text;
+  }>();
   private corpseNodes = new Map<number, {
     root: Container;
     box: Graphics;
@@ -285,8 +313,22 @@ export class ArenaRenderer {
         this.mineGfx.circle(mx, my, 9).fill({ color: 0xdc2626, alpha: 0.95 }).stroke({ color: 0xfef08a, width: 2 });
       } else {
         this.mineGfx.circle(mx, my, 10).stroke({ color: 0xf59e0b, width: 2, alpha: 0.9 });
-        this.mineGfx.arc(mx, my, 14, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * m.armPct).stroke({ color: 0xfde047, width: 2.5 });
+        drawArcProgress(this.mineGfx, mx, my, 14, m.armPct, { color: 0xfde047, width: 2.5 });
       }
+    }
+    // Natural & deployed round traps (1.0m damage diameter / red warning indicator inside discovery radius)
+    for (const tr of snap.traps ?? []) {
+      const tx = toScreenX(tr.x);
+      const ty = toScreenY(tr.y);
+      const blastPx = Math.max(6, tr.radiusM * ppm);
+      this.mineGfx
+        .circle(tx, ty, blastPx)
+        .fill({ color: 0xdc2626, alpha: 0.28 })
+        .stroke({ color: 0xf87171, width: 2, alpha: 0.95 });
+      this.mineGfx
+        .circle(tx, ty, Math.max(4, blastPx * 0.45))
+        .fill({ color: 0xef4444, alpha: 0.92 })
+        .stroke({ color: 0xfca5a5, width: 1.2 });
     }
 
     const renderSelf = { ...snap.self, x: selfX, y: selfY };
@@ -389,6 +431,12 @@ export class ArenaRenderer {
           alpha: snap.self.stealth ? 0.65 : 0.3,
         });
       }
+      const trapR = snap.self.trapDetectRadiusM ?? 1.3;
+      this.ringGfx.circle(sx, sy, trapR * ppm).stroke({
+        color: trapR >= 2.5 ? 0xf97316 : 0xf87171,
+        width: trapR >= 2.5 ? 1.5 : 1.0,
+        alpha: trapR >= 2.5 ? 0.55 : 0.28,
+      });
     }
   }
 
@@ -445,26 +493,79 @@ export class ArenaRenderer {
 
   private syncChests(snap: WorldSnapshot, toScreenX: (x: number) => number, toScreenY: (y: number) => number, ppm: number): void {
     const active = new Set<number>();
+    const nearId = snap.nearChestId ?? 0;
     for (const ch of snap.chests ?? []) {
       active.add(ch.id);
-      let sp = this.chestSprites.get(ch.id);
-      if (!sp) {
-        sp = this.reg.chestSupply ? new Sprite(this.reg.chestSupply) : new Sprite();
-        sp.anchor.set(0.5);
-        this.propLayer.addChild(sp);
-        this.chestSprites.set(ch.id, sp);
+      const isLarge = (ch.tier || 'large') === 'large';
+      const cnt = ch.itemCount ?? (ch.opened ? 0 : 1);
+      const isNear = ch.id === nearId;
+      let node = this.chestNodes.get(ch.id);
+      if (!node) {
+        const root = new Container();
+        const ring = new Graphics();
+        const sprite = this.reg.chestSupply ? new Sprite(this.reg.chestSupply) : new Sprite();
+        sprite.anchor.set(0.5);
+        const badge = new Text({
+          text: '',
+          style: new TextStyle({
+            fontFamily: 'Microsoft YaHei, Tahoma, sans-serif',
+            fontSize: 11,
+            fontWeight: 'bold',
+            fill: 0xfef08a,
+            stroke: { color: 0x020617, width: 3 },
+          }),
+        });
+        badge.anchor.set(0.5, 1);
+        root.addChild(ring, sprite, badge);
+        this.propLayer.addChild(root);
+        node = { root, ring, sprite, badge };
+        this.chestNodes.set(ch.id, node);
       }
-      sp.position.set(toScreenX(ch.x), toScreenY(ch.y));
-      const size = 1.6 * ppm;
-      sp.width = size;
-      sp.height = size;
-      sp.alpha = ch.opened ? 0.32 : 1.0;
-      sp.tint = ch.opened ? 0x64748b : 0xffffff;
+      node.root.position.set(toScreenX(ch.x), toScreenY(ch.y));
+      const size = (isLarge ? 1.75 : 1.2) * ppm;
+      node.sprite.width = size;
+      node.sprite.height = size;
+      const depleted = ch.opened && cnt === 0;
+      node.sprite.alpha = depleted ? 0.28 : 1.0;
+      node.sprite.tint = depleted ? 0x64748b : isLarge ? 0xffe49e : 0xa5f3fc;
+
+      node.ring.clear();
+      const boxR = size * 0.62;
+      if (isNear && !depleted) {
+        node.ring.circle(0, 0, 2.6 * ppm).stroke({ color: 0x98fb98, width: 1.2, alpha: 0.35 });
+        node.ring.circle(0, 0, boxR + 4).stroke({ color: isLarge ? 0xfacc15 : 0x5eead4, width: 2.2, alpha: 0.9 });
+      } else if (!ch.opened) {
+        node.ring.circle(0, 0, boxR + 2).stroke({
+          color: isLarge ? 0xf59e0b : 0x38bdf8,
+          width: isLarge ? 1.8 : 1.1,
+          alpha: isLarge ? 0.72 : 0.45,
+        });
+      } else if (cnt > 0) {
+        node.ring.circle(0, 0, boxR + 2).stroke({ color: 0x98fb98, width: 1.4, alpha: 0.65 });
+      }
+
+      node.badge.position.set(0, -size * 0.56 - 2);
+      if (depleted) {
+        node.badge.text = '';
+      } else if (isNear) {
+        node.badge.text = ch.opened
+          ? `[F] ${isLarge ? '宝箱' : '小箱'} (${cnt})`
+          : `[F] 开启${isLarge ? '稀有宝箱' : '补给箱'}`;
+        node.badge.style.fill = ch.opened ? 0x98fb98 : isLarge ? 0xfef08a : 0x67e8f9;
+      } else if (ch.opened && cnt > 0) {
+        node.badge.text = `${isLarge ? '宝箱' : '小箱'}(${cnt})`;
+        node.badge.style.fill = 0x98fb98;
+      } else if (isLarge) {
+        node.badge.text = '稀有箱';
+        node.badge.style.fill = 0xfbbf24;
+      } else {
+        node.badge.text = '';
+      }
     }
-    for (const [id, sp] of this.chestSprites.entries()) {
+    for (const [id, node] of this.chestNodes.entries()) {
       if (!active.has(id)) {
-        this.propLayer.removeChild(sp);
-        this.chestSprites.delete(id);
+        this.propLayer.removeChild(node.root);
+        this.chestNodes.delete(id);
       }
     }
   }
@@ -612,11 +713,10 @@ export class ArenaRenderer {
         node.ring.circle(0, 0, radiusPx + 6).stroke({ color: 0xfb923c, width: 2.2, alpha: 0.85 });
       }
       if (a.reloadLeft > 0) {
-        node.ring.arc(0, 0, radiusPx + 5, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.max(0, 1 - a.reloadLeft / 1.8)).stroke({ color: 0xfacc15, width: 2.2 });
+        drawArcProgress(node.ring, 0, 0, radiusPx + 5, 1 - a.reloadLeft / 1.8, { color: 0xfacc15, width: 2.2 });
       }
       if (a.id === selfId && a.channelKind) {
-        const pctCh = Math.max(0, Math.min(1, a.channelPct ?? 0));
-        node.ring.arc(0, 0, radiusPx + 8, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * pctCh).stroke({ color: 0x34d399, width: 3 });
+        drawArcProgress(node.ring, 0, 0, radiusPx + 8, a.channelPct ?? 0, { color: 0x34d399, width: 3 });
       }
 
       const nx = Math.cos(a.aimYaw) * (radiusPx + 5);

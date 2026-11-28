@@ -1,6 +1,6 @@
 package engine
 
-// SpatialGrid implements an O(1) cell-lookup Uniform Grid across the 60m x 60m torus.
+// SpatialGrid implements an O(1) cell-lookup Uniform Grid across the 90m x 90m torus.
 type SpatialGrid struct {
 	cells [GridCols * GridCols][]uint64
 }
@@ -34,6 +34,20 @@ func (g *SpatialGrid) Insert(id uint64, x, y float64) {
 	cx, cy := cellIndex(x, y)
 	idx := cy*GridCols + cx
 	g.cells[idx] = append(g.cells[idx], id)
+}
+
+// Remove deletes an entity ID from its wrapped (x, y) cell if present.
+func (g *SpatialGrid) Remove(id uint64, x, y float64) {
+	cx, cy := cellIndex(x, y)
+	idx := cy*GridCols + cx
+	slice := g.cells[idx]
+	for i, v := range slice {
+		if v == id {
+			slice[i] = slice[len(slice)-1]
+			g.cells[idx] = slice[:len(slice)-1]
+			return
+		}
+	}
 }
 
 // QueryRadius returns candidate entity IDs from all grid cells within Manhattan cell steps

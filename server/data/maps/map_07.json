@@ -1,318 +1,318 @@
 {
-  "id": 7,
-  "name": "清水池",
-  "tag": "equip",
-  "branches": [
-    {
-      "branchId": 0,
-      "name": "清水池",
-      "gridCoord": "F-3",
-      "description": "各种各样的雕像环绕着一个欧式的大水池。\n池水十分清澈，也许可以直接饮用。",
-      "bg": "7",
-      "events": [
-        "slip_pool"
-      ],
-      "isIndoor": true,
-      "tag": "equip",
-      "itemSpawns": [
-        {
-          "areaStage": 0,
-          "count": 20,
-          "spawnTier": "ground",
-          "item": {
-            "name": "水",
-            "kind": "HS",
-            "effect": 75,
-            "stack": 2
-          }
-        },
-        {
-          "areaStage": 99,
-          "count": 1,
-          "spawnTier": "ground",
-          "item": {
-            "name": "鲨鱼鳍",
-            "kind": "HB",
-            "effect": 120,
-            "stack": 1
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 5,
-          "spawnTier": "ground",
-          "item": {
-            "name": "鲨鱼鳍",
-            "kind": "PB2",
-            "effect": 120,
-            "stack": 1
-          }
-        },
-        {
-          "areaStage": 99,
-          "count": 10,
-          "spawnTier": "ground",
-          "item": {
-            "name": "水",
-            "kind": "HS",
-            "effect": 75,
-            "stack": 2
-          }
-        },
-        {
-          "areaStage": 99,
-          "count": 2,
-          "spawnTier": "ground",
-          "item": {
-            "name": "地雷",
-            "kind": "TN",
-            "effect": 300,
-            "stack": 1
-          }
-        },
-        {
-          "areaStage": 99,
-          "count": 5,
-          "spawnTier": "ground",
-          "item": {
-            "name": "地雷",
-            "kind": "TO",
-            "effect": 300,
-            "stack": 1
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 10,
-          "spawnTier": "ground",
-          "item": {
-            "name": "冰冻青蛙",
-            "kind": "WC",
-            "effect": 9,
-            "stack": 99,
-            "flags": [
-              "i"
-            ]
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 10,
-          "spawnTier": "ground",
-          "item": {
-            "name": "バカ⑨制冰块",
-            "kind": "HB",
-            "effect": 9,
-            "stack": 99
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 1,
-          "spawnTier": "ground",
-          "item": {
-            "name": "怪蜀黍鬼作的半身像",
-            "kind": "WP",
-            "effect": 22,
-            "stack": -1,
-            "flags": [
-              "l"
-            ]
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 1,
-          "spawnTier": "ground",
-          "item": {
-            "name": "藤枝御姐的瓷半身像",
-            "kind": "WP",
-            "effect": 22,
-            "stack": 1,
-            "flags": [
-              "g"
-            ]
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 1,
-          "spawnTier": "ground",
-          "item": {
-            "name": "藤枝御姐的木制半身像",
-            "kind": "WP",
-            "effect": 40,
-            "stack": 5,
-            "flags": [
-              "g"
-            ]
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 1,
-          "spawnTier": "ground",
-          "item": {
-            "name": "藤枝御姐的水晶半身像",
-            "kind": "WP",
-            "effect": 68,
-            "stack": 12,
-            "flags": [
-              "g"
-            ]
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 2,
-          "spawnTier": "ground",
-          "item": {
-            "name": "神北 小毬的半身像",
-            "kind": "WP",
-            "effect": 55,
-            "stack": 2
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 2,
-          "spawnTier": "ground",
-          "item": {
-            "name": "一之濑 琴美的半身像",
-            "kind": "WP",
-            "effect": 55,
-            "stack": 2
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 2,
-          "spawnTier": "ground",
-          "item": {
-            "name": "SSS团长的半身像",
-            "kind": "WP",
-            "effect": 55,
-            "stack": 2
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 2,
-          "spawnTier": "ground",
-          "item": {
-            "name": "月宫 亚由的半身像",
-            "kind": "WP",
-            "effect": 33,
-            "stack": 2
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 2,
-          "spawnTier": "ground",
-          "item": {
-            "name": "神尾 观铃的半身像",
-            "kind": "WP",
-            "effect": 33,
-            "stack": 2
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 2,
-          "spawnTier": "ground",
-          "item": {
-            "name": "古河 渚的半身像",
-            "kind": "WP",
-            "effect": 33,
-            "stack": 2
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 2,
-          "spawnTier": "ground",
-          "item": {
-            "name": "枣 铃的半身像",
-            "kind": "WP",
-            "effect": 33,
-            "stack": 2
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 2,
-          "spawnTier": "ground",
-          "item": {
-            "name": "天泽 郁末的半身像",
-            "kind": "WP",
-            "effect": 33,
-            "stack": 2
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 2,
-          "spawnTier": "ground",
-          "item": {
-            "name": "长森 瑞佳的半身像",
-            "kind": "WP",
-            "effect": 33,
-            "stack": 2
-          }
-        }
-      ],
-      "spatial": {
-        "width": 60,
-        "height": 60,
-        "landmarks": [
-          {
-            "name": "清水池中心",
-            "kind": "zone_center",
-            "x": 30,
-            "y": 30
-          }
-        ],
-        "chestPoints": [
-          {
-            "x": 15,
-            "y": 15
-          },
-          {
-            "x": 45,
-            "y": 45
-          }
-        ]
-      }
-    },
-    {
-      "branchId": 1,
-      "name": "清水池",
-      "bg": "7",
-      "isIndoor": false,
-      "tag": "equip",
-      "spatial": {
-        "width": 60,
-        "height": 60,
-        "landmarks": [
-          {
-            "name": "清水池中心",
-            "kind": "zone_center",
-            "x": 30,
-            "y": 30
-          }
-        ],
-        "chestPoints": [
-          {
-            "x": 15,
-            "y": 15
-          },
-          {
-            "x": 45,
-            "y": 45
-          }
-        ]
-      }
-    }
-  ]
+    "id":  7,
+    "name":  "清水池",
+    "tag":  "equip",
+    "branches":  [
+                     {
+                         "branchId":  0,
+                         "name":  "清水池",
+                         "gridCoord":  "F-3",
+                         "description":  "各种各样的雕像环绕着一个欧式的大水池。\n池水十分清澈，也许可以直接饮用。",
+                         "bg":  "7",
+                         "events":  [
+                                        "slip_pool"
+                                    ],
+                         "isIndoor":  true,
+                         "tag":  "equip",
+                         "itemSpawns":  [
+                                            {
+                                                "areaStage":  0,
+                                                "count":  20,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "水",
+                                                             "kind":  "HS",
+                                                             "effect":  75,
+                                                             "stack":  2
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  99,
+                                                "count":  1,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "鲨鱼鳍",
+                                                             "kind":  "HB",
+                                                             "effect":  120,
+                                                             "stack":  1
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  5,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "鲨鱼鳍",
+                                                             "kind":  "PB2",
+                                                             "effect":  120,
+                                                             "stack":  1
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  99,
+                                                "count":  10,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "水",
+                                                             "kind":  "HS",
+                                                             "effect":  75,
+                                                             "stack":  2
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  99,
+                                                "count":  2,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "地雷",
+                                                             "kind":  "TN",
+                                                             "effect":  300,
+                                                             "stack":  1
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  99,
+                                                "count":  5,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "地雷",
+                                                             "kind":  "TO",
+                                                             "effect":  300,
+                                                             "stack":  1
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  10,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "冰冻青蛙",
+                                                             "kind":  "WC",
+                                                             "effect":  9,
+                                                             "stack":  99,
+                                                             "flags":  [
+                                                                           "i"
+                                                                       ]
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  10,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "バカ⑨制冰块",
+                                                             "kind":  "HB",
+                                                             "effect":  9,
+                                                             "stack":  99
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  1,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "怪蜀黍鬼作的半身像",
+                                                             "kind":  "WP",
+                                                             "effect":  22,
+                                                             "stack":  -1,
+                                                             "flags":  [
+                                                                           "l"
+                                                                       ]
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  1,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "藤枝御姐的瓷半身像",
+                                                             "kind":  "WP",
+                                                             "effect":  22,
+                                                             "stack":  1,
+                                                             "flags":  [
+                                                                           "g"
+                                                                       ]
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  1,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "藤枝御姐的木制半身像",
+                                                             "kind":  "WP",
+                                                             "effect":  40,
+                                                             "stack":  5,
+                                                             "flags":  [
+                                                                           "g"
+                                                                       ]
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  1,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "藤枝御姐的水晶半身像",
+                                                             "kind":  "WP",
+                                                             "effect":  68,
+                                                             "stack":  12,
+                                                             "flags":  [
+                                                                           "g"
+                                                                       ]
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  2,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "神北 小毬的半身像",
+                                                             "kind":  "WP",
+                                                             "effect":  55,
+                                                             "stack":  2
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  2,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "一之濑 琴美的半身像",
+                                                             "kind":  "WP",
+                                                             "effect":  55,
+                                                             "stack":  2
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  2,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "SSS团长的半身像",
+                                                             "kind":  "WP",
+                                                             "effect":  55,
+                                                             "stack":  2
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  2,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "月宫 亚由的半身像",
+                                                             "kind":  "WP",
+                                                             "effect":  33,
+                                                             "stack":  2
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  2,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "神尾 观铃的半身像",
+                                                             "kind":  "WP",
+                                                             "effect":  33,
+                                                             "stack":  2
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  2,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "古河 渚的半身像",
+                                                             "kind":  "WP",
+                                                             "effect":  33,
+                                                             "stack":  2
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  2,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "枣 铃的半身像",
+                                                             "kind":  "WP",
+                                                             "effect":  33,
+                                                             "stack":  2
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  2,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "天泽 郁末的半身像",
+                                                             "kind":  "WP",
+                                                             "effect":  33,
+                                                             "stack":  2
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  2,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "长森 瑞佳的半身像",
+                                                             "kind":  "WP",
+                                                             "effect":  33,
+                                                             "stack":  2
+                                                         }
+                                            }
+                                        ],
+                         "spatial":  {
+                                         "width":  90,
+                                         "height":  90,
+                                         "landmarks":  [
+                                                           {
+                                                               "name":  "清水池中心",
+                                                               "kind":  "zone_center",
+                                                               "x":  45,
+                                                               "y":  45
+                                                           }
+                                                       ],
+                                         "chestPoints":  [
+                                                             {
+                                                                 "x":  22,
+                                                                 "y":  22
+                                                             },
+                                                             {
+                                                                 "x":  68,
+                                                                 "y":  68
+                                                             }
+                                                         ]
+                                     }
+                     },
+                     {
+                         "branchId":  1,
+                         "name":  "",
+                         "bg":  "7",
+                         "isIndoor":  false,
+                         "tag":  "equip",
+                         "spatial":  {
+                                         "width":  90,
+                                         "height":  90,
+                                         "landmarks":  [
+                                                           {
+                                                               "name":  "清水池中心",
+                                                               "kind":  "zone_center",
+                                                               "x":  45,
+                                                               "y":  45
+                                                           }
+                                                       ],
+                                         "chestPoints":  [
+                                                             {
+                                                                 "x":  22,
+                                                                 "y":  22
+                                                             },
+                                                             {
+                                                                 "x":  68,
+                                                                 "y":  68
+                                                             }
+                                                         ]
+                                     }
+                     }
+                 ]
 }

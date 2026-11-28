@@ -16,7 +16,7 @@ import (
 const (
 	Dt                   = 1.0 / 30.0
 	ActorRadius          = 0.45
-	ChestOpenRadius      = 2.3
+	ChestOpenRadius      = 2.6
 	CorpseInteractRadius = 2.5
 	ItemPickupRadius     = 2.5
 	MaxBagSlots          = 6
@@ -87,6 +87,19 @@ type Actor struct {
 	Exp              int
 	Proficiencies    map[string]int
 	SkillLevels      map[string]int
+	SkillPointsSpent map[string]int
+	SkillCDs         map[string]float64
+	SkillUses        map[string]int
+	SkillChoices     map[string]string
+	EnchantStacks    map[string]int
+	BuffTimers       map[string]float64
+	ArmedSkillID     string
+	PendingAtkSkill  string
+	HitExpAt         map[uint64]float64
+	WhiffExpAt       float64
+	IceheartCDLeft   float64
+	StationarySec    float64
+	ActiveSwings     []ActiveMeleeSweep
 	Equipment        map[string]*config.ItemSpec
 	Injuries         string // subset of "hbaf"
 	Ailments         string // subset of "puiew"
@@ -113,6 +126,7 @@ type Actor struct {
 	BurstTimer       float64
 	BurstAimYaw      float64
 	BurstWepKey      string
+	BurstArmedSkill  string
 	ComboStep        int
 	ComboResetT      float64
 	ShieldFlashLeft  float64
@@ -165,10 +179,11 @@ type GroundItem struct {
 }
 
 type Chest struct {
-	ID       uint64
-	X, Y     float64
-	Opened   bool
-	RareLoot []config.ItemSpec
+	ID     uint64
+	Tier   string // "large" | "small"
+	X, Y   float64
+	Opened bool
+	Items  []config.ItemSpec
 }
 
 type Corpse struct {
@@ -181,37 +196,58 @@ type Corpse struct {
 	Items  []config.ItemSpec
 }
 
+type ActiveMeleeSweep struct {
+	ID      uint64
+	Kind    string
+	Yaw     float64
+	RangeM  float64
+	ArcDeg  float64
+	Opts    CombatOpts
+	StunSec float64
+	TTL     float64
+	HitIDs  map[uint64]bool
+}
+
 type Projectile struct {
-	ID          uint64
-	OwnerID     uint64
-	Kind        string // "bullet" | "talisman" | "thrown"
-	WeaponKey   string
-	DmgMult     float64
-	WfSpFactor  float64
-	X, Y        float64
-	VX, VY      float64
-	TargetX     float64
-	TargetY     float64
-	LandRadiusM float64
-	Lobbed      bool
-	Damage      int
-	TrueDamage  int
-	SlowSec     float64
-	Ailment     string // optional "p" | "u" | "i"
-	HomingDeg   float64
-	DistLeft    float64
+	ID              uint64
+	OwnerID         uint64
+	Kind            string // "bullet" | "talisman" | "thrown"
+	WeaponKey       string
+	DmgMult         float64
+	WfSpFactor      float64
+	X, Y            float64
+	VX, VY          float64
+	TargetX         float64
+	TargetY         float64
+	LandRadiusM     float64
+	Lobbed          bool
+	Damage          int
+	TrueDamage      int
+	SlowSec         float64
+	Ailment         string // optional "p" | "u" | "i"
+	HomingDeg       float64
+	DistLeft        float64
+	ArmedSkill      string
+	DistM           float64
+	PierceObstacles bool
+	PierceRemaining int
+	HitIDs          map[uint64]bool
 }
 
 type Mine struct {
-	ID         uint64
-	OwnerID    uint64
-	WeaponKey  string
-	DmgMult    float64
-	X, Y       float64
-	ArmLeft    float64
-	ArmTotal   float64
-	RadiusM    float64
-	Damage     int
+	ID            uint64
+	OwnerID       uint64
+	WeaponKey     string
+	DmgMult       float64
+	X, Y          float64
+	ArmLeft       float64
+	ArmTotal      float64
+	RadiusM       float64
+	Damage        int
+	HighExplosive bool
+	DoubleBlast   bool
+	StealthBonus  float64
+	FromCaution   bool
 }
 
 type SlashFX struct {
@@ -240,15 +276,17 @@ type SoundPing struct {
 	TTL  float64
 }
 
-// MapZone isolates physics, chests, ground loot, projectiles, mines, and grid per map ID.
+// MapZone isolates physics, chests, ground loot, traps, projectiles, mines, and grid per map ID.
 type MapZone struct {
 	Meta        ActiveMapMeta
 	Grid        SpatialGrid
+	ItemGrid    SpatialGrid
 	Obstacles   []config.RectObstacle
 	Bushes      []config.RectObstacle
 	Chests      []*Chest
 	Corpses     map[uint64]*Corpse
 	Items       map[uint64]*GroundItem
+	Traps       map[uint64]*Trap
 	Projectiles map[uint64]*Projectile
 	Mines       map[uint64]*Mine
 	Slashes     []SlashFX
@@ -260,12 +298,15 @@ type MapZone struct {
 // SimWorld encapsulates the mutable 30Hz authoritative simulation across all active maps.
 type SimWorld struct {
 	mu            sync.Mutex
+	Mode          string // "quick" | "demo"
 	gd            *config.GameData
 	rng           *rand.Rand
 	nextID        uint64
 	currentTick   uint64
+	SimTimeSec    float64
 	history       *PositionHistory
 	expiredActors []uint64
+	humanActors   []*Actor
 	zones         map[int]*MapZone
 	zoneOrder     []int
 	actors        map[uint64]*Actor
@@ -274,13 +315,25 @@ type SimWorld struct {
 }
 
 func NewSimWorld(gd *config.GameData) *SimWorld {
-	return NewSimWorldWithSeed(gd, 20261128)
+	return NewSimWorldWithMode(gd, 20261128, "demo")
 }
 
-// NewSimWorldWithSeed initializes an authoritative 30Hz match world with a room-specific PRNG seed.
+// NewSimWorldWithSeed initializes an authoritative 30Hz demo-mode world with a room-specific PRNG seed.
 func NewSimWorldWithSeed(gd *config.GameData, seed int64) *SimWorld {
+	return NewSimWorldWithMode(gd, seed, "demo")
+}
+
+// NewSimWorldWithMode initializes an authoritative 30Hz match world in "quick" (10-min legacy) or "demo" (sandbox) mode.
+func NewSimWorldWithMode(gd *config.GameData, seed int64, mode string) *SimWorld {
+	if mode != "quick" && mode != "demo" {
+		mode = "quick"
+	}
 	rules := QuickModeRules()
+	if mode == "demo" {
+		rules = DemoModeRules()
+	}
 	w := &SimWorld{
+		Mode:    mode,
 		gd:      gd,
 		rng:     rand.New(rand.NewSource(seed)),
 		nextID:  100,
@@ -336,54 +389,118 @@ func (w *SimWorld) seedUniverse() {
 			Meta:        meta,
 			Corpses:     make(map[uint64]*Corpse),
 			Items:       make(map[uint64]*GroundItem),
+			Traps:       make(map[uint64]*Trap),
 			Projectiles: make(map[uint64]*Projectile),
 			Mines:       make(map[uint64]*Mine),
 			Obstacles: []config.RectObstacle{
-				{ID: fmt.Sprintf("m%d_cov_nw", meta.ID), Kind: "cover", X: 18, Y: 18, W: 3.2, H: 3.2},
-				{ID: fmt.Sprintf("m%d_cov_ne", meta.ID), Kind: "cover", X: 38.8, Y: 18, W: 3.2, H: 3.2},
-				{ID: fmt.Sprintf("m%d_cov_sw", meta.ID), Kind: "cover", X: 18, Y: 38.8, W: 3.2, H: 3.2},
-				{ID: fmt.Sprintf("m%d_cov_se", meta.ID), Kind: "cover", X: 38.8, Y: 38.8, W: 3.2, H: 3.2},
+				{ID: fmt.Sprintf("m%d_cov_nw", meta.ID), Kind: "cover", X: 20, Y: 20, W: 3.6, H: 3.6},
+				{ID: fmt.Sprintf("m%d_cov_ne", meta.ID), Kind: "cover", X: 66.4, Y: 20, W: 3.6, H: 3.6},
+				{ID: fmt.Sprintf("m%d_cov_sw", meta.ID), Kind: "cover", X: 20, Y: 66.4, W: 3.6, H: 3.6},
+				{ID: fmt.Sprintf("m%d_cov_se", meta.ID), Kind: "cover", X: 66.4, Y: 66.4, W: 3.6, H: 3.6},
+				{ID: fmt.Sprintf("m%d_cov_nmid", meta.ID), Kind: "cover", X: 43.3, Y: 25, W: 3.4, H: 3.4},
+				{ID: fmt.Sprintf("m%d_cov_smid", meta.ID), Kind: "cover", X: 43.3, Y: 61.6, W: 3.4, H: 3.4},
 			},
 			Bushes: []config.RectObstacle{
-				{ID: fmt.Sprintf("m%d_bush_n", meta.ID), Kind: "bush", X: 27.5, Y: 11, W: 5, H: 4},
-				{ID: fmt.Sprintf("m%d_bush_s", meta.ID), Kind: "bush", X: 27.5, Y: 45, W: 5, H: 4},
+				{ID: fmt.Sprintf("m%d_bush_n", meta.ID), Kind: "bush", X: 42, Y: 12, W: 6, H: 4.5},
+				{ID: fmt.Sprintf("m%d_bush_s", meta.ID), Kind: "bush", X: 42, Y: 73.5, W: 6, H: 4.5},
+				{ID: fmt.Sprintf("m%d_bush_w", meta.ID), Kind: "bush", X: 12, Y: 42.75, W: 4.5, H: 6},
+				{ID: fmt.Sprintf("m%d_bush_e", meta.ID), Kind: "bush", X: 73.5, Y: 42.75, W: 4.5, H: 6},
 			},
 		}
+		w.stockZoneChestsLocked(z)
+		w.zones[meta.ID] = z
+		w.zoneOrder = append(w.zoneOrder, meta.ID)
+	}
+	w.initMatchScheduleLocked()
+	w.seedMapPoolsLocked(0)
+	w.spawnInitialWave()
+}
 
-		rarePool, groundPool := SplitMapLoot(w.gd, w.gd.MapsByID[meta.ID], meta.BranchIdx)
-
-		// 2 fixed chests per map stocked with strictly rare/fixed items.
-		chestPts := [][2]float64{{15, 15}, {45, 45}}
-		for ci, pt := range chestPts {
-			var boxLoot []config.ItemSpec
-			for k := 0; k < 3; k++ {
-				if len(rarePool) > 0 {
-					boxLoot = append(boxLoot, rarePool[(ci*3+k)%len(rarePool)])
-				}
-			}
-			if len(boxLoot) == 0 {
-				boxLoot = []config.ItemSpec{
-					{Name: "超级治疗针", Kind: "HH", Effect: 640, Stack: 1},
-					{Name: "精良长刀", Kind: "WK", Effect: 180, Stack: 35},
-				}
-			}
+func (w *SimWorld) stockZoneChestsLocked(z *MapZone) {
+	if z == nil {
+		return
+	}
+	largePts := [][2]float64{{22, 22}, {68, 68}}
+	z.Chests = z.Chests[:0]
+	if w.Mode == "quick" {
+		// In quick mode, spawnStageLootAndTrapsLocked(0) packs authentic Stage-0/99 exclusives & high-tier loot cleanly.
+		for _, pt := range largePts {
 			z.Chests = append(z.Chests, &Chest{
-				ID:       w.allocID(),
-				X:        pt[0],
-				Y:        pt[1],
-				RareLoot: boxLoot,
+				ID:    w.allocID(),
+				Tier:  "large",
+				X:     pt[0],
+				Y:     pt[1],
+				Items: nil,
 			})
 		}
+		return
+	}
 
-		// Ground drops
-		coords := [][2]float64{
-			{25, 29}, {35, 29}, {30, 23}, {30, 36},
-			{10, 30}, {50, 30}, {30, 8}, {30, 52},
-			{14, 46}, {46, 14}, {22, 12}, {40, 48},
-			{6, 6}, {54, 54},
+	rarePool, groundPool := SplitMapLoot(w.gd, w.gd.MapsByID[z.Meta.ID], z.Meta.BranchIdx)
+	for ci, pt := range largePts {
+		var boxLoot []config.ItemSpec
+		perChest := 5
+		for k := 0; k < perChest; k++ {
+			if len(rarePool) > 0 {
+				it := rarePool[(ci*perChest+k)%len(rarePool)]
+				_ = it.Compile()
+				boxLoot = append(boxLoot, it)
+			}
 		}
-		if meta.ID == 0 {
-			// Place exact matching recipe pairs right around Map 0 spawn for instant crafting verification.
+		if len(boxLoot) == 0 {
+			boxLoot = []config.ItemSpec{
+				{Name: "超级治疗针", Kind: "HH", Effect: 640, Stack: 1},
+				{Name: "精良长刀", Kind: "WK", Effect: 180, Stack: 35},
+			}
+			for i := range boxLoot {
+				_ = boxLoot[i].Compile()
+			}
+		}
+		z.Chests = append(z.Chests, &Chest{
+			ID:    w.allocID(),
+			Tier:  "large",
+			X:     pt[0],
+			Y:     pt[1],
+			Items: boxLoot,
+		})
+	}
+	smallPts := [][2]float64{{33, 33}, {57, 33}, {33, 57}, {57, 57}}
+	for ci, pt := range smallPts {
+		var cacheItems []config.ItemSpec
+		for k := 0; k < 4 && len(groundPool) > 0; k++ {
+			it := groundPool[(ci*4+k)%len(groundPool)]
+			_ = it.Compile()
+			cacheItems = append(cacheItems, it)
+		}
+		z.Chests = append(z.Chests, &Chest{
+			ID:    w.allocID(),
+			Tier:  "small",
+			X:     pt[0],
+			Y:     pt[1],
+			Items: cacheItems,
+		})
+	}
+}
+
+func (w *SimWorld) seedMapPoolsLocked(stage int) {
+	if w.Mode == "quick" {
+		w.spawnStageLootAndTrapsLocked(stage)
+		return
+	}
+	// Demo mode preserves deterministic 14-point training layout centered around (45,45)
+	coords := [][2]float64{
+		{40, 44}, {50, 44}, {45, 38}, {45, 51},
+		{18, 45}, {72, 45}, {45, 16}, {45, 74},
+		{22, 68}, {68, 22}, {33, 20}, {58, 70},
+		{10, 10}, {80, 80},
+	}
+	for _, mid := range w.zoneOrder {
+		z := w.zones[mid]
+		if z == nil {
+			continue
+		}
+		_, groundPool := SplitMapLoot(w.gd, w.gd.MapsByID[mid], z.Meta.BranchIdx)
+		if mid == 0 {
 			craftStarters := []config.ItemSpec{
 				{Name: "杂炊", Kind: "HS", Effect: 60, Stack: 2},
 				{Name: "松茸", Kind: "HH", Effect: 40, Stack: 2},
@@ -402,24 +519,19 @@ func (w *SimWorld) seedUniverse() {
 					it = config.ItemSpec{Name: "矿泉水", Kind: "HS", Effect: 120, Stack: 2}
 				}
 				iid := w.allocID()
-				z.Items[iid] = &GroundItem{ID: iid, Item: it, X: pt[0], Y: pt[1], Tier: "ground"}
+				w.addGroundItemLocked(z, &GroundItem{ID: iid, Item: it, X: pt[0], Y: pt[1], Tier: "ground"})
 			}
 		} else {
 			for i, pt := range coords {
 				it := config.ItemSpec{Name: "矿泉水", Kind: "HS", Effect: 120, Stack: 2}
 				if len(groundPool) > 0 {
-					it = groundPool[(i+meta.ID)%len(groundPool)]
+					it = groundPool[(i+mid)%len(groundPool)]
 				}
 				iid := w.allocID()
-				z.Items[iid] = &GroundItem{ID: iid, Item: it, X: pt[0], Y: pt[1], Tier: "ground"}
+				w.addGroundItemLocked(z, &GroundItem{ID: iid, Item: it, X: pt[0], Y: pt[1], Tier: "ground"})
 			}
 		}
-
-		w.zones[meta.ID] = z
-		w.zoneOrder = append(w.zoneOrder, meta.ID)
 	}
-	w.initMatchScheduleLocked()
-	w.spawnInitialWave()
 }
 
 func (w *SimWorld) initMatchScheduleLocked() {
@@ -540,6 +652,14 @@ func (w *SimWorld) AddPlayer(name, avatar string, clubID int) uint64 {
 }
 
 func (w *SimWorld) AddPlayerWithUser(userID int64, name, avatar string, clubID int) uint64 {
+	return w.AddPlayerWithEntrySpec(userID, name, avatar, clubID, nil, 0)
+}
+
+// AddPlayerWithEntrySpec inserts a human player into the match:
+// - In quick mode: applies rolled valid.php starter equipment & stats (or rolls fresh if ticket is nil)
+//   and places the player onto an open non-restricted map (never restricted无月之影 Map 0).
+// - In demo mode: keeps sandbox starter loadout at (30,30) Map 0 for deterministic developer testing.
+func (w *SimWorld) AddPlayerWithEntrySpec(userID int64, name, avatar string, clubID int, ticket *EntryRollTicket, preferSpawnMapID int) uint64 {
 	w.mu.Lock()
 	defer w.mu.Unlock()
 	if _, ok := w.gd.ClubsByID[clubID]; !ok {
@@ -549,6 +669,20 @@ func (w *SimWorld) AddPlayerWithUser(userID int64, name, avatar string, clubID i
 	club := w.gd.ClubsByID[clubID]
 	prof := w.gd.Weapons.Profiles[club.PrimaryWeaponKey]
 
+	gender := "f"
+	if strings.HasPrefix(avatar, "m_") {
+		gender = "m"
+	}
+
+	spawnMapID := 0
+	spawnX, spawnY := MapCenter, MapCenter
+	baseAtt, baseDef := 48, 22
+	maxHP, maxSP := 400, 400
+	initMoney, initSkillPts, initExp := 1200, 5, 0
+	eq := map[string]*config.ItemSpec{
+		"weapon": {Name: prof.Name, Kind: club.PrimaryWeaponKey, Effect: 95, Stack: -1},
+	}
+	_ = eq["weapon"].Compile()
 	inv := []config.ItemSpec{
 		{Name: "面包", Kind: "HH", Effect: 120, Stack: 3},
 		{Name: "矿泉水", Kind: "HS", Effect: 120, Stack: 2},
@@ -557,46 +691,104 @@ func (w *SimWorld) AddPlayerWithUser(userID int64, name, avatar string, clubID i
 	if clubID == 4 {
 		inv = append(inv, config.ItemSpec{Name: "手枪子弹", Kind: "GB", Effect: 1, Stack: 24})
 	}
+	for i := range inv {
+		_ = inv[i].Compile()
+	}
+
+	var motto, killMsg, lastWord string
+	if w.Mode == "quick" || ticket != nil {
+		var rolled EntryRollTicket
+		if ticket != nil {
+			rolled = *ticket
+			if rolled.Gender == "m" || rolled.Gender == "f" {
+				gender = rolled.Gender
+			}
+			motto = rolled.Motto
+			killMsg = rolled.KillMsg
+			lastWord = rolled.LastWord
+		} else {
+			rolled = RollEntryStarterLoadout(w.gd, w.rng, "", userID, gender, w.Match.RestrictStage, w.Match.Rules.AreaAdd)
+		}
+		baseAtt = rolled.BaseAtt
+		baseDef = rolled.BaseDef
+		maxHP = rolled.MaxHP
+		maxSP = rolled.MaxSP
+		initMoney = rolled.Money
+		initSkillPts = 0
+		initExp = rolled.Exp
+		wepCopy := rolled.Weapon
+		bodyCopy := rolled.Body
+		_ = wepCopy.Compile()
+		_ = bodyCopy.Compile()
+		eq = map[string]*config.ItemSpec{
+			"weapon": &wepCopy,
+			"body":   &bodyCopy,
+		}
+		inv = make([]config.ItemSpec, len(rolled.Bag))
+		copy(inv, rolled.Bag)
+		for i := range inv {
+			_ = inv[i].Compile()
+		}
+		spawnMapID = w.pickDefaultOpenSpawnMapLocked(preferSpawnMapID)
+		if sz := w.zones[spawnMapID]; sz != nil {
+			spawnX, spawnY = w.findSafeTeleportSpawn(sz)
+		}
+	}
 
 	w.actors[id] = &Actor{
 		ID:             id,
-		MapID:          0,
+		MapID:          spawnMapID,
 		Name:           name,
 		Tier:           "player",
-		Player:         &PlayerRuntime{UserID: userID, CustomVars: make(map[string]any)},
+		Player:         &PlayerRuntime{UserID: userID, Gender: gender, Motto: motto, KillMsg: killMsg, LastWord: lastWord, CustomVars: make(map[string]any)},
 		Level:          0,
 		RadiusM:        ActorRadius,
 		SpeedMult:      1.0,
 		Avatar:         avatar,
 		ClubID:         clubID,
 		StanceIdx:      0,
-		X:              30,
-		Y:              30,
-		HP:             400,
-		MaxHP:          400,
-		SP:             400,
-		MaxSP:          400,
-		BaseAtt:        48,
-		BaseDef:        22,
-		Money:          1200,
-		SkillPoints:    5,
+		X:              spawnX,
+		Y:              spawnY,
+		HP:             maxHP,
+		MaxHP:          maxHP,
+		SP:             maxSP,
+		MaxSP:          maxSP,
+		BaseAtt:        baseAtt,
+		BaseDef:        baseDef,
+		Money:          initMoney,
+		SkillPoints:    initSkillPts,
+		Exp:            initExp,
 		LastDamagedAgo: 10.0,
 		ReloadAmmoSlot: -1,
 		Proficiencies: map[string]int{
 			"WP": 20, "WK": 20, "WC": 20, "WG": 20, "WD": 20, "WF": 20,
 		},
-		SkillLevels: map[string]int{},
-		Equipment: map[string]*config.ItemSpec{
-			"weapon": {Name: prof.Name, Kind: club.PrimaryWeaponKey, Effect: 95, Stack: -1},
-		},
-		MagAmmo:   w.wgMagSize(),
-		MagMax:    w.wgMagSize(),
-		Alive:     true,
-		Inventory: inv,
+		SkillLevels:      map[string]int{},
+		SkillPointsSpent: map[string]int{},
+		SkillCDs:         map[string]float64{},
+		SkillUses:        map[string]int{},
+		SkillChoices:     map[string]string{},
+		EnchantStacks:    map[string]int{},
+		BuffTimers:       map[string]float64{},
+		HitExpAt:         map[uint64]float64{},
+		Equipment:        eq,
+		MagAmmo:          w.magSizeForWeapon(eq["weapon"].Kind),
+		MagMax:           w.magSizeForWeapon(eq["weapon"].Kind),
+		Alive:            true,
+		Inventory:        inv,
+	}
+	initActorSkillDefaults(w.actors[id])
+	applyClubStarterProficiency(w.actors[id])
+	if w.Mode == "quick" && initExp > 0 {
+		w.checkLevelUpLocked(w.actors[id])
 	}
 	w.Match.ValidPlayers++
 	w.Match.AlivePlayers++
-	w.pushLog(id, "system", fmt.Sprintf("进入 11 图快速模式（初始 2 禁 / 每禁 +3 图 / 3 禁后强制结束｜当前天气：%s）。", WeatherName(w.Match.WeatherID)))
+	if sz := w.zones[spawnMapID]; sz != nil && w.Mode == "quick" {
+		w.pushLog(id, "system", fmt.Sprintf("降落至安全区「%s」，欢迎来到 11 图快速模式（10 分钟一禁｜天气：%s）。", sz.Meta.Name, WeatherName(w.Match.WeatherID)))
+	} else {
+		w.pushLog(id, "system", fmt.Sprintf("进入 11 图快速模式（初始 2 禁 / 每禁 +3 图 / 3 禁后强制结束｜当前天气：%s）。", WeatherName(w.Match.WeatherID)))
+	}
 	return id
 }
 
@@ -629,6 +821,25 @@ func (w *SimWorld) SetPlayerSessionToken(id uint64, token string) {
 	defer w.mu.Unlock()
 	if a, ok := w.actors[id]; ok && a.Player != nil {
 		a.Player.SessionToken = token
+	}
+}
+
+// SetPlayerDeclarations applies/updates a human player's motto, kill message, and last word.
+func (w *SimWorld) SetPlayerDeclarations(actorID uint64, motto, killMsg, lastWord string) {
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	a, ok := w.actors[actorID]
+	if !ok || a.IsBot || a.Player == nil {
+		return
+	}
+	if s := clampEntryDeclText(motto, 80); s != "" {
+		a.Player.Motto = s
+	}
+	if s := clampEntryDeclText(killMsg, 80); s != "" {
+		a.Player.KillMsg = s
+	}
+	if s := clampEntryDeclText(lastWord, 80); s != "" {
+		a.Player.LastWord = s
 	}
 }
 
@@ -828,6 +1039,10 @@ func (w *SimWorld) SwitchClub(id uint64, clubID int) {
 	a.ComboStep = 0
 	a.MobilityCD = 0
 	a.ActiveCD = 0
+	a.ArmedSkillID = ""
+	a.PendingAtkSkill = ""
+	initActorSkillDefaults(a)
+	applyClubStarterProficiency(a)
 	if (c.PrimaryWeaponKey == "WG" || c.PrimaryWeaponKey == "WJ") && w.findCompatibleAmmoSlot(a, c.PrimaryWeaponKey) < 0 && len(a.Inventory) < MaxBagSlots {
 		a.Inventory = append(a.Inventory, config.ItemSpec{Name: "手枪子弹", Kind: "GB", Effect: 1, Stack: 24})
 	}
@@ -873,104 +1088,165 @@ func (w *SimWorld) Interact(id uint64) {
 		return
 	}
 
+	// 1. Open nearest unopened chest within ChestOpenRadius WITHOUT dumping loot on the floor.
+	var bestUnopened *Chest
+	bestChestD2 := ChestOpenRadius * ChestOpenRadius
 	for _, ch := range z.Chests {
 		if ch.Opened {
 			continue
 		}
-		if TorusDistSq(a.X, a.Y, ch.X, ch.Y, MapSize) <= ChestOpenRadius*ChestOpenRadius {
-			const chestSPCost = 10
-			if a.SP < chestSPCost {
-				w.pushLog(id, "system", fmt.Sprintf("体力不足 %d，无法撬开高价值宝箱！", chestSPCost))
-				return
-			}
-			a.SP -= chestSPCost
-			ch.Opened = true
-			loot := ch.RareLoot
-			if len(loot) == 0 {
-				loot = []config.ItemSpec{{Name: "超级治疗针", Kind: "HH", Effect: 640, Stack: 1}}
-			}
-			for i, it := range loot {
-				ang := float64(i) * (2.0 * math.Pi / float64(len(loot)))
-				iid := w.allocID()
-				z.Items[iid] = &GroundItem{
-					ID:   iid,
-					Item: it,
-					X:    WrapCoord(ch.X+math.Cos(ang)*1.3, MapSize),
-					Y:    WrapCoord(ch.Y+math.Sin(ang)*1.3, MapSize),
-					Tier: "chest",
-				}
-			}
-			w.pushLog(id, "loot", fmt.Sprintf("消耗 %d 体力开启固定高价值宝箱！稀有战利品已爆散至周围地面。", chestSPCost))
-			return
+		d2 := TorusDistSq(a.X, a.Y, ch.X, ch.Y, MapSize)
+		if d2 <= bestChestD2 {
+			bestChestD2 = d2
+			bestUnopened = ch
 		}
 	}
+	if bestUnopened != nil {
+		spCost := 0
+		label := "小型补给箱"
+		if bestUnopened.Tier == "large" {
+			spCost = 10
+			label = "稀有补给宝箱"
+		}
+		if spCost > 0 && a.SP < spCost {
+			w.pushLog(id, "system", fmt.Sprintf("体力不足 %d，无法撬开「%s」！", spCost, label))
+			return
+		}
+		a.SP -= spCost
+		bestUnopened.Opened = true
+		if len(bestUnopened.Items) == 0 {
+			bestUnopened.Items = []config.ItemSpec{{Name: "超级治疗针", Kind: "HH", Effect: 640, Stack: 1}}
+			_ = bestUnopened.Items[0].Compile()
+		}
+		w.pushLog(id, "loot", fmt.Sprintf("开启「%s」（内含 %d 格物资），请在附近栏直接拿取。", label, len(bestUnopened.Items)))
+		return
+	}
 
+	// 2. Pick up nearest loose ground item within ItemPickupRadius.
 	var best *GroundItem
 	bestDist := ItemPickupRadius * ItemPickupRadius
-	for _, gi := range z.Items {
+	candIDs := z.ItemGrid.QueryRadius(a.X, a.Y, ItemPickupRadius)
+	for _, gid := range candIDs {
+		gi := z.Items[gid]
+		if gi == nil {
+			continue
+		}
 		d2 := TorusDistSq(a.X, a.Y, gi.X, gi.Y, MapSize)
 		if d2 <= bestDist {
 			bestDist = d2
 			best = gi
 		}
 	}
-	if best == nil {
-		w.pushLog(id, "loot", "脚下或宝箱交互范围内暂无可拾取物。")
+	if best != nil {
+		if slot := w.addBagItemLocked(a, best.Item); slot > 0 {
+			w.removeGroundItemLocked(z, best.ID)
+			w.pushLog(id, "loot", fmt.Sprintf("拾取「%s」放入背包 %d 号位。", best.Item.Name, slot))
+			return
+		}
+		w.pushLog(id, "loot", fmt.Sprintf("包裹已满，无法自动拾取「%s」（请从黄框/附近栏拖至 2~7 号槽位替换）。", best.Item.Name))
 		return
 	}
-	if slot := w.addBagItemLocked(a, best.Item); slot > 0 {
-		delete(z.Items, best.ID)
-		w.pushLog(id, "loot", fmt.Sprintf("拾取「%s」放入背包 %d 号位。", best.Item.Name, slot))
-		return
+
+	// 3. Fallback: if standing beside an already-opened non-empty chest, grab its first item.
+	for _, ch := range z.Chests {
+		if ch.Opened && len(ch.Items) > 0 && TorusDistSq(a.X, a.Y, ch.X, ch.Y, MapSize) <= ChestOpenRadius*ChestOpenRadius {
+			w.lootChestItemLocked(a, z, ch, 0, 0)
+			return
+		}
 	}
-	w.pushLog(id, "loot", fmt.Sprintf("包裹已满，无法自动拾取「%s」（请从黄框/附近栏拖至 2~7 号槽位替换）。", best.Item.Name))
+	w.pushLog(id, "loot", "脚下或宝箱交互范围内暂无可拾取物。")
 }
 
-func (w *SimWorld) UseBagSlot(id uint64, hotbarSlot int) {
+// LootChestItem extracts an item directly from an opened chest container within ChestOpenRadius.
+func (w *SimWorld) LootChestItem(id uint64, chestID uint64, itemIdx int, targetSlot int) {
 	w.mu.Lock()
 	defer w.mu.Unlock()
 	a, ok := w.actors[id]
 	if !ok || !a.Alive {
 		return
 	}
-	itemPtr, okSlot := w.bagSlotPtrLocked(a, hotbarSlot)
-	if !okSlot {
+	z := w.zones[a.MapID]
+	if z == nil {
 		return
 	}
-	it := *itemPtr
-	idx := hotbarSlot - 2
-	if isAmmoKind(it.Kind) {
-		wepKey := w.equippedWeaponKey(a)
-		if wepKey != "WG" && wepKey != "WJ" {
-			w.pushLog(id, "loot", fmt.Sprintf("「%s」为弹药，需装备射系(WG/WJ)武器方可使用装填。", it.Name))
+	var target *Chest
+	for _, ch := range z.Chests {
+		if ch.ID == chestID {
+			target = ch
+			break
+		}
+	}
+	if target == nil {
+		return
+	}
+	if !target.Opened {
+		w.pushLog(id, "loot", "宝箱尚未开启，请先按 [F] 打开宝箱。")
+		return
+	}
+	if TorusDistSq(a.X, a.Y, target.X, target.Y, MapSize) > ChestOpenRadius*ChestOpenRadius {
+		w.pushLog(id, "loot", "距离宝箱过远，请靠近后再拿取。")
+		return
+	}
+	w.lootChestItemLocked(a, z, target, itemIdx, targetSlot)
+}
+
+func (w *SimWorld) lootChestItemLocked(a *Actor, z *MapZone, ch *Chest, itemIdx int, targetSlot int) {
+	if itemIdx < 0 || itemIdx >= len(ch.Items) {
+		return
+	}
+	item := ch.Items[itemIdx]
+	_ = item.Compile()
+
+	if targetSlot == 1 {
+		if EquipSlotForKind(item.Kind) != "weapon" {
+			w.pushLog(a.ID, "loot", fmt.Sprintf("「%s」不是武器，无法直接拖入 [1] 主武器槽位。", item.Name))
 			return
 		}
-		if a.MagAmmo >= a.MagMax {
-			w.pushLog(id, "combat", fmt.Sprintf("当前弹匣已满 (%d/%d)，无需装填。", a.MagAmmo, a.MagMax))
+		ch.Items = append(ch.Items[:itemIdx], ch.Items[itemIdx+1:]...)
+		if a.Equipment == nil {
+			a.Equipment = make(map[string]*config.ItemSpec)
+		}
+		prev := a.Equipment["weapon"]
+		copied := item
+		a.Equipment["weapon"] = &copied
+		w.resetWeaponRuntimeLocked(a, w.equippedWeaponKey(a))
+		if prev != nil && prev.Name != "" && prev.Kind != "WN" {
+			if backSlot := w.addBagItemLocked(a, *prev); backSlot > 0 {
+				w.pushLog(a.ID, "loot", fmt.Sprintf("从宝箱直接装备「%s」，原武器「%s」收入 %d 号位。", copied.Name, prev.Name, backSlot))
+				return
+			}
+			ch.Items = append(ch.Items, *prev)
+			w.pushLog(a.ID, "loot", fmt.Sprintf("从宝箱直接装备「%s」，原武器「%s」暂存回箱内。", copied.Name, prev.Name))
 			return
 		}
-		w.startReloadLocked(a, idx)
+		w.pushLog(a.ID, "loot", fmt.Sprintf("从宝箱直接拾取并装备「%s」。", copied.Name))
 		return
 	}
-	if IsEquipmentKind(it.Kind) {
-		w.pushLog(id, "loot", fmt.Sprintf("「%s」为武器/防具，无法在快捷键直接使用，请按 M 打开右侧菜单「装备」页穿戴。", it.Name))
+
+	if targetSlot >= 2 && targetSlot <= 7 {
+		ch.Items = append(ch.Items[:itemIdx], ch.Items[itemIdx+1:]...)
+		if existing, hasOld := w.bagSlotPtrLocked(a, targetSlot); hasOld {
+			oldItem := *existing
+			w.setBagSlotLocked(a, targetSlot, item)
+			ch.Items = append(ch.Items, oldItem)
+			w.pushLog(a.ID, "loot", fmt.Sprintf("从宝箱拿取「%s」替换 %d 号位，「%s」换回箱内。", item.Name, targetSlot, oldItem.Name))
+		} else {
+			w.setBagSlotLocked(a, targetSlot, item)
+			w.pushLog(a.ID, "loot", fmt.Sprintf("从宝箱拿取「%s」放入背包 %d 号位。", item.Name, targetSlot))
+		}
 		return
 	}
-	sec, moveCancels, dmgCancels, ok := w.channelRuleForItem(it)
-	if !ok {
-		w.pushLog(id, "loot", fmt.Sprintf("「%s」(%s) 可作为合成材料或特殊道具。", it.Name, it.Kind))
+
+	if slot := w.addBagItemLocked(a, item); slot > 0 {
+		ch.Items = append(ch.Items[:itemIdx], ch.Items[itemIdx+1:]...)
+		w.pushLog(a.ID, "loot", fmt.Sprintf("从宝箱拿取「%s」放入背包 %d 号位。", item.Name, slot))
 		return
 	}
-	a.Channel = ChannelState{
-		Active:        true,
-		Kind:          "consume",
-		Label:         fmt.Sprintf("服用「%s」", it.Name),
-		TotalSec:      sec,
-		LeftSec:       sec,
-		MoveCancels:   moveCancels,
-		DamageCancels: dmgCancels,
-		Slot:          hotbarSlot,
-	}
+	w.pushLog(a.ID, "loot", fmt.Sprintf("包裹已满，无法拿取「%s」（请从附近/扩展栏拖入 2~7 号位替换）。", item.Name))
+}
+
+func (w *SimWorld) UseBagSlot(id uint64, hotbarSlot int) {
+	w.UseBagSlotWithTarget(id, hotbarSlot, 0, "")
 }
 
 func (w *SimWorld) DetonateMines(id uint64) {
@@ -983,23 +1259,61 @@ func (w *SimWorld) DetonateMines(id uint64) {
 	w.detonateMinesLocked(a)
 }
 
+func actorInSmokeOrBush(z *MapZone, a *Actor) bool {
+	if z == nil || a == nil {
+		return false
+	}
+	for _, b := range z.Bushes {
+		if a.X >= b.X && a.X <= b.X+b.W && a.Y >= b.Y && a.Y <= b.Y+b.H {
+			return true
+		}
+	}
+	for _, sm := range z.Smokes {
+		if TorusDistSq(a.X, a.Y, sm.X, sm.Y, MapSize) <= sm.RadiusM*sm.RadiusM {
+			return true
+		}
+	}
+	return false
+}
+
 func (w *SimWorld) detonateMinesLocked(a *Actor) {
 	id := a.ID
 	z := w.zones[a.MapID]
 	if z == nil {
 		return
 	}
+	initActorSkillDefaults(a)
+	armedSkill := ""
+	if a.ArmedSkillID == "c5_higheg" || a.ArmedSkillID == "c5_double" {
+		armedSkill = w.consumeArmedSkillLocked(a)
+	}
+	sneakBonus := 0.0
+	if a.ClubID == 5 && (a.IsStealthing || a.RevealedTimer > 0 || actorInSmokeOrBush(z, a)) {
+		if slv := clampInt(a.SkillLevels["c5_sneak"], 0, 5); slv > 0 {
+			sneakBonus = 0.05 * float64(slv)
+		}
+	}
+	cautionReusePct := 0
+	if a.ClubID == 5 {
+		cautionReusePct = clampInt(a.SkillLevels["c5_caution"], 0, 5) * 4
+	}
+
 	exploded := 0
+	mineHits := 0
+	var reused []Mine
 	for mid, m := range z.Mines {
 		if m.OwnerID != id || m.ArmLeft > 0 {
 			continue
 		}
 		delete(z.Mines, mid)
 		exploded++
-		z.Slashes = append(z.Slashes, SlashFX{
-			ID: w.allocID(), OwnerID: id, Kind: "explosion", X: m.X, Y: m.Y, RadiusM: m.RadiusM, ArcDeg: 360, TTL: 0.35,
-		})
-		z.SoundPings = append(z.SoundPings, SoundPing{ID: w.allocID(), Kind: "explosion", X: m.X, Y: m.Y, TTL: 2.2})
+
+		highEx := m.HighExplosive || armedSkill == "c5_higheg"
+		doubleBlast := m.DoubleBlast || armedSkill == "c5_double"
+		rad := m.RadiusM
+		if highEx || doubleBlast {
+			rad *= 1.30
+		}
 		mult := m.DmgMult
 		if mult <= 0 {
 			mult = 1.65
@@ -1008,18 +1322,79 @@ func (w *SimWorld) detonateMinesLocked(a *Actor) {
 		if wk == "" {
 			wk = "WD"
 		}
-		for _, target := range w.actors {
-			if !target.Alive || target.ID == id || target.MapID != a.MapID || areTeammates(a, target) {
-				continue
+		sb := math.Max(m.StealthBonus, sneakBonus)
+		srcLabel := "引爆爆破"
+		if highEx {
+			srcLabel = "高能爆破"
+		} else if doubleBlast {
+			srcLabel = "双响连爆"
+		}
+		mineArmedTag := ""
+		if highEx {
+			mineArmedTag = "c5_higheg"
+		} else if doubleBlast {
+			mineArmedTag = "c5_double"
+		}
+
+		waves := 1
+		if doubleBlast {
+			waves = 2
+		}
+		for wIdx := 0; wIdx < waves; wIdx++ {
+			z.Slashes = append(z.Slashes, SlashFX{
+				ID: w.allocID(), OwnerID: id, Kind: "explosion", X: m.X, Y: m.Y, RadiusM: rad, ArcDeg: 360, TTL: 0.35 + 0.10*float64(wIdx),
+			})
+			z.SoundPings = append(z.SoundPings, SoundPing{ID: w.allocID(), Kind: "explosion", X: m.X, Y: m.Y, TTL: 2.2})
+			for _, target := range w.actors {
+				if !target.Alive || target.ID == id || target.MapID != a.MapID || areTeammates(a, target) {
+					continue
+				}
+				if TorusDistSq(m.X, m.Y, target.X, target.Y, MapSize) <= rad*rad {
+					out := w.ResolveCombatHit(a, target, CombatOpts{
+						WeaponKey:         wk,
+						DmgMult:           mult,
+						ExtraEx:           "u",
+						SourceLabel:       srcLabel,
+						ArmedSkill:        mineArmedTag,
+						HighExplosive:     highEx,
+						StealthBlastBonus: sb,
+					})
+					if !out.Skipped {
+						mineHits++
+					}
+				}
 			}
-			if TorusDistSq(m.X, m.Y, target.X, target.Y, MapSize) <= m.RadiusM*m.RadiusM {
-				w.ResolveCombatHit(a, target, CombatOpts{
-					WeaponKey:   wk,
-					DmgMult:     mult,
-					ExtraEx:     "u",
-					SourceLabel: "引爆爆破",
-				})
-			}
+		}
+
+		if cautionReusePct > 0 && !m.FromCaution && w.rng.Intn(100) < cautionReusePct {
+			reused = append(reused, Mine{
+				ID:          w.allocID(),
+				OwnerID:     id,
+				WeaponKey:   wk,
+				DmgMult:     mult * 0.85,
+				X:           m.X,
+				Y:           m.Y,
+				ArmLeft:     0.4,
+				ArmTotal:    0.4,
+				RadiusM:     m.RadiusM,
+				Damage:      m.Damage,
+				FromCaution: true,
+			})
+		}
+	}
+	for i := range reused {
+		rm := reused[i]
+		z.Mines[rm.ID] = &rm
+	}
+	if len(reused) > 0 && !a.IsBot {
+		w.pushLog(id, "combat", fmt.Sprintf("「谨慎」陷阱复用触发，%d 枚地雷残留并将在 0.4s 后重新武装！", len(reused)))
+	}
+	if exploded > 0 && mineHits == 0 && a.ClubID == 5 && !a.IsBot {
+		if w.SimTimeSec-a.WhiffExpAt >= 1.5 {
+			a.WhiffExpAt = w.SimTimeSec
+			a.Exp++
+			w.pushLog(id, "combat", "「反思」空爆感悟：经验值 +1。")
+			w.checkLevelUpLocked(a)
 		}
 	}
 	if !a.IsBot {
@@ -1113,7 +1488,7 @@ func (w *SimWorld) resetMatchLocked(requesterID uint64, logReset bool) {
 		a.SP = a.MaxSP
 		a.TeamID = ""
 		a.MapID = 0
-		a.X, a.Y = 30, 30
+		a.X, a.Y = MapCenter, MapCenter
 		a.Injuries = ""
 		a.Ailments = ""
 		a.StunLeft = 0
@@ -1131,15 +1506,29 @@ func (w *SimWorld) resetMatchLocked(requesterID uint64, logReset bool) {
 	}
 	for _, z := range w.zones {
 		z.Corpses = make(map[uint64]*Corpse)
+		z.Items = make(map[uint64]*GroundItem)
+		z.Traps = make(map[uint64]*Trap)
+		z.ItemGrid.Clear()
 		z.Mines = make(map[uint64]*Mine)
 		z.Projectiles = make(map[uint64]*Projectile)
-		for _, ch := range z.Chests {
-			ch.Opened = false
-		}
+		w.stockZoneChestsLocked(z)
 	}
 	w.Match.Teams = make(map[string]string)
 	w.Match.Vars = make(map[string]any)
 	w.initMatchScheduleLocked()
+	w.seedMapPoolsLocked(0)
+	if w.Mode == "quick" {
+		for _, a := range w.actors {
+			if a.IsBot {
+				continue
+			}
+			destMid := w.pickDefaultOpenSpawnMapLocked(0)
+			a.MapID = destMid
+			if dz := w.zones[destMid]; dz != nil {
+				a.X, a.Y = w.FindOpenActorSpawn(dz)
+			}
+		}
+	}
 	w.recountPlayersLocked()
 	w.spawnInitialWave()
 	if logReset && requesterID != 0 {
@@ -1152,6 +1541,7 @@ func (w *SimWorld) Step(tickNum uint64) {
 	w.mu.Lock()
 	defer w.mu.Unlock()
 	w.currentTick = tickNum
+	w.SimTimeSec += Dt
 
 	if w.Match.IsEnded() {
 		return
@@ -1202,8 +1592,12 @@ func (w *SimWorld) Step(tickNum uint64) {
 	for _, z := range w.zones {
 		z.Grid.Clear()
 	}
+	w.humanActors = w.humanActors[:0]
 	for _, a := range w.actors {
 		if a.Alive {
+			if !a.IsBot {
+				w.humanActors = append(w.humanActors, a)
+			}
 			if z := w.zones[a.MapID]; z != nil {
 				z.Grid.Insert(a.ID, a.X, a.Y)
 			}
@@ -1279,6 +1673,31 @@ func (w *SimWorld) tickCooldowns(a *Actor) {
 	if a.RecoilFXLeft == 0 {
 		a.RecoilFXKind = ""
 	}
+	dec(&a.IceheartCDLeft)
+	for k, v := range a.SkillCDs {
+		if v > Dt {
+			a.SkillCDs[k] = v - Dt
+		} else if v > 0 {
+			delete(a.SkillCDs, k)
+		}
+	}
+	for k, v := range a.BuffTimers {
+		if v > Dt {
+			a.BuffTimers[k] = v - Dt
+		} else if v > 0 {
+			delete(a.BuffTimers, k)
+		}
+	}
+	if a.Player != nil {
+		dec(&a.Player.TrapImmuneLeft)
+		if a.Player.RadarLeftSec > 0 {
+			a.Player.RadarLeftSec -= Dt
+			if a.Player.RadarLeftSec <= 0 {
+				a.Player.RadarLeftSec = 0
+				a.Player.RadarMarkers = nil
+			}
+		}
+	}
 	a.LastDamagedAgo += Dt
 	if a.ReloadLeft > 0 {
 		a.ReloadLeft -= Dt
@@ -1344,14 +1763,15 @@ func (w *SimWorld) stepActor(a *Actor) {
 			a.CurrentSpeed = 0
 			return
 		} else if prevLeft > 2.0 && a.TeleportLeft <= 2.0 {
-			// Entering Phase 3: 2~3s invulnerable materialization on target map
+			// Entering Phase 3: 2~3s invulnerable materialization on target map -> clear all NPC aggro & pick safest spot
+			w.clearAllNpcAggroLocked(a.ID)
 			tz := w.zones[a.TeleportTargetID]
 			if tz != nil {
 				a.MapID = a.TeleportTargetID
-				a.X, a.Y = w.findSafeSpawn(tz)
+				a.X, a.Y = w.findSafeTeleportSpawn(tz)
 				z = tz
 				if !a.IsBot {
-					w.pushLog(a.ID, "system", fmt.Sprintf("已抵达「%s」，无敌实体化并获 1s 落地虚化保护！", tz.Meta.Name))
+					w.pushLog(a.ID, "system", fmt.Sprintf("已抵达「%s」，无敌实体化并获 1s 落地虚化保护（已清除全部敌方仇恨）！", tz.Meta.Name))
 				}
 			}
 		}
@@ -1452,16 +1872,34 @@ func (w *SimWorld) stepActor(a *Actor) {
 	}
 
 	ghostLocked := a.TeleportActive && a.TeleportLeft <= 1.0
+	phaseLocked := a.PhaseLeft > 0 || a.PhaseWindup > 0
+	actionLocked := ghostLocked || phaseLocked
 
-	if !ghostLocked {
+	if !actionLocked {
 		holdingAtk := (in.ActionBit & protocol.ActionHoldAttack) != 0
-		if wepKey == "WC" && !a.IsBot {
-			profWC := w.gd.Weapons.Profiles["WC"]
+		hitRatio := w.ComputeHitRatio(a, "WC")
+		profWC := w.gd.Weapons.Profiles["WC"]
+		maxR := profWC.RangeM
+		if matched && a.ClubID == 3 {
+			if lv := clampInt(a.SkillLevels["c3_pitchpow"], 0, 6); lv > 0 {
+				maxR *= 1.0 + 0.05*float64(lv)
+			}
+		}
+		if a.ClubID == 3 && !a.IsBot {
 			dist := in.AimDistM
 			if dist < 1.8 {
 				dist = 1.8
-			} else if dist > profWC.RangeM {
-				dist = profWC.RangeM
+			} else if dist > maxR {
+				dist = maxR
+			}
+			_ = dist
+		}
+		if wepKey == "WC" && !a.IsBot {
+			dist := in.AimDistM
+			if dist < 1.8 {
+				dist = 1.8
+			} else if dist > maxR {
+				dist = maxR
 			}
 			a.AimDistM = dist
 			if holdingAtk && a.AttackCD == 0 && !a.IsCharging {
@@ -1483,21 +1921,24 @@ func (w *SimWorld) stepActor(a *Actor) {
 		} else {
 			a.IsAimingThrow = false
 		}
+		_ = hitRatio
 		a.WasHoldingAttack = holdingAtk
 
-		if (in.ActionBit&protocol.ActionMobilityTap) != 0 && a.IsCharging && a.ChargeElapsed >= 0.1 {
-			a.IsCharging = false
-			a.ChargeElapsed = 0
-			a.StaggerLeft = club.Mobility.StaggerSec
-			return
-		}
-		if (in.ActionBit&protocol.ActionMobilityTap) != 0 && a.MobilityCD == 0 && !a.IsCharging && a.DashLeft == 0 && a.RollLeft == 0 && a.PhaseWindup == 0 && a.PhaseLeft == 0 {
-			if !matched {
-				if !a.IsBot {
-					w.pushLog(a.ID, "system", fmt.Sprintf("当前武器(%s)与社团「%s」(%s系)不匹配，社团专属位移与特殊技能已禁用！", wepKey, club.Name, club.PrimaryWeaponKey))
+		if !ghostLocked {
+			if (in.ActionBit&protocol.ActionMobilityTap) != 0 && a.IsCharging && a.ChargeElapsed >= 0.1 {
+				a.IsCharging = false
+				a.ChargeElapsed = 0
+				a.StaggerLeft = club.Mobility.StaggerSec
+				return
+			}
+			if (in.ActionBit&protocol.ActionMobilityTap) != 0 && a.MobilityCD == 0 && !a.IsCharging && a.DashLeft == 0 && a.RollLeft == 0 && a.PhaseWindup == 0 && a.PhaseLeft == 0 {
+				if !matched {
+					if !a.IsBot {
+						w.pushLog(a.ID, "system", fmt.Sprintf("当前武器(%s)与社团「%s」(%s系)不匹配，社团专属位移与特殊技能已禁用！", wepKey, club.Name, club.PrimaryWeaponKey))
+					}
+				} else {
+					w.startMobility(a, club, in)
 				}
-			} else {
-				w.startMobility(a, club, in)
 			}
 		}
 
@@ -1596,6 +2037,10 @@ func (w *SimWorld) stepActor(a *Actor) {
 		if a.PhaseWindup <= 1e-6 {
 			a.PhaseWindup = 0
 			a.PhaseLeft = club.Mobility.DurationSec
+			a.AttackWindup = 0
+			a.PendingBurstHits = 0
+			a.BurstTimer = 0
+			w.clearAllNpcAggroLocked(a.ID)
 		}
 
 	case a.PhaseLeft > 0:
@@ -1637,6 +2082,11 @@ func (w *SimWorld) stepActor(a *Actor) {
 	}
 
 	a.CurrentSpeed = math.Hypot(vx, vy)
+	if a.CurrentSpeed < 0.05 {
+		a.StationarySec += Dt
+	} else {
+		a.StationarySec = 0
+	}
 	if !a.IsBot && a.CurrentSpeed > 0.1 && (a.Injuries != "" || a.Ailments != "") {
 		drainRate := 8.0
 		if strings.ContainsAny(a.Injuries, "f") || strings.ContainsAny(a.Ailments, "ei") {
@@ -1655,6 +2105,8 @@ func (w *SimWorld) stepActor(a *Actor) {
 		a.StaminaMoveAccum = 0
 	}
 	w.moveActorWithSlide(z, a, vx*Dt, vy*Dt)
+	w.stepActiveSwingsLocked(z, a)
+	w.stepTrapsLocked(a, z)
 
 	if a.IsStealthing {
 		detR := club.Mobility.DetectRadiusM
@@ -1729,7 +2181,9 @@ func (w *SimWorld) spendAttackStaminaLocked(a *Actor, wepKey string, prof config
 		}
 		ratio := 0.25
 		if matched && a.ClubID == 9 {
-			ratio = 0.20
+			spiritLv := clampInt(a.SkillLevels["c9_spirit"], 0, 3)
+			spLoss := []float64{0.40, 0.50, 0.60, 0.70}[spiritLv]
+			ratio *= (1.0 - spLoss)
 		}
 		spMax := maxInt(1, int(math.Round(float64(wepe)*ratio)))
 		avail := maxInt(0, a.SP-1)
@@ -1863,6 +2317,7 @@ func (w *SimWorld) triggerAttack(z *MapZone, a *Actor) {
 		prof = w.gd.Weapons.Profiles["WN"]
 	}
 	hitRatio := w.ComputeHitRatio(a, wepKey)
+	armedSkill := w.consumeArmedSkillLocked(a)
 
 	switch wepKey {
 	case "WK":
@@ -1879,19 +2334,31 @@ func (w *SimWorld) triggerAttack(z *MapZone, a *Actor) {
 			a.ComboResetT = 0
 		}
 		a.AttackCD = (prof.WindupSec + prof.RecoverySec) / hitRatio
-		rngM := prof.RangeM * (0.80 + 0.20*hitRatio)
-		arcDeg := prof.ArcDeg * (0.75 + 0.25*hitRatio)
+		rangeMult := 1.0
+		if matched && a.ClubID == 2 {
+			rBonus, _, _, _ := calcClub2IntuitVars(a.SkillLevels["c2_intuit"])
+			rangeMult += rBonus
+		}
+		rngM := prof.RangeM * (0.80 + 0.20*hitRatio) * rangeMult
+		arcDeg := prof.ArcDeg * (0.75 + 0.25*hitRatio) * rangeMult
 		w.performMeleeArc(z, a, rngM, arcDeg, "WK", CombatOpts{
 			WeaponKey:      "WK",
 			DmgMult:        mult,
 			SourceLabel:    "斩击",
 			AllowMeleeWear: true,
+			ArmedSkill:     armedSkill,
 		})
 		w.maybeQueueMultiHitLocked(a, wepKey)
 	case "WP", "WN":
 		a.AttackCD = (prof.WindupSec+prof.RecoverySec)/hitRatio + 0.05
 		a.AttackWindup = prof.WindupSec / hitRatio
 		a.PendingAtkCmd = "attack"
+		a.PendingAtkSkill = armedSkill
+		if armedSkill == "c1_stalk" && a.DashLeft == 0 {
+			a.DashLeft = 0.14
+			a.DashVX = math.Cos(a.AimYaw) * 8.5
+			a.DashVY = math.Sin(a.AimYaw) * 8.5
+		}
 	case "WF": // WF: Forward strip close-range magic wave
 		fatigueMult, wfSpFactor := w.spendAttackStaminaLocked(a, wepKey, prof, matched)
 		a.AttackCD = (prof.WindupSec + prof.RecoverySec) / hitRatio
@@ -1915,31 +2382,43 @@ func (w *SimWorld) triggerAttack(z *MapZone, a *Actor) {
 			WfSpFactor:  wfSpFactor,
 			ExtraEx:     ailment,
 			SourceLabel: "灵力波",
+			ArmedSkill:  armedSkill,
 		}, trueDmg, slowSec, ailment)
 		w.consumeWeaponStackOnAttackLocked(a)
 		w.maybeQueueMultiHitLocked(a, wepKey)
 	case "WC": // WC: Guided lobbed throw (release distance)
+		maxR := prof.RangeM
+		if matched && a.ClubID == 3 {
+			if lv := clampInt(a.SkillLevels["c3_pitchpow"], 0, 6); lv > 0 {
+				maxR *= 1.0 + 0.05*float64(lv)
+			}
+		}
 		dist := a.LastInput.AimDistM
 		if dist <= 0 {
 			dist = 7.5
 		}
 		if dist < 1.8 {
 			dist = 1.8
-		} else if dist > prof.RangeM {
-			dist = prof.RangeM
+		} else if dist > maxR {
+			dist = maxR
 		}
-		w.releaseGuidedThrow(z, a, dist)
+		w.releaseGuidedThrowWithSkill(z, a, dist, armedSkill)
 	case "WG", "WJ": // WG/WJ: Slower fire rate + magazine & bag-ammo reload + emergency gun-butt
 		if a.MagMax <= 0 {
 			a.MagMax = w.magSizeForWeapon(wepKey)
 			a.MagAmmo = a.MagMax
 		}
 		if a.ReloadLeft > 0 {
+			if armedSkill != "" {
+				a.ArmedSkillID = armedSkill // preserve armed skill if interrupted by reload check
+			}
 			return
 		}
 		if a.MagAmmo <= 0 {
+			if armedSkill != "" {
+				a.ArmedSkillID = armedSkill
+			}
 			if !a.IsBot && w.findCompatibleAmmoSlot(a, wepKey) < 0 {
-				// Empty mag with zero compatible ammo -> Emergency Gun-Butt melee (WP, wepe/5)
 				a.AttackCD = 0.48
 				if a.SP >= 6 {
 					a.SP -= 6
@@ -1959,15 +2438,41 @@ func (w *SimWorld) triggerAttack(z *MapZone, a *Actor) {
 		a.MagAmmo--
 		a.AttackCD = (prof.WindupSec + prof.RecoverySec) / hitRatio
 		shotYaw := a.AimYaw
-		if hitRatio < 1.0 {
-			shotYaw += (w.rng.Float64()*2.0 - 1.0) * (1.0 - hitRatio) * 0.22
+		spreadMult := 1.0
+		rangeBonus := 0.0
+		speedMult := 1.0
+		pierceObs := false
+		pierceTargets := 0
+		if a.ClubID == 4 {
+			if slv := clampInt(a.SkillLevels["c4_stable"], 0, 6); slv > 0 {
+				spreadMult = 1.0 - 0.5*(float64(slv)/6.0)
+				rangeBonus += 0.3 * float64(slv)
+			}
 		}
-		if !w.tryLagCompBulletHit(z, a, shotYaw, prof.ProjectileMps, prof.RangeM, CombatOpts{
+		switch armedSkill {
+		case "c4_aiming":
+			spreadMult = 0
+			speedMult = 1.35
+		case "c4_sniper":
+			spreadMult = 0
+			rangeBonus += 4.0
+			speedMult = 1.8
+			pierceObs = true
+			pierceTargets = 3
+		}
+		if hitRatio < 1.0 && spreadMult > 0 {
+			shotYaw += (w.rng.Float64()*2.0 - 1.0) * (1.0 - hitRatio) * 0.22 * spreadMult
+		}
+		effRange := prof.RangeM + rangeBonus
+		effSpeed := prof.ProjectileMps * speedMult
+		opts := CombatOpts{
 			WeaponKey:   wepKey,
 			DmgMult:     fatigueMult,
 			SourceLabel: "射击",
-		}) {
-			w.spawnProjectile(z, a, "bullet", shotYaw, prof.ProjectileMps, prof.RangeM, wepKey, fatigueMult, 0, 0, "", 0)
+			ArmedSkill:  armedSkill,
+		}
+		if pierceTargets > 0 || !w.tryLagCompBulletHit(z, a, shotYaw, effSpeed, effRange, opts) {
+			w.spawnProjectileEx(z, a, "bullet", shotYaw, effSpeed, effRange, wepKey, fatigueMult, 0, 0, "", 0, armedSkill, pierceObs, pierceTargets)
 		}
 		z.SoundPings = append(z.SoundPings, SoundPing{ID: w.allocID(), Kind: "gunshot", X: a.X, Y: a.Y, TTL: 1.8})
 		w.maybeQueueMultiHitLocked(a, wepKey)
@@ -1983,12 +2488,15 @@ func (w *SimWorld) triggerAttack(z *MapZone, a *Actor) {
 		}
 		maxCap := w.maxDeployedMines(a)
 		if deployed >= maxCap {
+			if armedSkill != "" {
+				a.ArmedSkillID = armedSkill
+			}
 			a.AttackCD = 0.25
 			if !a.IsBot {
 				if !matched {
 					w.pushLog(a.ID, "combat", fmt.Sprintf("非爆系社团仅可同时部署基础上限 %d 枚爆炸物，请按 E 引爆后再部署。", maxCap))
 				} else {
-					w.pushLog(a.ID, "combat", fmt.Sprintf("已达当前最大爆炸物部署上限 (%d/%d 枚)，请按 E 引爆或前往技能树升级「多雷同步部署」。", deployed, maxCap))
+					w.pushLog(a.ID, "combat", fmt.Sprintf("已达当前最大爆炸物部署上限 (%d/%d 枚)，请按 E 引爆或前往技能树升级「爆弹扩展」。", deployed, maxCap))
 				}
 			}
 			return
@@ -1996,19 +2504,30 @@ func (w *SimWorld) triggerAttack(z *MapZone, a *Actor) {
 		fatigueMult, _ := w.spendAttackStaminaLocked(a, wepKey, prof, matched)
 		fuse := prof.FuseDelaySec / (0.70 + 0.30*hitRatio)
 		rad := prof.BlastRadiusM * (0.75 + 0.25*hitRatio)
+		highEx := armedSkill == "c5_higheg"
+		doubleBlast := armedSkill == "c5_double"
+		sneakBonus := 0.0
+		if a.ClubID == 5 && (a.IsStealthing || a.RevealedTimer > 0 || actorInSmokeOrBush(z, a)) {
+			if slv := clampInt(a.SkillLevels["c5_sneak"], 0, 5); slv > 0 {
+				sneakBonus = 0.05 * float64(slv)
+			}
+		}
 		a.AttackCD = (prof.WindupSec + prof.RecoverySec) / hitRatio
 		mid := w.allocID()
 		z.Mines[mid] = &Mine{
-			ID:        mid,
-			OwnerID:   a.ID,
-			WeaponKey: "WD",
-			DmgMult:   1.65 * fatigueMult,
-			X:         a.X,
-			Y:         a.Y,
-			ArmLeft:   fuse,
-			ArmTotal:  fuse,
-			RadiusM:   rad,
-			Damage:    180,
+			ID:            mid,
+			OwnerID:       a.ID,
+			WeaponKey:     "WD",
+			DmgMult:       1.65 * fatigueMult,
+			X:             a.X,
+			Y:             a.Y,
+			ArmLeft:       fuse,
+			ArmTotal:      fuse,
+			RadiusM:       rad,
+			Damage:        180,
+			HighExplosive: highEx,
+			DoubleBlast:   doubleBlast,
+			StealthBonus:  sneakBonus,
 		}
 		w.consumeWeaponStackOnAttackLocked(a)
 		if !a.IsBot {
@@ -2031,16 +2550,20 @@ func (w *SimWorld) triggerActive(z *MapZone, a *Actor, club *config.ClubSpec) {
 
 	switch a.ClubID {
 	case 2:
-		a.DeflectLeft = 0.65
-		z.Slashes = append(z.Slashes, SlashFX{ID: w.allocID(), OwnerID: a.ID, Kind: "deflect", X: a.X, Y: a.Y, Yaw: a.AimYaw, RadiusM: 1.5, ArcDeg: 150, TTL: 0.55})
+		_, _, _, deflectBonus := calcClub2IntuitVars(a.SkillLevels["c2_intuit"])
+		dur := 0.65 + deflectBonus
+		a.DeflectLeft = dur
+		z.Slashes = append(z.Slashes, SlashFX{ID: w.allocID(), OwnerID: a.ID, Kind: "deflect", X: a.X, Y: a.Y, Yaw: a.AimYaw, RadiusM: 1.5, ArcDeg: 150, TTL: dur})
 		if !a.IsBot {
-			w.pushLog(a.ID, "combat", "展开刀光偏折架势，可反弹正面来袭弹道！")
+			w.pushLog(a.ID, "combat", fmt.Sprintf("展开刀光偏折架势 (%.2fs)，可反弹正面来袭弹道！", dur))
 		}
 	case 1:
 		a.AttackWindup = prof.WindupSec / hitRatio
 		a.PendingAtkCmd = "stun"
+		a.PendingAtkSkill = w.consumeArmedSkillLocked(a)
 	case 9: // WF Active: Extended wide forward spirit wave
 		_, wfFactor := w.spendAttackStaminaLocked(a, "WF", prof, true)
+		armedSkill := w.consumeArmedSkillLocked(a)
 		w.performMagicWave(z, a, prof.RangeM+1.8, 2.2, "WF_wave", CombatOpts{
 			WeaponKey:   "WF",
 			DmgMult:     1.15,
@@ -2048,10 +2571,16 @@ func (w *SimWorld) triggerActive(z *MapZone, a *Actor, club *config.ClubSpec) {
 			WfSpFactor:  wfFactor,
 			ExtraEx:     "i",
 			SourceLabel: "灵波爆发",
+			ArmedSkill:  armedSkill,
 		}, 24, 2.5, "i")
 	case 3: // WC Active: 3-way spread slower homing throw
+		armedSkill := w.consumeArmedSkillLocked(a)
+		spdMult := 1.0
+		if lv := clampInt(a.SkillLevels["c3_pitchpow"], 0, 6); lv > 0 {
+			spdMult += 0.05 * float64(lv)
+		}
 		for _, off := range []float64{-0.26, 0, 0.26} {
-			w.spawnLobbedProjectile(z, a, a.AimYaw+off, prof.ProjectileMps, 8.5, prof.BlastRadiusM, "WC", 0.65, prof.HomingDegPerS*1.3)
+			w.spawnLobbedProjectileEx(z, a, a.AimYaw+off, prof.ProjectileMps*spdMult, 8.5, prof.BlastRadiusM, "WC", 0.65, prof.HomingDegPerS*1.3, armedSkill)
 		}
 		w.consumeWeaponStackOnAttackLocked(a)
 	case 4: // WG Active: Precision suppress shot (also uses magazine)
@@ -2064,12 +2593,19 @@ func (w *SimWorld) triggerActive(z *MapZone, a *Actor, club *config.ClubSpec) {
 			return
 		}
 		a.MagAmmo--
-		if !w.tryLagCompBulletHit(z, a, a.AimYaw, prof.ProjectileMps*1.25, prof.RangeM+4.0, CombatOpts{
+		armedSkill := w.consumeArmedSkillLocked(a)
+		rangeBonus := 0.0
+		if slv := clampInt(a.SkillLevels["c4_stable"], 0, 6); slv > 0 {
+			rangeBonus += 0.3 * float64(slv)
+		}
+		opts := CombatOpts{
 			WeaponKey:   wepKey,
 			DmgMult:     1.35,
 			SourceLabel: "压制狙击",
-		}) {
-			w.spawnProjectile(z, a, "bullet", a.AimYaw, prof.ProjectileMps*1.25, prof.RangeM+4.0, wepKey, 1.35, 0, 0, "", 0)
+			ArmedSkill:  armedSkill,
+		}
+		if !w.tryLagCompBulletHit(z, a, a.AimYaw, prof.ProjectileMps*1.25, prof.RangeM+4.0+rangeBonus, opts) {
+			w.spawnProjectileEx(z, a, "bullet", a.AimYaw, prof.ProjectileMps*1.25, prof.RangeM+4.0+rangeBonus, wepKey, 1.35, 0, 0, "", 0, armedSkill, armedSkill == "c4_sniper", 0)
 		}
 		z.SoundPings = append(z.SoundPings, SoundPing{ID: w.allocID(), Kind: "gunshot", X: a.X, Y: a.Y, TTL: 2.0})
 		if a.MagAmmo == 0 && (a.IsBot || w.findCompatibleAmmoSlot(a, wepKey) >= 0) {
@@ -2103,29 +2639,18 @@ func (w *SimWorld) finishDelayedAttack(z *MapZone, a *Actor) {
 		stun = 1.2
 		srcLabel = "重击破防"
 	}
+	armedSkill := a.PendingAtkSkill
 	a.PendingAtkCmd = ""
+	a.PendingAtkSkill = ""
 	rngM := prof.RangeM * (0.80 + 0.20*hitRatio)
 	arcDeg := prof.ArcDeg * (0.75 + 0.25*hitRatio)
-	w.performMeleeArc(z, a, rngM, arcDeg, wepKey, CombatOpts{
+	w.performMeleeArcWithStun(z, a, rngM, arcDeg, wepKey, CombatOpts{
 		WeaponKey:      wepKey,
 		DmgMult:        dmgMult,
 		SourceLabel:    srcLabel,
 		AllowMeleeWear: wepKey == "WP",
-	})
-	if stun > 0 {
-		// Apply stun to nearby targets in front arc
-		halfRad := (arcDeg * 0.5) * (math.Pi / 180.0)
-		for _, target := range w.actors {
-			if target.ID == a.ID || !target.Alive || target.MapID != a.MapID || areTeammates(a, target) {
-				continue
-			}
-			dx := WrapDelta(target.X-a.X, MapSize)
-			dy := WrapDelta(target.Y-a.Y, MapSize)
-			if dx*dx+dy*dy <= (rngM+ActorRadius)*(rngM+ActorRadius) && math.Abs(normalizeAngle(math.Atan2(dy, dx)-a.AimYaw)) <= halfRad {
-				target.StunLeft = math.Max(target.StunLeft, stun)
-			}
-		}
-	}
+		ArmedSkill:     armedSkill,
+	}, stun)
 	w.maybeQueueMultiHitLocked(a, wepKey)
 }
 
@@ -2198,18 +2723,60 @@ func (w *SimWorld) tryLagCompBulletHit(z *MapZone, att *Actor, yaw, speed, range
 }
 
 func (w *SimWorld) performMeleeArc(z *MapZone, att *Actor, rangeM, arcDeg float64, slashKind string, opts CombatOpts) {
+	w.performMeleeArcWithStun(z, att, rangeM, arcDeg, slashKind, opts, 0)
+}
+
+func (w *SimWorld) performMeleeArcWithStun(z *MapZone, att *Actor, rangeM, arcDeg float64, slashKind string, opts CombatOpts, stunSec float64) {
 	z.Slashes = append(z.Slashes, SlashFX{
 		ID: w.allocID(), OwnerID: att.ID, Kind: slashKind, X: att.X, Y: att.Y, Yaw: att.AimYaw, RadiusM: rangeM, ArcDeg: arcDeg, TTL: 0.22,
 	})
-	halfRad := (arcDeg * 0.5) * (math.Pi / 180.0)
-	queryR := rangeM + ActorRadius
-	if rewindTick, _ := w.attackerRewindTick(att); rewindTick > 0 {
-		queryR += 3.5
+	sweep := ActiveMeleeSweep{
+		ID:      w.allocID(),
+		Kind:    slashKind,
+		Yaw:     att.AimYaw,
+		RangeM:  rangeM,
+		ArcDeg:  arcDeg,
+		Opts:    opts,
+		StunSec: stunSec,
+		TTL:     0.12,
+		HitIDs:  make(map[uint64]bool),
+	}
+	w.evalMeleeSweepTickLocked(z, att, &sweep, true)
+	att.ActiveSwings = append(att.ActiveSwings, sweep)
+}
+
+func (w *SimWorld) stepActiveSwingsLocked(z *MapZone, att *Actor) {
+	if att == nil || len(att.ActiveSwings) == 0 || !att.Alive {
+		return
+	}
+	keep := att.ActiveSwings[:0]
+	for i := range att.ActiveSwings {
+		sw := &att.ActiveSwings[i]
+		sw.TTL -= Dt
+		if sw.TTL <= 0 {
+			continue
+		}
+		w.evalMeleeSweepTickLocked(z, att, sw, false)
+		keep = append(keep, *sw)
+	}
+	att.ActiveSwings = keep
+}
+
+func (w *SimWorld) evalMeleeSweepTickLocked(z *MapZone, att *Actor, sw *ActiveMeleeSweep, useRewind bool) {
+	if z == nil || att == nil || sw == nil {
+		return
+	}
+	halfRad := (sw.ArcDeg * 0.5) * (math.Pi / 180.0)
+	queryR := sw.RangeM + ActorRadius
+	if useRewind {
+		if rewindTick, _ := w.attackerRewindTick(att); rewindTick > 0 {
+			queryR += 3.5
+		}
 	}
 	candIDs := z.Grid.QueryRadius(att.X, att.Y, queryR)
-	wearApplied := false
+	wearApplied := !sw.Opts.AllowMeleeWear
 	for _, cid := range candIDs {
-		if cid == att.ID {
+		if cid == att.ID || sw.HitIDs[cid] {
 			continue
 		}
 		target := w.actors[cid]
@@ -2223,20 +2790,30 @@ func (w *SimWorld) performMeleeArc(z *MapZone, att *Actor, rangeM, arcDeg float6
 		checkPoint := func(tx, ty float64) bool {
 			dx := WrapDelta(tx-att.X, MapSize)
 			dy := WrapDelta(ty-att.Y, MapSize)
-			if dx*dx+dy*dy > (rangeM+tr)*(rangeM+tr) {
+			if dx*dx+dy*dy > (sw.RangeM+tr)*(sw.RangeM+tr) {
 				return false
 			}
 			ang := math.Atan2(dy, dx)
-			return math.Abs(normalizeAngle(ang-att.AimYaw)) <= halfRad
+			return math.Abs(normalizeAngle(ang-sw.Yaw)) <= halfRad
 		}
-		rx, ry := w.resolveTargetPosForAttacker(z, att, target)
-		if checkPoint(target.X, target.Y) || ((rx != target.X || ry != target.Y) && checkPoint(rx, ry)) {
-			callOpts := opts
+		hitNow := checkPoint(target.X, target.Y)
+		if !hitNow && useRewind {
+			rx, ry := w.resolveTargetPosForAttacker(z, att, target)
+			if rx != target.X || ry != target.Y {
+				hitNow = checkPoint(rx, ry)
+			}
+		}
+		if hitNow {
+			sw.HitIDs[cid] = true
+			callOpts := sw.Opts
 			if wearApplied {
 				callOpts.AllowMeleeWear = false
 			}
 			wearApplied = true
 			w.ResolveCombatHit(att, target, callOpts)
+			if sw.StunSec > 0 && target.Alive {
+				target.StunLeft = math.Max(target.StunLeft, sw.StunSec)
+			}
 		}
 	}
 }
@@ -2288,6 +2865,10 @@ func (w *SimWorld) performMagicWave(z *MapZone, att *Actor, lengthM, widthM floa
 }
 
 func (w *SimWorld) releaseGuidedThrow(z *MapZone, a *Actor, distM float64) {
+	w.releaseGuidedThrowWithSkill(z, a, distM, "")
+}
+
+func (w *SimWorld) releaseGuidedThrowWithSkill(z *MapZone, a *Actor, distM float64, armedSkill string) {
 	prof := w.gd.Weapons.Profiles["WC"]
 	hitRatio := w.ComputeHitRatio(a, "WC")
 	fatigueMult, _ := w.spendAttackStaminaLocked(a, "WC", prof, w.isClubWeaponMatched(a))
@@ -2300,16 +2881,32 @@ func (w *SimWorld) releaseGuidedThrow(z *MapZone, a *Actor, distM float64) {
 	if w.isClubWeaponMatched(a) {
 		homing = prof.HomingDegPerS
 	}
+	spd := prof.ProjectileMps
+	if w.isClubWeaponMatched(a) && a.ClubID == 3 {
+		if lv := clampInt(a.SkillLevels["c3_pitchpow"], 0, 6); lv > 0 {
+			spd *= 1.0 + 0.05*float64(lv)
+		}
+	}
+	if armedSkill == "c3_potential" {
+		spd *= 1.5
+		if homing < 360.0 {
+			homing = 360.0
+		}
+	}
 	yaw := a.AimYaw
-	if hitRatio < 1.0 {
+	if hitRatio < 1.0 && armedSkill != "c3_potential" {
 		yaw += (w.rng.Float64()*2.0 - 1.0) * (1.0 - hitRatio) * 0.16
 	}
-	w.spawnLobbedProjectile(z, a, yaw, prof.ProjectileMps, distM, rad, "WC", fatigueMult, homing)
+	w.spawnLobbedProjectileEx(z, a, yaw, spd, distM, rad, "WC", fatigueMult, homing, armedSkill)
 	w.consumeWeaponStackOnAttackLocked(a)
 	w.maybeQueueMultiHitLocked(a, "WC")
 }
 
 func (w *SimWorld) spawnLobbedProjectile(z *MapZone, att *Actor, yaw, speed, distM, landRadiusM float64, wepKey string, dmgMult, homingDeg float64) {
+	w.spawnLobbedProjectileEx(z, att, yaw, speed, distM, landRadiusM, wepKey, dmgMult, homingDeg, "")
+}
+
+func (w *SimWorld) spawnLobbedProjectileEx(z *MapZone, att *Actor, yaw, speed, distM, landRadiusM float64, wepKey string, dmgMult, homingDeg float64, armedSkill string) {
 	id := w.allocID()
 	sx := WrapCoord(att.X+math.Cos(yaw)*(ActorRadius+0.2), MapSize)
 	sy := WrapCoord(att.Y+math.Sin(yaw)*(ActorRadius+0.2), MapSize)
@@ -2336,6 +2933,8 @@ func (w *SimWorld) spawnLobbedProjectile(z *MapZone, att *Actor, yaw, speed, dis
 		Damage:      100,
 		HomingDeg:   homingDeg,
 		DistLeft:    flight,
+		DistM:       distM,
+		ArmedSkill:  armedSkill,
 	}
 }
 
@@ -2344,10 +2943,25 @@ func (w *SimWorld) detonateLobImpact(z *MapZone, p *Projectile) {
 	if r <= 0 {
 		r = 1.4
 	}
+	owner := w.actors[p.OwnerID]
+	enchantEx := ""
+	if p.ArmedSkill == "c3_enchant" && owner != nil && owner.Alive {
+		initActorSkillDefaults(owner)
+		chosen := club3EnchantKeys[w.rng.Intn(len(club3EnchantKeys))]
+		cur := owner.EnchantStacks[chosen]
+		if cur < 150 {
+			cur = minInt(150, cur+12)
+			owner.EnchantStacks[chosen] = cur
+		}
+		owner.SkillUses["c3_enchant"]++
+		enchantEx = chosen
+		if !owner.IsBot {
+			w.pushLog(owner.ID, "combat", fmt.Sprintf("「附魔」激发【%s】属性（当前加成 +%d%%，累计附魔 %d 次）！", club3EnchantNames[chosen], cur, owner.SkillUses["c3_enchant"]))
+		}
+	}
 	z.Slashes = append(z.Slashes, SlashFX{
 		ID: w.allocID(), OwnerID: p.OwnerID, Kind: "WC_land", X: p.X, Y: p.Y, RadiusM: r, ArcDeg: 360, TTL: 0.24,
 	})
-	owner := w.actors[p.OwnerID]
 	wk := p.WeaponKey
 	if wk == "" {
 		wk = "WC"
@@ -2361,33 +2975,52 @@ func (w *SimWorld) detonateLobImpact(z *MapZone, p *Projectile) {
 			continue
 		}
 		if TorusDistSq(p.X, p.Y, target.X, target.Y, MapSize) <= r*r {
+			distM := p.DistM
+			if owner != nil {
+				distM = math.Sqrt(TorusDistSq(owner.X, owner.Y, target.X, target.Y, MapSize))
+			}
 			w.ResolveCombatHit(owner, target, CombatOpts{
-				WeaponKey:   wk,
-				DmgMult:     mult,
-				SourceLabel: "投掷命中",
+				WeaponKey:      wk,
+				DmgMult:        mult,
+				SourceLabel:    "投掷命中",
+				ArmedSkill:     p.ArmedSkill,
+				DistM:          distM,
+				EnchantBonusEx: enchantEx,
 			})
 		}
 	}
 }
 
 func (w *SimWorld) spawnProjectile(z *MapZone, att *Actor, kind string, yaw, speed, rangeM float64, wepKey string, dmgMult float64, trueDmg int, slowSec float64, ailment string, homingDeg float64) {
+	w.spawnProjectileEx(z, att, kind, yaw, speed, rangeM, wepKey, dmgMult, trueDmg, slowSec, ailment, homingDeg, "", false, 0)
+}
+
+func (w *SimWorld) spawnProjectileEx(z *MapZone, att *Actor, kind string, yaw, speed, rangeM float64, wepKey string, dmgMult float64, trueDmg int, slowSec float64, ailment string, homingDeg float64, armedSkill string, pierceObs bool, pierceTargets int) {
 	id := w.allocID()
+	var hitIDs map[uint64]bool
+	if pierceTargets > 0 {
+		hitIDs = make(map[uint64]bool)
+	}
 	z.Projectiles[id] = &Projectile{
-		ID:         id,
-		OwnerID:    att.ID,
-		Kind:       kind,
-		WeaponKey:  wepKey,
-		DmgMult:    dmgMult,
-		X:          WrapCoord(att.X+math.Cos(yaw)*(ActorRadius+0.25), MapSize),
-		Y:          WrapCoord(att.Y+math.Sin(yaw)*(ActorRadius+0.25), MapSize),
-		VX:         math.Cos(yaw) * speed,
-		VY:         math.Sin(yaw) * speed,
-		Damage:     100,
-		TrueDamage: trueDmg,
-		SlowSec:    slowSec,
-		Ailment:    ailment,
-		HomingDeg:  homingDeg,
-		DistLeft:   rangeM,
+		ID:              id,
+		OwnerID:         att.ID,
+		Kind:            kind,
+		WeaponKey:       wepKey,
+		DmgMult:         dmgMult,
+		X:               WrapCoord(att.X+math.Cos(yaw)*(ActorRadius+0.25), MapSize),
+		Y:               WrapCoord(att.Y+math.Sin(yaw)*(ActorRadius+0.25), MapSize),
+		VX:              math.Cos(yaw) * speed,
+		VY:              math.Sin(yaw) * speed,
+		Damage:          100,
+		TrueDamage:      trueDmg,
+		SlowSec:         slowSec,
+		Ailment:         ailment,
+		HomingDeg:       homingDeg,
+		DistLeft:        rangeM,
+		ArmedSkill:      armedSkill,
+		PierceObstacles: pierceObs,
+		PierceRemaining: pierceTargets,
+		HitIDs:          hitIDs,
 	}
 }
 
@@ -2417,7 +3050,7 @@ func (w *SimWorld) stepProjectiles(z *MapZone) {
 		p.X = WrapCoord(p.X+p.VX*Dt, MapSize)
 		p.Y = WrapCoord(p.Y+p.VY*Dt, MapSize)
 		p.DistLeft -= stepDist
-		if pointInsideObstacle(z, p.X, p.Y) {
+		if !p.PierceObstacles && pointInsideObstacle(z, p.X, p.Y) {
 			delete(z.Projectiles, pid)
 			continue
 		}
@@ -2434,19 +3067,24 @@ func (w *SimWorld) stepProjectiles(z *MapZone) {
 			if target.ID == p.OwnerID || target.MapID != z.Meta.ID || !target.Alive || target.PhaseLeft > 0 || isTeleportInvuln(target) || areTeammates(owner, target) {
 				continue
 			}
+			if p.HitIDs != nil && p.HitIDs[target.ID] {
+				continue
+			}
 			if target.DeflectLeft > 0 {
 				dx := WrapDelta(p.X-target.X, MapSize)
 				dy := WrapDelta(p.Y-target.Y, MapSize)
 				if dx*dx+dy*dy <= 1.25*1.25 {
 					ang := math.Atan2(dy, dx)
 					if math.Abs(normalizeAngle(ang-target.AimYaw)) <= (80.0 * math.Pi / 180.0) {
+						_, _, _, deflectBonus := calcClub2IntuitVars(target.SkillLevels["c2_intuit"])
+						speedBoost := 1.2 + deflectBonus*0.5
 						p.OwnerID = target.ID
-						p.VX = -p.VX * 1.2
-						p.VY = -p.VY * 1.2
+						p.VX = -p.VX * speedBoost
+						p.VY = -p.VY * speedBoost
 						if p.DmgMult <= 0 {
 							p.DmgMult = 1.0
 						}
-						p.DmgMult *= 1.2
+						p.DmgMult *= speedBoost
 						p.DistLeft = 18.0
 						z.SoundPings = append(z.SoundPings, SoundPing{ID: w.allocID(), Kind: "deflect", X: target.X, Y: target.Y, TTL: 1.2})
 						if !target.IsBot {
@@ -2462,7 +3100,6 @@ func (w *SimWorld) stepProjectiles(z *MapZone) {
 				tr = ActorRadius
 			}
 			if TorusDistSq(p.X, p.Y, target.X, target.Y, MapSize) <= (tr+0.2)*(tr+0.2) {
-				owner := w.actors[p.OwnerID]
 				wk := p.WeaponKey
 				if wk == "" {
 					wk = "WG"
@@ -2477,9 +3114,18 @@ func (w *SimWorld) stepProjectiles(z *MapZone) {
 					TrueDmg:     p.TrueDamage,
 					ExtraEx:     p.Ailment,
 					SourceLabel: "弹道命中",
+					ArmedSkill:  p.ArmedSkill,
 				})
 				if p.SlowSec > 0 && target.Alive {
 					target.SlowLeft = math.Max(target.SlowLeft, p.SlowSec)
+				}
+				if p.PierceRemaining > 0 {
+					p.PierceRemaining--
+					if p.HitIDs == nil {
+						p.HitIDs = make(map[uint64]bool)
+					}
+					p.HitIDs[target.ID] = true
+					continue
 				}
 				delete(z.Projectiles, pid)
 				break
@@ -2538,7 +3184,7 @@ func (w *SimWorld) effectiveAtt(a *Actor) int {
 }
 
 func (w *SimWorld) effectiveDef(a *Actor) int {
-	def := a.BaseDef
+	def := a.BaseDef + calcClub1WeaponDef(a)
 	for _, slot := range []string{"body", "head", "arm", "foot", "accessory"} {
 		if eq := a.Equipment[slot]; eq != nil {
 			def += eq.Effect / 8
@@ -2573,23 +3219,111 @@ func (w *SimWorld) moveActorWithSlide(z *MapZone, a *Actor, dx, dy float64) {
 }
 
 func (w *SimWorld) findSafeSpawn(z *MapZone) (float64, float64) {
-	candidates := [][2]float64{{30, 30}, {10, 30}, {50, 30}, {30, 10}, {30, 50}, {8, 8}, {52, 52}}
-	for _, pt := range candidates {
-		safe := true
+	if z == nil {
+		return MapCenter, MapCenter
+	}
+	isTrapClear := func(x, y float64) bool {
+		for _, tr := range z.Traps {
+			if TorusDistSq(x, y, tr.X, tr.Y, MapSize) < 2.5*2.5 {
+				return false
+			}
+		}
+		return true
+	}
+	minActorD2 := func(x, y float64) float64 {
+		minD2 := math.MaxFloat64
 		for _, a := range w.actors {
 			if !a.Alive || a.MapID != z.Meta.ID {
 				continue
 			}
-			if TorusDistSq(pt[0], pt[1], a.X, a.Y, MapSize) < 12.0*12.0 {
-				safe = false
-				break
+			if d2 := TorusDistSq(x, y, a.X, a.Y, MapSize); d2 < minD2 {
+				minD2 = d2
 			}
 		}
-		if safe && !circleHitsAnyObstacle(z, pt[0], pt[1], ActorRadius) {
+		return minD2
+	}
+
+	candidates := [][2]float64{{45, 45}, {16, 45}, {74, 45}, {45, 16}, {45, 74}, {12, 12}, {78, 78}}
+	for _, pt := range candidates {
+		if minActorD2(pt[0], pt[1]) >= 12.0*12.0 && !circleHitsAnyObstacle(z, pt[0], pt[1], ActorRadius+0.2) && isTrapClear(pt[0], pt[1]) {
 			return pt[0], pt[1]
 		}
 	}
-	return 30, 30
+
+	bestX, bestY := MapCenter, MapCenter
+	bestMinD2 := -1.0
+	for attempt := 0; attempt < 36; attempt++ {
+		x := 6.0 + w.rng.Float64()*(MapSize-12.0)
+		y := 6.0 + w.rng.Float64()*(MapSize-12.0)
+		if circleHitsAnyObstacle(z, x, y, ActorRadius+0.3) || !isTrapClear(x, y) {
+			continue
+		}
+		d2 := minActorD2(x, y)
+		if d2 >= 12.0*12.0 {
+			return x, y
+		}
+		if d2 > bestMinD2 {
+			bestMinD2 = d2
+			bestX, bestY = x, y
+		}
+	}
+	if bestMinD2 >= 0 {
+		return bestX, bestY
+	}
+	return MapCenter, MapCenter
+}
+
+// findSafeTeleportSpawn selects an obstacle-free, trap-free arrival spot on target map that keeps maximal
+// separation from existing NPCs and rival players, preventing fixed-center teleport camping.
+func (w *SimWorld) findSafeTeleportSpawn(z *MapZone) (float64, float64) {
+	if z == nil {
+		return MapCenter, MapCenter
+	}
+	isClear := func(x, y float64) bool {
+		if circleHitsAnyObstacle(z, x, y, ActorRadius+0.4) {
+			return false
+		}
+		for _, tr := range z.Traps {
+			if TorusDistSq(x, y, tr.X, tr.Y, MapSize) < 3.0*3.0 {
+				return false
+			}
+		}
+		return true
+	}
+	minHostileD2 := func(x, y float64) float64 {
+		minD2 := math.MaxFloat64
+		for _, a := range w.actors {
+			if !a.Alive || a.MapID != z.Meta.ID {
+				continue
+			}
+			if d2 := TorusDistSq(x, y, a.X, a.Y, MapSize); d2 < minD2 {
+				minD2 = d2
+			}
+		}
+		return minD2
+	}
+
+	bestX, bestY := MapCenter, MapCenter
+	bestMinD2 := -1.0
+	for attempt := 0; attempt < 64; attempt++ {
+		x := 7.0 + w.rng.Float64()*(MapSize-14.0)
+		y := 7.0 + w.rng.Float64()*(MapSize-14.0)
+		if !isClear(x, y) {
+			continue
+		}
+		d2 := minHostileD2(x, y)
+		if d2 >= 18.5*18.5 {
+			return x, y
+		}
+		if d2 > bestMinD2 {
+			bestMinD2 = d2
+			bestX, bestY = x, y
+		}
+	}
+	if bestMinD2 >= 0 {
+		return bestX, bestY
+	}
+	return w.findSafeSpawn(z)
 }
 
 func circleHitsAnyObstacle(z *MapZone, cx, cy, r float64) bool {
@@ -2621,9 +3355,17 @@ func pointInsideObstacle(z *MapZone, px, py float64) bool {
 func (w *SimWorld) decayFX(z *MapZone) {
 	keepSlashes := z.Slashes[:0]
 	for i := range z.Slashes {
-		z.Slashes[i].TTL -= Dt
-		if z.Slashes[i].TTL > 0 {
-			keepSlashes = append(keepSlashes, z.Slashes[i])
+		s := &z.Slashes[i]
+		if owner := w.actors[s.OwnerID]; owner != nil && owner.Alive && owner.MapID == z.Meta.ID && s.Kind != "explosion" && s.Kind != "WC_land" {
+			s.X = owner.X
+			s.Y = owner.Y
+			if s.Kind == "deflect" {
+				s.Yaw = owner.AimYaw
+			}
+		}
+		s.TTL -= Dt
+		if s.TTL > 0 {
+			keepSlashes = append(keepSlashes, *s)
 		}
 	}
 	z.Slashes = keepSlashes
@@ -2670,6 +3412,9 @@ func (w *SimWorld) isHiddenFrom(target, viewer *Actor, d2 float64) bool {
 	if target.PhaseLeft > 0 {
 		return true
 	}
+	if viewer != nil && viewer.IsBot && isTeleportInvuln(target) {
+		return true
+	}
 	if target.IsStealthing {
 		detR := 2.5
 		if club, ok := w.gd.ClubsByID[5]; ok && club.Mobility.DetectRadiusM > 0 {
@@ -2692,6 +3437,27 @@ func (w *SimWorld) isHiddenFrom(target, viewer *Actor, d2 float64) bool {
 	return false
 }
 
+func (w *SimWorld) actorVisionBonusM(a *Actor) float64 {
+	if a == nil {
+		return 0
+	}
+	b := 0.0
+	if a.ClubID == 3 && w.isClubWeaponMatched(a) && a.Level >= 9 {
+		b += 1.5 // c3_hawkeye 枭眼
+	}
+	if a.ClubID == 5 && a.Level >= 3 && a.SkillChoices != nil && a.SkillChoices["c5_focus"] == "1" {
+		b += 1.8 // c5_focus 索敌
+	}
+	return b
+}
+
+func (w *SimWorld) actorItemSenseM(a *Actor, base float64) float64 {
+	if a != nil && a.ClubID == 5 && a.Level >= 3 && a.SkillChoices != nil && a.SkillChoices["c5_focus"] == "2" {
+		return base + 3.0 // c5_focus 探物
+	}
+	return base
+}
+
 func (w *SimWorld) canSeeActor(viewer, target *Actor) bool {
 	if viewer.ID == target.ID {
 		return true
@@ -2709,7 +3475,7 @@ func (w *SimWorld) canSeeActor(viewer, target *Actor) bool {
 		return false
 	}
 	stance := w.gd.CombatMath.Stances[stanceOrder[viewer.StanceIdx]]
-	r := stance.EnemyVisionM * WeatherVisionMult(w.Match.WeatherID)
+	r := stance.EnemyVisionM*WeatherVisionMult(w.Match.WeatherID) + w.actorVisionBonusM(viewer)
 	if d2 <= r*r {
 		return true
 	}
@@ -2749,6 +3515,7 @@ func (w *SimWorld) BuildSnapshotFor(tickNum, viewerID uint64) (protocol.WorldSna
 
 	snap := protocol.WorldSnapshot{
 		Tick:               tickNum,
+		RoomMode:           w.Mode,
 		MapID:              z.Meta.ID,
 		MapName:            z.Meta.Name,
 		Self:               w.toActorView(viewer, true),
@@ -2764,6 +3531,9 @@ func (w *SimWorld) BuildSnapshotFor(tickNum, viewerID uint64) (protocol.WorldSna
 		LastInputSq:        viewer.LastInput.Seq,
 		ServerTimeMs:       time.Now().UnixMilli(),
 	}
+	if viewer.Player != nil && viewer.Player.RadarLeftSec > 0 && len(viewer.Player.RadarMarkers) > 0 {
+		snap.RadarMarkers = append([]protocol.RadarMarkerView(nil), viewer.Player.RadarMarkers...)
+	}
 
 	for _, a := range w.actors {
 		if a.ID == viewer.ID || !a.Alive || a.MapID != viewer.MapID {
@@ -2775,18 +3545,76 @@ func (w *SimWorld) BuildSnapshotFor(tickNum, viewerID uint64) (protocol.WorldSna
 	}
 	sort.Slice(snap.Actors, func(i, j int) bool { return snap.Actors[i].ID < snap.Actors[j].ID })
 
-	senseR2 := stance.ItemSenseM * stance.ItemSenseM
-	for _, gi := range z.Items {
+	itemSenseR := w.actorItemSenseM(viewer, stance.ItemSenseM)
+	senseR2 := itemSenseR * itemSenseR
+	candItemIDs := z.ItemGrid.QueryRadius(viewer.X, viewer.Y, itemSenseR)
+	for _, gid := range candItemIDs {
+		gi := z.Items[gid]
+		if gi == nil {
+			continue
+		}
 		if TorusDistSq(viewer.X, viewer.Y, gi.X, gi.Y, MapSize) <= senseR2 {
 			snap.Items = append(snap.Items, protocol.GroundItemView{
-				ID: gi.ID, Name: gi.Item.Name, Kind: gi.Item.Kind, Effect: gi.Item.Effect, Stack: gi.Item.Stack, Flags: append([]string(nil), gi.Item.Flags...), X: gi.X, Y: gi.Y, Tier: gi.Tier,
+				ID:         gi.ID,
+				ItemID:     gi.Item.ItemID,
+				BehaviorID: gi.Item.BehaviorID,
+				Name:       gi.Item.Name,
+				Kind:       gi.Item.Kind,
+				Effect:     gi.Item.Effect,
+				Stack:      gi.Item.Stack,
+				Flags:      append([]string(nil), gi.Item.Flags...),
+				X:          gi.X,
+				Y:          gi.Y,
+				Tier:       gi.Tier,
 			})
 		}
 	}
 	sort.Slice(snap.Items, func(i, j int) bool { return snap.Items[i].ID < snap.Items[j].ID })
 
+	trapDiscR := w.actorTrapDiscoverRadius(viewer)
+	trapDiscR2 := trapDiscR * trapDiscR
+	for _, tr := range z.Traps {
+		sameTeam := viewer.TeamID != "" && tr.OwnerID != 0 && w.actors[tr.OwnerID] != nil && w.actors[tr.OwnerID].TeamID == viewer.TeamID
+		if tr.OwnerID == viewer.ID || sameTeam || TorusDistSq(viewer.X, viewer.Y, tr.X, tr.Y, MapSize) <= trapDiscR2 {
+			snap.Traps = append(snap.Traps, protocol.TrapView{
+				ID:              tr.ID,
+				OwnerID:         tr.OwnerID,
+				Name:            tr.Name,
+				X:               tr.X,
+				Y:               tr.Y,
+				RadiusM:         tr.RadiusM,
+				DiscoverRadiusM: trapDiscR,
+				IsNatural:       tr.OwnerID == 0,
+			})
+		}
+	}
+	sort.Slice(snap.Traps, func(i, j int) bool { return snap.Traps[i].ID < snap.Traps[j].ID })
+
+	nearChestD2 := ChestOpenRadius * ChestOpenRadius
 	for _, ch := range z.Chests {
-		snap.Chests = append(snap.Chests, protocol.ChestView{ID: ch.ID, X: ch.X, Y: ch.Y, Opened: ch.Opened})
+		tier := ch.Tier
+		if tier == "" {
+			tier = "large"
+		}
+		cv := protocol.ChestView{
+			ID:        ch.ID,
+			Tier:      tier,
+			X:         ch.X,
+			Y:         ch.Y,
+			Opened:    ch.Opened,
+			ItemCount: len(ch.Items),
+		}
+		d2 := TorusDistSq(viewer.X, viewer.Y, ch.X, ch.Y, MapSize)
+		if ch.Opened && d2 <= ChestOpenRadius*ChestOpenRadius && len(ch.Items) > 0 {
+			for ii, it := range ch.Items {
+				cv.Items = append(cv.Items, buildBagItemView(ii, it))
+			}
+		}
+		if d2 <= nearChestD2 && (!ch.Opened || len(ch.Items) > 0) {
+			nearChestD2 = d2
+			snap.NearChestID = ch.ID
+		}
+		snap.Chests = append(snap.Chests, cv)
 	}
 	nearCorpseD2 := CorpseInteractRadius * CorpseInteractRadius
 	corpseVisR := math.Max(stance.EnemyVisionM, stance.ItemSenseM)
@@ -2803,9 +3631,7 @@ func (w *SimWorld) BuildSnapshotFor(tickNum, viewerID uint64) (protocol.WorldSna
 				Money:  cp.Money,
 			}
 			for ii, it := range cp.Items {
-				cv.Items = append(cv.Items, protocol.BagItemView{
-					Slot: ii, Name: it.Name, Kind: it.Kind, Effect: it.Effect, Stack: it.Stack, Flags: append([]string(nil), it.Flags...), IsEquipment: IsEquipmentKind(it.Kind), IsAmmo: isAmmoKind(it.Kind),
-				})
+				cv.Items = append(cv.Items, buildBagItemView(ii, it))
 			}
 			snap.Corpses = append(snap.Corpses, cv)
 			if d2 <= nearCorpseD2 {
@@ -2822,7 +3648,7 @@ func (w *SimWorld) BuildSnapshotFor(tickNum, viewerID uint64) (protocol.WorldSna
 		snap.Bushes = append(snap.Bushes, protocol.ObstacleView{ID: bu.ID, X: bu.X, Y: bu.Y, W: bu.W, H: bu.H})
 	}
 
-	maxVisR := stance.EnemyVisionM * WeatherVisionMult(w.Match.WeatherID)
+	maxVisR := stance.EnemyVisionM*WeatherVisionMult(w.Match.WeatherID) + w.actorVisionBonusM(viewer)
 	if viewer.ClubID == 4 && w.isClubWeaponMatched(viewer) {
 		maxVisR += 7.5
 	}
@@ -2839,6 +3665,11 @@ func (w *SimWorld) BuildSnapshotFor(tickNum, viewerID uint64) (protocol.WorldSna
 			pct := 1.0
 			if m.ArmTotal > 0 {
 				pct = 1.0 - m.ArmLeft/m.ArmTotal
+			}
+			if pct < 0 {
+				pct = 0
+			} else if pct > 1 {
+				pct = 1
 			}
 			snap.Mines = append(snap.Mines, protocol.MineView{
 				ID: m.ID, OwnerID: m.OwnerID, X: m.X, Y: m.Y, Armed: m.ArmLeft == 0, ArmPct: pct, RadiusM: m.RadiusM,
@@ -2861,9 +3692,7 @@ func (w *SimWorld) BuildSnapshotFor(tickNum, viewerID uint64) (protocol.WorldSna
 		if it.Name == "" {
 			continue
 		}
-		snap.Inventory = append(snap.Inventory, protocol.BagItemView{
-			Slot: i + 2, Name: it.Name, Kind: it.Kind, Effect: it.Effect, Stack: it.Stack, Flags: append([]string(nil), it.Flags...), IsEquipment: IsEquipmentKind(it.Kind), IsAmmo: isAmmoKind(it.Kind),
-		})
+		snap.Inventory = append(snap.Inventory, buildBagItemView(i+2, it))
 	}
 	if viewer.TeamID != "" {
 		for _, a := range w.actors {
@@ -3017,12 +3846,13 @@ func (w *SimWorld) toActorView(a *Actor, isSelf bool) protocol.ActorView {
 		ReloadLeft:    a.ReloadLeft,
 		MobilityCD:    a.MobilityCD,
 		ActiveCD:      a.ActiveCD,
-		EnemyVisionM:   stance.EnemyVisionM * WeatherVisionMult(w.Match.WeatherID),
-		ItemSenseM:    stance.ItemSenseM,
-		SectorBonusM:  sectorBonus,
-		SectorHalfDeg: sectorHalf,
-		DetectRadiusM: detRadius,
-		SuperArmor:    a.IsCharging || (matched && a.ClubID == 1 && a.AttackWindup > 0),
+		EnemyVisionM:      stance.EnemyVisionM*WeatherVisionMult(w.Match.WeatherID) + w.actorVisionBonusM(a),
+		ItemSenseM:        w.actorItemSenseM(a, stance.ItemSenseM),
+		SectorBonusM:      sectorBonus,
+		SectorHalfDeg:     sectorHalf,
+		DetectRadiusM:     detRadius,
+		TrapDetectRadiusM: w.actorTrapDiscoverRadius(a),
+		SuperArmor:        a.IsCharging || (matched && a.ClubID == 1 && a.AttackWindup > 0) || (a.AttackWindup > 0 && a.PendingAtkSkill == "c1_stalk"),
 		Invulnerable:  a.PhaseLeft > 0 || isTeleportInvuln(a),
 		Stealth:       a.IsStealthing || a.PhaseLeft > 0,
 		Sprinting:     a.IsSprinting,
@@ -3060,6 +3890,41 @@ func (w *SimWorld) toActorView(a *Actor, isSelf bool) protocol.ActorView {
 		view.WeaponFlags = wepFlags
 		view.Proficiencies = a.Proficiencies
 		view.SkillLevels = a.SkillLevels
+		view.ArmedSkillID = a.ArmedSkillID
+		if len(a.SkillCDs) > 0 {
+			view.SkillCDs = make(map[string]float64, len(a.SkillCDs))
+			for k, v := range a.SkillCDs {
+				view.SkillCDs[k] = v
+			}
+		}
+		if len(a.SkillUses) > 0 {
+			view.SkillUses = make(map[string]int, len(a.SkillUses))
+			for k, v := range a.SkillUses {
+				view.SkillUses[k] = v
+			}
+		}
+		if len(a.SkillChoices) > 0 {
+			view.SkillChoices = make(map[string]string, len(a.SkillChoices))
+			for k, v := range a.SkillChoices {
+				view.SkillChoices[k] = v
+			}
+		}
+		if len(a.EnchantStacks) > 0 {
+			view.EnchantStacks = make(map[string]int, len(a.EnchantStacks))
+			for k, v := range a.EnchantStacks {
+				view.EnchantStacks[k] = v
+			}
+		}
+		steadyPct := calcClub4SteadyPct(a)
+		if len(a.BuffTimers) > 0 || steadyPct > 0 {
+			view.BuffTimers = make(map[string]float64, len(a.BuffTimers)+1)
+			for k, v := range a.BuffTimers {
+				view.BuffTimers[k] = v
+			}
+			if steadyPct > 0 {
+				view.BuffTimers["c4_steady"] = steadyPct
+			}
+		}
 		view.RecoilFXKind = a.RecoilFXKind
 		view.RecoilFXLeft = a.RecoilFXLeft
 		view.GunButtReady = (wepKey == "WG" || wepKey == "WJ") && a.MagAmmo <= 0 && a.ReloadLeft == 0 && w.findCompatibleAmmoSlot(a, wepKey) < 0
@@ -3068,8 +3933,9 @@ func (w *SimWorld) toActorView(a *Actor, isSelf bool) protocol.ActorView {
 		}
 		for _, slot := range []string{"weapon", "body", "head", "arm", "foot", "accessory"} {
 			if eq := a.Equipment[slot]; eq != nil {
+				_ = eq.Compile()
 				view.Equipment = append(view.Equipment, protocol.EquipSlotView{
-					Slot: slot, Name: eq.Name, Kind: eq.Kind, Effect: eq.Effect, Stack: eq.Stack, Flags: append([]string(nil), eq.Flags...),
+					Slot: slot, ItemID: eq.ItemID, BehaviorID: eq.BehaviorID, Name: eq.Name, Kind: eq.Kind, Effect: eq.Effect, Stack: eq.Stack, Flags: append([]string(nil), eq.Flags...),
 				})
 			} else {
 				view.Equipment = append(view.Equipment, protocol.EquipSlotView{Slot: slot})
@@ -3105,8 +3971,43 @@ func (w *SimWorld) toActorView(a *Actor, isSelf bool) protocol.ActorView {
 	return view
 }
 
+func buildBagItemView(slot int, it config.ItemSpec) protocol.BagItemView {
+	_ = it.Compile()
+	meta := config.ResolveItemBehavior(&it)
+	return protocol.BagItemView{
+		Slot:        slot,
+		ItemID:      it.ItemID,
+		BehaviorID:  meta.BehaviorID,
+		Name:        it.Name,
+		Kind:        it.Kind,
+		Effect:      it.Effect,
+		Stack:       it.Stack,
+		Flags:       append([]string(nil), it.Flags...),
+		IsEquipment: IsEquipmentKind(it.Kind),
+		IsAmmo:      isAmmoKind(it.Kind),
+		NeedsTarget: meta.NeedsTarget,
+		TargetKind:  meta.TargetKind,
+	}
+}
+
 func isTeleportInvuln(a *Actor) bool {
-	return a.TeleportActive && a.TeleportLeft <= 2.0
+	return a != nil && a.TeleportActive && a.TeleportLeft <= 2.0
+}
+
+func isActorPhasedOrGhost(a *Actor) bool {
+	return a != nil && (a.PhaseLeft > 0 || isTeleportInvuln(a))
+}
+
+func (w *SimWorld) clearAllNpcAggroLocked(targetID uint64) {
+	if targetID == 0 {
+		return
+	}
+	for _, a := range w.actors {
+		if a.IsBot && a.NPC != nil && a.NPC.AggroTargetID == targetID {
+			a.NPC.AggroTargetID = 0
+			a.NPC.AggroTimer = 0
+		}
+	}
 }
 
 func (w *SimWorld) pushLog(id uint64, channel, text string) {

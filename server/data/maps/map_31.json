@@ -1,108 +1,108 @@
 {
-  "id": 31,
-  "name": "和田町研究所",
-  "tag": "growth",
-  "branches": [
-    {
-      "branchId": 0,
-      "name": "和田町研究所",
-      "gridCoord": "J-1",
-      "description": "最近突然在地平线远端出现的大型建筑，\n你注意到建筑的后院时空裂缝之外貌似还有一个小镇……",
-      "bg": "31",
-      "isIndoor": true,
-      "tag": "growth",
-      "itemSpawns": [
-        {
-          "areaStage": 0,
-          "count": 7,
-          "spawnTier": "ground",
-          "item": {
-            "name": "普通的太鼓棍棒",
-            "kind": "WP",
-            "effect": 60,
-            "stack": 35
-          }
-        },
-        {
-          "areaStage": 1,
-          "count": 7,
-          "spawnTier": "ground",
-          "item": {
-            "name": "玄人的太鼓棍棒",
-            "kind": "WP",
-            "effect": 140,
-            "stack": 70,
-            "flags": [
-              "N"
-            ]
-          }
-        },
-        {
-          "areaStage": 2,
-          "count": 2,
-          "spawnTier": "ground",
-          "item": {
-            "name": "达人的太鼓棍棒",
-            "kind": "WP",
-            "effect": 765,
-            "stack": 765,
-            "flags": [
-              "N"
-            ]
-          }
-        }
-      ],
-      "spatial": {
-        "width": 60,
-        "height": 60,
-        "landmarks": [
-          {
-            "name": "和田町研究所中心",
-            "kind": "zone_center",
-            "x": 30,
-            "y": 30
-          }
-        ],
-        "chestPoints": [
-          {
-            "x": 15,
-            "y": 15
-          },
-          {
-            "x": 45,
-            "y": 45
-          }
-        ]
-      }
-    },
-    {
-      "branchId": 1,
-      "name": "和田町研究所",
-      "bg": "31",
-      "isIndoor": false,
-      "tag": "growth",
-      "spatial": {
-        "width": 60,
-        "height": 60,
-        "landmarks": [
-          {
-            "name": "和田町研究所中心",
-            "kind": "zone_center",
-            "x": 30,
-            "y": 30
-          }
-        ],
-        "chestPoints": [
-          {
-            "x": 15,
-            "y": 15
-          },
-          {
-            "x": 45,
-            "y": 45
-          }
-        ]
-      }
-    }
-  ]
+    "id":  31,
+    "name":  "和田町研究所",
+    "tag":  "growth",
+    "branches":  [
+                     {
+                         "branchId":  0,
+                         "name":  "和田町研究所",
+                         "gridCoord":  "J-1",
+                         "description":  "最近突然在地平线远端出现的大型建筑，\n你注意到建筑的后院时空裂缝之外貌似还有一个小镇……",
+                         "bg":  "31",
+                         "isIndoor":  true,
+                         "tag":  "growth",
+                         "itemSpawns":  [
+                                            {
+                                                "areaStage":  0,
+                                                "count":  7,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "普通的太鼓棍棒",
+                                                             "kind":  "WP",
+                                                             "effect":  60,
+                                                             "stack":  35
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  1,
+                                                "count":  7,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "玄人的太鼓棍棒",
+                                                             "kind":  "WP",
+                                                             "effect":  140,
+                                                             "stack":  70,
+                                                             "flags":  [
+                                                                           "N"
+                                                                       ]
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  2,
+                                                "count":  2,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "达人的太鼓棍棒",
+                                                             "kind":  "WP",
+                                                             "effect":  765,
+                                                             "stack":  765,
+                                                             "flags":  [
+                                                                           "N"
+                                                                       ]
+                                                         }
+                                            }
+                                        ],
+                         "spatial":  {
+                                         "width":  90,
+                                         "height":  90,
+                                         "landmarks":  [
+                                                           {
+                                                               "name":  "和田町研究所中心",
+                                                               "kind":  "zone_center",
+                                                               "x":  45,
+                                                               "y":  45
+                                                           }
+                                                       ],
+                                         "chestPoints":  [
+                                                             {
+                                                                 "x":  22,
+                                                                 "y":  22
+                                                             },
+                                                             {
+                                                                 "x":  68,
+                                                                 "y":  68
+                                                             }
+                                                         ]
+                                     }
+                     },
+                     {
+                         "branchId":  1,
+                         "name":  "",
+                         "bg":  "31",
+                         "isIndoor":  false,
+                         "tag":  "growth",
+                         "spatial":  {
+                                         "width":  90,
+                                         "height":  90,
+                                         "landmarks":  [
+                                                           {
+                                                               "name":  "和田町研究所中心",
+                                                               "kind":  "zone_center",
+                                                               "x":  45,
+                                                               "y":  45
+                                                           }
+                                                       ],
+                                         "chestPoints":  [
+                                                             {
+                                                                 "x":  22,
+                                                                 "y":  22
+                                                             },
+                                                             {
+                                                                 "x":  68,
+                                                                 "y":  68
+                                                             }
+                                                         ]
+                                     }
+                     }
+                 ]
 }

@@ -113,7 +113,7 @@ func migrateMaps(srcDir, dstDir string) error {
 
 	idx := config.MapIndex{
 		Version: "dts2d-m0",
-		MapSize: 60.0,
+		MapSize: 90.0,
 		MapIDs:  rawIdx.MapIDs,
 		Summary: make(map[int]config.MapSummaryEntry, len(rawIdx.Summary)),
 	}
@@ -171,7 +171,7 @@ func migrateMaps(srcDir, dstDir string) error {
 			}
 
 			name := rb.PlsInfo
-			if name == "" {
+			if name == "" && bi == 0 {
 				name = sum.Name
 			}
 			tag := rb.Tag
@@ -180,16 +180,16 @@ func migrateMaps(srcDir, dstDir string) error {
 			}
 
 			spatial := config.MapSpatial{
-				Width:  60.0,
-				Height: 60.0,
+				Width:  90.0,
+				Height: 90.0,
 			}
 			if mid != 99 {
 				spatial.Landmarks = []config.Landmark{
-					{Name: name + "中心", Kind: "zone_center", X: 30, Y: 30},
+					{Name: name + "中心", Kind: "zone_center", X: 45, Y: 45},
 				}
 				spatial.ChestPoints = []config.Vec2{
-					{X: 15, Y: 15},
-					{X: 45, Y: 45},
+					{X: 22, Y: 22},
+					{X: 68, Y: 68},
 				}
 			}
 
@@ -904,7 +904,7 @@ func writeClubsBase6(dstDir string) error {
 	cat := config.ClubsBase6Catalog{
 		Version:          "dts2d-m0",
 		BaseMoveSpeedMps: 3.0,
-		MapSizeMeters:    60.0,
+		MapSizeMeters:    90.0,
 		UniversalSkills: []config.UniversalSkill{
 			{ID: "s_hp", Name: "生命强化", Description: "消耗技能点提高最大生命值 (HP/MHP)", MaxLevel: 5},
 			{ID: "s_ad", Name: "攻防强化", Description: "消耗技能点提高基础攻击力与防御力", MaxLevel: 5},

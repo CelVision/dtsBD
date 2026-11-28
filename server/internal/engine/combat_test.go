@@ -603,15 +603,16 @@ func TestNpcFullLoadFullDropsLegacyExpAndProficiency(t *testing.T) {
 	moneyBefore := p.Money
 
 	w.ResolveCombatHit(p, dummy, CombatOpts{WeaponKey: "WK"})
-	if p.Proficiencies["WK"] != wkBefore+1 || p.Exp != 0 || p.Money != moneyBefore {
-		t.Fatalf("expected non-lethal WK hit: WK+1 (%d->%d), Exp=0 (got %d), Money unchanged (%d->%d)",
+	if p.Proficiencies["WK"] != wkBefore+1 || p.Exp != 3 || p.Money != moneyBefore {
+		t.Fatalf("expected non-lethal WK hit to grant legacy hit EXP=3 & WK+1 (%d->%d), Exp=%d, Money=%d->%d",
 			wkBefore, p.Proficiencies["WK"], p.Exp, moneyBefore, p.Money)
 	}
 
+	// Subsequent hits against the same target within 1.5s are throttled (no EXP spam)
 	p.Equipment["weapon"] = &config.ItemSpec{Name: "测试棍", Kind: "WP", Effect: 100, Stack: 40}
 	w.ResolveCombatHit(p, dummy, CombatOpts{WeaponKey: "WP"})
-	if p.Proficiencies["WP"] != wpBefore+1 {
-		t.Fatalf("expected WP hit to increment Proficiencies[WP] %d -> %d", wpBefore, p.Proficiencies["WP"])
+	if p.Proficiencies["WP"] != wpBefore+1 || p.Exp != 3 {
+		t.Fatalf("expected WP hit to increment Proficiencies[WP] %d -> %d and keep Exp throttled at 3 (got %d)", wpBefore, p.Proficiencies["WP"], p.Exp)
 	}
 
 	p.Equipment["weapon"] = &config.ItemSpec{Name: "测试枪", Kind: "WG", Effect: 100, Stack: -1}
@@ -716,6 +717,153 @@ func TestNpcFullLoadFullDropsLegacyExpAndProficiency(t *testing.T) {
 	w.finishChannel(p)
 	if p.Level <= lvlBeforeDrug || p.Exp < 27 {
 		t.Fatalf("expected ME exp drug (Effect=15 -> >=27 exp) to grant EXP and level up Lv.%d->Lv.%d (Exp=%d)", lvlBeforeDrug, p.Level, p.Exp)
+	}
+}
+
+func TestTeleportAntiCampAndPhaseAggroClear(t *testing.T) {
+	gd := loadCombatTestData(t)
+	w := NewSimWorld(gd)
+
+	// 1. Provoke a Map 0 bot and verify wf_phase ('虚化飘飞') wipes ALL aggro immediately and permanently
+	pID := w.AddPlayer("phaser", "f_11.gif", 9) // Club 9 WF
+	p := w.actors[pID]
+	var bot *Actor
+	for _, a := range w.actors {
+		if a.IsBot && a.Alive && a.MapID == 0 {
+			bot = a
+			break
+		}
+	}
+	if bot == nil {
+		t.Fatalf("expected at least one bot on Map 0")
+	}
+	p.X = WrapCoord(bot.X-1.5, MapSize)
+	p.Y = bot.Y
+	w.SetInput(pID, protocol.InputFrame{AimYaw: 0, ActionBit: protocol.ActionAttack})
+	w.Step(1)
+	if bot.NPC == nil || bot.NPC.AggroTargetID != pID {
+		t.Fatalf("expected bot %d to aggro player %d after hit, got %+v", bot.ID, pID, bot.NPC)
+	}
+
+	// Activate wf_phase (0.35s windup -> 3.0s PhaseLeft > 0)
+	w.SetInput(pID, protocol.InputFrame{MoveX: 1, ActionBit: protocol.ActionMobilityTap})
+	for i := 2; i <= 20; i++ {
+		w.Step(uint64(i))
+	}
+	if p.PhaseLeft <= 0 {
+		t.Fatalf("expected PhaseLeft > 0, got %v", p.PhaseLeft)
+	}
+	if bot.NPC.AggroTargetID != 0 || bot.NPC.AggroTimer != 0 {
+		t.Fatalf("expected wf_phase to drop all NPC aggro, got target=%d timer=%v", bot.NPC.AggroTargetID, bot.NPC.AggroTimer)
+	}
+
+	// Attempting to attack or cast active while phased ('虚化飘飞') MUST be blocked
+	botHPBeforePhaseAtk := bot.HP
+	p.X = WrapCoord(bot.X-1.5, MapSize)
+	p.Y = bot.Y
+	w.SetInput(pID, protocol.InputFrame{AimYaw: 0, ActionBit: protocol.ActionAttack | protocol.ActionActive})
+	w.Step(21)
+	if bot.HP != botHPBeforePhaseAtk || len(w.zones[0].Projectiles) != 0 || len(w.zones[0].Slashes) != 0 {
+		t.Fatalf("expected attacks/actives blocked while wf_phase active, botHP=%d/%d proj=%d slash=%d",
+			bot.HP, botHPBeforePhaseAtk, len(w.zones[0].Projectiles), len(w.zones[0].Slashes))
+	}
+
+	// Keep > passiveR (6.5m away) and wait until PhaseLeft ends: bot must NOT resume stale aggro!
+	p.X = WrapCoord(bot.X-6.5, MapSize)
+	p.Y = bot.Y
+	for i := 22; i <= 140; i++ {
+		w.SetInput(pID, protocol.InputFrame{})
+		w.Step(uint64(i))
+	}
+	if bot.NPC.AggroTargetID != 0 {
+		t.Fatalf("expected bot NOT to remember cleared aggro after phase fades, got target=%d", bot.NPC.AggroTargetID)
+	}
+
+	// 2. Pack targetMap center (45,45) with bots and verify Teleport lands far away + NPCs ignore landing ghost
+	targetMap := w.ActiveMapIDs()[1]
+	for _, a := range w.actors {
+		if a.IsBot && a.Alive && a.MapID == targetMap {
+			a.X, a.Y = MapCenter, MapCenter
+		}
+	}
+	w.StartTeleport(pID, targetMap)
+	sawGhost := false
+	for i := 141; i <= 240; i++ {
+		w.SetInput(pID, protocol.InputFrame{})
+		w.Step(uint64(i))
+		if p.TeleportActive && p.TeleportLeft <= 2.0 {
+			sawGhost = true
+			dCenter := math.Hypot(WrapDelta(p.X-MapCenter, MapSize), WrapDelta(p.Y-MapCenter, MapSize))
+			if dCenter < 10.0 {
+				t.Fatalf("expected anti-camp teleport spawn away from cramped center (45,45), landed at (%.2f, %.2f) dist=%.2f",
+					p.X, p.Y, dCenter)
+			}
+			for _, a := range w.actors {
+				if a.IsBot && a.Alive && a.MapID == targetMap && a.NPC != nil && a.NPC.AggroTargetID == pID {
+					t.Fatalf("expected NPC %d NOT to lock aggro onto teleporting/ghost player", a.ID)
+				}
+			}
+		}
+	}
+	if !sawGhost || p.MapID != targetMap {
+		t.Fatalf("expected completed teleport into map %d, sawGhost=%v map=%d", targetMap, sawGhost, p.MapID)
+	}
+}
+
+func TestQuickModeMapFixedItemsAndStageFiltering(t *testing.T) {
+	gd := loadCombatTestData(t)
+
+	// Verify map 21 (圣Gradius学园) NEVER picks empty Branch 1, ALWAYS spawns Stage-0 items (e.g. 5x 『风魔激光刃』),
+	// and NEVER leaks Stage-1/2 items (e.g. Effect 1146 lasers / Stage 1『奥丁巨核装备』) into Stage 0 chests.
+	testedMap21 := 0
+	for s := 0; s < 40 && testedMap21 < 8; s++ {
+		w := NewSimWorldWithMode(gd, int64(5000+s*17), "quick")
+		z21 := w.zones[21]
+		if z21 == nil {
+			continue
+		}
+		testedMap21++
+		if z21.Meta.BranchIdx != 0 {
+			t.Fatalf("map 21 should stay on Branch 0 (empty branch 1 placeholder), got branch %d", z21.Meta.BranchIdx)
+		}
+		fumaChestCount := 0
+		hasDoor := false
+		for _, ch := range z21.Chests {
+			for _, it := range ch.Items {
+				if it.Name == "『风魔激光刃』" {
+					fumaChestCount++
+				}
+				if it.Name == "『传说中的旋风激光』" || it.Name == "『传说中的穿刺激光』" || it.Name == "『奥丁巨核装备』" {
+					t.Fatalf("stage 1/2 item %q leaked into Stage 0 chest on map 21", it.Name)
+				}
+			}
+		}
+		for _, gi := range z21.Items {
+			if gi.Item.Name == "『风魔激光刃』" {
+				t.Fatalf("expected map-fixed 『风魔激光刃』 to stay inside chests, found on ground")
+			}
+		}
+		if fumaChestCount != 5 {
+			t.Fatalf("seed %d map 21 expected 5 Stage-0 『风魔激光刃』 inside chests, got %d", 5000+s*17, fumaChestCount)
+		}
+		if len(z21.Items) < 50 {
+			t.Fatalf("expected map_99 random items scattered on ground in map 21, got only %d", len(z21.Items))
+		}
+		if z0 := w.zones[0]; z0 != nil {
+			for _, ch := range z0.Chests {
+				for _, it := range ch.Items {
+					if it.Name == "→【神器任意门】←" {
+						hasDoor = true
+					}
+				}
+			}
+			if !hasDoor {
+				t.Fatalf("expected Map 0 Stage-0 spawnTier=chest item →【神器任意门】← in chest")
+			}
+		}
+	}
+	if testedMap21 < 4 {
+		t.Fatalf("expected map 21 drawn across seeds, got %d samples", testedMap21)
 	}
 }
 

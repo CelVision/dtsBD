@@ -1,25 +1,25 @@
 {
   "version": "dts2d-m0",
   "baseMoveSpeedMps": 3,
-  "mapSizeMeters": 60,
+  "mapSizeMeters": 90,
   "universalSkills": [
     {
       "id": "s_hp",
-      "name": "生命强化",
-      "description": "消耗技能点提高最大生命值 (HP/MHP)",
-      "maxLevel": 5
+      "name": "生命",
+      "description": "每消耗 1 技能点，生命上限 +3 点（无上限）",
+      "maxLevel": 0
     },
     {
       "id": "s_ad",
-      "name": "攻防强化",
-      "description": "消耗技能点提高基础攻击力与防御力",
-      "maxLevel": 5
+      "name": "攻防",
+      "description": "每消耗 1 技能点，基础攻击 +4 点、基础防御 +6 点（无上限）",
+      "maxLevel": 0
     },
     {
       "id": "f_heal",
       "name": "自愈",
-      "description": "消耗技能点快速恢复生命与体力并清除异常伤势",
-      "maxLevel": 3
+      "description": "消耗 1 技能点，解除全部受伤与异常状态，并完全恢复生命与体力",
+      "maxLevel": 0
     }
   ],
   "counters": {
@@ -60,7 +60,52 @@
         "maxLevel": 5,
         "cooldownSec": 6,
         "staminaCost": 20
-      }
+      },
+      "skillTree": [
+        {
+          "id": "c2_butcher",
+          "name": "解牛",
+          "description": "耗 5 怒气强化下次平 A：附加 (30 + 当前等级) 点真实伤害，武器耐久损耗减半",
+          "kind": "battle",
+          "slotKey": "Z",
+          "unlockLevel": 0,
+          "rageCost": 5
+        },
+        {
+          "id": "c2_intuit",
+          "name": "直感",
+          "description": "持斩系提升挥砍范围(最高+25%)、伤害波动上限(+5~30%)、暴击率(+2~30%)并延长偏折架势时间",
+          "kind": "passive",
+          "unlockLevel": 0,
+          "maxLevel": 6,
+          "costs": [4, 4, 4, 4, 5, 5]
+        },
+        {
+          "id": "c2_raiding",
+          "name": "强袭",
+          "description": "耗 70 怒气强化下次平 A：最终伤害 +40%，无视敌方减半类物理防御属性",
+          "kind": "battle",
+          "slotKey": "X",
+          "unlockLevel": 15,
+          "rageCost": 70
+        },
+        {
+          "id": "c2_master",
+          "name": "舞钢",
+          "description": "持斩系攻击伤害浮动下限锁定不低于 100%（永不低 roll）",
+          "kind": "passive",
+          "unlockLevel": 15
+        },
+        {
+          "id": "c2_annihil",
+          "name": "歼灭",
+          "description": "主动发动持续 25 秒（CD 90 秒）：持斩系攻击 20% 概率造成 200% 最终伤害，并按基础攻击转化附加属性斩伤",
+          "kind": "active",
+          "slotKey": "C",
+          "unlockLevel": 21,
+          "cooldownSec": 90
+        }
+      ]
     },
     {
       "id": 1,
@@ -96,7 +141,58 @@
         "maxLevel": 5,
         "cooldownSec": 8,
         "staminaCost": 22
-      }
+      },
+      "skillTree": [
+        {
+          "id": "c1_def",
+          "name": "格挡",
+          "description": "持殴系武器时，武器效果值的 40%（上限 2000 点）直接计入防御力",
+          "kind": "passive",
+          "unlockLevel": 0
+        },
+        {
+          "id": "c1_crit",
+          "name": "猛击",
+          "description": "持殴系 25% 几率触发：物理伤害 +20%/50%/80%，并使敌人眩晕 1s/1s/2s",
+          "kind": "passive",
+          "unlockLevel": 0,
+          "maxLevel": 2,
+          "costs": [10, 11]
+        },
+        {
+          "id": "c1_stalk",
+          "name": "偷袭",
+          "description": "耗 25 怒气强化下次平 A：附带小步突进、霸体抗打断且必定触发「猛击」眩晕",
+          "kind": "battle",
+          "slotKey": "Z",
+          "unlockLevel": 3,
+          "rageCost": 25
+        },
+        {
+          "id": "c1_burnsp",
+          "name": "灭气",
+          "description": "持殴系命中扣减敌方相当于伤害 33% 的体力，受击时额外获得 1~2 点怒气",
+          "kind": "passive",
+          "unlockLevel": 6
+        },
+        {
+          "id": "c1_bjack",
+          "name": "闷棍",
+          "description": "耗 85 怒气强化下次平 A：必定触发「猛击」并附加 (敌方体力上限 - 当前体力) 点真实伤害",
+          "kind": "battle",
+          "slotKey": "X",
+          "unlockLevel": 11,
+          "rageCost": 85
+        },
+        {
+          "id": "c1_veteran",
+          "name": "百战",
+          "description": "选择 1 种专精防御武器系（WP/WK/WC/WG/WD/WF），受到该系武器伤害降低 30%",
+          "kind": "switch",
+          "unlockLevel": 18,
+          "switchChoices": ["WP", "WK", "WC", "WG", "WD", "WF"]
+        }
+      ]
     },
     {
       "id": 9,
@@ -125,12 +221,57 @@
       "active": {
         "id": "wf_talismans",
         "name": "灵符急袭",
-        "description": "释放不同射程组合的灵符压制并附加减速 Debuff",
+        "description": "释放延伸广域灵能波动并附加冻结减速 Debuff",
         "talentScalable": true,
         "maxLevel": 5,
         "cooldownSec": 6,
         "staminaCost": 18
-      }
+      },
+      "skillTree": [
+        {
+          "id": "c9_spirit",
+          "name": "灵力",
+          "description": "持灵系降低体力消耗（基础40%，每级提升至50%/60%/70%），并在受击时提供 0%/4%/8%/12% 灵能闪避率",
+          "kind": "passive",
+          "unlockLevel": 0,
+          "maxLevel": 3,
+          "costs": [3, 3, 4]
+        },
+        {
+          "id": "c9_lb",
+          "name": "必杀",
+          "description": "耗 40 怒气强化下次灵系进攻：物理伤害 ×2（若装备重击类词条返还 6 怒气）",
+          "kind": "battle",
+          "slotKey": "Z",
+          "unlockLevel": 3,
+          "rageCost": 40
+        },
+        {
+          "id": "c9_iceheart",
+          "name": "冰心",
+          "description": "灵系反噬伤害降低 80%；受击时（2秒冷却）立刻解除 1 个受伤/异常状态并回复 40 怒气",
+          "kind": "passive",
+          "unlockLevel": 7
+        },
+        {
+          "id": "c9_charge",
+          "name": "充能",
+          "description": "主动发动立即增加 100 点怒气；前 2 次无冷却时间，第 3 次起进入 75 秒冷却",
+          "kind": "active",
+          "slotKey": "C",
+          "unlockLevel": 11,
+          "cooldownSec": 75
+        },
+        {
+          "id": "c9_heartfire",
+          "name": "心火",
+          "description": "耗 60 怒气强化下次灵系进攻：最终总伤害 ×2",
+          "kind": "battle",
+          "slotKey": "X",
+          "unlockLevel": 19,
+          "rageCost": 60
+        }
+      ]
     },
     {
       "id": 3,
@@ -165,7 +306,59 @@
         "maxLevel": 5,
         "cooldownSec": 5.5,
         "staminaCost": 16
-      }
+      },
+      "skillTree": [
+        {
+          "id": "c3_pitchpow",
+          "name": "臂力",
+          "description": "持投系提升最大射程与弹速（每级 +5%，最高 +30%）并提升投系物理伤害（每级 +3%，最高 +18%）",
+          "kind": "passive",
+          "unlockLevel": 0,
+          "maxLevel": 6,
+          "costs": [2, 2, 2, 2, 3, 3]
+        },
+        {
+          "id": "c3_enchant",
+          "name": "附魔",
+          "description": "耗 8 怒气强化下次投掷：随机附带火/冻/毒/电/音/爆之一并使该系伤害永久 +12%（上限 150%）",
+          "kind": "battle",
+          "slotKey": "Z",
+          "unlockLevel": 5,
+          "rageCost": 8
+        },
+        {
+          "id": "c3_potential",
+          "name": "潜能",
+          "description": "耗 70 怒气强化下次投掷：超强追踪锁定、投掷弹速大幅提升且物理伤害 +30%",
+          "kind": "battle",
+          "slotKey": "X",
+          "unlockLevel": 7,
+          "rageCost": 70
+        },
+        {
+          "id": "c3_hawkeye",
+          "name": "枭眼",
+          "description": "持投系视野半径 +1.5m，且对 5m 外远距离目标最终伤害 +15%",
+          "kind": "passive",
+          "unlockLevel": 9
+        },
+        {
+          "id": "c3_offset",
+          "name": "对撞",
+          "description": "可随时开关：持投系有 (投熟×0.1)% 几率（上限70%）在受击时抵挡 sqrt(武器效果)×10 点伤害，武器效果 -3%",
+          "kind": "switch",
+          "unlockLevel": 13,
+          "switchChoices": ["on", "off"]
+        },
+        {
+          "id": "c3_numerous",
+          "name": "百出",
+          "description": "持投系物理伤害额外增加 (2 × 已发动附魔次数)%",
+          "kind": "passive",
+          "unlockLevel": 0,
+          "prereqDesc": "需「附魔」中任一属性加成达到 60%"
+        }
+      ]
     },
     {
       "id": 4,
@@ -197,7 +390,73 @@
         "maxLevel": 5,
         "cooldownSec": 6.5,
         "staminaCost": 20
-      }
+      },
+      "skillTree": [
+        {
+          "id": "c4_stable",
+          "name": "静息",
+          "description": "持射系减小散射角(最高-50%)与换弹时间(最高-25%)；静止站立 1.0 秒后射系伤害提高 +4%~24%",
+          "kind": "passive",
+          "unlockLevel": 0,
+          "maxLevel": 6,
+          "costs": [2, 2, 3, 3, 4, 5]
+        },
+        {
+          "id": "c4_break",
+          "name": "破甲",
+          "description": "持射系提高致伤率(+50/100/150)与防具毁伤(+1/2/4)；目标每有 1 处受伤最终伤害 +10%/20%/30%",
+          "kind": "passive",
+          "unlockLevel": 0,
+          "maxLevel": 3,
+          "costs": [6, 6, 7]
+        },
+        {
+          "id": "c4_aiming",
+          "name": "瞄准",
+          "description": "耗 20 怒气强化下次射击：零散布精密高速穿甲弹，物伤 +25%",
+          "kind": "battle",
+          "slotKey": "Z",
+          "unlockLevel": 3,
+          "rageCost": 20
+        },
+        {
+          "id": "c4_loot",
+          "name": "掠夺",
+          "description": "在战斗中击杀敌人立即额外获得 (当前等级 × 2) 点金钱",
+          "kind": "passive",
+          "unlockLevel": 8
+        },
+        {
+          "id": "c4_roar",
+          "name": "咆哮",
+          "description": "Lv15 与「穿杨」二选一锁定。耗 75 怒强化下次射击：物伤 +20%、属性伤害 +80%、额外触发 2 次防具损坏",
+          "kind": "battle",
+          "slotKey": "X",
+          "unlockLevel": 15,
+          "rageCost": 75,
+          "mutexWith": "c4_sniper",
+          "prereqDesc": "需在技能页解锁选择「咆哮」（之后禁用「穿杨」）"
+        },
+        {
+          "id": "c4_sniper",
+          "name": "穿杨",
+          "description": "Lv15 与「咆哮」二选一锁定。耗 95 怒强化下次射击：物伤 +80%、射程 +4m、90% 概率贯穿敌人与掩体",
+          "kind": "battle",
+          "slotKey": "X",
+          "unlockLevel": 15,
+          "rageCost": 95,
+          "mutexWith": "c4_roar",
+          "prereqDesc": "需在技能页解锁选择「穿杨」（之后禁用「咆哮」）"
+        },
+        {
+          "id": "c4_headshot",
+          "name": "爆头",
+          "description": "持射系单次伤害超目标当前 HP 85% 时秒杀普通敌方，对 BOSS 改为额外附带目标最大 HP 20% 真实伤害",
+          "kind": "passive",
+          "unlockLevel": 15,
+          "prereqDesc": "需在「静息」与「破甲」共计花费至少 15 点技能点"
+        }
+      ]
     },
     {
       "id": 5,
@@ -218,9 +477,9 @@
       "passive": {
         "id": "wd_multi_mine",
         "name": "多雷同步部署",
-        "description": "初始最多同时部署 1 枚遥控爆炸物；每升 1 级最大部署上限 +1（满级 6 枚），按 E 同步起爆",
+        "description": "消耗 2/5/10 技能点升级，每次 +1 枚同时部署爆炸物上限（基础 1 枚，最高同时 4 枚）",
         "talentScalable": true,
-        "maxLevel": 5
+        "maxLevel": 3
       },
       "active": {
         "id": "wd_smoke_bomb",
@@ -232,7 +491,70 @@
         "staminaCost": 24,
         "smokeRadiusM": 4.5,
         "smokeDurationSec": 5
-      }
+      },
+      "skillTree": [
+        {
+          "id": "wd_multi_mine",
+          "name": "爆弹扩展",
+          "description": "消耗 2 / 5 / 10 技能点提升最大同时部署爆炸物上限（基础 1 枚，每级 +1，最高同时 4 枚）",
+          "kind": "passive",
+          "unlockLevel": 0,
+          "maxLevel": 3,
+          "costs": [2, 5, 10]
+        },
+        {
+          "id": "c5_sneak",
+          "name": "潜行",
+          "description": "缩小敌对 NPC 主动索敌警戒距离(每级 -8%，最高 -40%)，并提高伪装/烟幕状态下首炸伤害(+5%~25%)",
+          "kind": "passive",
+          "unlockLevel": 0,
+          "maxLevel": 5,
+          "costs": [2, 3, 3, 4, 4]
+        },
+        {
+          "id": "c5_caution",
+          "name": "谨慎",
+          "description": "扩大陷阱标红发现半径(最高4.0m)、提升陷阱回避率(+2%~10%)及引爆地雷复用保留概率(+4%~20%)",
+          "kind": "passive",
+          "unlockLevel": 0,
+          "maxLevel": 5,
+          "costs": [2, 2, 2, 3, 3]
+        },
+        {
+          "id": "c5_review",
+          "name": "反思",
+          "description": "使用爆系地雷空炸未命中任何敌人时，每 1.5 秒仍可获得 +1 点经验值",
+          "kind": "passive",
+          "unlockLevel": 0
+        },
+        {
+          "id": "c5_focus",
+          "name": "专注",
+          "description": "可于「中立 / 索敌(视野与敌情雷达+1.8m) / 探物(地上物/宝箱感应+3m且降仇恨)」间切换",
+          "kind": "switch",
+          "unlockLevel": 3,
+          "switchChoices": ["0", "1", "2"]
+        },
+        {
+          "id": "c5_higheg",
+          "name": "高能",
+          "description": "耗 40 怒气强化下次部署或引爆：扩大爆炸半径(+30%)，爆炸伤害无视减伤/抹消与增益",
+          "kind": "battle",
+          "slotKey": "Z",
+          "unlockLevel": 6,
+          "rageCost": 40
+        },
+        {
+          "id": "c5_double",
+          "name": "双响",
+          "description": "每局限用 2 次：强化下次爆系起爆扩大爆炸半径(+30%)并连续引爆两段爆破",
+          "kind": "battle",
+          "slotKey": "X",
+          "unlockLevel": 19,
+          "rageCost": 0,
+          "maxUses": 2
+        }
+      ]
     }
   ]
 }

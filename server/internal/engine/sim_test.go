@@ -21,9 +21,9 @@ func loadTestData(t *testing.T) *config.GameData {
 
 func TestSpatialGridTorusQuery(t *testing.T) {
 	var g engine.SpatialGrid
-	g.Insert(1, 59.0, 59.0)
+	g.Insert(1, 89.0, 89.0)
 	g.Insert(2, 1.0, 1.0)
-	g.Insert(3, 30.0, 30.0)
+	g.Insert(3, 45.0, 45.0)
 
 	hits := g.QueryRadius(0.5, 0.5, 4.0)
 	found1, found2, found3 := false, false, false
@@ -53,9 +53,10 @@ func TestClubMechanicsAndAOIVision(t *testing.T) {
 		w.Step(uint64(i))
 	}
 	a, _ := w.GetActorCopy(wk)
-	if math.Abs(a.X-32.5) > 0.15 {
-		t.Fatalf("WK dash landed at X=%v, want ~32.5 (2.5m from 30.0)", a.X)
+	if math.Abs(a.X-47.5) > 0.15 {
+		t.Fatalf("WK dash landed at X=%v, want ~47.5 (2.5m from 45.0)", a.X)
 	}
+	w.SetInput(wk, protocol.InputFrame{})
 
 	// 2. WP charge 0.3s -> 4.4 m/s & early brake 0.2s stagger
 	wp := w.AddPlayer("wp", "m_1.gif", 1)
@@ -112,8 +113,8 @@ func TestClubMechanicsAndAOIVision(t *testing.T) {
 		w.Step(uint64(i))
 	}
 	ag, _ := w.GetActorCopy(wg)
-	if math.Abs(ag.X-32.2) > 0.25 {
-		t.Fatalf("WG roll landed at X=%v, want ~32.2 (2.2m)", ag.X)
+	if math.Abs(ag.X-47.2) > 0.25 {
+		t.Fatalf("WG roll landed at X=%v, want ~47.2 (2.2m from 45.0)", ag.X)
 	}
 
 	w2 := engine.NewSimWorld(gd)
@@ -128,8 +129,8 @@ func TestClubMechanicsAndAOIVision(t *testing.T) {
 		w2.Step(uint64(50 + i))
 	}
 	ad, _ := w2.GetActorCopy(wd)
-	if math.Abs(ad.X-29.6) > 0.15 || !ad.IsStealthing {
-		t.Fatalf("WD stealth expected X~29.6 and IsStealthing=true, got X=%v stealth=%v", ad.X, ad.IsStealthing)
+	if math.Abs(ad.X-44.6) > 0.15 || !ad.IsStealthing {
+		t.Fatalf("WD stealth expected X~44.6 and IsStealthing=true, got X=%v stealth=%v", ad.X, ad.IsStealthing)
 	}
 
 	snapWK2, _, ok := w2.BuildSnapshotFor(66, wk2)
@@ -155,14 +156,14 @@ func TestQuickModeUniverseIntelAndRightMenuActions(t *testing.T) {
 	gd := loadTestData(t)
 	w := engine.NewSimWorld(gd)
 
-	// 1. 11 maps active, each with 2 fixed rare chests
+	// 1. 11 maps active, each stocked with at least 2 rare large chests (+ small caches)
 	maps := w.ActiveMapIDs()
 	if len(maps) != 11 {
 		t.Fatalf("expected 11 active quick mode maps, got %d (%v)", len(maps), maps)
 	}
 	for _, mid := range maps {
-		if got := w.ZoneChestCount(mid); got != 2 {
-			t.Fatalf("map %d expected 2 fixed chests, got %d", mid, got)
+		if got := w.ZoneChestCount(mid); got < 2 {
+			t.Fatalf("map %d expected at least 2 chests, got %d", mid, got)
 		}
 	}
 
@@ -212,8 +213,8 @@ func TestQuickModeUniverseIntelAndRightMenuActions(t *testing.T) {
 
 	w.UpgradeSkill(pid, "s_hp")
 	pCopy, _ = w.GetActorCopy(pid)
-	if pCopy.MaxHP != 460 || pCopy.SkillPoints != 4 {
-		t.Fatalf("expected s_hp upgrade MaxHP=460 SPts=4, got %d/%d", pCopy.MaxHP, pCopy.SkillPoints)
+	if pCopy.MaxHP != 403 || pCopy.SkillPoints != 4 {
+		t.Fatalf("expected legacy s_hp upgrade MaxHP=403 SPts=4, got %d/%d", pCopy.MaxHP, pCopy.SkillPoints)
 	}
 
 	// 4. Buy shop item in Map 0 (now uses 0.6s channel -> 20 ticks)
@@ -579,14 +580,19 @@ func TestClubWeaponAffinityMismatchAndBaseWeapon(t *testing.T) {
 		t.Fatalf("expected WG roll restored after re-equipping WG, roll=%v cd=%v", cCopy.RollLeft, cCopy.MobilityCD)
 	}
 
-	// 2. Club 5 (WD) upgraded wd_multi_mine -> equips WK -> MaxMines reverts to 1, stealth & smoke disabled
+	// 2. Club 5 (WD) upgraded wd_multi_mine (costs [2,5,10]) -> equips WK -> MaxMines reverts to 1, stealth & smoke disabled
 	w2 := engine.NewSimWorld(gd)
 	wd := w2.AddPlayer("bomber", "f_8.gif", 5)
-	w2.UpgradeSkill(wd, "wd_multi_mine")
-	w2.UpgradeSkill(wd, "wd_multi_mine")
-	sWD, _, _ := w2.BuildSnapshotFor(1, wd)
-	if sWD.Self.MaxMines != 3 {
-		t.Fatalf("expected upgraded matched WD MaxMines=3, got %d", sWD.Self.MaxMines)
+	// Grant enough points for lv1 (cost 2) + lv2 (cost 5)
+	w2.UpgradeSkill(wd, "wd_multi_mine") // -2 => left 3, lv1 -> MaxMines=2
+	sWD1, _, _ := w2.BuildSnapshotFor(1, wd)
+	if sWD1.Self.MaxMines != 2 {
+		t.Fatalf("expected lv1 wd_multi_mine MaxMines=2, got %d", sWD1.Self.MaxMines)
+	}
+	w2.UpgradeSkill(wd, "wd_multi_mine") // needs 5, fails cleanly with 3 remaining
+	sWDCapCheck, _, _ := w2.BuildSnapshotFor(1, wd)
+	if sWDCapCheck.Self.MaxMines != 2 {
+		t.Fatalf("expected insufficient SP (3<5) to keep MaxMines=2, got %d", sWDCapCheck.Self.MaxMines)
 	}
 	w2.EquipFromBag(wd, 4) // WK mismatch
 	w2.SetInput(wd, protocol.InputFrame{MoveX: 1, ActionBit: protocol.ActionHoldMobility | protocol.ActionActive})
@@ -789,7 +795,7 @@ func TestM2NpcStageSpawningAndEvolution(t *testing.T) {
 		}
 	}
 	evolvedObserved := false
-	for step := 0; step < 900; step++ {
+	for step := 0; step < 1200; step++ {
 		tickNum++
 		curSnap, _, _ := w.BuildSnapshotFor(tickNum, p)
 		var hCur *protocol.ActorView
@@ -920,6 +926,64 @@ func TestEngineMatchStateAndForcedEnd(t *testing.T) {
 	msReset := w.MatchSnapshot()
 	if msReset.Phase != engine.MatchPhaseActive || msReset.RestrictStage != 0 || msReset.RestrictedCount != 2 {
 		t.Fatalf("expected RespawnBots to reset MatchState cleanly, got %+v", msReset)
+	}
+
+	// Verify two-tier chest stocking and direct container loot in Quick Mode (90m x 90m)
+	wQ := engine.NewSimWorldWithMode(gd, 20261129, "quick")
+	pQ := wQ.AddPlayerWithEntrySpec(88, "looter", "f_0.gif", 2, nil, 33)
+	pqCopy, _ := wQ.GetActorCopy(pQ)
+	snapBeforeQ, _, _ := wQ.BuildSnapshotFor(0, pQ)
+	var nearestChest protocol.ChestView
+	bestD := 1e9
+	for _, ch := range snapBeforeQ.Chests {
+		dx := engine.WrapDelta(ch.X-pqCopy.X, engine.MapSize)
+		dy := engine.WrapDelta(ch.Y-pqCopy.Y, engine.MapSize)
+		if d := dx*dx + dy*dy; d < bestD {
+			bestD = d
+			nearestChest = ch
+		}
+	}
+	if nearestChest.ID == 0 {
+		t.Fatalf("expected at least one chest in quick mode zone %d", pqCopy.MapID)
+	}
+	for tick := 1; tick <= 420; tick++ {
+		cur, _ := wQ.GetActorCopy(pQ)
+		dx := engine.WrapDelta(nearestChest.X-cur.X, engine.MapSize)
+		dy := engine.WrapDelta(nearestChest.Y-cur.Y, engine.MapSize)
+		dist := math.Hypot(dx, dy)
+		if dist <= 1.2 {
+			wQ.SetInput(pQ, protocol.InputFrame{})
+			break
+		}
+		wQ.SetInput(pQ, protocol.InputFrame{MoveX: dx / dist, MoveY: dy / dist})
+		wQ.Step(uint64(tick))
+	}
+	groundBefore := len(snapBeforeQ.Items)
+	wQ.Interact(pQ)
+	snapOpened, _, _ := wQ.BuildSnapshotFor(425, pQ)
+	var openedCh *protocol.ChestView
+	for i := range snapOpened.Chests {
+		if snapOpened.Chests[i].ID == nearestChest.ID {
+			openedCh = &snapOpened.Chests[i]
+			break
+		}
+	}
+	if openedCh == nil || !openedCh.Opened || len(openedCh.Items) == 0 {
+		t.Fatalf("expected chest %d to open with visible container items, got %+v", nearestChest.ID, openedCh)
+	}
+	if len(snapOpened.Items) > groundBefore+2 {
+		t.Fatalf("expected chest opening NOT to dump items onto ground")
+	}
+	wQ.LootChestItem(pQ, openedCh.ID, 0, 6)
+	snapLooted, _, _ := wQ.BuildSnapshotFor(426, pQ)
+	hasSlot6 := false
+	for _, bi := range snapLooted.Inventory {
+		if bi.Slot == 6 {
+			hasSlot6 = true
+		}
+	}
+	if !hasSlot6 {
+		t.Fatalf("expected LootChestItem to place chest item into slot [6], inv=%+v", snapLooted.Inventory)
 	}
 }
 

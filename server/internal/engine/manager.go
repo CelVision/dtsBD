@@ -201,6 +201,7 @@ func (m *RoomManager) ResetRoom(id string) error {
 		return ErrRoomNotFound
 	}
 	r.Sim.AdminResetMatch()
+	r.ClearEntryTickets()
 	var matchDBID int64
 	if m.repo != nil {
 		if matchRow, err := m.repo.CreateMatch(m.ctx, r.ID, r.Mode); err == nil {

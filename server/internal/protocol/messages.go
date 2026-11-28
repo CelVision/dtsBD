@@ -41,12 +41,16 @@ type EventEnvelope struct {
 
 type WorldSnapshot struct {
 	Tick            uint64           `json:"tick"`
+	RoomMode        string           `json:"roomMode"`
 	MapID           int              `json:"mapId"`
 	MapName         string           `json:"mapName"`
 	Self            ActorView        `json:"self"`
 	Actors          []ActorView      `json:"actors"`
 	Items           []GroundItemView `json:"items"`
+	Traps           []TrapView        `json:"traps,omitempty"`
+	RadarMarkers    []RadarMarkerView `json:"radarMarkers,omitempty"`
 	Chests          []ChestView      `json:"chests"`
+	NearChestID     uint64           `json:"nearChestId,omitempty"`
 	Corpses         []CorpseView     `json:"corpses"`
 	NearCorpseID    uint64           `json:"nearCorpseId,omitempty"`
 	Obstacles       []ObstacleView   `json:"obstacles"`
@@ -98,12 +102,14 @@ type MapListEntry struct {
 }
 
 type EquipSlotView struct {
-	Slot   string   `json:"slot"` // weapon/body/head/arm/foot/accessory
-	Name   string   `json:"name"`
-	Kind   string   `json:"kind"`
-	Effect int      `json:"effect"`
-	Stack  int      `json:"stack"`
-	Flags  []string `json:"flags,omitempty"`
+	Slot       string   `json:"slot"` // weapon/body/head/arm/foot/accessory
+	ItemID     string   `json:"itemId,omitempty"`
+	BehaviorID string   `json:"behaviorId,omitempty"`
+	Name       string   `json:"name"`
+	Kind       string   `json:"kind"`
+	Effect     int      `json:"effect"`
+	Stack      int      `json:"stack"`
+	Flags      []string `json:"flags,omitempty"`
 }
 
 type ActorView struct {
@@ -153,7 +159,13 @@ type ActorView struct {
 	SkillPoints    int             `json:"skillPoints,omitempty"`
 	Proficiencies  map[string]int  `json:"proficiencies,omitempty"`
 	Equipment      []EquipSlotView `json:"equipment,omitempty"`
-	SkillLevels    map[string]int  `json:"skillLevels,omitempty"`
+	SkillLevels    map[string]int     `json:"skillLevels,omitempty"`
+	ArmedSkillID   string             `json:"armedSkillId,omitempty"`
+	SkillCDs       map[string]float64 `json:"skillCds,omitempty"`
+	SkillUses      map[string]int     `json:"skillUses,omitempty"`
+	SkillChoices   map[string]string  `json:"skillChoices,omitempty"`
+	EnchantStacks  map[string]int     `json:"enchantStacks,omitempty"`
+	BuffTimers     map[string]float64 `json:"buffTimers,omitempty"`
 	InShopMap      bool            `json:"inShopMap,omitempty"`
 	TeleportPhase  string          `json:"teleportPhase,omitempty"` // "" | "casting" | "transition" | "materializing" | "ghost"
 	TeleportLeft   float64         `json:"teleportLeft,omitempty"`
@@ -174,10 +186,11 @@ type ActorView struct {
 	ActiveCD       float64 `json:"activeCd"`
 	EnemyVisionM   float64 `json:"enemyVisionM"`
 	ItemSenseM     float64 `json:"itemSenseM"`
-	SectorBonusM   float64 `json:"sectorBonusM"`
-	SectorHalfDeg  float64 `json:"sectorHalfDeg"`
-	DetectRadiusM  float64 `json:"detectRadiusM"`
-	SuperArmor     bool    `json:"superArmor"`
+	SectorBonusM      float64 `json:"sectorBonusM"`
+	SectorHalfDeg     float64 `json:"sectorHalfDeg"`
+	DetectRadiusM     float64 `json:"detectRadiusM"`
+	TrapDetectRadiusM float64 `json:"trapDetectRadiusM"`
+	SuperArmor        bool    `json:"superArmor"`
 	Invulnerable   bool    `json:"invulnerable"`
 	Stealth        bool    `json:"stealth"`
 	Sprinting      bool    `json:"sprinting"`
@@ -199,22 +212,49 @@ type ActorView struct {
 }
 
 type GroundItemView struct {
-	ID     uint64   `json:"id"`
-	Name   string   `json:"name"`
-	Kind   string   `json:"kind"`
-	Effect int      `json:"effect"`
-	Stack  int      `json:"stack"`
-	Flags  []string `json:"flags,omitempty"`
-	X      float64  `json:"x"`
-	Y      float64  `json:"y"`
-	Tier   string   `json:"tier"`
+	ID         uint64   `json:"id"`
+	ItemID     string   `json:"itemId,omitempty"`
+	BehaviorID string   `json:"behaviorId,omitempty"`
+	Name       string   `json:"name"`
+	Kind       string   `json:"kind"`
+	Effect     int      `json:"effect"`
+	Stack      int      `json:"stack"`
+	Flags      []string `json:"flags,omitempty"`
+	X          float64  `json:"x"`
+	Y          float64  `json:"y"`
+	Tier       string   `json:"tier"`
+}
+
+type TrapView struct {
+	ID              uint64  `json:"id"`
+	OwnerID         uint64  `json:"ownerId"`
+	Name            string  `json:"name"`
+	X               float64 `json:"x"`
+	Y               float64 `json:"y"`
+	RadiusM         float64 `json:"radiusM"`
+	DiscoverRadiusM float64 `json:"discoverRadiusM"`
+	IsNatural       bool    `json:"isNatural"`
+}
+
+type RadarMarkerView struct {
+	ID      uint64  `json:"id"`
+	Name    string  `json:"name"`
+	Kind    string  `json:"kind"` // "player" | "npc" | "boss"
+	X       float64 `json:"x"`
+	Y       float64 `json:"y"`
+	MapID   int     `json:"mapId"`
+	MapName string  `json:"mapName"`
+	IsBoss  bool    `json:"isBoss,omitempty"`
 }
 
 type ChestView struct {
-	ID     uint64  `json:"id"`
-	X      float64 `json:"x"`
-	Y      float64 `json:"y"`
-	Opened bool    `json:"opened"`
+	ID        uint64        `json:"id"`
+	Tier      string        `json:"tier"` // "large" | "small"
+	X         float64       `json:"x"`
+	Y         float64       `json:"y"`
+	Opened    bool          `json:"opened"`
+	ItemCount int           `json:"itemCount"`
+	Items     []BagItemView `json:"items,omitempty"`
 }
 
 type ObstacleView struct {
@@ -289,6 +329,8 @@ type CombatFloatView struct {
 
 type BagItemView struct {
 	Slot        int      `json:"slot"` // 2..7
+	ItemID      string   `json:"itemId,omitempty"`
+	BehaviorID  string   `json:"behaviorId,omitempty"`
 	Name        string   `json:"name"`
 	Kind        string   `json:"kind"`
 	Effect      int      `json:"effect"`
@@ -296,6 +338,8 @@ type BagItemView struct {
 	Flags       []string `json:"flags,omitempty"`
 	IsEquipment bool     `json:"isEquipment"`
 	IsAmmo      bool     `json:"isAmmo,omitempty"`
+	NeedsTarget bool     `json:"needsTarget,omitempty"`
+	TargetKind  string   `json:"targetKind,omitempty"`
 }
 
 type TeammateView struct {

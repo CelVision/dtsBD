@@ -48,6 +48,7 @@ func (s *Server) Routes() http.Handler {
 
 	mux.HandleFunc("/api/lobby/overview", s.handleLobbyOverview)
 	mux.HandleFunc("/api/rooms", s.handleRooms)
+	mux.HandleFunc("/api/rooms/", s.handleRoomAction)
 	mux.HandleFunc("/api/session/status", s.handleSessionStatus)
 	mux.HandleFunc("/api/session/leave", s.handleSessionLeave)
 
@@ -150,7 +151,11 @@ func (s *Server) handleRooms(w http.ResponseWriter, r *http.Request) {
 			writeJSON(w, http.StatusBadRequest, map[string]any{"error": "请求格式错误"})
 			return
 		}
-		room, err := s.Rooms.CreateRoom(req.Name, req.Mode, user.DisplayName)
+		mode := strings.TrimSpace(req.Mode)
+		if mode != "demo" || user.Role != "admin" {
+			mode = "quick"
+		}
+		room, err := s.Rooms.CreateRoom(req.Name, mode, user.DisplayName)
 		if errors.Is(err, engine.ErrTooManyRooms) {
 			writeJSON(w, http.StatusBadRequest, map[string]any{"error": "已达到最大同时开启房间数上限"})
 			return
@@ -191,6 +196,56 @@ func (s *Server) handleShops(w http.ResponseWriter, r *http.Request) {
 
 func (s *Server) handleClubs(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, s.GameData.Clubs)
+}
+
+func (s *Server) handleRoomAction(w http.ResponseWriter, r *http.Request) {
+	if s.Rooms == nil {
+		writeJSON(w, http.StatusServiceUnavailable, map[string]any{"error": "room manager unavailable"})
+		return
+	}
+	rest := strings.TrimPrefix(r.URL.Path, "/api/rooms/")
+	parts := strings.Split(strings.Trim(rest, "/"), "/")
+	if len(parts) != 2 || parts[1] != "entry-prepare" {
+		writeJSON(w, http.StatusNotFound, map[string]any{"error": "未知房间接口"})
+		return
+	}
+	if r.Method != http.MethodPost && r.Method != http.MethodGet {
+		writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "method not allowed"})
+		return
+	}
+	room, ok := s.Rooms.GetRoom(parts[0])
+	if !ok || room == nil {
+		writeJSON(w, http.StatusNotFound, map[string]any{"error": "房间不存在"})
+		return
+	}
+
+	var userID int64
+	if s.Auth != nil {
+		if user, err := s.Auth.ExtractUser(r); err == nil && user != nil {
+			userID = user.ID
+		}
+	}
+	var req struct {
+		TicketID string  `json:"ticketId"`
+		Gender   string  `json:"gender"`
+		Motto    *string `json:"motto"`
+		KillMsg  *string `json:"killMsg"`
+		LastWord *string `json:"lastWord"`
+	}
+	if r.Method == http.MethodPost {
+		_ = json.NewDecoder(r.Body).Decode(&req)
+	} else {
+		q := r.URL.Query()
+		req.TicketID = strings.TrimSpace(q.Get("ticketId"))
+		req.Gender = strings.TrimSpace(q.Get("gender"))
+	}
+	preview := room.PrepareEntry(userID, strings.TrimSpace(req.TicketID), strings.TrimSpace(req.Gender))
+	if req.Motto != nil || req.KillMsg != nil || req.LastWord != nil {
+		if updated, ok := room.SetEntryDeclarations(userID, preview.Ticket.TicketID, req.Motto, req.KillMsg, req.LastWord); ok {
+			preview.Ticket = updated
+		}
+	}
+	writeJSON(w, http.StatusOK, preview)
 }
 
 func (s *Server) handleSessionStatus(w http.ResponseWriter, r *http.Request) {

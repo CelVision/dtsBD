@@ -1,6 +1,6 @@
 import { reactive } from 'vue';
 
-export type DragSourceKind = 'bag' | 'ground' | 'corpse';
+export type DragSourceKind = 'bag' | 'ground' | 'corpse' | 'chest';
 
 export interface DragItemPreview {
   name: string;
@@ -18,6 +18,8 @@ export interface DragSource {
   itemId?: number;        // GroundItem ID when sourceKind === 'ground'
   corpseId?: number;      // Corpse ID when sourceKind === 'corpse'
   corpseItemIdx?: number; // Corpse item slot index when sourceKind === 'corpse'
+  chestId?: number;       // Chest ID when sourceKind === 'chest'
+  chestItemIdx?: number;  // Chest item slot index when sourceKind === 'chest'
   item: DragItemPreview;
 }
 
@@ -42,7 +44,7 @@ export const dragState = reactive<{
 
 export type DragCommitHandler = (source: DragSource, target: DropTarget) => void;
 
-export function torusDist(x1: number, y1: number, x2: number, y2: number, mapSize = 60): number {
+export function torusDist(x1: number, y1: number, x2: number, y2: number, mapSize = 90): number {
   let dx = Math.abs(x1 - x2);
   let dy = Math.abs(y1 - y2);
   if (dx > mapSize * 0.5) dx = mapSize - dx;

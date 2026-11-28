@@ -1,124 +1,124 @@
 {
-  "id": 27,
-  "name": "花菱商厦",
-  "tag": "shop",
-  "branches": [
-    {
-      "branchId": 0,
-      "name": "花菱商厦",
-      "gridCoord": "F-8",
-      "description": "荒废的都市里，顶层有着天象馆的废弃商场。\n虽然大部分区域都停电了，角落里的自动售货机似乎还能运行。",
-      "bg": "27",
-      "isIndoor": false,
-      "tag": "shop",
-      "itemSpawns": [
-        {
-          "areaStage": 99,
-          "count": 5,
-          "spawnTier": "ground",
-          "item": {
-            "name": "垃圾花束",
-            "kind": "WC",
-            "effect": 40,
-            "stack": 1
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 5,
-          "spawnTier": "ground",
-          "item": {
-            "name": "电池",
-            "kind": "BE",
-            "effect": 1,
-            "stack": 1
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 8,
-          "spawnTier": "ground",
-          "item": {
-            "name": "打火机",
-            "kind": "Y",
-            "effect": 1,
-            "stack": 1
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 8,
-          "spawnTier": "ground",
-          "item": {
-            "name": "地雷",
-            "kind": "TN",
-            "effect": 300,
-            "stack": 1
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 2,
-          "spawnTier": "ground",
-          "item": {
-            "name": "地雷",
-            "kind": "TO",
-            "effect": 300,
-            "stack": 1
-          }
-        }
-      ],
-      "spatial": {
-        "width": 60,
-        "height": 60,
-        "landmarks": [
-          {
-            "name": "花菱商厦中心",
-            "kind": "zone_center",
-            "x": 30,
-            "y": 30
-          }
-        ],
-        "chestPoints": [
-          {
-            "x": 15,
-            "y": 15
-          },
-          {
-            "x": 45,
-            "y": 45
-          }
-        ]
-      }
-    },
-    {
-      "branchId": 1,
-      "name": "花菱商厦",
-      "bg": "27",
-      "isIndoor": false,
-      "tag": "shop",
-      "spatial": {
-        "width": 60,
-        "height": 60,
-        "landmarks": [
-          {
-            "name": "花菱商厦中心",
-            "kind": "zone_center",
-            "x": 30,
-            "y": 30
-          }
-        ],
-        "chestPoints": [
-          {
-            "x": 15,
-            "y": 15
-          },
-          {
-            "x": 45,
-            "y": 45
-          }
-        ]
-      }
-    }
-  ]
+    "id":  27,
+    "name":  "花菱商厦",
+    "tag":  "shop",
+    "branches":  [
+                     {
+                         "branchId":  0,
+                         "name":  "花菱商厦",
+                         "gridCoord":  "F-8",
+                         "description":  "荒废的都市里，顶层有着天象馆的废弃商场。\n虽然大部分区域都停电了，角落里的自动售货机似乎还能运行。",
+                         "bg":  "27",
+                         "isIndoor":  false,
+                         "tag":  "shop",
+                         "itemSpawns":  [
+                                            {
+                                                "areaStage":  99,
+                                                "count":  5,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "垃圾花束",
+                                                             "kind":  "WC",
+                                                             "effect":  40,
+                                                             "stack":  1
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  5,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "电池",
+                                                             "kind":  "BE",
+                                                             "effect":  1,
+                                                             "stack":  1
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  8,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "打火机",
+                                                             "kind":  "Y",
+                                                             "effect":  1,
+                                                             "stack":  1
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  8,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "地雷",
+                                                             "kind":  "TN",
+                                                             "effect":  300,
+                                                             "stack":  1
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  2,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "地雷",
+                                                             "kind":  "TO",
+                                                             "effect":  300,
+                                                             "stack":  1
+                                                         }
+                                            }
+                                        ],
+                         "spatial":  {
+                                         "width":  90,
+                                         "height":  90,
+                                         "landmarks":  [
+                                                           {
+                                                               "name":  "花菱商厦中心",
+                                                               "kind":  "zone_center",
+                                                               "x":  45,
+                                                               "y":  45
+                                                           }
+                                                       ],
+                                         "chestPoints":  [
+                                                             {
+                                                                 "x":  22,
+                                                                 "y":  22
+                                                             },
+                                                             {
+                                                                 "x":  68,
+                                                                 "y":  68
+                                                             }
+                                                         ]
+                                     }
+                     },
+                     {
+                         "branchId":  1,
+                         "name":  "",
+                         "bg":  "27",
+                         "isIndoor":  false,
+                         "tag":  "shop",
+                         "spatial":  {
+                                         "width":  90,
+                                         "height":  90,
+                                         "landmarks":  [
+                                                           {
+                                                               "name":  "花菱商厦中心",
+                                                               "kind":  "zone_center",
+                                                               "x":  45,
+                                                               "y":  45
+                                                           }
+                                                       ],
+                                         "chestPoints":  [
+                                                             {
+                                                                 "x":  22,
+                                                                 "y":  22
+                                                             },
+                                                             {
+                                                                 "x":  68,
+                                                                 "y":  68
+                                                             }
+                                                         ]
+                                     }
+                     }
+                 ]
 }

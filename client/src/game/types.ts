@@ -1,5 +1,7 @@
 export interface EquipSlotView {
   slot: string;
+  itemId?: string;
+  behaviorId?: string;
   name: string;
   kind: string;
   effect: number;
@@ -53,6 +55,12 @@ export interface ActorView {
   proficiencies?: Record<string, number>;
   equipment?: EquipSlotView[];
   skillLevels?: Record<string, number>;
+  armedSkillId?: string;
+  skillCds?: Record<string, number>;
+  skillUses?: Record<string, number>;
+  skillChoices?: Record<string, string>;
+  enchantStacks?: Record<string, number>;
+  buffTimers?: Record<string, number>;
   inShopMap?: boolean;
   teleportPhase?: '' | 'casting' | 'transition' | 'materializing' | 'ghost';
   teleportLeft?: number;
@@ -76,6 +84,7 @@ export interface ActorView {
   sectorBonusM: number;
   sectorHalfDeg: number;
   detectRadiusM: number;
+  trapDetectRadiusM?: number;
   superArmor: boolean;
   invulnerable: boolean;
   stealth: boolean;
@@ -112,6 +121,8 @@ export interface MapListEntry {
 
 export interface GroundItemView {
   id: number;
+  itemId?: string;
+  behaviorId?: string;
   name: string;
   kind: string;
   effect: number;
@@ -122,11 +133,36 @@ export interface GroundItemView {
   tier: string;
 }
 
+export interface TrapView {
+  id: number;
+  ownerId: number;
+  name: string;
+  x: number;
+  y: number;
+  radiusM: number;
+  discoverRadiusM: number;
+  isNatural: boolean;
+}
+
+export interface RadarMarkerView {
+  id: number;
+  name: string;
+  kind: 'player' | 'npc' | 'boss' | string;
+  x: number;
+  y: number;
+  mapId: number;
+  mapName: string;
+  isBoss?: boolean;
+}
+
 export interface ChestView {
   id: number;
+  tier?: 'large' | 'small' | string;
   x: number;
   y: number;
   opened: boolean;
+  itemCount?: number;
+  items?: BagItemView[];
 }
 
 export interface CorpseView {
@@ -212,6 +248,8 @@ export interface CombatFloatView {
 
 export interface BagItemView {
   slot: number;
+  itemId?: string;
+  behaviorId?: string;
   name: string;
   kind: string;
   effect: number;
@@ -219,16 +257,22 @@ export interface BagItemView {
   flags?: string[];
   isEquipment: boolean;
   isAmmo?: boolean;
+  needsTarget?: boolean;
+  targetKind?: string;
 }
 
 export interface WorldSnapshot {
   tick: number;
+  roomMode?: 'quick' | 'demo' | string;
   mapId: number;
   mapName: string;
   self: ActorView;
   actors?: ActorView[];
   items?: GroundItemView[];
+  traps?: TrapView[];
+  radarMarkers?: RadarMarkerView[];
   chests?: ChestView[];
+  nearChestId?: number;
   corpses?: CorpseView[];
   nearCorpseId?: number;
   obstacles?: ObstacleView[];
@@ -280,6 +324,23 @@ export interface ShopCatalog {
   }>;
 }
 
+export interface ClubTreeSkill {
+  id: string;
+  name: string;
+  description: string;
+  kind: 'passive' | 'battle' | 'active' | 'switch';
+  slotKey?: string;
+  unlockLevel?: number;
+  maxLevel?: number;
+  costs?: number[];
+  rageCost?: number;
+  cooldownSec?: number;
+  maxUses?: number;
+  mutexWith?: string;
+  prereqDesc?: string;
+  switchChoices?: string[];
+}
+
 export interface ClubInfoSummary {
   id: number;
   name: string;
@@ -292,6 +353,7 @@ export interface ClubInfoSummary {
   };
   passive: { id: string; name: string; description: string };
   active: { id: string; name: string; description: string };
+  skillTree?: ClubTreeSkill[];
 }
 
 export interface TeammateView {
@@ -371,6 +433,34 @@ export interface AdminOverview {
   rooms: RoomSummary[];
   users: AuthUser[];
   recentMatches: MatchRecord[] | null;
+}
+
+export interface EntryRollTicket {
+  ticketId: string;
+  roomId: string;
+  userId: number;
+  gender: 'm' | 'f' | string;
+  motto?: string;
+  killMsg?: string;
+  lastWord?: string;
+  baseAtt: number;
+  baseDef: number;
+  maxHp: number;
+  maxSp: number;
+  exp: number;
+  money: number;
+  weapon: ItemSpec;
+  body: ItemSpec;
+  bag: ItemSpec[];
+  expiresAt: number;
+}
+
+export interface EntryRoomPreviewResponse {
+  room: RoomSummary;
+  ticket: EntryRollTicket;
+  maps: MapListEntry[];
+  clubs: ClubInfoSummary[];
+  storyLines: string[];
 }
 
 export interface SessionStatusResponse {

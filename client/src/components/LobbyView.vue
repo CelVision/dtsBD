@@ -252,10 +252,14 @@
         <tr v-if="!(overview?.rooms?.length)">
           <td class="b3 grey py-4" colspan="6">正在等待房管模块同步房间列表…</td>
         </tr>
-        <tr v-for="rm in overview?.rooms ?? []" :key="rm.id">
+          <tr v-for="rm in overview?.rooms ?? []" :key="rm.id">
           <td class="b3 yellow b">{{ rm.id }}</td>
           <td class="b3 text-left">
             <span class="evergreen b">{{ rm.name }}</span>
+            <span
+              class="ml-1 px-1 py-0.2 text-[10px] border"
+              :class="rm.mode === 'demo' ? 'border-amber-500/70 text-amber-300' : 'border-emerald-500/60 text-[#98fb98]'"
+            >{{ rm.mode === 'demo' ? '沙盒Demo' : '正式10分禁' }}</span>
             <span class="grey text-[11px] ml-1">(房主: {{ rm.createdBy }})</span>
           </td>
           <td class="b3">
@@ -278,8 +282,8 @@
             >
               &gt;&gt; 回到游戏
             </button>
-            <button v-else type="button" class="dts-classic-btn evergreen b" @click="quickEnterRoom(rm)">
-              {{ rm.phase === 'ended' ? '进入/重开' : '>> 进入战场' }}
+            <button v-else type="button" class="dts-classic-btn evergreen b" @click="selectEntryRoom(rm)">
+              {{ rm.phase === 'ended' ? '等待重开/入场' : '&gt;&gt; 整备入场' }}
             </button>
           </td>
         </tr>
@@ -318,7 +322,7 @@ const props = defineProps<{
 const emit = defineEmits<{
   (e: 'auth-success', token: string, user: AuthUser): void;
   (e: 'logout'): void;
-  (e: 'enter-room', payload: { roomId: string; roomName: string; playerName: string; avatar: string; clubId: number }): void;
+  (e: 'select-entry-room', roomId: string): void;
   (e: 'resume-game'): void;
   (e: 'forfeit-game'): void;
 }>();
@@ -408,14 +412,8 @@ async function createNewRoom(): Promise<void> {
   }
 }
 
-function quickEnterRoom(rm: RoomSummary): void {
-  emit('enter-room', {
-    roomId: rm.id,
-    roomName: rm.name,
-    playerName: props.user?.displayName || props.playerName || '无月测试者',
-    avatar: props.user?.avatar || props.avatar || 'f_0.gif',
-    clubId: props.clubId || 2,
-  });
+function selectEntryRoom(rm: RoomSummary): void {
+  emit('select-entry-room', rm.id);
 }
 
 onMounted(() => {

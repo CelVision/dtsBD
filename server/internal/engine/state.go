@@ -1,6 +1,9 @@
 package engine
 
-import "dts2d/internal/config"
+import (
+	"dts2d/internal/config"
+	"dts2d/internal/protocol"
+)
 
 // MatchPhase tracks the lifecycle state of a room's match (mirroring legacy $gamestate).
 type MatchPhase string
@@ -21,10 +24,22 @@ type MatchRules struct {
 }
 
 // QuickModeRules returns the canonical 11-map Quick Mode rule set:
-// 2 initial restricted zones + 3 added per stage * 3 stages = 11 total -> forced ending.
+// 2 initial restricted zones + 3 added per stage * 3 stages = 11 total -> forced ending,
+// with 10-minute (600s) restriction interval matching legacy gamecfg_2.php ($areahour = 10).
 func QuickModeRules() MatchRules {
 	return MatchRules{
 		Mode:                "quick",
+		InitialRestricted:   2,
+		AreaAdd:             3,
+		MaxRestrictStages:   3,
+		RestrictIntervalSec: 600.0,
+	}
+}
+
+// DemoModeRules returns the isolated developer sandbox rule set (accelerated cadence + dev cheats allowed).
+func DemoModeRules() MatchRules {
+	return MatchRules{
+		Mode:                "demo",
 		InitialRestricted:   2,
 		AreaAdd:             3,
 		MaxRestrictStages:   3,
@@ -94,6 +109,10 @@ func (m *MatchState) GetFlag(key string) bool {
 type PlayerRuntime struct {
 	UserID            int64
 	SessionToken      string
+	Gender            string // "m" | "f"
+	Motto             string
+	KillMsg           string
+	LastWord          string
 	Disconnected      bool
 	AwayInLobby       bool
 	DisconnectLeftSec float64
@@ -101,7 +120,55 @@ type PlayerRuntime struct {
 	DamageTaken       int
 	SurvivalSec       float64
 	Eliminated        bool
+	OpenedVol1Pack    bool
+	TrapImmuneLeft    float64
+	RadarLeftSec      float64
+	RadarMarkers      []protocol.RadarMarkerView
 	CustomVars        map[string]any // Mirroring legacy player JSON clbpara
+}
+
+// Trap represents either a natural map hazard (TO*) or a player-deployed trap (TN*->TO*).
+// Trigger radius is 0.5m (1.0m diameter); discovery radius is 1.3m (3.0m with trap detector).
+type Trap struct {
+	ID        uint64
+	OwnerID   uint64 // 0 for natural map-spawned trap (NPCs never trigger natural traps)
+	OwnerName string
+	Name      string
+	Kind      string
+	Effect    int
+	X, Y      float64
+	RadiusM   float64
+	Flags     []string
+}
+
+// EntryRollTicket holds server-rolled valid entry starter stats & gear before club/map choice.
+type EntryRollTicket struct {
+	TicketID   string            `json:"ticketId"`
+	RoomID     string            `json:"roomId"`
+	UserID     int64             `json:"userId"`
+	Gender     string            `json:"gender"`
+	Motto      string            `json:"motto,omitempty"`
+	KillMsg    string            `json:"killMsg,omitempty"`
+	LastWord   string            `json:"lastWord,omitempty"`
+	BaseAtt    int               `json:"baseAtt"`
+	BaseDef    int               `json:"baseDef"`
+	MaxHP      int               `json:"maxHp"`
+	MaxSP      int               `json:"maxSp"`
+	Exp        int               `json:"exp"`
+	Money      int               `json:"money"`
+	Weapon     config.ItemSpec   `json:"weapon"`
+	Body       config.ItemSpec   `json:"body"`
+	Bag        []config.ItemSpec `json:"bag"`
+	ExpiresAt  int64             `json:"expiresAt"`
+}
+
+// EntryRoomPreviewDTO returns live room map state + rolled starter package for valid confirmation.
+type EntryRoomPreviewDTO struct {
+	Room        RoomSummary             `json:"room"`
+	Ticket      EntryRollTicket         `json:"ticket"`
+	Maps        []protocol.MapListEntry `json:"maps"`
+	Clubs       []config.ClubSpec       `json:"clubs"`
+	StoryLines  []string                `json:"storyLines"`
 }
 
 // NPCRuntime isolates AI/aggro/boss-choreography state from base Actor combat structs.

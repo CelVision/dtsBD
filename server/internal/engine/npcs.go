@@ -285,6 +285,28 @@ func (w *SimWorld) spawnNpcFromDef(mapID int, def *config.NpcDef, x, y float64) 
 		hp = 360
 		att = 20
 		defStat = 18
+	default:
+		if def.AIProfile.Tier != "" {
+			tier = def.AIProfile.Tier
+		} else if def.TypeID == 1 || def.TypeID == 88 {
+			tier = "boss"
+		}
+		if def.Stats.MaxHP > 0 {
+			hp = def.Stats.MaxHP
+		}
+		if def.Stats.Att > 0 {
+			att = def.Stats.Att
+		}
+		if def.Stats.Def > 0 {
+			defStat = def.Stats.Def
+		}
+		if tier == "boss" {
+			radius = 0.70
+			speedMult = 0.85
+		} else {
+			radius = 0.56
+			speedMult = 0.75
+		}
 	}
 
 	npcLevel := def.Stats.Level
@@ -344,8 +366,58 @@ func (w *SimWorld) spawnNpcFromDef(mapID int, def *config.NpcDef, x, y float64) 
 	return a
 }
 
-// spawnInitialWave seeds Stage 0 (0禁): strictly Minions (TypeID 90/91/92).
+func isHiddingNpcType(typeID int) bool {
+	switch typeID {
+	case 2, 5, 6, 11, 12, 14, 15, 25, 89, 90, 91, 99:
+		return true
+	default:
+		return false
+	}
+}
+
+func (w *SimWorld) randNpcOpenMapLocked(avoidDeep, onlyCurrentlyOpen bool) (int, bool) {
+	var pool []int
+	for _, mid := range w.zoneOrder {
+		z := w.zones[mid]
+		if z == nil || z.Meta.NoRandomNPC {
+			continue
+		}
+		if onlyCurrentlyOpen && z.Meta.Restricted {
+			continue
+		}
+		if avoidDeep && z.Meta.IsDeepZone {
+			continue
+		}
+		pool = append(pool, mid)
+	}
+	if len(pool) == 0 {
+		for _, mid := range w.zoneOrder {
+			z := w.zones[mid]
+			if z == nil {
+				continue
+			}
+			if onlyCurrentlyOpen && z.Meta.Restricted {
+				continue
+			}
+			if !z.Meta.NoRandomNPC {
+				pool = append(pool, mid)
+			}
+		}
+	}
+	if len(pool) == 0 {
+		return 0, false
+	}
+	return pool[w.rng.Intn(len(pool))], true
+}
+
+// spawnInitialWave seeds Stage 0 (0禁):
+// - In quick mode: mirrors legacy npcdict spawn_npc_all (map_plan + spawn_rules init, Type 92 fireseeds deferred to DLC).
+// - In demo mode: preserves lightweight deterministic Map 0 & open-map training targets.
 func (w *SimWorld) spawnInitialWave() {
+	if w.Mode == "quick" {
+		w.spawnInitialWaveLegacy()
+		return
+	}
 	type90 := w.npcDefsByType(90)
 	type91 := w.npcDefsByType(91)
 	var type92 []*config.NpcDef
@@ -361,7 +433,7 @@ func (w *SimWorld) spawnInitialWave() {
 			continue
 		}
 		if mid == 0 && len(type90) > 0 {
-			spawnSpots := [][2]float64{{43, 30}, {16, 30}, {30, 14}}
+			spawnSpots := [][2]float64{{58, 45}, {31, 45}, {45, 29}}
 			for idx, pt := range spawnSpots {
 				def := type90[idx%len(type90)]
 				w.spawnNpcFromDef(mid, def, pt[0], pt[1])
@@ -375,7 +447,7 @@ func (w *SimWorld) spawnInitialWave() {
 
 		// Non-zero open maps receive 2各路党派 + 1种火
 		if len(type90) > 0 {
-			pts := [][2]float64{{20, 22}, {40, 24}}
+			pts := [][2]float64{{30, 33}, {60, 36}}
 			for k, pt := range pts {
 				def := type90[(zi+k)%len(type90)]
 				w.spawnNpcFromDef(mid, def, pt[0], pt[1])
@@ -403,7 +475,7 @@ func (w *SimWorld) spawnInitialWave() {
 			pickedSeed = type92[zi%len(type92)]
 		}
 		if pickedSeed != nil {
-			w.spawnNpcFromDef(mid, pickedSeed, 28, 42)
+			w.spawnNpcFromDef(mid, pickedSeed, 42, 63)
 		}
 	}
 
@@ -421,6 +493,93 @@ func (w *SimWorld) spawnInitialWave() {
 		if z := w.zones[targetMap]; z != nil {
 			sx, sy := w.findSafeSpawn(z)
 			w.spawnNpcFromDef(targetMap, type91[0], sx, sy)
+		}
+	}
+}
+
+func (w *SimWorld) spawnInitialWaveLegacy() {
+	overriddenTypes := make(map[int]bool)
+
+	// 1. Per-map fixed NPC plans (e.g. map_00 Type 1 红暮, map_32 Type 88 SCP), excluding deferred Type 92 fireseeds.
+	for _, mid := range w.zoneOrder {
+		z := w.zones[mid]
+		if z == nil {
+			continue
+		}
+		mDef := w.gd.MapsByID[mid]
+		if mDef == nil || z.Meta.BranchIdx < 0 || z.Meta.BranchIdx >= len(mDef.Branches) {
+			continue
+		}
+		br := mDef.Branches[z.Meta.BranchIdx]
+		for typeID, count := range br.NPCSpawns {
+			if typeID == 92 || count <= 0 {
+				continue
+			}
+			defs := w.npcDefsByType(typeID)
+			if len(defs) == 0 {
+				continue
+			}
+			overriddenTypes[typeID] = true
+			for i := 0; i < count; i++ {
+				def := defs[i%len(defs)]
+				sx, sy := w.FindOpenActorSpawn(z)
+				w.spawnNpcFromDef(mid, def, sx, sy)
+			}
+		}
+	}
+
+	// 2. Global init rules from spawn_rules.json (skipping deferred Type 92 fireseeds).
+	for _, rule := range w.gd.SpawnRules.Rules {
+		if rule.SpawnStage != "init" || rule.Num <= 0 || rule.TypeID == 92 {
+			continue
+		}
+		if overriddenTypes[rule.TypeID] {
+			continue
+		}
+		defs := w.npcDefsByType(rule.TypeID)
+		if len(defs) == 0 {
+			continue
+		}
+		excl := make(map[string]bool, len(rule.Exclude))
+		for _, ex := range rule.Exclude {
+			excl[ex] = true
+		}
+		var pool []*config.NpcDef
+		for _, d := range defs {
+			if !excl[d.Name] {
+				pool = append(pool, d)
+			}
+		}
+		if len(pool) == 0 {
+			continue
+		}
+		avoidDeep := isHiddingNpcType(rule.TypeID)
+		for i := 0; i < rule.Num; i++ {
+			def := pool[i%len(pool)]
+			var targetMid int
+			switch rule.TargetMode {
+			case "map_ids":
+				if len(rule.MapIDs) == 0 {
+					continue
+				}
+				cand := rule.MapIDs[w.rng.Intn(len(rule.MapIDs))]
+				if w.zones[cand] == nil {
+					continue
+				}
+				targetMid = cand
+			default:
+				m, ok := w.randNpcOpenMapLocked(avoidDeep, false)
+				if !ok {
+					continue
+				}
+				targetMid = m
+			}
+			tz := w.zones[targetMid]
+			if tz == nil {
+				continue
+			}
+			sx, sy := w.FindOpenActorSpawn(tz)
+			w.spawnNpcFromDef(targetMid, def, sx, sy)
 		}
 	}
 }
@@ -471,6 +630,28 @@ func (w *SimWorld) advanceAreasLocked() (closedNames []string, allClosed bool) {
 		return closedNames, true
 	}
 
+	// Build non-deepzone escape destination list for NPCs (matching legacy $npc_away_from_deepzones = 1)
+	var nonDeepOpen []int
+	var escOpen []int
+	for _, mid := range open {
+		mz := w.zones[mid]
+		if mz == nil {
+			continue
+		}
+		if !mz.Meta.NoEscTP {
+			escOpen = append(escOpen, mid)
+		}
+		if !mz.Meta.IsDeepZone {
+			nonDeepOpen = append(nonDeepOpen, mid)
+		}
+	}
+	if len(escOpen) == 0 {
+		escOpen = open
+	}
+	if len(nonDeepOpen) == 0 {
+		nonDeepOpen = escOpen
+	}
+
 	// Evacuate all live players & non-sentinel NPCs from any restricted map (including Map 0)
 	for _, a := range w.actors {
 		if !a.Alive {
@@ -483,10 +664,15 @@ func (w *SimWorld) advanceAreasLocked() (closedNames []string, allClosed bool) {
 		if a.IsBot && isSentinelNpcType(a.NpcType) {
 			continue
 		}
-		destID := open[w.rng.Intn(len(open))]
+		var destID int
+		if a.IsBot {
+			destID = nonDeepOpen[w.rng.Intn(len(nonDeepOpen))]
+		} else {
+			destID = escOpen[w.rng.Intn(len(escOpen))]
+		}
 		if dz := w.zones[destID]; dz != nil {
 			a.MapID = destID
-			a.X, a.Y = w.findSafeSpawn(dz)
+			a.X, a.Y = w.FindOpenActorSpawn(dz)
 			if !a.IsBot {
 				w.pushLog(a.ID, "system", fmt.Sprintf("「%s」已是禁区，紧急撤离至「%s」！", az.Meta.Name, dz.Meta.Name))
 			}
@@ -541,6 +727,9 @@ func (w *SimWorld) advanceRestrictionStageLocked(broadcast bool) {
 
 	if w.Match.RestrictStage >= 2 {
 		w.Match.Phase = MatchPhaseCombo
+	}
+	if w.Mode == "quick" {
+		w.spawnStageLootAndTrapsLocked(w.Match.RestrictStage)
 	}
 	openMaps := w.openMapIDsLocked()
 
@@ -676,6 +865,13 @@ func (w *SimWorld) driveBot(b *Actor) {
 
 	var provokedID uint64
 	if b.NPC != nil {
+		if b.NPC.AggroTargetID != 0 {
+			tgt := w.actors[b.NPC.AggroTargetID]
+			if tgt == nil || !tgt.Alive || tgt.MapID != b.MapID || isActorPhasedOrGhost(tgt) {
+				b.NPC.AggroTargetID = 0
+				b.NPC.AggroTimer = 0
+			}
+		}
 		if b.NPC.AggroTimer > 0 {
 			b.NPC.AggroTimer -= Dt
 			if b.NPC.AggroTimer <= 0 {
@@ -713,17 +909,55 @@ func (w *SimWorld) driveBot(b *Actor) {
 
 	var nearest *Actor
 	bestD2 := aggroR * aggroR
-	for _, cand := range w.actors {
-		if cand.IsBot || !cand.Alive || cand.MapID != b.MapID {
-			continue
+	aggroMult := func(cand *Actor) float64 {
+		m := 1.0
+		if cand.ClubID == 5 {
+			if slv := clampInt(cand.SkillLevels["c5_sneak"], 0, 5); slv > 0 {
+				m -= 0.08 * float64(slv)
+			}
+			if cand.Level >= 3 && cand.SkillChoices != nil && cand.SkillChoices["c5_focus"] == "2" {
+				m -= 0.15
+			}
+			if m < 0.4 {
+				m = 0.4
+			}
 		}
-		d2 := TorusDistSq(b.X, b.Y, cand.X, cand.Y, MapSize)
-		if w.isHiddenFrom(cand, b, d2) || d2 >= bestD2 {
-			continue
+		return m
+	}
+	candidates := w.humanActors
+	if len(candidates) > 0 {
+		for _, cand := range candidates {
+			if !cand.Alive || cand.MapID != b.MapID {
+				continue
+			}
+			d2 := TorusDistSq(b.X, b.Y, cand.X, cand.Y, MapSize)
+			scale := aggroMult(cand)
+			effPassive := passiveR * scale
+			effAggro := aggroR * scale
+			if w.isHiddenFrom(cand, b, d2) || d2 >= bestD2 || d2 >= effAggro*effAggro {
+				continue
+			}
+			if cand.ID == provokedID || d2 <= effPassive*effPassive {
+				bestD2 = d2
+				nearest = cand
+			}
 		}
-		if cand.ID == provokedID || d2 <= passiveR*passiveR {
-			bestD2 = d2
-			nearest = cand
+	} else {
+		for _, cand := range w.actors {
+			if cand.IsBot || !cand.Alive || cand.MapID != b.MapID {
+				continue
+			}
+			d2 := TorusDistSq(b.X, b.Y, cand.X, cand.Y, MapSize)
+			scale := aggroMult(cand)
+			effPassive := passiveR * scale
+			effAggro := aggroR * scale
+			if w.isHiddenFrom(cand, b, d2) || d2 >= bestD2 || d2 >= effAggro*effAggro {
+				continue
+			}
+			if cand.ID == provokedID || d2 <= effPassive*effPassive {
+				bestD2 = d2
+				nearest = cand
+			}
 		}
 	}
 

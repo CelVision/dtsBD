@@ -11,9 +11,10 @@ import (
 // flag bitmasks, builds lookup indexes, and validates core invariants.
 func LoadAll(dataDir string) (*GameData, error) {
 	gd := &GameData{
-		MapsByID:  make(map[int]*MapDef),
-		NPCsByID:  make(map[int]*NpcDef),
-		ClubsByID: make(map[int]*ClubSpec),
+		MapsByID:       make(map[int]*MapDef),
+		NPCsByID:       make(map[int]*NpcDef),
+		ClubsByID:      make(map[int]*ClubSpec),
+		ClubSkillsByID: make(map[int]map[string]*ClubTreeSkill),
 	}
 
 	if err := readJSON(filepath.Join(dataDir, "maps", "index.json"), &gd.MapIndex); err != nil {
@@ -35,8 +36,8 @@ func LoadAll(dataDir string) (*GameData, error) {
 		}
 		for bi := range m.Branches {
 			br := &m.Branches[bi]
-			if br.Spatial.Width != 60 || br.Spatial.Height != 60 {
-				return nil, fmt.Errorf("map %d branch %d spatial bounds %vx%v != 60x60", mid, bi, br.Spatial.Width, br.Spatial.Height)
+			if br.Spatial.Width != 90 || br.Spatial.Height != 90 {
+				return nil, fmt.Errorf("map %d branch %d spatial bounds %vx%v != 90x90", mid, bi, br.Spatial.Width, br.Spatial.Height)
 			}
 			for ii := range br.ItemSpawns {
 				if err := br.ItemSpawns[ii].Item.Compile(); err != nil {
@@ -162,6 +163,12 @@ func LoadAll(dataDir string) (*GameData, error) {
 	for i := range gd.Clubs.Clubs {
 		c := &gd.Clubs.Clubs[i]
 		gd.ClubsByID[c.ID] = c
+		skMap := make(map[string]*ClubTreeSkill, len(c.SkillTree))
+		for j := range c.SkillTree {
+			sk := &c.SkillTree[j]
+			skMap[sk.ID] = sk
+		}
+		gd.ClubSkillsByID[c.ID] = skMap
 	}
 	for _, requiredID := range []int{1, 2, 3, 4, 5, 9} {
 		if _, ok := gd.ClubsByID[requiredID]; !ok {

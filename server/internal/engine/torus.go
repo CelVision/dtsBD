@@ -3,13 +3,15 @@ package engine
 import "math"
 
 const (
-	// MapSize is the torus width and height in meters (60m x 60m).
-	MapSize = 60.0
+	// MapSize is the torus width and height in meters (90m x 90m).
+	MapSize = 90.0
+	// MapCenter is the center coordinate along each axis (45.0m).
+	MapCenter = MapSize * 0.5
 	// BaseMoveSpeed is the unbuffed baseline movement speed in m/s.
 	BaseMoveSpeed = 3.0
-	// GridCellSize divides each 60m x 60m map into a 6x6 uniform spatial hash grid.
+	// GridCellSize divides each 90m x 90m map into a 9x9 uniform spatial hash grid.
 	GridCellSize = 10.0
-	GridCols     = 6
+	GridCols     = 9
 )
 
 // WrapCoord wraps v into [0, size).

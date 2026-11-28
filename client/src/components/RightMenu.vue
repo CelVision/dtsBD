@@ -172,7 +172,7 @@
                       <button
                         v-else
                         class="dts-btn !py-0.5 !px-1.5 text-xs"
-                        @click="$emit('cmd', 'use_slot', { slot: slotNum })"
+                        @click="$emit('use-slot', slotNum)"
                       >使用</button>
                       <button
                         class="dts-btn !py-0.5 !px-1.5 text-xs text-rose-300"
@@ -298,42 +298,156 @@
 
       <!-- 4. 技能树 -->
       <template v-else-if="activeTab === 'skills'">
-        <div class="font-bold text-[#cceafa]">通用基础技能</div>
+        <div class="flex items-center justify-between p-2 bg-[#0e1118] border border-[#2c3342] text-xs">
+          <span class="text-slate-300">当前等级 <b class="text-amber-300 font-mono">Lv.{{ snap.self.level }}</b> · 怒气 <b class="text-rose-300 font-mono">{{ snap.self.rage ?? 0 }}</b></span>
+          <span class="text-slate-300">可用技能点 <b class="text-[#98fb98] font-mono text-sm">{{ snap.self.skillPoints ?? 0 }}</b></span>
+        </div>
+
+        <div class="font-bold text-[#cceafa]">通用基础技能（无上限，消耗 1 技能点）</div>
         <div class="space-y-2">
           <div v-for="u in universalSkills" :key="u.id" class="flex items-center justify-between p-2.5 bg-[#0e1118] border border-[#2c3342]">
             <div>
-              <div class="font-bold text-slate-100">{{ u.name }} <span class="text-[#98fb98] font-mono">Lv.{{ snap.self.skillLevels?.[u.id] ?? 0 }}/{{ u.maxLevel }}</span></div>
+              <div class="font-bold text-slate-100">
+                {{ u.name }}
+                <span class="text-[#98fb98] font-mono">
+                  Lv.{{ snap.self.skillLevels?.[u.id] ?? 0 }}<template v-if="u.maxLevel > 0">/{{ u.maxLevel }}</template>
+                </span>
+              </div>
               <div class="text-xs text-slate-400">{{ u.description }}</div>
             </div>
-            <button class="dts-btn shrink-0" @click="$emit('cmd', 'upgrade_skill', { skillId: u.id })">+1 升级</button>
+            <button
+              class="dts-btn shrink-0"
+              :disabled="(snap.self.skillPoints ?? 0) < 1"
+              @click="$emit('cmd', 'upgrade_skill', { skillId: u.id })"
+            >{{ u.id === 'f_heal' ? '1点 治疗' : '1点 升级' }}</button>
           </div>
         </div>
 
         <template v-if="currentClub">
-          <div class="font-bold text-[#cceafa] pt-1">当前社团技能 ({{ currentClub.name }} · {{ currentClub.primaryWeaponKey }})</div>
+          <div class="font-bold text-[#cceafa] pt-1">社团技能树 ({{ currentClub.name }} · {{ currentClub.primaryWeaponKey }})</div>
           <div
             v-if="!snap.self.weaponMatched"
             class="p-2.5 bg-rose-950/60 border border-amber-500/60 text-xs text-amber-200 leading-relaxed"
           >
-            当前装备「{{ snap.self.weaponName }}」({{ snap.self.weaponKey }}) 与社团「{{ currentClub.name }}」({{ currentClub.primaryWeaponKey }}系)不匹配：社团位移、主动特殊技能与被动效果已禁用，武器本身仍可正常攻击。
+            当前装备「{{ snap.self.weaponName }}」({{ snap.self.weaponKey }}) 与社团「{{ currentClub.name }}」({{ currentClub.primaryWeaponKey }}系)不匹配：社团专属效果与战斗技已禁用，切换回匹配武器后恢复。
           </div>
-          <div class="space-y-2">
+
+          <div v-if="currentClub.skillTree?.length" class="space-y-2">
             <div
-              v-for="s in [currentClub.mobility, currentClub.passive, currentClub.active]"
+              v-for="sk in currentClub.skillTree"
+              :key="sk.id"
+              class="p-2.5 bg-[#0e1118] border space-y-1.5"
+              :class="treeSkillCardClass(sk)"
+            >
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0 flex-1">
+                  <div class="font-bold flex items-center gap-1.5 flex-wrap text-amber-200">
+                    <span
+                      v-if="sk.slotKey"
+                      class="px-1.5 py-0.2 text-[11px] font-mono bg-[#1b2436] border border-cyan-500/70 text-cyan-200"
+                    >{{ sk.slotKey }}</span>
+                    <span v-else class="px-1.5 py-0.2 text-[11px] bg-[#161c28] border border-[#3b4252] text-slate-300">
+                      {{ sk.kind === 'switch' ? '切换' : '被动' }}
+                    </span>
+                    <span>{{ sk.name }}</span>
+                    <span v-if="sk.maxLevel && sk.maxLevel > 0" class="text-[#98fb98] font-mono text-xs">
+                      Lv.{{ snap.self.skillLevels?.[sk.id] ?? 0 }}/{{ sk.maxLevel }}
+                    </span>
+                    <span v-if="sk.id === 'wd_multi_mine'" class="text-xs text-lime-300 font-mono">上限 {{ snap.self.maxMines }} 枚</span>
+                    <span v-if="sk.rageCost && sk.rageCost > 0" class="text-[11px] text-rose-300 font-mono">{{ sk.rageCost }} 怒</span>
+                    <span v-if="sk.maxUses && sk.maxUses > 0" class="text-[11px] text-amber-300 font-mono">
+                      已用 {{ snap.self.skillUses?.[sk.id] ?? 0 }}/{{ sk.maxUses }}
+                    </span>
+                    <span v-if="sk.id === 'c9_charge'" class="text-[11px] text-cyan-300 font-mono">
+                      已充 {{ snap.self.skillUses?.[sk.id] ?? 0 }} (前2次无CD)
+                    </span>
+                    <span v-if="snap.self.armedSkillId === sk.id" class="px-1 py-0.2 text-[11px] bg-amber-900/90 border border-amber-400 text-amber-100">
+                      已预备就绪
+                    </span>
+                    <span v-if="(sk.unlockLevel ?? 0) > snap.self.level" class="px-1 py-0.2 text-[11px] bg-slate-900 border border-slate-600 text-slate-400">
+                      需 Lv.{{ sk.unlockLevel }}
+                    </span>
+                    <span v-if="isMutexLockedOut(sk)" class="px-1 py-0.2 text-[11px] bg-rose-950 border border-rose-700 text-rose-300">
+                      互斥已禁用
+                    </span>
+                  </div>
+                  <div class="text-xs text-slate-300 mt-1 leading-relaxed">{{ sk.description }}</div>
+                  <div v-if="sk.prereqDesc" class="text-[11px] text-cyan-300 mt-0.5">{{ sk.prereqDesc }}</div>
+
+                  <!-- c3_enchant elemental breakdown -->
+                  <div v-if="sk.id === 'c3_enchant'" class="flex flex-wrap gap-1.5 mt-1.5 text-[11px]">
+                    <span
+                      v-for="ek in [{k:'u',n:'火'},{k:'i',n:'冻'},{k:'p',n:'毒'},{k:'e',n:'电'},{k:'w',n:'音'},{k:'d',n:'爆'}]"
+                      :key="ek.k"
+                      class="px-1.5 py-0.5 bg-[#121824] border border-[#334155] font-mono"
+                      :class="(snap.self.enchantStacks?.[ek.k] ?? 0) >= 60 ? 'border-amber-400 text-amber-300' : 'text-slate-300'"
+                    >{{ ek.n }}+{{ snap.self.enchantStacks?.[ek.k] ?? 0 }}%</span>
+                  </div>
+                </div>
+
+                <!-- Right action button(s) -->
+                <div class="flex flex-col gap-1 shrink-0 items-end">
+                  <template v-if="sk.maxLevel && sk.maxLevel > 0">
+                    <span v-if="(snap.self.skillLevels?.[sk.id] ?? 0) >= sk.maxLevel" class="text-xs text-[#98fb98] font-bold px-2 py-1">已满级</span>
+                    <button
+                      v-else
+                      class="dts-btn text-xs"
+                      :disabled="(snap.self.skillPoints ?? 0) < nextSkillCost(sk)"
+                      @click="$emit('cmd', 'upgrade_skill', { skillId: sk.id })"
+                    >{{ nextSkillCost(sk) }}点 升级</button>
+                  </template>
+                  <template v-else-if="sk.mutexWith">
+                    <span v-if="snap.self.skillChoices?.[`lock_${sk.id}`] === '1'" class="text-xs text-[#98fb98] font-bold px-2 py-1">已选择</span>
+                    <span v-else-if="isMutexLockedOut(sk)" class="text-xs text-rose-400 px-2 py-1">已禁用</span>
+                    <button
+                      v-else
+                      class="dts-btn active text-xs"
+                      @click="$emit('cmd', 'upgrade_skill', { skillId: sk.id })"
+                    >选择路线</button>
+                  </template>
+                  <template v-else-if="sk.kind === 'battle' || sk.kind === 'active'">
+                    <button
+                      class="dts-btn text-xs"
+                      :class="{ active: snap.self.armedSkillId === sk.id }"
+                      :disabled="(sk.unlockLevel ?? 0) > snap.self.level || !snap.self.weaponMatched"
+                      @click="$emit('cmd', 'use_skill', { skillId: sk.id })"
+                    >
+                      {{ (snap.self.skillCds?.[sk.id] ?? 0) > 0 ? `${(snap.self.skillCds?.[sk.id] ?? 0).toFixed(0)}s` : (sk.kind === 'active' ? '发动' : '预备') }}
+                    </button>
+                  </template>
+                </div>
+              </div>
+
+              <!-- Switch controls for c1_veteran / c3_offset / c5_focus -->
+              <div v-if="sk.kind === 'switch' && sk.switchChoices?.length" class="flex flex-wrap gap-1.5 pt-1 border-t border-[#222836]">
+                <button
+                  v-for="ch in sk.switchChoices"
+                  :key="ch"
+                  class="dts-btn !py-0.5 !px-2 text-xs"
+                  :class="{ active: (snap.self.skillChoices?.[sk.id] || sk.switchChoices[0]) === ch }"
+                  :disabled="(sk.unlockLevel ?? 0) > snap.self.level"
+                  @click="$emit('cmd', 'use_skill', { skillId: sk.id, choice: ch })"
+                >{{ switchChoiceLabel(sk.id, ch) }}</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="font-bold text-slate-400 text-xs pt-2">2D 基础动作模块 (Shift 移动 / 右键·K 主动)</div>
+          <div class="space-y-1.5">
+            <div
+              v-for="s in [currentClub.mobility, currentClub.active]"
               :key="s.id"
-              class="flex items-center justify-between p-2.5 bg-[#0e1118] border border-[#2c3342]"
-              :class="{ 'opacity-55 border-amber-700/40': !snap.self.weaponMatched }"
+              class="flex items-center justify-between p-2 bg-[#0b0e14] border border-[#232936] text-xs"
             >
               <div class="pr-2">
-                <div class="font-bold text-amber-200">
-                  {{ s.name }}
-                  <span class="text-[#98fb98] font-mono">Lv.{{ snap.self.skillLevels?.[s.id] ?? 0 }}/5</span>
-                  <span v-if="!snap.self.weaponMatched" class="ml-1.5 px-1 py-0.5 text-[11px] bg-rose-950 text-amber-300 border border-amber-600/60">已禁用</span>
-                  <span v-if="s.id === 'wd_multi_mine'" class="text-xs text-lime-300 ml-1.5 font-mono">上限 {{ snap.self.maxMines }} 枚</span>
-                </div>
-                <div class="text-xs text-slate-400">{{ (s as any).description || '点选天赋提升本系专属位移距离/移速或缩减冷却' }}</div>
+                <div class="font-bold text-slate-200">{{ s.name }} <span class="text-[#98fb98] font-mono">Lv.{{ snap.self.skillLevels?.[s.id] ?? 0 }}/5</span></div>
+                <div class="text-[11px] text-slate-400">{{ (s as any).description || '强化位移距离/速度与基础攻击 (+4 BaseAtt)' }}</div>
               </div>
-              <button class="dts-btn shrink-0" @click="$emit('cmd', 'upgrade_skill', { skillId: s.id })">+1 升级</button>
+              <button
+                class="dts-btn !py-0.5 !px-2 text-xs shrink-0"
+                :disabled="(snap.self.skillPoints ?? 0) < 1 || (snap.self.skillLevels?.[s.id] ?? 0) >= 5"
+                @click="$emit('cmd', 'upgrade_skill', { skillId: s.id })"
+              >1点</button>
             </div>
           </div>
         </template>
@@ -381,25 +495,77 @@
         </div>
       </template>
 
-      <!-- 6. 附近 (PUBG 风格：同时列出 2.5m 内所有宝箱、地面散落物品、与多具重叠尸体) -->
+      <!-- 6. 附近 (PUBG 风格：同时列出 2.6m 内所有宝箱、已开启箱内物资、地面物品与尸体) -->
       <template v-else-if="activeTab === 'nearby'">
         <div class="text-xs text-slate-300 bg-[#0c0f15] p-2.5 border border-[#2c3342]">
-          已列出周围 <b>2.5m</b> 内的全部可交互宝箱、地面物品与尸体（解决物体重叠难摸取）。支持点击直接拾取进空槽，或按住每行最左侧 <b>⋮⋮</b> 拖至左侧 [2~7] 背包槽精准替换。
+          已列出周围 <b>2.6m</b> 内的全部补给箱、地面物品与尸体。打开宝箱后物资保留在箱内不落地，点击即可收入空槽，或按住每行最左侧 <b>⋮⋮</b> 拖至左侧 [2~7] 背包槽替换（武器可拖入 [1]）。
         </div>
 
         <!-- Nearby Unopened Chests -->
-        <div v-if="nearbyChests.length" class="space-y-1.5">
-          <div class="font-bold text-amber-300 text-xs">附近未开启宝箱 ({{ nearbyChests.length }})</div>
+        <div v-if="nearbyUnopenedChests.length" class="space-y-1.5">
+          <div class="font-bold text-amber-300 text-xs">附近未开启宝箱 ({{ nearbyUnopenedChests.length }})</div>
           <div
-            v-for="nc in nearbyChests"
+            v-for="nc in nearbyUnopenedChests"
             :key="'nch-' + nc.chest.id"
-            class="flex items-center justify-between p-2.5 bg-[#1b170c] border border-amber-400/70"
+            class="flex items-center justify-between p-2.5 border"
+            :class="(nc.chest.tier || 'large') === 'large' ? 'bg-[#1b170c] border-amber-400/75' : 'bg-[#0e1b1f] border-cyan-400/65'"
           >
             <div>
-              <div class="font-bold text-amber-200">补给宝箱 #{{ nc.chest.id }}</div>
+              <div class="font-bold" :class="(nc.chest.tier || 'large') === 'large' ? 'text-amber-200' : 'text-cyan-200'">
+                {{ (nc.chest.tier || 'large') === 'large' ? '稀有补给宝箱' : '小型补给箱' }} #{{ nc.chest.id }}
+                <span class="text-xs font-mono ml-1 text-slate-300">({{ nc.chest.itemCount ?? 0 }}件)</span>
+              </div>
               <div class="text-[11px] text-slate-400 font-mono">距离 {{ nc.dist.toFixed(1) }}m</div>
             </div>
-            <button class="dts-btn active" @click="$emit('cmd', 'interact')">开启宝箱 (-10体力)</button>
+            <button class="dts-btn active" @click="$emit('cmd', 'interact')">
+              {{ (nc.chest.tier || 'large') === 'large' ? '开启宝箱 (-10体力)' : '开启补给箱 (免费)' }}
+            </button>
+          </div>
+        </div>
+
+        <!-- Nearby Opened Non-Empty Chests (Direct Container Loot) -->
+        <div v-if="nearbyOpenedChests.length" class="space-y-2">
+          <div class="font-bold text-[#98fb98] text-xs">正在搜索的宝箱 ({{ nearbyOpenedChests.length }})</div>
+          <div
+            v-for="oc in nearbyOpenedChests"
+            :key="'och-' + oc.chest.id"
+            class="p-2.5 bg-[#0e1518] border border-[#3d6356] space-y-1.5"
+          >
+            <div class="flex items-center justify-between text-xs border-b border-[#25353a] pb-1.5">
+              <span class="font-bold" :class="(oc.chest.tier || 'large') === 'large' ? 'text-amber-200' : 'text-cyan-200'">
+                {{ (oc.chest.tier || 'large') === 'large' ? '稀有补给宝箱' : '小型补给箱' }} #{{ oc.chest.id }} · 剩余 {{ oc.chest.items?.length ?? oc.chest.itemCount ?? 0 }} 格
+              </span>
+              <span class="text-[11px] text-slate-400 font-mono">距离 {{ oc.dist.toFixed(1) }}m</span>
+            </div>
+            <div class="space-y-1">
+              <div
+                v-for="ci in oc.chest.items ?? []"
+                :key="'ochi-' + oc.chest.id + '-' + ci.slot"
+                class="flex items-stretch bg-[#111720] border border-[#2c3846]"
+              >
+                <div
+                  class="w-7 flex items-center justify-center border-r border-[#2c3846] bg-[#16202a] text-amber-300 cursor-grab active:cursor-grabbing select-none shrink-0 hover:bg-[#22313f]"
+                  title="按住拖至左侧 [2~7] 背包槽或 [1] 主武器"
+                  @pointerdown="onDragChestItem($event, oc.chest.id, ci)"
+                >⋮⋮</div>
+                <div class="flex-1 flex items-center justify-between gap-2 px-2.5 py-1.5 min-w-0 text-xs">
+                  <div class="min-w-0 flex items-center gap-1.5 flex-wrap">
+                    <span class="px-1 py-0.2 bg-[#14231b] border border-[#3b5244] text-[#98fb98]">{{ itemKindLabel(ci.kind) }}</span>
+                    <span class="font-bold text-slate-100">{{ ci.name }}</span>
+                    <span class="text-slate-300 font-mono">效{{ ci.effect }}/耐{{ formatDurability(ci.stack) }}</span>
+                    <span
+                      v-for="fl in formatItemFlags(ci.flags)"
+                      :key="'chf-' + fl.code"
+                      class="px-1 py-0.2 text-[10px] bg-[#1a2234] border border-[#475569] text-cyan-200"
+                    >{{ fl.label }}</span>
+                  </div>
+                  <button
+                    class="dts-btn !py-0.5 !px-2 text-xs shrink-0"
+                    @click="$emit('cmd', 'loot_chest', { chestId: oc.chest.id, itemIdx: ci.slot, targetSlot: 0 })"
+                  >拿取</button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -620,6 +786,7 @@ const emit = defineEmits<{
   (e: 'close'): void;
   (e: 'update:activeTab', tab: MenuTabId): void;
   (e: 'cmd', type: string, payload?: unknown): void;
+  (e: 'use-slot', slot: number): void;
 }>();
 
 const tabs: Array<{ id: MenuTabId; label: string }> = [
@@ -678,14 +845,27 @@ onMounted(async () => {
   }
 });
 
-const nearbyChests = computed<Array<{ chest: ChestView; dist: number }>>(() => {
+const nearbyUnopenedChests = computed<Array<{ chest: ChestView; dist: number }>>(() => {
   const sx = props.snap.self.x;
   const sy = props.snap.self.y;
   const out: Array<{ chest: ChestView; dist: number }> = [];
   for (const c of props.snap.chests ?? []) {
     if (c.opened) continue;
     const d = torusDist(sx, sy, c.x, c.y);
-    if (d <= 2.35) out.push({ chest: c, dist: d });
+    if (d <= 2.65) out.push({ chest: c, dist: d });
+  }
+  out.sort((a, b) => a.dist - b.dist || a.chest.id - b.chest.id);
+  return out;
+});
+
+const nearbyOpenedChests = computed<Array<{ chest: ChestView; dist: number }>>(() => {
+  const sx = props.snap.self.x;
+  const sy = props.snap.self.y;
+  const out: Array<{ chest: ChestView; dist: number }> = [];
+  for (const c of props.snap.chests ?? []) {
+    if (!c.opened || !(c.items && c.items.length > 0)) continue;
+    const d = torusDist(sx, sy, c.x, c.y);
+    if (d <= 2.65) out.push({ chest: c, dist: d });
   }
   out.sort((a, b) => a.dist - b.dist || a.chest.id - b.chest.id);
   return out;
@@ -716,7 +896,10 @@ const nearbyCorpses = computed<Array<{ corpse: CorpseView; dist: number }>>(() =
 });
 
 const nearbyCount = computed(() =>
-  nearbyChests.value.length + nearbyGroundItems.value.length + nearbyCorpses.value.length,
+  nearbyUnopenedChests.value.length +
+  nearbyOpenedChests.value.reduce((acc, c) => acc + (c.chest.items?.length ?? 0), 0) +
+  nearbyGroundItems.value.length +
+  nearbyCorpses.value.length,
 );
 
 function bagRowHighlightClass(slotNum: number): string {
@@ -763,6 +946,19 @@ function onDragCorpseItem(ev: PointerEvent, corpseId: number, ci: BagItemView): 
   );
 }
 
+function onDragChestItem(ev: PointerEvent, chestId: number, ci: BagItemView): void {
+  startDragImmediate(
+    ev,
+    {
+      sourceKind: 'chest',
+      chestId,
+      chestItemIdx: ci.slot,
+      item: { ...ci },
+    },
+    props.onDragCommit,
+  );
+}
+
 const bagNames = computed(() => new Set((props.snap.inventory ?? []).map((x) => x.name)));
 
 const categorizedRecipes = computed(() => {
@@ -801,6 +997,35 @@ const readyRecipes = computed(() => categorizedRecipes.value.ready);
 const partialRecipes = computed(() => categorizedRecipes.value.partial);
 
 const currentClub = computed(() => props.clubs.find((c) => c.id === props.snap.self.clubId) ?? null);
+
+function nextSkillCost(sk: { id: string; maxLevel?: number; costs?: number[] }): number {
+  const lv = props.snap.self.skillLevels?.[sk.id] ?? 0;
+  if (sk.costs && lv < sk.costs.length) return sk.costs[lv];
+  return 1;
+}
+
+function isMutexLockedOut(sk: { mutexWith?: string }): boolean {
+  if (!sk.mutexWith) return false;
+  return props.snap.self.skillChoices?.[`lock_${sk.mutexWith}`] === '1';
+}
+
+function treeSkillCardClass(sk: { id: string; unlockLevel?: number; mutexWith?: string }): string {
+  if (!props.snap.self.weaponMatched || isMutexLockedOut(sk)) return 'opacity-55 border-rose-900/50';
+  if (props.snap.self.armedSkillId === sk.id) return 'border-amber-400 bg-amber-950/35';
+  if ((sk.unlockLevel ?? 0) > props.snap.self.level) return 'opacity-70 border-[#262d3d]';
+  return 'border-[#2c3342]';
+}
+
+function switchChoiceLabel(skillId: string, choice: string): string {
+  if (skillId === 'c3_offset') return choice === 'off' ? '关闭自动格挡' : '开启自动格挡';
+  if (skillId === 'c5_focus') {
+    if (choice === '1') return '索敌模式(+视野)';
+    if (choice === '2') return '探物模式(+寻宝/降仇)';
+    return '中立模式';
+  }
+  const mapNames: Record<string, string> = { WP: '殴WP', WK: '斩WK', WC: '投WC', WG: '射WG', WD: '爆WD', WF: '灵WF' };
+  return mapNames[choice] || choice;
+}
 
 const filteredShopItems = computed(() => {
   const list = shop.value?.items ?? [];

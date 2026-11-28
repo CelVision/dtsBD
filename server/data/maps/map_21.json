@@ -1,681 +1,681 @@
 {
-  "id": 21,
-  "name": "圣Gradius学园",
-  "tag": "equip",
-  "branches": [
-    {
-      "branchId": 0,
-      "name": "圣Gradius学园",
-      "gridCoord": "F-7",
-      "description": "表面上看去像是标准的贵族女校，\n有着与学校不相称的停机坪和地下仓库。",
-      "bg": "21",
-      "events": [
-        "angel_barrage"
-      ],
-      "isIndoor": true,
-      "tag": "equip",
-      "itemSpawns": [
-        {
-          "areaStage": 0,
-          "count": 1,
-          "spawnTier": "ground",
-          "item": {
-            "name": "手枪子弹",
-            "kind": "GB",
-            "effect": 1,
-            "stack": 10
-          }
-        },
-        {
-          "areaStage": 1,
-          "count": 5,
-          "spawnTier": "ground",
-          "item": {
-            "name": "手枪子弹",
-            "kind": "GB",
-            "effect": 1,
-            "stack": 10
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 1,
-          "spawnTier": "ground",
-          "item": {
-            "name": "机枪子弹",
-            "kind": "GBr",
-            "effect": 1,
-            "stack": 20
-          }
-        },
-        {
-          "areaStage": 1,
-          "count": 5,
-          "spawnTier": "ground",
-          "item": {
-            "name": "机枪子弹",
-            "kind": "GBr",
-            "effect": 1,
-            "stack": 20
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 1,
-          "spawnTier": "ground",
-          "item": {
-            "name": "枪械电池",
-            "kind": "GBe",
-            "effect": 1,
-            "stack": 10
-          }
-        },
-        {
-          "areaStage": 1,
-          "count": 3,
-          "spawnTier": "ground",
-          "item": {
-            "name": "枪械电池",
-            "kind": "GBe",
-            "effect": 1,
-            "stack": 10
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 5,
-          "spawnTier": "ground",
-          "item": {
-            "name": "老式火枪",
-            "kind": "WG",
-            "effect": 40,
-            "stack": 6,
-            "flags": [
-              "o"
-            ]
-          }
-        },
-        {
-          "areaStage": 1,
-          "count": 2,
-          "spawnTier": "ground",
-          "item": {
-            "name": "老式火枪",
-            "kind": "WG",
-            "effect": 50,
-            "stack": 6,
-            "flags": [
-              "o"
-            ]
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 5,
-          "spawnTier": "ground",
-          "item": {
-            "name": "『60mm火神炮』",
-            "kind": "WG",
-            "effect": 34,
-            "stack": 128
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 4,
-          "spawnTier": "ground",
-          "item": {
-            "name": "『120mm火神炮』",
-            "kind": "WG",
-            "effect": 68,
-            "stack": 128
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 3,
-          "spawnTier": "ground",
-          "item": {
-            "name": "『环形激光』",
-            "kind": "WG",
-            "effect": 88,
-            "stack": 64,
-            "flags": [
-              "u",
-              "o"
-            ]
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 3,
-          "spawnTier": "ground",
-          "item": {
-            "name": "『高性能子机』",
-            "kind": "WG",
-            "effect": 77,
-            "stack": 96,
-            "flags": [
-              "r"
-            ]
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 3,
-          "spawnTier": "ground",
-          "item": {
-            "name": "『单发榴弹炮』",
-            "kind": "WG",
-            "effect": 60,
-            "stack": 72,
-            "flags": [
-              "c",
-              "d",
-              "o"
-            ]
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 3,
-          "spawnTier": "ground",
-          "item": {
-            "name": "『黑洞激光』",
-            "kind": "WG",
-            "effect": 96,
-            "stack": 72,
-            "flags": [
-              "N",
-              "o"
-            ]
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 3,
-          "spawnTier": "ground",
-          "item": {
-            "name": "『单向火箭炮』",
-            "kind": "WG",
-            "effect": 90,
-            "stack": 72,
-            "flags": [
-              "d",
-              "o"
-            ]
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 3,
-          "spawnTier": "ground",
-          "item": {
-            "name": "『贯穿激光』",
-            "kind": "WG",
-            "effect": 64,
-            "stack": 48,
-            "flags": [
-              "n",
-              "e"
-            ]
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 3,
-          "spawnTier": "ground",
-          "item": {
-            "name": "『连射激光』",
-            "kind": "WG",
-            "effect": 72,
-            "stack": 72,
-            "flags": [
-              "r"
-            ]
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 3,
-          "spawnTier": "ground",
-          "item": {
-            "name": "『精神震荡弹』",
-            "kind": "WG",
-            "effect": 64,
-            "stack": 48,
-            "flags": [
-              "e"
-            ]
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 3,
-          "spawnTier": "ground",
-          "item": {
-            "name": "『音波装备』",
-            "kind": "WG",
-            "effect": 64,
-            "stack": 48,
-            "flags": [
-              "w"
-            ]
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 15,
-          "spawnTier": "ground",
-          "item": {
-            "name": "重装子弹",
-            "kind": "GBh",
-            "effect": 1,
-            "stack": 5
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 3,
-          "spawnTier": "ground",
-          "item": {
-            "name": "『热源制导导弹』",
-            "kind": "WG",
-            "effect": 64,
-            "stack": 128,
-            "flags": [
-              "c",
-              "o"
-            ]
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 3,
-          "spawnTier": "ground",
-          "item": {
-            "name": "『心灵激光鞭』",
-            "kind": "WP",
-            "effect": 70,
-            "stack": 128,
-            "flags": [
-              "u"
-            ]
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 5,
-          "spawnTier": "ground",
-          "item": {
-            "name": "『风魔激光刃』",
-            "kind": "WK",
-            "effect": 70,
-            "stack": 128,
-            "flags": [
-              "u"
-            ]
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 2,
-          "spawnTier": "ground",
-          "item": {
-            "name": "『传说中的飞行员服』",
-            "kind": "DB",
-            "effect": 50,
-            "stack": 20,
-            "flags": [
-              "Z",
-              "A"
-            ]
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 2,
-          "spawnTier": "ground",
-          "item": {
-            "name": "『传说中的公主服』",
-            "kind": "DB",
-            "effect": 50,
-            "stack": 20,
-            "flags": [
-              "z",
-              "a"
-            ]
-          }
-        },
-        {
-          "areaStage": 1,
-          "count": 4,
-          "spawnTier": "ground",
-          "item": {
-            "name": "『高性能环形激光』",
-            "kind": "WG",
-            "effect": 300,
-            "stack": 64,
-            "flags": [
-              "u",
-              "o"
-            ]
-          }
-        },
-        {
-          "areaStage": 1,
-          "count": 4,
-          "spawnTier": "ground",
-          "item": {
-            "name": "『高性能黑洞激光』",
-            "kind": "WG",
-            "effect": 300,
-            "stack": 64,
-            "flags": [
-              "N",
-              "o"
-            ]
-          }
-        },
-        {
-          "areaStage": 1,
-          "count": 2,
-          "spawnTier": "ground",
-          "item": {
-            "name": "『高性能双重激光』",
-            "kind": "WG",
-            "effect": 450,
-            "stack": 64,
-            "flags": [
-              "u",
-              "N",
-              "o"
-            ]
-          }
-        },
-        {
-          "areaStage": 1,
-          "count": 3,
-          "spawnTier": "ground",
-          "item": {
-            "name": "『心灵圣水』",
-            "kind": "WC",
-            "effect": 573,
-            "stack": 66,
-            "flags": [
-              "u"
-            ]
-          }
-        },
-        {
-          "areaStage": 1,
-          "count": 3,
-          "spawnTier": "ground",
-          "item": {
-            "name": "『风魔手中剑』",
-            "kind": "WK",
-            "effect": 573,
-            "stack": 66,
-            "flags": [
-              "u"
-            ]
-          }
-        },
-        {
-          "areaStage": 1,
-          "count": 3,
-          "spawnTier": "ground",
-          "item": {
-            "name": "『传说中的银白裙』",
-            "kind": "DB",
-            "effect": 75,
-            "stack": 75,
-            "flags": [
-              "A",
-              "a"
-            ]
-          }
-        },
-        {
-          "areaStage": 1,
-          "count": 2,
-          "spawnTier": "ground",
-          "item": {
-            "name": "『奥丁巨核装备』",
-            "kind": "WG",
-            "effect": 600,
-            "stack": 48,
-            "flags": [
-              "u",
-              "e",
-              "w",
-              "o"
-            ]
-          }
-        },
-        {
-          "areaStage": 2,
-          "count": 3,
-          "spawnTier": "ground",
-          "item": {
-            "name": "『干扰用强袭装备』",
-            "kind": "WG",
-            "effect": 540,
-            "stack": 48,
-            "flags": [
-              "e",
-              "p",
-              "o"
-            ]
-          }
-        },
-        {
-          "areaStage": 2,
-          "count": 3,
-          "spawnTier": "ground",
-          "item": {
-            "name": "『对舰用闪击装备』",
-            "kind": "WG",
-            "effect": 540,
-            "stack": 48,
-            "flags": [
-              "u",
-              "i",
-              "o"
-            ]
-          }
-        },
-        {
-          "areaStage": 2,
-          "count": 1,
-          "spawnTier": "ground",
-          "item": {
-            "name": "『传说中的旋风激光』",
-            "kind": "WG",
-            "effect": 1146,
-            "stack": 64,
-            "flags": [
-              "N",
-              "Z"
-            ]
-          }
-        },
-        {
-          "areaStage": 2,
-          "count": 1,
-          "spawnTier": "ground",
-          "item": {
-            "name": "『传说中的穿刺激光』",
-            "kind": "WG",
-            "effect": 1146,
-            "stack": 64,
-            "flags": [
-              "n",
-              "Z"
-            ]
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 3,
-          "spawnTier": "ground",
-          "item": {
-            "name": "非法枪械部件",
-            "kind": "X",
-            "effect": 1,
-            "stack": 1
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 6,
-          "spawnTier": "ground",
-          "item": {
-            "name": "机枪防线",
-            "kind": "TO",
-            "effect": 400,
-            "stack": 1
-          }
-        },
-        {
-          "areaStage": 1,
-          "count": 4,
-          "spawnTier": "ground",
-          "item": {
-            "name": "火炮防线",
-            "kind": "TO",
-            "effect": 500,
-            "stack": 1
-          }
-        },
-        {
-          "areaStage": 2,
-          "count": 4,
-          "spawnTier": "ground",
-          "item": {
-            "name": "电脑防线",
-            "kind": "TO",
-            "effect": 600,
-            "stack": 1
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 5,
-          "spawnTier": "ground",
-          "item": {
-            "name": "『天使队』制服",
-            "kind": "DB",
-            "effect": 120,
-            "stack": 60,
-            "flags": [
-              "G"
-            ]
-          }
-        },
-        {
-          "areaStage": 1,
-          "count": 5,
-          "spawnTier": "ground",
-          "item": {
-            "name": "『天使队』制服G",
-            "kind": "DB",
-            "effect": 200,
-            "stack": 100,
-            "flags": [
-              "G",
-              "D"
-            ]
-          }
-        },
-        {
-          "areaStage": 2,
-          "count": 3,
-          "spawnTier": "ground",
-          "item": {
-            "name": "高性能『天使队』制服",
-            "kind": "DB",
-            "effect": 221,
-            "stack": 221,
-            "flags": [
-              "A"
-            ]
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 3,
-          "spawnTier": "ground",
-          "item": {
-            "name": "手机",
-            "kind": "X",
-            "effect": 1,
-            "stack": 1
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 3,
-          "spawnTier": "ground",
-          "item": {
-            "name": "笔记本电脑",
-            "kind": "X",
-            "effect": 1,
-            "stack": 1
-          }
-        }
-      ],
-      "spatial": {
-        "width": 60,
-        "height": 60,
-        "landmarks": [
-          {
-            "name": "圣Gradius学园中心",
-            "kind": "zone_center",
-            "x": 30,
-            "y": 30
-          }
-        ],
-        "chestPoints": [
-          {
-            "x": 15,
-            "y": 15
-          },
-          {
-            "x": 45,
-            "y": 45
-          }
-        ]
-      }
-    },
-    {
-      "branchId": 1,
-      "name": "圣Gradius学园",
-      "bg": "21",
-      "isIndoor": false,
-      "tag": "equip",
-      "spatial": {
-        "width": 60,
-        "height": 60,
-        "landmarks": [
-          {
-            "name": "圣Gradius学园中心",
-            "kind": "zone_center",
-            "x": 30,
-            "y": 30
-          }
-        ],
-        "chestPoints": [
-          {
-            "x": 15,
-            "y": 15
-          },
-          {
-            "x": 45,
-            "y": 45
-          }
-        ]
-      }
-    }
-  ]
+    "id":  21,
+    "name":  "圣Gradius学园",
+    "tag":  "equip",
+    "branches":  [
+                     {
+                         "branchId":  0,
+                         "name":  "圣Gradius学园",
+                         "gridCoord":  "F-7",
+                         "description":  "表面上看去像是标准的贵族女校，\n有着与学校不相称的停机坪和地下仓库。",
+                         "bg":  "21",
+                         "events":  [
+                                        "angel_barrage"
+                                    ],
+                         "isIndoor":  true,
+                         "tag":  "equip",
+                         "itemSpawns":  [
+                                            {
+                                                "areaStage":  0,
+                                                "count":  1,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "手枪子弹",
+                                                             "kind":  "GB",
+                                                             "effect":  1,
+                                                             "stack":  10
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  1,
+                                                "count":  5,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "手枪子弹",
+                                                             "kind":  "GB",
+                                                             "effect":  1,
+                                                             "stack":  10
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  1,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "机枪子弹",
+                                                             "kind":  "GBr",
+                                                             "effect":  1,
+                                                             "stack":  20
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  1,
+                                                "count":  5,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "机枪子弹",
+                                                             "kind":  "GBr",
+                                                             "effect":  1,
+                                                             "stack":  20
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  1,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "枪械电池",
+                                                             "kind":  "GBe",
+                                                             "effect":  1,
+                                                             "stack":  10
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  1,
+                                                "count":  3,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "枪械电池",
+                                                             "kind":  "GBe",
+                                                             "effect":  1,
+                                                             "stack":  10
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  5,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "老式火枪",
+                                                             "kind":  "WG",
+                                                             "effect":  40,
+                                                             "stack":  6,
+                                                             "flags":  [
+                                                                           "o"
+                                                                       ]
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  1,
+                                                "count":  2,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "老式火枪",
+                                                             "kind":  "WG",
+                                                             "effect":  50,
+                                                             "stack":  6,
+                                                             "flags":  [
+                                                                           "o"
+                                                                       ]
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  5,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "『60mm火神炮』",
+                                                             "kind":  "WG",
+                                                             "effect":  34,
+                                                             "stack":  128
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  4,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "『120mm火神炮』",
+                                                             "kind":  "WG",
+                                                             "effect":  68,
+                                                             "stack":  128
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  3,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "『环形激光』",
+                                                             "kind":  "WG",
+                                                             "effect":  88,
+                                                             "stack":  64,
+                                                             "flags":  [
+                                                                           "u",
+                                                                           "o"
+                                                                       ]
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  3,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "『高性能子机』",
+                                                             "kind":  "WG",
+                                                             "effect":  77,
+                                                             "stack":  96,
+                                                             "flags":  [
+                                                                           "r"
+                                                                       ]
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  3,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "『单发榴弹炮』",
+                                                             "kind":  "WG",
+                                                             "effect":  60,
+                                                             "stack":  72,
+                                                             "flags":  [
+                                                                           "c",
+                                                                           "d",
+                                                                           "o"
+                                                                       ]
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  3,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "『黑洞激光』",
+                                                             "kind":  "WG",
+                                                             "effect":  96,
+                                                             "stack":  72,
+                                                             "flags":  [
+                                                                           "N",
+                                                                           "o"
+                                                                       ]
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  3,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "『单向火箭炮』",
+                                                             "kind":  "WG",
+                                                             "effect":  90,
+                                                             "stack":  72,
+                                                             "flags":  [
+                                                                           "d",
+                                                                           "o"
+                                                                       ]
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  3,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "『贯穿激光』",
+                                                             "kind":  "WG",
+                                                             "effect":  64,
+                                                             "stack":  48,
+                                                             "flags":  [
+                                                                           "n",
+                                                                           "e"
+                                                                       ]
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  3,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "『连射激光』",
+                                                             "kind":  "WG",
+                                                             "effect":  72,
+                                                             "stack":  72,
+                                                             "flags":  [
+                                                                           "r"
+                                                                       ]
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  3,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "『精神震荡弹』",
+                                                             "kind":  "WG",
+                                                             "effect":  64,
+                                                             "stack":  48,
+                                                             "flags":  [
+                                                                           "e"
+                                                                       ]
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  3,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "『音波装备』",
+                                                             "kind":  "WG",
+                                                             "effect":  64,
+                                                             "stack":  48,
+                                                             "flags":  [
+                                                                           "w"
+                                                                       ]
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  15,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "重装子弹",
+                                                             "kind":  "GBh",
+                                                             "effect":  1,
+                                                             "stack":  5
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  3,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "『热源制导导弹』",
+                                                             "kind":  "WG",
+                                                             "effect":  64,
+                                                             "stack":  128,
+                                                             "flags":  [
+                                                                           "c",
+                                                                           "o"
+                                                                       ]
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  3,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "『心灵激光鞭』",
+                                                             "kind":  "WP",
+                                                             "effect":  70,
+                                                             "stack":  128,
+                                                             "flags":  [
+                                                                           "u"
+                                                                       ]
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  5,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "『风魔激光刃』",
+                                                             "kind":  "WK",
+                                                             "effect":  70,
+                                                             "stack":  128,
+                                                             "flags":  [
+                                                                           "u"
+                                                                       ]
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  2,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "『传说中的飞行员服』",
+                                                             "kind":  "DB",
+                                                             "effect":  50,
+                                                             "stack":  20,
+                                                             "flags":  [
+                                                                           "Z",
+                                                                           "A"
+                                                                       ]
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  2,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "『传说中的公主服』",
+                                                             "kind":  "DB",
+                                                             "effect":  50,
+                                                             "stack":  20,
+                                                             "flags":  [
+                                                                           "z",
+                                                                           "a"
+                                                                       ]
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  1,
+                                                "count":  4,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "『高性能环形激光』",
+                                                             "kind":  "WG",
+                                                             "effect":  300,
+                                                             "stack":  64,
+                                                             "flags":  [
+                                                                           "u",
+                                                                           "o"
+                                                                       ]
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  1,
+                                                "count":  4,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "『高性能黑洞激光』",
+                                                             "kind":  "WG",
+                                                             "effect":  300,
+                                                             "stack":  64,
+                                                             "flags":  [
+                                                                           "N",
+                                                                           "o"
+                                                                       ]
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  1,
+                                                "count":  2,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "『高性能双重激光』",
+                                                             "kind":  "WG",
+                                                             "effect":  450,
+                                                             "stack":  64,
+                                                             "flags":  [
+                                                                           "u",
+                                                                           "N",
+                                                                           "o"
+                                                                       ]
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  1,
+                                                "count":  3,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "『心灵圣水』",
+                                                             "kind":  "WC",
+                                                             "effect":  573,
+                                                             "stack":  66,
+                                                             "flags":  [
+                                                                           "u"
+                                                                       ]
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  1,
+                                                "count":  3,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "『风魔手中剑』",
+                                                             "kind":  "WK",
+                                                             "effect":  573,
+                                                             "stack":  66,
+                                                             "flags":  [
+                                                                           "u"
+                                                                       ]
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  1,
+                                                "count":  3,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "『传说中的银白裙』",
+                                                             "kind":  "DB",
+                                                             "effect":  75,
+                                                             "stack":  75,
+                                                             "flags":  [
+                                                                           "A",
+                                                                           "a"
+                                                                       ]
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  1,
+                                                "count":  2,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "『奥丁巨核装备』",
+                                                             "kind":  "WG",
+                                                             "effect":  600,
+                                                             "stack":  48,
+                                                             "flags":  [
+                                                                           "u",
+                                                                           "e",
+                                                                           "w",
+                                                                           "o"
+                                                                       ]
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  2,
+                                                "count":  3,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "『干扰用强袭装备』",
+                                                             "kind":  "WG",
+                                                             "effect":  540,
+                                                             "stack":  48,
+                                                             "flags":  [
+                                                                           "e",
+                                                                           "p",
+                                                                           "o"
+                                                                       ]
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  2,
+                                                "count":  3,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "『对舰用闪击装备』",
+                                                             "kind":  "WG",
+                                                             "effect":  540,
+                                                             "stack":  48,
+                                                             "flags":  [
+                                                                           "u",
+                                                                           "i",
+                                                                           "o"
+                                                                       ]
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  2,
+                                                "count":  1,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "『传说中的旋风激光』",
+                                                             "kind":  "WG",
+                                                             "effect":  1146,
+                                                             "stack":  64,
+                                                             "flags":  [
+                                                                           "N",
+                                                                           "Z"
+                                                                       ]
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  2,
+                                                "count":  1,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "『传说中的穿刺激光』",
+                                                             "kind":  "WG",
+                                                             "effect":  1146,
+                                                             "stack":  64,
+                                                             "flags":  [
+                                                                           "n",
+                                                                           "Z"
+                                                                       ]
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  3,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "非法枪械部件",
+                                                             "kind":  "X",
+                                                             "effect":  1,
+                                                             "stack":  1
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  6,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "机枪防线",
+                                                             "kind":  "TO",
+                                                             "effect":  400,
+                                                             "stack":  1
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  1,
+                                                "count":  4,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "火炮防线",
+                                                             "kind":  "TO",
+                                                             "effect":  500,
+                                                             "stack":  1
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  2,
+                                                "count":  4,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "电脑防线",
+                                                             "kind":  "TO",
+                                                             "effect":  600,
+                                                             "stack":  1
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  5,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "『天使队』制服",
+                                                             "kind":  "DB",
+                                                             "effect":  120,
+                                                             "stack":  60,
+                                                             "flags":  [
+                                                                           "G"
+                                                                       ]
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  1,
+                                                "count":  5,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "『天使队』制服G",
+                                                             "kind":  "DB",
+                                                             "effect":  200,
+                                                             "stack":  100,
+                                                             "flags":  [
+                                                                           "G",
+                                                                           "D"
+                                                                       ]
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  2,
+                                                "count":  3,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "高性能『天使队』制服",
+                                                             "kind":  "DB",
+                                                             "effect":  221,
+                                                             "stack":  221,
+                                                             "flags":  [
+                                                                           "A"
+                                                                       ]
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  3,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "手机",
+                                                             "kind":  "X",
+                                                             "effect":  1,
+                                                             "stack":  1
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  3,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "笔记本电脑",
+                                                             "kind":  "X",
+                                                             "effect":  1,
+                                                             "stack":  1
+                                                         }
+                                            }
+                                        ],
+                         "spatial":  {
+                                         "width":  90,
+                                         "height":  90,
+                                         "landmarks":  [
+                                                           {
+                                                               "name":  "圣Gradius学园中心",
+                                                               "kind":  "zone_center",
+                                                               "x":  45,
+                                                               "y":  45
+                                                           }
+                                                       ],
+                                         "chestPoints":  [
+                                                             {
+                                                                 "x":  22,
+                                                                 "y":  22
+                                                             },
+                                                             {
+                                                                 "x":  68,
+                                                                 "y":  68
+                                                             }
+                                                         ]
+                                     }
+                     },
+                     {
+                         "branchId":  1,
+                         "name":  "",
+                         "bg":  "21",
+                         "isIndoor":  false,
+                         "tag":  "equip",
+                         "spatial":  {
+                                         "width":  90,
+                                         "height":  90,
+                                         "landmarks":  [
+                                                           {
+                                                               "name":  "圣Gradius学园中心",
+                                                               "kind":  "zone_center",
+                                                               "x":  45,
+                                                               "y":  45
+                                                           }
+                                                       ],
+                                         "chestPoints":  [
+                                                             {
+                                                                 "x":  22,
+                                                                 "y":  22
+                                                             },
+                                                             {
+                                                                 "x":  68,
+                                                                 "y":  68
+                                                             }
+                                                         ]
+                                     }
+                     }
+                 ]
 }

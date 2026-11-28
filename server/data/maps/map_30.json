@@ -1,317 +1,317 @@
 {
-  "id": 30,
-  "name": "天使队移动格纳库",
-  "tag": "equip",
-  "branches": [
-    {
-      "branchId": 0,
-      "name": "天使队移动格纳库",
-      "gridCoord": "F-6",
-      "description": "在远处看这个建筑你还以为那是一个集装箱，\n走进去以后才发现这里别有洞天。\n庞大的电脑系统正在忠实地工作着。",
-      "bg": "30",
-      "isIndoor": false,
-      "tag": "equip",
-      "itemSpawns": [
-        {
-          "areaStage": 0,
-          "count": 10,
-          "spawnTier": "ground",
-          "item": {
-            "name": "杯装水",
-            "kind": "HS",
-            "effect": 60,
-            "stack": 1
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 1,
-          "spawnTier": "ground",
-          "item": {
-            "name": "杯装水",
-            "kind": "PS",
-            "effect": 60,
-            "stack": 1
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 20,
-          "spawnTier": "ground",
-          "item": {
-            "name": "蒸馏水",
-            "kind": "HS",
-            "effect": 55,
-            "stack": 3,
-            "flags": [
-              "z"
-            ]
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 3,
-          "spawnTier": "ground",
-          "item": {
-            "name": "香蕉",
-            "kind": "HB",
-            "effect": 25,
-            "stack": 1,
-            "meta": "🍎"
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 3,
-          "spawnTier": "ground",
-          "item": {
-            "name": "西瓜",
-            "kind": "HB",
-            "effect": 60,
-            "stack": 1,
-            "meta": "🍎"
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 3,
-          "spawnTier": "ground",
-          "item": {
-            "name": "苹果",
-            "kind": "HB",
-            "effect": 45,
-            "stack": 1,
-            "meta": "🍎"
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 7,
-          "spawnTier": "ground",
-          "item": {
-            "name": "原型武器P",
-            "kind": "WP",
-            "effect": 60,
-            "stack": 1
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 7,
-          "spawnTier": "ground",
-          "item": {
-            "name": "原型武器K",
-            "kind": "WK",
-            "effect": 60,
-            "stack": 1
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 7,
-          "spawnTier": "ground",
-          "item": {
-            "name": "原型武器G",
-            "kind": "WG",
-            "effect": 60,
-            "stack": 1
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 7,
-          "spawnTier": "ground",
-          "item": {
-            "name": "原型武器C",
-            "kind": "WC",
-            "effect": 60,
-            "stack": 1
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 7,
-          "spawnTier": "ground",
-          "item": {
-            "name": "原型武器D",
-            "kind": "WD",
-            "effect": 60,
-            "stack": 1
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 7,
-          "spawnTier": "ground",
-          "item": {
-            "name": "原型武器F",
-            "kind": "WF",
-            "effect": 60,
-            "stack": 1
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 7,
-          "spawnTier": "ground",
-          "item": {
-            "name": "实验装甲B",
-            "kind": "DB",
-            "effect": 60,
-            "stack": 1
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 7,
-          "spawnTier": "ground",
-          "item": {
-            "name": "实验装甲H",
-            "kind": "DH",
-            "effect": 60,
-            "stack": 1
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 7,
-          "spawnTier": "ground",
-          "item": {
-            "name": "实验装甲A",
-            "kind": "DA",
-            "effect": 60,
-            "stack": 1
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 7,
-          "spawnTier": "ground",
-          "item": {
-            "name": "实验装甲F",
-            "kind": "DF",
-            "effect": 60,
-            "stack": 1
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 7,
-          "spawnTier": "ground",
-          "item": {
-            "name": "实验饰品A",
-            "kind": "A",
-            "effect": 60,
-            "stack": 1
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 7,
-          "spawnTier": "ground",
-          "item": {
-            "name": "无铭补给B",
-            "kind": "HB",
-            "effect": 60,
-            "stack": 5
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 4,
-          "spawnTier": "ground",
-          "item": {
-            "name": "某种机械设备",
-            "kind": "WP",
-            "effect": 100,
-            "stack": 2
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 3,
-          "spawnTier": "ground",
-          "item": {
-            "name": "非法枪械部件",
-            "kind": "X",
-            "effect": 1,
-            "stack": 1
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 3,
-          "spawnTier": "ground",
-          "item": {
-            "name": "高压线圈",
-            "kind": "WP",
-            "effect": 120,
-            "stack": 2
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 5,
-          "spawnTier": "ground",
-          "item": {
-            "name": "汽油",
-            "kind": "PS2",
-            "effect": 200,
-            "stack": 1
-          }
-        }
-      ],
-      "spatial": {
-        "width": 60,
-        "height": 60,
-        "landmarks": [
-          {
-            "name": "天使队移动格纳库中心",
-            "kind": "zone_center",
-            "x": 30,
-            "y": 30
-          }
-        ],
-        "chestPoints": [
-          {
-            "x": 15,
-            "y": 15
-          },
-          {
-            "x": 45,
-            "y": 45
-          }
-        ]
-      }
-    },
-    {
-      "branchId": 1,
-      "name": "天使队移动格纳库",
-      "bg": "30",
-      "isIndoor": false,
-      "tag": "equip",
-      "spatial": {
-        "width": 60,
-        "height": 60,
-        "landmarks": [
-          {
-            "name": "天使队移动格纳库中心",
-            "kind": "zone_center",
-            "x": 30,
-            "y": 30
-          }
-        ],
-        "chestPoints": [
-          {
-            "x": 15,
-            "y": 15
-          },
-          {
-            "x": 45,
-            "y": 45
-          }
-        ]
-      }
-    }
-  ]
+    "id":  30,
+    "name":  "天使队移动格纳库",
+    "tag":  "equip",
+    "branches":  [
+                     {
+                         "branchId":  0,
+                         "name":  "天使队移动格纳库",
+                         "gridCoord":  "F-6",
+                         "description":  "在远处看这个建筑你还以为那是一个集装箱，\n走进去以后才发现这里别有洞天。\n庞大的电脑系统正在忠实地工作着。",
+                         "bg":  "30",
+                         "isIndoor":  false,
+                         "tag":  "equip",
+                         "itemSpawns":  [
+                                            {
+                                                "areaStage":  0,
+                                                "count":  10,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "杯装水",
+                                                             "kind":  "HS",
+                                                             "effect":  60,
+                                                             "stack":  1
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  1,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "杯装水",
+                                                             "kind":  "PS",
+                                                             "effect":  60,
+                                                             "stack":  1
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  20,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "蒸馏水",
+                                                             "kind":  "HS",
+                                                             "effect":  55,
+                                                             "stack":  3,
+                                                             "flags":  [
+                                                                           "z"
+                                                                       ]
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  3,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "香蕉",
+                                                             "kind":  "HB",
+                                                             "effect":  25,
+                                                             "stack":  1,
+                                                             "meta":  "🍎"
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  3,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "西瓜",
+                                                             "kind":  "HB",
+                                                             "effect":  60,
+                                                             "stack":  1,
+                                                             "meta":  "🍎"
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  3,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "苹果",
+                                                             "kind":  "HB",
+                                                             "effect":  45,
+                                                             "stack":  1,
+                                                             "meta":  "🍎"
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  7,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "原型武器P",
+                                                             "kind":  "WP",
+                                                             "effect":  60,
+                                                             "stack":  1
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  7,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "原型武器K",
+                                                             "kind":  "WK",
+                                                             "effect":  60,
+                                                             "stack":  1
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  7,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "原型武器G",
+                                                             "kind":  "WG",
+                                                             "effect":  60,
+                                                             "stack":  1
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  7,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "原型武器C",
+                                                             "kind":  "WC",
+                                                             "effect":  60,
+                                                             "stack":  1
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  7,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "原型武器D",
+                                                             "kind":  "WD",
+                                                             "effect":  60,
+                                                             "stack":  1
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  7,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "原型武器F",
+                                                             "kind":  "WF",
+                                                             "effect":  60,
+                                                             "stack":  1
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  7,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "实验装甲B",
+                                                             "kind":  "DB",
+                                                             "effect":  60,
+                                                             "stack":  1
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  7,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "实验装甲H",
+                                                             "kind":  "DH",
+                                                             "effect":  60,
+                                                             "stack":  1
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  7,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "实验装甲A",
+                                                             "kind":  "DA",
+                                                             "effect":  60,
+                                                             "stack":  1
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  7,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "实验装甲F",
+                                                             "kind":  "DF",
+                                                             "effect":  60,
+                                                             "stack":  1
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  7,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "实验饰品A",
+                                                             "kind":  "A",
+                                                             "effect":  60,
+                                                             "stack":  1
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  7,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "无铭补给B",
+                                                             "kind":  "HB",
+                                                             "effect":  60,
+                                                             "stack":  5
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  4,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "某种机械设备",
+                                                             "kind":  "WP",
+                                                             "effect":  100,
+                                                             "stack":  2
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  3,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "非法枪械部件",
+                                                             "kind":  "X",
+                                                             "effect":  1,
+                                                             "stack":  1
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  3,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "高压线圈",
+                                                             "kind":  "WP",
+                                                             "effect":  120,
+                                                             "stack":  2
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  5,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "汽油",
+                                                             "kind":  "PS2",
+                                                             "effect":  200,
+                                                             "stack":  1
+                                                         }
+                                            }
+                                        ],
+                         "spatial":  {
+                                         "width":  90,
+                                         "height":  90,
+                                         "landmarks":  [
+                                                           {
+                                                               "name":  "天使队移动格纳库中心",
+                                                               "kind":  "zone_center",
+                                                               "x":  45,
+                                                               "y":  45
+                                                           }
+                                                       ],
+                                         "chestPoints":  [
+                                                             {
+                                                                 "x":  22,
+                                                                 "y":  22
+                                                             },
+                                                             {
+                                                                 "x":  68,
+                                                                 "y":  68
+                                                             }
+                                                         ]
+                                     }
+                     },
+                     {
+                         "branchId":  1,
+                         "name":  "",
+                         "bg":  "30",
+                         "isIndoor":  false,
+                         "tag":  "equip",
+                         "spatial":  {
+                                         "width":  90,
+                                         "height":  90,
+                                         "landmarks":  [
+                                                           {
+                                                               "name":  "天使队移动格纳库中心",
+                                                               "kind":  "zone_center",
+                                                               "x":  45,
+                                                               "y":  45
+                                                           }
+                                                       ],
+                                         "chestPoints":  [
+                                                             {
+                                                                 "x":  22,
+                                                                 "y":  22
+                                                             },
+                                                             {
+                                                                 "x":  68,
+                                                                 "y":  68
+                                                             }
+                                                         ]
+                                     }
+                     }
+                 ]
 }

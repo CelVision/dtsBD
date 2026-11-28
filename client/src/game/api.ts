@@ -2,6 +2,7 @@ import type {
   AdminOverview,
   AuthUser,
   ClubInfoSummary,
+  EntryRoomPreviewResponse,
   LobbyOverview,
   RoomSummary,
   SessionStatusResponse,
@@ -71,6 +72,24 @@ export function apiCreateRoom(
   body: { name: string; mode?: string },
 ): Promise<{ room: RoomSummary }> {
   return requestJSON('/api/rooms', { method: 'POST', body: JSON.stringify(body) }, token);
+}
+
+export function apiPrepareEntry(
+  roomId: string,
+  body: {
+    ticketId?: string;
+    gender?: string;
+    motto?: string;
+    killMsg?: string;
+    lastWord?: string;
+  },
+  token?: string,
+): Promise<EntryRoomPreviewResponse> {
+  return requestJSON(
+    `/api/rooms/${encodeURIComponent(roomId)}/entry-prepare`,
+    { method: 'POST', body: JSON.stringify(body) },
+    token,
+  );
 }
 
 export function apiAdminOverview(token: string): Promise<AdminOverview> {

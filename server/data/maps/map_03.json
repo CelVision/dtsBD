@@ -1,412 +1,412 @@
 {
-  "id": 3,
-  "name": "雪之镇",
-  "tag": "growth",
-  "branches": [
-    {
-      "branchId": 0,
-      "name": "雪之镇",
-      "gridCoord": "B-6",
-      "description": "飘着雪花的北国小镇，俄罗斯风格的建筑使人愈发感到寒冷。",
-      "bg": "3",
-      "events": [
-        "crash_girl"
-      ],
-      "isIndoor": true,
-      "tag": "growth",
-      "itemSpawns": [
-        {
-          "areaStage": 0,
-          "count": 5,
-          "spawnTier": "ground",
-          "item": {
-            "name": "空瓶",
-            "kind": "WC",
-            "effect": 5,
-            "stack": 15
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 2,
-          "spawnTier": "ground",
-          "item": {
-            "name": "磨刀石",
-            "kind": "Y",
-            "effect": 4,
-            "stack": 1
-          }
-        },
-        {
-          "areaStage": 1,
-          "count": 5,
-          "spawnTier": "ground",
-          "item": {
-            "name": "磨刀石",
-            "kind": "Y",
-            "effect": 7,
-            "stack": 1
-          }
-        },
-        {
-          "areaStage": 2,
-          "count": 5,
-          "spawnTier": "ground",
-          "item": {
-            "name": "磨刀石",
-            "kind": "Y",
-            "effect": 10,
-            "stack": 1
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 5,
-          "spawnTier": "ground",
-          "item": {
-            "name": "针线包",
-            "kind": "Y",
-            "effect": 6,
-            "stack": 1
-          }
-        },
-        {
-          "areaStage": 1,
-          "count": 5,
-          "spawnTier": "ground",
-          "item": {
-            "name": "针线包",
-            "kind": "Y",
-            "effect": 10,
-            "stack": 1
-          }
-        },
-        {
-          "areaStage": 2,
-          "count": 5,
-          "spawnTier": "ground",
-          "item": {
-            "name": "针线包",
-            "kind": "Y",
-            "effect": 20,
-            "stack": 1
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 5,
-          "spawnTier": "ground",
-          "item": {
-            "name": "钢琴线",
-            "kind": "TN",
-            "effect": 120,
-            "stack": 1
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 5,
-          "spawnTier": "ground",
-          "item": {
-            "name": "钢琴线",
-            "kind": "TO",
-            "effect": 120,
-            "stack": 1
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 5,
-          "spawnTier": "ground",
-          "item": {
-            "name": "爆竹",
-            "kind": "WD",
-            "effect": 15,
-            "stack": 20
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 5,
-          "spawnTier": "ground",
-          "item": {
-            "name": "鞭炮",
-            "kind": "WD",
-            "effect": 20,
-            "stack": 30,
-            "flags": [
-              "r"
-            ]
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 5,
-          "spawnTier": "ground",
-          "item": {
-            "name": "睡衣",
-            "kind": "DB",
-            "effect": 50,
-            "stack": 10
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 3,
-          "spawnTier": "ground",
-          "item": {
-            "name": "地雷",
-            "kind": "TN",
-            "effect": 300,
-            "stack": 1
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 3,
-          "spawnTier": "ground",
-          "item": {
-            "name": "地雷",
-            "kind": "TO",
-            "effect": 300,
-            "stack": 1
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 3,
-          "spawnTier": "ground",
-          "item": {
-            "name": "“大眼蛙”布偶",
-            "kind": "WP",
-            "effect": 38,
-            "stack": 5
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 3,
-          "spawnTier": "ground",
-          "item": {
-            "name": "小型闹钟",
-            "kind": "WC",
-            "effect": 19,
-            "stack": 5
-          }
-        },
-        {
-          "areaStage": 99,
-          "count": 3,
-          "spawnTier": "ground",
-          "item": {
-            "name": "水果刀",
-            "kind": "Z",
-            "effect": 1,
-            "stack": 1
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 5,
-          "spawnTier": "ground",
-          "item": {
-            "name": "桔黄色的果酱",
-            "kind": "HS",
-            "effect": 150,
-            "stack": 5
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 2,
-          "spawnTier": "ground",
-          "item": {
-            "name": "桔黄色的果酱",
-            "kind": "PS2",
-            "effect": 150,
-            "stack": 5
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 5,
-          "spawnTier": "ground",
-          "item": {
-            "name": "“狐不理”包子",
-            "kind": "HH",
-            "effect": 55,
-            "stack": 3
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 2,
-          "spawnTier": "ground",
-          "item": {
-            "name": "“狐不理”包子",
-            "kind": "PH",
-            "effect": 55,
-            "stack": 3
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 5,
-          "spawnTier": "ground",
-          "item": {
-            "name": "鲷鱼烧",
-            "kind": "HS",
-            "effect": 55,
-            "stack": 3
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 2,
-          "spawnTier": "ground",
-          "item": {
-            "name": "鲷鱼烧",
-            "kind": "PS",
-            "effect": 55,
-            "stack": 3
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 5,
-          "spawnTier": "ground",
-          "item": {
-            "name": "天使玩偶",
-            "kind": "X",
-            "effect": 1,
-            "stack": 1
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 5,
-          "spawnTier": "ground",
-          "item": {
-            "name": "草莓果酱",
-            "kind": "HB",
-            "effect": 100,
-            "stack": 4
-          }
-        },
-        {
-          "areaStage": 1,
-          "count": 5,
-          "spawnTier": "ground",
-          "item": {
-            "name": "草莓果酱",
-            "kind": "HB",
-            "effect": 100,
-            "stack": 4
-          }
-        },
-        {
-          "areaStage": 1,
-          "count": 1,
-          "spawnTier": "ground",
-          "item": {
-            "name": "天候棒",
-            "kind": "EW",
-            "effect": 1,
-            "stack": 1,
-            "meta": "98"
-          }
-        },
-        {
-          "areaStage": 99,
-          "count": 10,
-          "spawnTier": "ground",
-          "item": {
-            "name": "伏特加",
-            "kind": "HS",
-            "effect": 35,
-            "stack": 1
-          }
-        },
-        {
-          "areaStage": 99,
-          "count": 7,
-          "spawnTier": "ground",
-          "item": {
-            "name": "一杯八分满的啤酒",
-            "kind": "HS",
-            "effect": 99,
-            "stack": 1
-          }
-        },
-        {
-          "areaStage": 0,
-          "count": 5,
-          "spawnTier": "ground",
-          "item": {
-            "name": "伏特加",
-            "kind": "HS",
-            "effect": 35,
-            "stack": 1
-          }
-        }
-      ],
-      "npcSpawns": {
-        "92": 1
-      },
-      "spatial": {
-        "width": 60,
-        "height": 60,
-        "landmarks": [
-          {
-            "name": "雪之镇中心",
-            "kind": "zone_center",
-            "x": 30,
-            "y": 30
-          }
-        ],
-        "chestPoints": [
-          {
-            "x": 15,
-            "y": 15
-          },
-          {
-            "x": 45,
-            "y": 45
-          }
-        ]
-      }
-    },
-    {
-      "branchId": 1,
-      "name": "雪之镇",
-      "bg": "3",
-      "isIndoor": false,
-      "tag": "growth",
-      "npcSpawns": {
-        "92": 1
-      },
-      "spatial": {
-        "width": 60,
-        "height": 60,
-        "landmarks": [
-          {
-            "name": "雪之镇中心",
-            "kind": "zone_center",
-            "x": 30,
-            "y": 30
-          }
-        ],
-        "chestPoints": [
-          {
-            "x": 15,
-            "y": 15
-          },
-          {
-            "x": 45,
-            "y": 45
-          }
-        ]
-      }
-    }
-  ]
+    "id":  3,
+    "name":  "雪之镇",
+    "tag":  "growth",
+    "branches":  [
+                     {
+                         "branchId":  0,
+                         "name":  "雪之镇",
+                         "gridCoord":  "B-6",
+                         "description":  "飘着雪花的北国小镇，俄罗斯风格的建筑使人愈发感到寒冷。",
+                         "bg":  "3",
+                         "events":  [
+                                        "crash_girl"
+                                    ],
+                         "isIndoor":  true,
+                         "tag":  "growth",
+                         "itemSpawns":  [
+                                            {
+                                                "areaStage":  0,
+                                                "count":  5,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "空瓶",
+                                                             "kind":  "WC",
+                                                             "effect":  5,
+                                                             "stack":  15
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  2,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "磨刀石",
+                                                             "kind":  "Y",
+                                                             "effect":  4,
+                                                             "stack":  1
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  1,
+                                                "count":  5,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "磨刀石",
+                                                             "kind":  "Y",
+                                                             "effect":  7,
+                                                             "stack":  1
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  2,
+                                                "count":  5,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "磨刀石",
+                                                             "kind":  "Y",
+                                                             "effect":  10,
+                                                             "stack":  1
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  5,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "针线包",
+                                                             "kind":  "Y",
+                                                             "effect":  6,
+                                                             "stack":  1
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  1,
+                                                "count":  5,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "针线包",
+                                                             "kind":  "Y",
+                                                             "effect":  10,
+                                                             "stack":  1
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  2,
+                                                "count":  5,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "针线包",
+                                                             "kind":  "Y",
+                                                             "effect":  20,
+                                                             "stack":  1
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  5,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "钢琴线",
+                                                             "kind":  "TN",
+                                                             "effect":  120,
+                                                             "stack":  1
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  5,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "钢琴线",
+                                                             "kind":  "TO",
+                                                             "effect":  120,
+                                                             "stack":  1
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  5,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "爆竹",
+                                                             "kind":  "WD",
+                                                             "effect":  15,
+                                                             "stack":  20
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  5,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "鞭炮",
+                                                             "kind":  "WD",
+                                                             "effect":  20,
+                                                             "stack":  30,
+                                                             "flags":  [
+                                                                           "r"
+                                                                       ]
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  5,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "睡衣",
+                                                             "kind":  "DB",
+                                                             "effect":  50,
+                                                             "stack":  10
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  3,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "地雷",
+                                                             "kind":  "TN",
+                                                             "effect":  300,
+                                                             "stack":  1
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  3,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "地雷",
+                                                             "kind":  "TO",
+                                                             "effect":  300,
+                                                             "stack":  1
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  3,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "“大眼蛙”布偶",
+                                                             "kind":  "WP",
+                                                             "effect":  38,
+                                                             "stack":  5
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  3,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "小型闹钟",
+                                                             "kind":  "WC",
+                                                             "effect":  19,
+                                                             "stack":  5
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  99,
+                                                "count":  3,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "水果刀",
+                                                             "kind":  "Z",
+                                                             "effect":  1,
+                                                             "stack":  1
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  5,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "桔黄色的果酱",
+                                                             "kind":  "HS",
+                                                             "effect":  150,
+                                                             "stack":  5
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  2,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "桔黄色的果酱",
+                                                             "kind":  "PS2",
+                                                             "effect":  150,
+                                                             "stack":  5
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  5,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "“狐不理”包子",
+                                                             "kind":  "HH",
+                                                             "effect":  55,
+                                                             "stack":  3
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  2,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "“狐不理”包子",
+                                                             "kind":  "PH",
+                                                             "effect":  55,
+                                                             "stack":  3
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  5,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "鲷鱼烧",
+                                                             "kind":  "HS",
+                                                             "effect":  55,
+                                                             "stack":  3
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  2,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "鲷鱼烧",
+                                                             "kind":  "PS",
+                                                             "effect":  55,
+                                                             "stack":  3
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  5,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "天使玩偶",
+                                                             "kind":  "X",
+                                                             "effect":  1,
+                                                             "stack":  1
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  5,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "草莓果酱",
+                                                             "kind":  "HB",
+                                                             "effect":  100,
+                                                             "stack":  4
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  1,
+                                                "count":  5,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "草莓果酱",
+                                                             "kind":  "HB",
+                                                             "effect":  100,
+                                                             "stack":  4
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  1,
+                                                "count":  1,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "天候棒",
+                                                             "kind":  "EW",
+                                                             "effect":  1,
+                                                             "stack":  1,
+                                                             "meta":  "98"
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  99,
+                                                "count":  10,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "伏特加",
+                                                             "kind":  "HS",
+                                                             "effect":  35,
+                                                             "stack":  1
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  99,
+                                                "count":  7,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "一杯八分满的啤酒",
+                                                             "kind":  "HS",
+                                                             "effect":  99,
+                                                             "stack":  1
+                                                         }
+                                            },
+                                            {
+                                                "areaStage":  0,
+                                                "count":  5,
+                                                "spawnTier":  "ground",
+                                                "item":  {
+                                                             "name":  "伏特加",
+                                                             "kind":  "HS",
+                                                             "effect":  35,
+                                                             "stack":  1
+                                                         }
+                                            }
+                                        ],
+                         "npcSpawns":  {
+                                           "92":  1
+                                       },
+                         "spatial":  {
+                                         "width":  90,
+                                         "height":  90,
+                                         "landmarks":  [
+                                                           {
+                                                               "name":  "雪之镇中心",
+                                                               "kind":  "zone_center",
+                                                               "x":  45,
+                                                               "y":  45
+                                                           }
+                                                       ],
+                                         "chestPoints":  [
+                                                             {
+                                                                 "x":  22,
+                                                                 "y":  22
+                                                             },
+                                                             {
+                                                                 "x":  68,
+                                                                 "y":  68
+                                                             }
+                                                         ]
+                                     }
+                     },
+                     {
+                         "branchId":  1,
+                         "name":  "",
+                         "bg":  "3",
+                         "isIndoor":  false,
+                         "tag":  "growth",
+                         "npcSpawns":  {
+                                           "92":  1
+                                       },
+                         "spatial":  {
+                                         "width":  90,
+                                         "height":  90,
+                                         "landmarks":  [
+                                                           {
+                                                               "name":  "雪之镇中心",
+                                                               "kind":  "zone_center",
+                                                               "x":  45,
+                                                               "y":  45
+                                                           }
+                                                       ],
+                                         "chestPoints":  [
+                                                             {
+                                                                 "x":  22,
+                                                                 "y":  22
+                                                             },
+                                                             {
+                                                                 "x":  68,
+                                                                 "y":  68
+                                                             }
+                                                         ]
+                                     }
+                     }
+                 ]
 }
