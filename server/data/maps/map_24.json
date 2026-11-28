@@ -1,0 +1,219 @@
+{
+  "id": 24,
+  "name": "永恒的世界",
+  "tag": "seed",
+  "branches": [
+    {
+      "branchId": 0,
+      "name": "永恒的世界",
+      "gridCoord": "C-9",
+      "description": "诡异的地方……脚下已经看不见什么地面了……\n这个地方究竟是什么？",
+      "bg": "24",
+      "isIndoor": true,
+      "tag": "seed",
+      "itemSpawns": [
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "永恒之盔",
+            "kind": "DH",
+            "effect": 70,
+            "stack": 20
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "永恒之甲",
+            "kind": "DB",
+            "effect": 70,
+            "stack": 20
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "永恒之手镯",
+            "kind": "DA",
+            "effect": 70,
+            "stack": 20
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "永恒之靴",
+            "kind": "DF",
+            "effect": 70,
+            "stack": 20
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "永恒飞刃",
+            "kind": "WC",
+            "effect": 70,
+            "stack": 200,
+            "flags": [
+              "r"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "永恒之桶",
+            "kind": "X",
+            "effect": 110,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 0,
+          "spawnTier": "ground",
+          "item": {
+            "name": "永恒之盔",
+            "kind": "DH",
+            "effect": 80,
+            "stack": 30
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 0,
+          "spawnTier": "ground",
+          "item": {
+            "name": "永恒之甲",
+            "kind": "DB",
+            "effect": 80,
+            "stack": 30,
+            "flags": [
+              "q"
+            ]
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 0,
+          "spawnTier": "ground",
+          "item": {
+            "name": "永恒之手镯",
+            "kind": "DA",
+            "effect": 80,
+            "stack": 30
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 0,
+          "spawnTier": "ground",
+          "item": {
+            "name": "永恒之靴",
+            "kind": "DF",
+            "effect": 80,
+            "stack": 30
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 0,
+          "spawnTier": "ground",
+          "item": {
+            "name": "永恒飞刃",
+            "kind": "WC",
+            "effect": 90,
+            "stack": 200,
+            "flags": [
+              "r"
+            ]
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 0,
+          "spawnTier": "ground",
+          "item": {
+            "name": "永恒之桶",
+            "kind": "WD",
+            "effect": 80,
+            "stack": 70,
+            "flags": [
+              "d"
+            ]
+          }
+        }
+      ],
+      "npcSpawns": {
+        "92": 1
+      },
+      "spatial": {
+        "width": 60,
+        "height": 60,
+        "landmarks": [
+          {
+            "name": "永恒的世界中心",
+            "kind": "zone_center",
+            "x": 30,
+            "y": 30
+          }
+        ],
+        "chestPoints": [
+          {
+            "x": 15,
+            "y": 15
+          },
+          {
+            "x": 45,
+            "y": 45
+          }
+        ]
+      }
+    },
+    {
+      "branchId": 1,
+      "name": "永恒的世界",
+      "bg": "24",
+      "isIndoor": false,
+      "tag": "seed",
+      "npcSpawns": {
+        "92": 1
+      },
+      "spatial": {
+        "width": 60,
+        "height": 60,
+        "landmarks": [
+          {
+            "name": "永恒的世界中心",
+            "kind": "zone_center",
+            "x": 30,
+            "y": 30
+          }
+        ],
+        "chestPoints": [
+          {
+            "x": 15,
+            "y": 15
+          },
+          {
+            "x": 45,
+            "y": 45
+          }
+        ]
+      }
+    }
+  ]
+}

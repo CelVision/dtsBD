@@ -1,0 +1,6189 @@
+{
+  "id": 99,
+  "name": "全图随机池",
+  "branches": [
+    {
+      "branchId": 0,
+      "name": "全图随机池",
+      "isIndoor": false,
+      "itemSpawns": [
+        {
+          "areaStage": 99,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "梦魇马 ★2",
+            "kind": "WC02",
+            "effect": 50,
+            "stack": 10,
+            "flags": [
+              "j"
+            ]
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "「奥西里斯之天空龙」-仮",
+            "kind": "WC",
+            "effect": 100,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "「欧贝利斯克之巨神兵」-仮",
+            "kind": "WC",
+            "effect": 100,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "「太阳神之翼神龙」-仮",
+            "kind": "WC",
+            "effect": 100,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 20,
+          "spawnTier": "ground",
+          "item": {
+            "name": "水",
+            "kind": "HS",
+            "effect": 50,
+            "stack": 2
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 20,
+          "spawnTier": "ground",
+          "item": {
+            "name": "水",
+            "kind": "HS",
+            "effect": 50,
+            "stack": 12
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "天然水",
+            "kind": "HS",
+            "effect": 55,
+            "stack": 3,
+            "flags": [
+              "z"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "特效药",
+            "kind": "HH",
+            "effect": 150,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "面包",
+            "kind": "HH",
+            "effect": 40,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "面包",
+            "kind": "HH",
+            "effect": 70,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 30,
+          "spawnTier": "ground",
+          "item": {
+            "name": "咖喱",
+            "kind": "HH",
+            "effect": 20,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "咖喱面包",
+            "kind": "HH",
+            "effect": 120,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "杂炊",
+            "kind": "HS",
+            "effect": 120,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 2,
+          "count": 15,
+          "spawnTier": "ground",
+          "item": {
+            "name": "杂炊",
+            "kind": "HS",
+            "effect": 120,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "运动饮料",
+            "kind": "HH",
+            "effect": 50,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "清涼饮料",
+            "kind": "HS",
+            "effect": 40,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "青草汁",
+            "kind": "HH",
+            "effect": 35,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "蔬菜汁",
+            "kind": "HS",
+            "effect": 55,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "牛奶",
+            "kind": "HH",
+            "effect": 30,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "糯米丸子",
+            "kind": "HH",
+            "effect": 10,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "饭团",
+            "kind": "HS",
+            "effect": 30,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "便当",
+            "kind": "HH",
+            "effect": 120,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "便当",
+            "kind": "PH",
+            "effect": 120,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "便当",
+            "kind": "HS",
+            "effect": 120,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "便当",
+            "kind": "PS",
+            "effect": 120,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "安康鱼",
+            "kind": "HH",
+            "effect": 20,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "安康鱼",
+            "kind": "PH",
+            "effect": 20,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "河豚鱼",
+            "kind": "HH",
+            "effect": 250,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 9,
+          "spawnTier": "ground",
+          "item": {
+            "name": "河豚鱼",
+            "kind": "PH2",
+            "effect": 250,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "三明治",
+            "kind": "HH",
+            "effect": 40,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "友情巧克力",
+            "kind": "HH",
+            "effect": 10,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "情人巧克力",
+            "kind": "HH",
+            "effect": 30,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "甲醇",
+            "kind": "PB2",
+            "effect": 200,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "红豆面包",
+            "kind": "HS",
+            "effect": 200,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "中药",
+            "kind": "HH",
+            "effect": 50,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "强壮剂",
+            "kind": "HS",
+            "effect": 85,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "健康食品",
+            "kind": "HH",
+            "effect": 80,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "减肥食品",
+            "kind": "HS",
+            "effect": 80,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "健康食品",
+            "kind": "PH",
+            "effect": 80,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "减肥食品",
+            "kind": "PS",
+            "effect": 80,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "大天使的气息",
+            "kind": "HB",
+            "effect": 10000,
+            "stack": 2
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "大夭使的气息",
+            "kind": "PB",
+            "effect": 10000,
+            "stack": 2,
+            "meta": "18"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "南京挂花鸭",
+            "kind": "PB2",
+            "effect": 70,
+            "stack": 5,
+            "meta": "19"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 7,
+          "spawnTier": "ground",
+          "item": {
+            "name": "轻油",
+            "kind": "PS2",
+            "effect": 200,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 7,
+          "spawnTier": "ground",
+          "item": {
+            "name": "肥料",
+            "kind": "PH2",
+            "effect": 200,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "汽油",
+            "kind": "PS2",
+            "effect": 200,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "手枪子弹",
+            "kind": "GB",
+            "effect": 1,
+            "stack": 12
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 20,
+          "spawnTier": "ground",
+          "item": {
+            "name": "电池",
+            "kind": "BE",
+            "effect": 2,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "信管",
+            "kind": "Y",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "喷雾器罐",
+            "kind": "Y",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "空瓶",
+            "kind": "Y",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "导火线",
+            "kind": "Y",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "打火机",
+            "kind": "Y",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "信管",
+            "kind": "Y",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "空瓶",
+            "kind": "Y",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "导火线",
+            "kind": "Y",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 8,
+          "spawnTier": "ground",
+          "item": {
+            "name": "打火机",
+            "kind": "Y",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "笔记本电脑",
+            "kind": "Y",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "手机",
+            "kind": "Y",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "广域生命探测器",
+            "kind": "ER",
+            "effect": 1,
+            "stack": 1,
+            "meta": "2"
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "广域生命探测器",
+            "kind": "ER",
+            "effect": 1,
+            "stack": 1,
+            "meta": "2"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 50,
+          "spawnTier": "ground",
+          "item": {
+            "name": "解毒剂",
+            "kind": "Cp",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 50,
+          "spawnTier": "ground",
+          "item": {
+            "name": "毒药",
+            "kind": "Y",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 30,
+          "spawnTier": "ground",
+          "item": {
+            "name": "地雷",
+            "kind": "TN",
+            "effect": 300,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 6,
+          "spawnTier": "ground",
+          "item": {
+            "name": "地雷",
+            "kind": "TO",
+            "effect": 300,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 12,
+          "spawnTier": "ground",
+          "item": {
+            "name": "摧泪喷雾剂",
+            "kind": "TN",
+            "effect": 200,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "摧泪喷雾剂",
+            "kind": "TO",
+            "effect": 150,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 8,
+          "spawnTier": "ground",
+          "item": {
+            "name": "★防御结界★",
+            "kind": "TN",
+            "effect": 500,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "★防御结界★",
+            "kind": "TO",
+            "effect": 400,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "★阔剑地雷★",
+            "kind": "TN",
+            "effect": 800,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "★全地图唯一的野生高伤阔剑地雷★",
+            "kind": "TO",
+            "effect": 800,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "毒物说明书",
+            "kind": "A",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "去死去死团员证",
+            "kind": "Al",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "好人证书",
+            "kind": "Ag",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 12,
+          "spawnTier": "ground",
+          "item": {
+            "name": "消音器",
+            "kind": "Y",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "★M92F手枪★",
+            "kind": "WG",
+            "effect": 54,
+            "stack": -1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "★機槍 P230 9mm★",
+            "kind": "WG",
+            "effect": 76,
+            "stack": -1,
+            "flags": [
+              "r"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "★沙漠之鹰★",
+            "kind": "WG",
+            "effect": 75,
+            "stack": -1,
+            "flags": [
+              "d"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "★P-90机关枪★",
+            "kind": "WG",
+            "effect": 90,
+            "stack": -1,
+            "flags": [
+              "r"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "★PPK9mm手枪★",
+            "kind": "WG",
+            "effect": 52,
+            "stack": -1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "★柯尔特38口径手枪★",
+            "kind": "WG",
+            "effect": 60,
+            "stack": -1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "★白朗宁9mm大口径手枪★",
+            "kind": "WG",
+            "effect": 75,
+            "stack": -1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "★P230乌齐9mm冲锋枪★",
+            "kind": "WG",
+            "effect": 65,
+            "stack": -1,
+            "flags": [
+              "r"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "★柯尔特45口径自动手枪★",
+            "kind": "WG",
+            "effect": 70,
+            "stack": -1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "★英格拉姆M10轻机枪★",
+            "kind": "WG",
+            "effect": 80,
+            "stack": -1,
+            "flags": [
+              "r"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "★棒球发射机★",
+            "kind": "WG",
+            "effect": 96,
+            "stack": 100,
+            "flags": [
+              "r",
+              "c",
+              "o"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "鹿标本",
+            "kind": "WP",
+            "effect": 42,
+            "stack": 10
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "字典",
+            "kind": "WP",
+            "effect": 12,
+            "stack": 4
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "熊雕像",
+            "kind": "WP",
+            "effect": 70,
+            "stack": 4
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "棍棒",
+            "kind": "WP",
+            "effect": 36,
+            "stack": 26
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "棍棒",
+            "kind": "WP",
+            "effect": 30,
+            "stack": 30
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "棍棒",
+            "kind": "WP",
+            "effect": 26,
+            "stack": 36
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "女王的皮鞭",
+            "kind": "WP",
+            "effect": 14,
+            "stack": 20,
+            "flags": [
+              "l"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "铁锤",
+            "kind": "WP",
+            "effect": 25,
+            "stack": 25
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "哑铃",
+            "kind": "WP",
+            "effect": 20,
+            "stack": 5
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "钉槌",
+            "kind": "WP",
+            "effect": 22,
+            "stack": 7
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "绷带",
+            "kind": "WP",
+            "effect": 25,
+            "stack": 8
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "锁链钉槌",
+            "kind": "WP",
+            "effect": 27,
+            "stack": 3
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "阎魔像",
+            "kind": "WP",
+            "effect": 30,
+            "stack": -1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "绿玉打狗棒",
+            "kind": "WP",
+            "effect": 90,
+            "stack": 2
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "☆拳王之拳☆",
+            "kind": "WP",
+            "effect": 8,
+            "stack": 500
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "☆红楼梦精装本☆",
+            "kind": "WP",
+            "effect": 25,
+            "stack": 10
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "☆星云锁链☆",
+            "kind": "WP",
+            "effect": 40,
+            "stack": 20
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "☆黄金神槌☆",
+            "kind": "WP",
+            "effect": 52,
+            "stack": 15
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "☆暗阎魔像☆",
+            "kind": "WP",
+            "effect": 65,
+            "stack": 35
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "★好折凳★",
+            "kind": "WP",
+            "effect": 100,
+            "stack": 8,
+            "flags": [
+              "N"
+            ]
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "★少林寺十八铜人★",
+            "kind": "WP",
+            "effect": 70,
+            "stack": 18,
+            "flags": [
+              "c"
+            ]
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "★不朽王之槌★",
+            "kind": "WP",
+            "effect": 92,
+            "stack": 50,
+            "flags": [
+              "d"
+            ]
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "■翠玉白菜雕像■",
+            "kind": "WP",
+            "effect": 150,
+            "stack": 3,
+            "flags": [
+              "p"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "肯德基爷爷",
+            "kind": "WP",
+            "effect": 24,
+            "stack": 10,
+            "flags": [
+              "g"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "麦当劳叔叔",
+            "kind": "WP",
+            "effect": 26,
+            "stack": 14,
+            "flags": [
+              "l"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "HB铅笔",
+            "kind": "WK",
+            "effect": 2,
+            "stack": 23
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "2H铅笔",
+            "kind": "WK",
+            "effect": 3,
+            "stack": 12
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "长刀",
+            "kind": "WK",
+            "effect": 45,
+            "stack": 10
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "镰刀",
+            "kind": "WK",
+            "effect": 105,
+            "stack": 8
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "镰刀",
+            "kind": "WK",
+            "effect": 95,
+            "stack": 12
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "镰刀",
+            "kind": "WK",
+            "effect": 85,
+            "stack": 16
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "镰刀",
+            "kind": "WK",
+            "effect": 75,
+            "stack": 20
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "刀",
+            "kind": "WK",
+            "effect": 55,
+            "stack": 14
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "刀",
+            "kind": "WK",
+            "effect": 45,
+            "stack": 16
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "刀",
+            "kind": "WK",
+            "effect": 35,
+            "stack": 18
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "笔刀",
+            "kind": "WK",
+            "effect": 25,
+            "stack": 30
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "笔刀",
+            "kind": "WK",
+            "effect": 22,
+            "stack": 38
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "笔刀",
+            "kind": "WK",
+            "effect": 17,
+            "stack": 40
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "鹤嘴锄",
+            "kind": "WK",
+            "effect": 45,
+            "stack": 25,
+            "flags": [
+              "n"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "两刃小刀",
+            "kind": "WK",
+            "effect": 10,
+            "stack": 46
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "军用小刀",
+            "kind": "WK",
+            "effect": 30,
+            "stack": 30
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "军用小刀",
+            "kind": "WK",
+            "effect": 15,
+            "stack": 42
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "剑",
+            "kind": "WK",
+            "effect": 93,
+            "stack": 25
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "战斗小刀",
+            "kind": "WK",
+            "effect": 28,
+            "stack": 16
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "战斗小刀",
+            "kind": "WK",
+            "effect": 35,
+            "stack": 14
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "太刀",
+            "kind": "WK",
+            "effect": 80,
+            "stack": 20
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "蜻蛉切",
+            "kind": "WK",
+            "effect": 90,
+            "stack": 18
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "东洋刀",
+            "kind": "WK",
+            "effect": 93,
+            "stack": 16
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "细剑",
+            "kind": "WK",
+            "effect": 35,
+            "stack": 12
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "斧",
+            "kind": "WK",
+            "effect": 56,
+            "stack": 35
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "脅差陽光",
+            "kind": "WK",
+            "effect": 60,
+            "stack": 17
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "☆碧藍怒火☆",
+            "kind": "WK",
+            "effect": 62,
+            "stack": 22
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "☆八念丁佛团子☆",
+            "kind": "WK",
+            "effect": 75,
+            "stack": 14
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "☆平家宝刀小鸟☆",
+            "kind": "WK",
+            "effect": 97,
+            "stack": 12
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "☆柴刀☆",
+            "kind": "WK",
+            "effect": 77,
+            "stack": 20
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "☆白楼剑☆",
+            "kind": "WK",
+            "effect": 180,
+            "stack": 12,
+            "flags": [
+              "H"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "☆名刀压刀☆",
+            "kind": "WK",
+            "effect": 60,
+            "stack": 25
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "☆秘剑－燕返☆",
+            "kind": "WK",
+            "effect": 72,
+            "stack": 25
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "☆名刀正宗☆",
+            "kind": "WK",
+            "effect": 35,
+            "stack": 34
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "☆近景☆",
+            "kind": "WK",
+            "effect": 70,
+            "stack": 24
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "☆近景☆",
+            "kind": "WK",
+            "effect": 80,
+            "stack": 20
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "☆近景☆",
+            "kind": "WK",
+            "effect": 90,
+            "stack": 18
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "☆楼观剑☆",
+            "kind": "WK",
+            "effect": 224,
+            "stack": 16,
+            "flags": [
+              "n"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "☆草薙之剑☆",
+            "kind": "WK",
+            "effect": 177,
+            "stack": 17,
+            "flags": [
+              "n"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "★瑞士刀－真打★",
+            "kind": "WK",
+            "effect": 20,
+            "stack": 120
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "★传家宝刀★",
+            "kind": "WK",
+            "effect": 30,
+            "stack": 75
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "★古典军刀★",
+            "kind": "WK",
+            "effect": 80,
+            "stack": 13
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "★电浆剑★",
+            "kind": "WK",
+            "effect": 210,
+            "stack": 5,
+            "flags": [
+              "e"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "★名剑－祖父★",
+            "kind": "WK",
+            "effect": 140,
+            "stack": 14
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "★和道一文字★",
+            "kind": "WK",
+            "effect": 215,
+            "stack": 21,
+            "flags": [
+              "n"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "★兽矛★",
+            "kind": "WK",
+            "effect": 90,
+            "stack": 40
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "■隆基弩斯之枪■",
+            "kind": "WK",
+            "effect": 288,
+            "stack": 8,
+            "flags": [
+              "c",
+              "n"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "☆神刀灭却☆",
+            "kind": "WK",
+            "effect": 128,
+            "stack": 10,
+            "flags": [
+              "l"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "☆光刀无形☆",
+            "kind": "WK",
+            "effect": 128,
+            "stack": 10,
+            "flags": [
+              "g"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "☆灵剑－荒鹰☆",
+            "kind": "WK",
+            "effect": 100,
+            "stack": 12,
+            "flags": [
+              "l"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "☆神剑白羽鸟☆",
+            "kind": "WK",
+            "effect": 92,
+            "stack": 15,
+            "flags": [
+              "g"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "扑克牌",
+            "kind": "WC",
+            "effect": 2,
+            "stack": 13
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "十六张台湾麻将",
+            "kind": "WC",
+            "effect": 4,
+            "stack": 16
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "高级麻将",
+            "kind": "WC",
+            "effect": 5,
+            "stack": 36
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "扑克牌",
+            "kind": "WC",
+            "effect": 2,
+            "stack": 13
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "飞盘",
+            "kind": "WC",
+            "effect": 15,
+            "stack": 12
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "钻石",
+            "kind": "WC",
+            "effect": 99,
+            "stack": 8
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "保龄球",
+            "kind": "WC",
+            "effect": 30,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "☆投掷小刀☆",
+            "kind": "WC",
+            "effect": 40,
+            "stack": 10
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "☆塔罗牌☆",
+            "kind": "WC",
+            "effect": 50,
+            "stack": 78
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "☆回力镖☆",
+            "kind": "WC",
+            "effect": 20,
+            "stack": -1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 4,
+          "spawnTier": "ground",
+          "item": {
+            "name": "★正宗麻将全套★",
+            "kind": "WC",
+            "effect": 12,
+            "stack": 144
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "★液晶电视★",
+            "kind": "WC",
+            "effect": 120,
+            "stack": 5,
+            "flags": [
+              "e"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "■56寸电浆电视■",
+            "kind": "WC",
+            "effect": 160,
+            "stack": 5,
+            "flags": [
+              "e"
+            ]
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "■噪音手榴弹■",
+            "kind": "WC",
+            "effect": 120,
+            "stack": 18,
+            "flags": [
+              "w",
+              "d"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 7,
+          "spawnTier": "ground",
+          "item": {
+            "name": "好人卡13连击",
+            "kind": "WC",
+            "effect": 15,
+            "stack": 13,
+            "flags": [
+              "g",
+              "r"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 6,
+          "spawnTier": "ground",
+          "item": {
+            "name": "情人玫瑰99朵套装",
+            "kind": "WC",
+            "effect": 15,
+            "stack": 99,
+            "flags": [
+              "g",
+              "r"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 8,
+          "spawnTier": "ground",
+          "item": {
+            "name": "结婚请柬",
+            "kind": "WC",
+            "effect": 15,
+            "stack": 30,
+            "flags": [
+              "l"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 9,
+          "spawnTier": "ground",
+          "item": {
+            "name": "新娘捧花",
+            "kind": "WC",
+            "effect": 50,
+            "stack": 1,
+            "flags": [
+              "l"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 7,
+          "spawnTier": "ground",
+          "item": {
+            "name": "爆竹",
+            "kind": "WD",
+            "effect": 15,
+            "stack": 32
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 7,
+          "spawnTier": "ground",
+          "item": {
+            "name": "照明弹",
+            "kind": "WD",
+            "effect": 20,
+            "stack": 24,
+            "flags": [
+              "d"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 7,
+          "spawnTier": "ground",
+          "item": {
+            "name": "鞭炮",
+            "kind": "WD",
+            "effect": 20,
+            "stack": 40,
+            "flags": [
+              "r"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 9,
+          "spawnTier": "ground",
+          "item": {
+            "name": "炸弹",
+            "kind": "WD",
+            "effect": 60,
+            "stack": 24,
+            "flags": [
+              "d"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 9,
+          "spawnTier": "ground",
+          "item": {
+            "name": "塑胶炸弹",
+            "kind": "WD",
+            "effect": 72,
+            "stack": 14,
+            "flags": [
+              "d"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 9,
+          "spawnTier": "ground",
+          "item": {
+            "name": "铅笔炸弹",
+            "kind": "WD",
+            "effect": 85,
+            "stack": 12,
+            "flags": [
+              "d"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 6,
+          "spawnTier": "ground",
+          "item": {
+            "name": "☆超级爆弹☆",
+            "kind": "WD",
+            "effect": 130,
+            "stack": 5,
+            "flags": [
+              "d"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 6,
+          "spawnTier": "ground",
+          "item": {
+            "name": "☆C4炸药☆",
+            "kind": "WD",
+            "effect": 140,
+            "stack": 5,
+            "flags": [
+              "d"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 6,
+          "spawnTier": "ground",
+          "item": {
+            "name": "☆塑胶炸弹☆",
+            "kind": "WD",
+            "effect": 160,
+            "stack": 5,
+            "flags": [
+              "d"
+            ]
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "★次声波炸弹★",
+            "kind": "WD",
+            "effect": 220,
+            "stack": 4,
+            "flags": [
+              "w",
+              "d",
+              "N"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "★太极印★",
+            "kind": "WF",
+            "effect": 45,
+            "stack": -1,
+            "flags": [
+              "d",
+              "N"
+            ]
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "★太极符印★",
+            "kind": "WF",
+            "effect": 95,
+            "stack": -1,
+            "flags": [
+              "d",
+              "N"
+            ]
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "■Astrolite G 液态炸弹■",
+            "kind": "WD",
+            "effect": 125,
+            "stack": 8,
+            "flags": [
+              "d",
+              "N"
+            ]
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "■E.M.P.脉冲炸弹■",
+            "kind": "WD",
+            "effect": 200,
+            "stack": 3,
+            "flags": [
+              "d",
+              "e",
+              "N"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "宅男装",
+            "kind": "DB",
+            "effect": 10,
+            "stack": 20
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "萝莉装",
+            "kind": "DB",
+            "effect": 15,
+            "stack": 10
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "女仆装",
+            "kind": "DB",
+            "effect": 15,
+            "stack": 10
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "伪娘装",
+            "kind": "DB",
+            "effect": 15,
+            "stack": 15
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "纸铠甲",
+            "kind": "DB",
+            "effect": 15,
+            "stack": 15
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 8,
+          "spawnTier": "ground",
+          "item": {
+            "name": "塑料铠甲",
+            "kind": "DB",
+            "effect": 20,
+            "stack": 20
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 8,
+          "spawnTier": "ground",
+          "item": {
+            "name": "巫女服",
+            "kind": "DB",
+            "effect": 20,
+            "stack": 10
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 8,
+          "spawnTier": "ground",
+          "item": {
+            "name": "女王装",
+            "kind": "DB",
+            "effect": 25,
+            "stack": 20
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 8,
+          "spawnTier": "ground",
+          "item": {
+            "name": "兄贵装",
+            "kind": "DB",
+            "effect": 20,
+            "stack": 10
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 8,
+          "spawnTier": "ground",
+          "item": {
+            "name": "SM装",
+            "kind": "DB",
+            "effect": 20,
+            "stack": 25
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "假面骑士装",
+            "kind": "DB",
+            "effect": 30,
+            "stack": 15
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "德军军服",
+            "kind": "DB",
+            "effect": 35,
+            "stack": 25
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "哥特萝莉装",
+            "kind": "DB",
+            "effect": 45,
+            "stack": 20
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "☆龟甲缚☆",
+            "kind": "DB",
+            "effect": 55,
+            "stack": 20
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "☆光学迷彩试验型☆",
+            "kind": "DB",
+            "effect": 60,
+            "stack": 15
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "☆防弹背心☆",
+            "kind": "DB",
+            "effect": 45,
+            "stack": 20,
+            "flags": [
+              "G"
+            ]
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "☆高级军服☆",
+            "kind": "DB",
+            "effect": 60,
+            "stack": 40,
+            "flags": [
+              "I"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "☆AT力场☆",
+            "kind": "DB",
+            "effect": 70,
+            "stack": 20
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "围巾",
+            "kind": "DH",
+            "effect": 3,
+            "stack": 20
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "太阳镜",
+            "kind": "DH",
+            "effect": 5,
+            "stack": 10
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "棒球帽",
+            "kind": "DH",
+            "effect": 6,
+            "stack": 8
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "兔耳頭带",
+            "kind": "DH",
+            "effect": 10,
+            "stack": 5
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "DC军头盔",
+            "kind": "DH",
+            "effect": 25,
+            "stack": 5
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "安全帽",
+            "kind": "DH",
+            "effect": 30,
+            "stack": 20
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "电焊面具",
+            "kind": "DH",
+            "effect": 35,
+            "stack": 25
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "☆钢盔☆",
+            "kind": "DH",
+            "effect": 40,
+            "stack": 25,
+            "flags": [
+              "G"
+            ]
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "☆装甲兵头盔☆",
+            "kind": "DH",
+            "effect": 50,
+            "stack": 25,
+            "flags": [
+              "U"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "卫生贴纸",
+            "kind": "DA",
+            "effect": 2,
+            "stack": 10
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "结婚戒指",
+            "kind": "DA",
+            "effect": 4,
+            "stack": 3
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "手镯",
+            "kind": "DA",
+            "effect": 6,
+            "stack": 10
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "护腕",
+            "kind": "DA",
+            "effect": 8,
+            "stack": 5
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "手套",
+            "kind": "DA",
+            "effect": 12,
+            "stack": 5
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "☆防暴盾牌☆",
+            "kind": "DA",
+            "effect": 30,
+            "stack": 10
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "☆金属拳套☆",
+            "kind": "DA",
+            "effect": 45,
+            "stack": 15
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "★蔷薇水晶★",
+            "kind": "DA",
+            "effect": 60,
+            "stack": 30
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 12,
+          "spawnTier": "ground",
+          "item": {
+            "name": "过街鞋",
+            "kind": "DF",
+            "effect": 30,
+            "stack": 20
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "小五拖鞋",
+            "kind": "DF",
+            "effect": 55,
+            "stack": 55
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "性感的高跟鞋",
+            "kind": "DF",
+            "effect": 5,
+            "stack": 10,
+            "flags": [
+              "l"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "旱冰鞋",
+            "kind": "DF",
+            "effect": 15,
+            "stack": 5
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "军靴",
+            "kind": "DF",
+            "effect": 15,
+            "stack": 20
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "☆胶鞋☆",
+            "kind": "DF",
+            "effect": 25,
+            "stack": 10,
+            "flags": [
+              "E"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "☆黑丝☆",
+            "kind": "DF",
+            "effect": 40,
+            "stack": 15
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "海尔兄弟的内裤",
+            "kind": "DB",
+            "effect": 40,
+            "stack": 40,
+            "flags": [
+              "I"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "MIKU的原味内裤",
+            "kind": "DB",
+            "effect": 30,
+            "stack": 20
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 20,
+          "spawnTier": "ground",
+          "item": {
+            "name": "早苗面包",
+            "kind": "HB",
+            "effect": 100,
+            "stack": 10
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 20,
+          "spawnTier": "ground",
+          "item": {
+            "name": "早苗面包",
+            "kind": "PB",
+            "effect": 100,
+            "stack": 10
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 7,
+          "spawnTier": "ground",
+          "item": {
+            "name": "浓厚粘稠果汁",
+            "kind": "HB",
+            "effect": 50,
+            "stack": 20
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 7,
+          "spawnTier": "ground",
+          "item": {
+            "name": "浓厚粘稠果汁",
+            "kind": "PB",
+            "effect": 50,
+            "stack": 20
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "小毬汁",
+            "kind": "HB",
+            "effect": 420,
+            "stack": 5
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 30,
+          "spawnTier": "ground",
+          "item": {
+            "name": "小毬汁",
+            "kind": "PB2",
+            "effect": 420,
+            "stack": 5
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 20,
+          "spawnTier": "ground",
+          "item": {
+            "name": "甜生姜",
+            "kind": "HB",
+            "effect": 42,
+            "stack": 5
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 40,
+          "spawnTier": "ground",
+          "item": {
+            "name": "甜生姜",
+            "kind": "PB2",
+            "effect": 42,
+            "stack": 5
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 50,
+          "spawnTier": "ground",
+          "item": {
+            "name": "电子马克笔",
+            "kind": "DA",
+            "effect": 53,
+            "stack": 75,
+            "flags": [
+              "Z"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "一个能打的都没有",
+            "kind": "A",
+            "effect": 50,
+            "stack": 20,
+            "flags": [
+              "H"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "会打飞机的枪",
+            "kind": "WG",
+            "effect": 85,
+            "stack": 50
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 23,
+          "spawnTier": "ground",
+          "item": {
+            "name": "像围棋子一样的饼干",
+            "kind": "PB",
+            "effect": 9999,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "像围棋子一样的饼干",
+            "kind": "HB",
+            "effect": 9999,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "摸西摸-摸一级多",
+            "kind": "WD",
+            "effect": 100,
+            "stack": 60,
+            "flags": [
+              "d",
+              "n"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "SGL签名CD",
+            "kind": "WC",
+            "effect": 60,
+            "stack": 45
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "德国BOY的键盘",
+            "kind": "WP",
+            "effect": 150,
+            "stack": -1,
+            "flags": [
+              "e",
+              "r"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "葱娘の葱",
+            "kind": "WP",
+            "effect": 100,
+            "stack": 25,
+            "flags": [
+              "w",
+              "r"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "容嬷嬷的针",
+            "kind": "WK",
+            "effect": 100,
+            "stack": 25,
+            "flags": [
+              "w",
+              "r"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "杨叔的眼镜",
+            "kind": "DH",
+            "effect": 100,
+            "stack": 25,
+            "flags": [
+              "M"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "新八的眼镜",
+            "kind": "DH",
+            "effect": 88,
+            "stack": 88
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "蓝蓝路的大鞋",
+            "kind": "DF",
+            "effect": 100,
+            "stack": 25,
+            "flags": [
+              "E"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "MIKU的内裤",
+            "kind": "DB",
+            "effect": 90,
+            "stack": 200,
+            "flags": [
+              "F"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "不来一发么？",
+            "kind": "WG",
+            "effect": 150,
+            "stack": 200,
+            "flags": [
+              "e"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "MIKU的小葱",
+            "kind": "WP",
+            "effect": 20,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "新华里的领带",
+            "kind": "DH",
+            "effect": 120,
+            "stack": 80,
+            "flags": [
+              "c"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "新华里的西服",
+            "kind": "DB",
+            "effect": 120,
+            "stack": 80,
+            "flags": [
+              "c"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "新华里的手表",
+            "kind": "DA",
+            "effect": 120,
+            "stack": 80,
+            "flags": [
+              "c"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "新华里的皮鞋",
+            "kind": "DF",
+            "effect": 120,
+            "stack": 80,
+            "flags": [
+              "c"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "新华里的投入",
+            "kind": "WC",
+            "effect": 120,
+            "stack": 80,
+            "flags": [
+              "c",
+              "w"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "新华里的震撼",
+            "kind": "WD",
+            "effect": 120,
+            "stack": 80,
+            "flags": [
+              "c",
+              "w",
+              "d"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "新华里的乱舞",
+            "kind": "WP",
+            "effect": 120,
+            "stack": 80,
+            "flags": [
+              "c",
+              "w"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "新华里的手势",
+            "kind": "WK",
+            "effect": 120,
+            "stack": 80,
+            "flags": [
+              "c",
+              "w"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "新华里的呐喊",
+            "kind": "WG",
+            "effect": 120,
+            "stack": 80,
+            "flags": [
+              "c",
+              "w",
+              "o"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "新华里的眼神",
+            "kind": "WF",
+            "effect": 120,
+            "stack": 80,
+            "flags": [
+              "c",
+              "w"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "新华里的增员",
+            "kind": "A",
+            "effect": 120,
+            "stack": 80,
+            "flags": [
+              "c"
+            ]
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "★超能力爆发★",
+            "kind": "WF",
+            "effect": 144,
+            "stack": -1,
+            "flags": [
+              "d",
+              "n"
+            ]
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "■DeathNote■",
+            "kind": "Y",
+            "effect": 1,
+            "stack": 1,
+            "flags": [
+              "z"
+            ]
+          }
+        },
+        {
+          "areaStage": 2,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "■DeathNote■",
+            "kind": "Y",
+            "effect": 1,
+            "stack": 1,
+            "flags": [
+              "z"
+            ]
+          }
+        },
+        {
+          "areaStage": 3,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "■DeathNote■",
+            "kind": "Y",
+            "effect": 1,
+            "stack": 1,
+            "flags": [
+              "z"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "移动PC",
+            "kind": "EE",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 25,
+          "spawnTier": "ground",
+          "item": {
+            "name": "红色方块",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 25,
+          "spawnTier": "ground",
+          "item": {
+            "name": "绿色方块",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 25,
+          "spawnTier": "ground",
+          "item": {
+            "name": "蓝色方块",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 25,
+          "spawnTier": "ground",
+          "item": {
+            "name": "黄色方块",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 25,
+          "spawnTier": "ground",
+          "item": {
+            "name": "金色方块",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 25,
+          "spawnTier": "ground",
+          "item": {
+            "name": "银色方块",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 25,
+          "spawnTier": "ground",
+          "item": {
+            "name": "水晶方块",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 20,
+          "spawnTier": "ground",
+          "item": {
+            "name": "黑色方块",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 20,
+          "spawnTier": "ground",
+          "item": {
+            "name": "白色方块",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 15,
+          "spawnTier": "ground",
+          "item": {
+            "name": "红色方块",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 15,
+          "spawnTier": "ground",
+          "item": {
+            "name": "绿色方块",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 15,
+          "spawnTier": "ground",
+          "item": {
+            "name": "蓝色方块",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 15,
+          "spawnTier": "ground",
+          "item": {
+            "name": "黄色方块",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 15,
+          "spawnTier": "ground",
+          "item": {
+            "name": "金色方块",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 15,
+          "spawnTier": "ground",
+          "item": {
+            "name": "银色方块",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 15,
+          "spawnTier": "ground",
+          "item": {
+            "name": "水晶方块",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 9,
+          "spawnTier": "ground",
+          "item": {
+            "name": "黑色方块",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 9,
+          "spawnTier": "ground",
+          "item": {
+            "name": "白色方块",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "变砖的PSP",
+            "kind": "WP",
+            "effect": 30,
+            "stack": 50
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "■洞爷湖■",
+            "kind": "WK",
+            "effect": 240,
+            "stack": 24,
+            "flags": [
+              "c"
+            ]
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "■电锯■",
+            "kind": "WK",
+            "effect": 188,
+            "stack": 38,
+            "flags": [
+              "c",
+              "n"
+            ]
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "■魔剑－雷瓦丁■",
+            "kind": "WK",
+            "effect": 444,
+            "stack": 4,
+            "flags": [
+              "u",
+              "n"
+            ]
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "安式回旋加速喷气安式回旋炮",
+            "kind": "WG",
+            "effect": 150,
+            "stack": 50,
+            "flags": [
+              "r",
+              "N"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "吉太",
+            "kind": "WP",
+            "effect": 80,
+            "stack": -1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "妹汁",
+            "kind": "HB",
+            "effect": 300,
+            "stack": 5
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 15,
+          "spawnTier": "ground",
+          "item": {
+            "name": "妹汁",
+            "kind": "PB",
+            "effect": 300,
+            "stack": 5,
+            "meta": "20"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "曾哥的签名CD",
+            "kind": "WC",
+            "effect": 1,
+            "stack": 45,
+            "flags": [
+              "i"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "春哥的签名CD",
+            "kind": "WC",
+            "effect": 10,
+            "stack": 45,
+            "flags": [
+              "u"
+            ]
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "亲热天堂",
+            "kind": "Al",
+            "effect": 15,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "11区GV大全",
+            "kind": "Ag",
+            "effect": 15,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "最天使",
+            "kind": "WD",
+            "effect": 150,
+            "stack": 60,
+            "flags": [
+              "i",
+              "d"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 42,
+          "spawnTier": "ground",
+          "item": {
+            "name": "霜火雪糕",
+            "kind": "HB",
+            "effect": 70,
+            "stack": 5
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 42,
+          "spawnTier": "ground",
+          "item": {
+            "name": "魔王咖喱",
+            "kind": "HB",
+            "effect": 70,
+            "stack": 5
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 42,
+          "spawnTier": "ground",
+          "item": {
+            "name": "院长红酒",
+            "kind": "HB",
+            "effect": 70,
+            "stack": 5
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 42,
+          "spawnTier": "ground",
+          "item": {
+            "name": "美味菜包",
+            "kind": "HB",
+            "effect": 70,
+            "stack": 5
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 42,
+          "spawnTier": "ground",
+          "item": {
+            "name": "水果月饼",
+            "kind": "HB",
+            "effect": 70,
+            "stack": 5
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 42,
+          "spawnTier": "ground",
+          "item": {
+            "name": "电子寿司",
+            "kind": "HB",
+            "effect": 70,
+            "stack": 5
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 42,
+          "spawnTier": "ground",
+          "item": {
+            "name": "地雷酥糖",
+            "kind": "HB",
+            "effect": 70,
+            "stack": 5
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 42,
+          "spawnTier": "ground",
+          "item": {
+            "name": "埃克索特三明治",
+            "kind": "HB",
+            "effect": 70,
+            "stack": 5
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 6,
+          "spawnTier": "ground",
+          "item": {
+            "name": "霜火雪糕",
+            "kind": "PB2",
+            "effect": 70,
+            "stack": 5
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 6,
+          "spawnTier": "ground",
+          "item": {
+            "name": "美味菜包",
+            "kind": "PB",
+            "effect": 70,
+            "stack": 5
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 6,
+          "spawnTier": "ground",
+          "item": {
+            "name": "魔王咖喱",
+            "kind": "PB2",
+            "effect": 70,
+            "stack": 5
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 6,
+          "spawnTier": "ground",
+          "item": {
+            "name": "院长红酒",
+            "kind": "PB",
+            "effect": 70,
+            "stack": 5
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 6,
+          "spawnTier": "ground",
+          "item": {
+            "name": "水果月饼",
+            "kind": "PB2",
+            "effect": 70,
+            "stack": 5
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 6,
+          "spawnTier": "ground",
+          "item": {
+            "name": "地雷酥糖",
+            "kind": "PB2",
+            "effect": 70,
+            "stack": 5
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 6,
+          "spawnTier": "ground",
+          "item": {
+            "name": "电子寿司",
+            "kind": "PB",
+            "effect": 70,
+            "stack": 5
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 6,
+          "spawnTier": "ground",
+          "item": {
+            "name": "埃克索特三明治",
+            "kind": "PB",
+            "effect": 70,
+            "stack": 5
+          }
+        },
+        {
+          "areaStage": 2,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "奇怪的按钮",
+            "kind": "Z",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 3,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "奇怪的按钮",
+            "kind": "Z",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 40,
+          "spawnTier": "ground",
+          "item": {
+            "name": "冰冻青蛙",
+            "kind": "WC",
+            "effect": 9,
+            "stack": 99,
+            "flags": [
+              "i"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 40,
+          "spawnTier": "ground",
+          "item": {
+            "name": "バカ⑨制冰块",
+            "kind": "HB",
+            "effect": 9,
+            "stack": 99
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "寂寞",
+            "kind": "WC",
+            "effect": 76,
+            "stack": 5,
+            "flags": [
+              "i"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "寂寞",
+            "kind": "WK",
+            "effect": 76,
+            "stack": 5,
+            "flags": [
+              "i"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "寂寞",
+            "kind": "WP",
+            "effect": 76,
+            "stack": 5,
+            "flags": [
+              "i"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "寂寞",
+            "kind": "WD",
+            "effect": 76,
+            "stack": 5,
+            "flags": [
+              "i",
+              "d"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "寂寞",
+            "kind": "WG",
+            "effect": 76,
+            "stack": 5,
+            "flags": [
+              "i"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "寂寞",
+            "kind": "WF",
+            "effect": 76,
+            "stack": 5,
+            "flags": [
+              "i"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "节操",
+            "kind": "DB",
+            "effect": 120,
+            "stack": 5
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "节操",
+            "kind": "DH",
+            "effect": 120,
+            "stack": 5
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "节操",
+            "kind": "DA",
+            "effect": 120,
+            "stack": 5
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "节操",
+            "kind": "DF",
+            "effect": 120,
+            "stack": 5
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "节操",
+            "kind": "A",
+            "effect": 120,
+            "stack": 5
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "寂寞",
+            "kind": "HB",
+            "effect": 76,
+            "stack": 5
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "寂寞",
+            "kind": "PB",
+            "effect": 76,
+            "stack": 5
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "★Unlimited Blade Works★",
+            "kind": "WK",
+            "effect": 8192,
+            "stack": 1,
+            "flags": [
+              "n"
+            ]
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "★Unlimited Code Works★",
+            "kind": "WC",
+            "effect": 8192,
+            "stack": 1,
+            "flags": [
+              "N"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "《BR大逃杀》",
+            "kind": "VV",
+            "effect": 20,
+            "stack": 2
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "《防身术图解》",
+            "kind": "VP",
+            "effect": 20,
+            "stack": 2
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "《剑道社教材》",
+            "kind": "VK",
+            "effect": 20,
+            "stack": 2
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "《枪械杂志》",
+            "kind": "VG",
+            "effect": 20,
+            "stack": 2
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "《飞镖投掷法》",
+            "kind": "VC",
+            "effect": 20,
+            "stack": 2
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "《化学课本》",
+            "kind": "VD",
+            "effect": 20,
+            "stack": 2
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "《太极拳指南》",
+            "kind": "VF",
+            "effect": 20,
+            "stack": 2
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "《ACFUN大逃杀攻略》",
+            "kind": "VV",
+            "effect": 20,
+            "stack": 4
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "《北斗神拳》",
+            "kind": "VP",
+            "effect": 20,
+            "stack": 4
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "《寒蝉鸣泣之时》",
+            "kind": "VK",
+            "effect": 20,
+            "stack": 4
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "《魔法少女奈叶》",
+            "kind": "VG",
+            "effect": 20,
+            "stack": 4
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "《网球王子》",
+            "kind": "VC",
+            "effect": 20,
+            "stack": 4
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "《新机动战记高达W》",
+            "kind": "VD",
+            "effect": 20,
+            "stack": 4
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "《东方永夜抄》",
+            "kind": "VF",
+            "effect": 20,
+            "stack": 4
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "【腕力强化剂】",
+            "kind": "MA",
+            "effect": 20,
+            "stack": 2
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "【皮肤强化剂】",
+            "kind": "MD",
+            "effect": 20,
+            "stack": 2
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "【神经强化剂】",
+            "kind": "ME",
+            "effect": 20,
+            "stack": 2
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "【超级战士药剂】",
+            "kind": "MV",
+            "effect": 20,
+            "stack": 2
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "【肉体强化剂】",
+            "kind": "MH",
+            "effect": 20,
+            "stack": 2
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "【线粒体强化剂】",
+            "kind": "MS",
+            "effect": 20,
+            "stack": 2
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "【触手的萃取液】",
+            "kind": "MA",
+            "effect": 20,
+            "stack": 4
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "【圣防护罩-反射之力】",
+            "kind": "MD",
+            "effect": 20,
+            "stack": 4
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "【金蚕王】",
+            "kind": "ME",
+            "effect": 20,
+            "stack": 4
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "【我已经天下无敌了！】",
+            "kind": "MV",
+            "effect": 20,
+            "stack": 4
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "【残机碎片】",
+            "kind": "MH",
+            "effect": 20,
+            "stack": 4
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "【S2机关】",
+            "kind": "MS",
+            "effect": 20,
+            "stack": 4
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "提示纸条A",
+            "kind": "Y",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "提示纸条B",
+            "kind": "Y",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "提示纸条C",
+            "kind": "Y",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "提示纸条D",
+            "kind": "Y",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "提示纸条E",
+            "kind": "Y",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "提示纸条F",
+            "kind": "Y",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "提示纸条G",
+            "kind": "Y",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "提示纸条H",
+            "kind": "Y",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "提示纸条I",
+            "kind": "Y",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "提示纸条J",
+            "kind": "Y",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "提示纸条K",
+            "kind": "Y",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "提示纸条L",
+            "kind": "Y",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "提示纸条M",
+            "kind": "Y",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "提示纸条N",
+            "kind": "Y",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "提示纸条O",
+            "kind": "Y",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "提示纸条P",
+            "kind": "Y",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "提示纸条Q",
+            "kind": "Y",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "提示纸条R",
+            "kind": "Y",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 20,
+          "spawnTier": "ground",
+          "item": {
+            "name": "提示纸条S",
+            "kind": "Y",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 20,
+          "spawnTier": "ground",
+          "item": {
+            "name": "提示纸条T",
+            "kind": "Y",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "提示纸条U",
+            "kind": "Y",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "《殴系指南》",
+            "kind": "VP",
+            "effect": 25,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "《斩系指南》",
+            "kind": "VK",
+            "effect": 25,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "《射系指南》",
+            "kind": "VG",
+            "effect": 25,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "《投系指南》",
+            "kind": "VC",
+            "effect": 25,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "《爆系指南》",
+            "kind": "VD",
+            "effect": 25,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "《灵系指南》",
+            "kind": "VF",
+            "effect": 25,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 17,
+          "spawnTier": "ground",
+          "item": {
+            "name": "《殴系指南》",
+            "kind": "VP",
+            "effect": 25,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 17,
+          "spawnTier": "ground",
+          "item": {
+            "name": "《斩系指南》",
+            "kind": "VK",
+            "effect": 25,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 17,
+          "spawnTier": "ground",
+          "item": {
+            "name": "《射系指南》",
+            "kind": "VG",
+            "effect": 25,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 17,
+          "spawnTier": "ground",
+          "item": {
+            "name": "《投系指南》",
+            "kind": "VC",
+            "effect": 25,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 17,
+          "spawnTier": "ground",
+          "item": {
+            "name": "《爆系指南》",
+            "kind": "VD",
+            "effect": 25,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 17,
+          "spawnTier": "ground",
+          "item": {
+            "name": "《灵系指南》",
+            "kind": "VF",
+            "effect": 25,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "★光学迷彩★",
+            "kind": "DB",
+            "effect": 90,
+            "stack": 25,
+            "flags": [
+              "P",
+              "K"
+            ]
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "★光学迷彩★",
+            "kind": "DB",
+            "effect": 90,
+            "stack": 25,
+            "flags": [
+              "G",
+              "C"
+            ]
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "★光学迷彩★",
+            "kind": "DB",
+            "effect": 90,
+            "stack": 25,
+            "flags": [
+              "D",
+              "F"
+            ]
+          }
+        },
+        {
+          "areaStage": 2,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "★AT力场★",
+            "kind": "DB",
+            "effect": 200,
+            "stack": 20,
+            "flags": [
+              "A"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "弱点探测器",
+            "kind": "DA",
+            "effect": 35,
+            "stack": 15,
+            "flags": [
+              "c"
+            ]
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "战斗力指示器",
+            "kind": "DH",
+            "effect": 76,
+            "stack": 54,
+            "flags": [
+              "c"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "【北斗百裂拳】",
+            "kind": "WP",
+            "effect": 100,
+            "stack": 60,
+            "flags": [
+              "r"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "【狂暴凶刃】",
+            "kind": "WK",
+            "effect": 100,
+            "stack": 60,
+            "flags": [
+              "r"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "【盖特机炮】",
+            "kind": "WG",
+            "effect": 100,
+            "stack": 60,
+            "flags": [
+              "r"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "幻符【杀人玩偶】",
+            "kind": "WC",
+            "effect": 100,
+            "stack": 60,
+            "flags": [
+              "r"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "【泰迪熊炸弹】",
+            "kind": "WD",
+            "effect": 100,
+            "stack": 60,
+            "flags": [
+              "d",
+              "r"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "【西方秋霜玉】",
+            "kind": "WF",
+            "effect": 100,
+            "stack": 60,
+            "flags": [
+              "r"
+            ]
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "【北斗百裂拳】",
+            "kind": "WP",
+            "effect": 200,
+            "stack": 60,
+            "flags": [
+              "r"
+            ]
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "【狂暴凶刃】",
+            "kind": "WK",
+            "effect": 200,
+            "stack": 60,
+            "flags": [
+              "r"
+            ]
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "【盖特机炮】",
+            "kind": "WG",
+            "effect": 200,
+            "stack": 60,
+            "flags": [
+              "r"
+            ]
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "幻符【杀人玩偶】",
+            "kind": "WC",
+            "effect": 200,
+            "stack": 60,
+            "flags": [
+              "r"
+            ]
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "【泰迪熊炸弹】",
+            "kind": "WD",
+            "effect": 200,
+            "stack": 60,
+            "flags": [
+              "d",
+              "r"
+            ]
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "【西方秋霜玉】",
+            "kind": "WF",
+            "effect": 200,
+            "stack": 60,
+            "flags": [
+              "r"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "毒液枪",
+            "kind": "WG",
+            "effect": 60,
+            "stack": 40,
+            "flags": [
+              "p",
+              "o"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 15,
+          "spawnTier": "ground",
+          "item": {
+            "name": "毒镖",
+            "kind": "WC",
+            "effect": 40,
+            "stack": 24,
+            "flags": [
+              "p"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "毒气弹",
+            "kind": "WD",
+            "effect": 120,
+            "stack": 5,
+            "flags": [
+              "d",
+              "p"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "机枪子弹",
+            "kind": "GBr",
+            "effect": 1,
+            "stack": 20
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "压缩气罐",
+            "kind": "GBi",
+            "effect": 1,
+            "stack": 10
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "枪械电池",
+            "kind": "GBe",
+            "effect": 1,
+            "stack": 10
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "防毒面具",
+            "kind": "DH",
+            "effect": 120,
+            "stack": 10,
+            "flags": [
+              "q"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 4,
+          "spawnTier": "ground",
+          "item": {
+            "name": "防化服",
+            "kind": "DB",
+            "effect": 40,
+            "stack": 15,
+            "flags": [
+              "q"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "防火服",
+            "kind": "DB",
+            "effect": 40,
+            "stack": 15,
+            "flags": [
+              "U"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "隔音头盔",
+            "kind": "DH",
+            "effect": 45,
+            "stack": 15,
+            "flags": [
+              "W"
+            ]
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "绝热工作服",
+            "kind": "DB",
+            "effect": 64,
+            "stack": 20,
+            "flags": [
+              "U",
+              "I"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "电暖宝",
+            "kind": "A",
+            "effect": 1,
+            "stack": 1,
+            "flags": [
+              "I"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "制冰机",
+            "kind": "A",
+            "effect": 1,
+            "stack": 1,
+            "flags": [
+              "U"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "便携空调",
+            "kind": "A",
+            "effect": 1,
+            "stack": 1,
+            "flags": [
+              "U",
+              "I"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "法拉第笼",
+            "kind": "A",
+            "effect": 1,
+            "stack": 1,
+            "flags": [
+              "E"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "空气护盾",
+            "kind": "A",
+            "effect": 1,
+            "stack": 1,
+            "flags": [
+              "W"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "预言挂坠",
+            "kind": "A",
+            "effect": 1,
+            "stack": 1,
+            "flags": [
+              "M"
+            ]
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "陷阱透视镜",
+            "kind": "DH",
+            "effect": 60,
+            "stack": 20,
+            "flags": [
+              "M"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "【波纹疾走】",
+            "kind": "WF",
+            "effect": 100,
+            "stack": 9,
+            "flags": [
+              "w"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "【紫棠花色波纹疾走】",
+            "kind": "WF",
+            "effect": 180,
+            "stack": 18,
+            "flags": [
+              "e",
+              "w"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "【妖精的波纹疾走】",
+            "kind": "WF",
+            "effect": 20,
+            "stack": 12,
+            "flags": [
+              "u",
+              "i",
+              "e"
+            ]
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "烧伤药剂",
+            "kind": "Cu",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "解冻药水",
+            "kind": "Ci",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "麻痹药剂",
+            "kind": "Ce",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 50,
+          "spawnTier": "ground",
+          "item": {
+            "name": "清醒药剂",
+            "kind": "Cw",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "清醒药剂",
+            "kind": "Cw",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "【宇航服】",
+            "kind": "DB",
+            "effect": 90,
+            "stack": 30,
+            "flags": [
+              "a"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 20,
+          "spawnTier": "ground",
+          "item": {
+            "name": "空白符卡",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "【楼主头】",
+            "kind": "DH",
+            "effect": 81,
+            "stack": 27,
+            "flags": [
+              "G",
+              "C",
+              "F"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "【哥哥鞋】",
+            "kind": "DF",
+            "effect": 81,
+            "stack": 27,
+            "flags": [
+              "a",
+              "m"
+            ]
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "【主角光环】",
+            "kind": "DH",
+            "effect": 250,
+            "stack": 250,
+            "flags": [
+              "A",
+              "M"
+            ]
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "天气控制器",
+            "kind": "EW",
+            "effect": 1,
+            "stack": 1,
+            "meta": "97"
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "驱云弹",
+            "kind": "EW",
+            "effect": 1,
+            "stack": 1,
+            "meta": "1"
+          }
+        },
+        {
+          "areaStage": 2,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "瘴气发生器",
+            "kind": "EW",
+            "effect": 1,
+            "stack": 1,
+            "meta": "10"
+          }
+        },
+        {
+          "areaStage": 2,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "龙卷风发生器",
+            "kind": "EW",
+            "effect": 1,
+            "stack": 1,
+            "meta": "11"
+          }
+        },
+        {
+          "areaStage": 2,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "暴风雪发生器",
+            "kind": "EW",
+            "effect": 1,
+            "stack": 1,
+            "meta": "12"
+          }
+        },
+        {
+          "areaStage": 2,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "冰雹发生器",
+            "kind": "EW",
+            "effect": 1,
+            "stack": 1,
+            "meta": "13"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "弱爆了！",
+            "kind": "WD",
+            "effect": 1,
+            "stack": 998,
+            "flags": [
+              "d"
+            ]
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "增幅设备",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "生命探测器",
+            "kind": "ER",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "受王拳",
+            "kind": "WP",
+            "effect": 15535,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 5,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "【测试用具】",
+            "kind": "WD",
+            "effect": 65535,
+            "stack": 8192,
+            "flags": [
+              "r",
+              "d"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "《哲♂学》",
+            "kind": "VP",
+            "effect": 30,
+            "stack": 2
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 4,
+          "spawnTier": "ground",
+          "item": {
+            "name": "夜雀歌谱",
+            "kind": "WC",
+            "effect": 20,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 4,
+          "spawnTier": "ground",
+          "item": {
+            "name": "雏人形",
+            "kind": "WD",
+            "effect": 20,
+            "stack": 1,
+            "flags": [
+              "d"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 4,
+          "spawnTier": "ground",
+          "item": {
+            "name": "被遗忘的伞",
+            "kind": "WP",
+            "effect": 20,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "☆博丽护符☆",
+            "kind": "WF",
+            "effect": 60,
+            "stack": 1,
+            "flags": [
+              "d"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "☆山蘑菇粉☆",
+            "kind": "WC",
+            "effect": 60,
+            "stack": 1,
+            "flags": [
+              "p"
+            ]
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "香蕉",
+            "kind": "HB",
+            "effect": 25,
+            "stack": 1,
+            "meta": "🍎"
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "西瓜",
+            "kind": "HB",
+            "effect": 60,
+            "stack": 1,
+            "meta": "🍎"
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "苹果",
+            "kind": "HB",
+            "effect": 45,
+            "stack": 1,
+            "meta": "🍎"
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "香蕉",
+            "kind": "PB",
+            "effect": 25,
+            "stack": 1,
+            "meta": "🍎"
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "西瓜",
+            "kind": "PB",
+            "effect": 60,
+            "stack": 1,
+            "meta": "🍎"
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "苹果",
+            "kind": "PB",
+            "effect": 45,
+            "stack": 1,
+            "meta": "🍎"
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "烂苹果",
+            "kind": "PB2",
+            "effect": 90,
+            "stack": 1,
+            "meta": "🍎"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "★全图不唯一的野生巨大香蕉★",
+            "kind": "HB",
+            "effect": 2400,
+            "stack": 1,
+            "meta": "🍎"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "水果刀",
+            "kind": "Z",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "天然气",
+            "kind": "PB2",
+            "effect": 55,
+            "stack": 3,
+            "flags": [
+              "z"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "☆黄金麦克风☆",
+            "kind": "WP",
+            "effect": 256,
+            "stack": 5,
+            "flags": [
+              "w"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "残存的礼品盒",
+            "kind": "p",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "残存的礼品盒",
+            "kind": "p",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 6,
+          "spawnTier": "ground",
+          "item": {
+            "name": "冴月麟的生日蛋糕-红",
+            "kind": "MA",
+            "effect": 20,
+            "stack": 4
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 6,
+          "spawnTier": "ground",
+          "item": {
+            "name": "冴月麟的生日蛋糕-橙",
+            "kind": "MD",
+            "effect": 10,
+            "stack": 4
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 6,
+          "spawnTier": "ground",
+          "item": {
+            "name": "冴月麟的生日蛋糕-黄",
+            "kind": "ME",
+            "effect": 10,
+            "stack": 4
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 6,
+          "spawnTier": "ground",
+          "item": {
+            "name": "冴月麟的生日蛋糕-绿",
+            "kind": "MH",
+            "effect": 10,
+            "stack": 4
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 6,
+          "spawnTier": "ground",
+          "item": {
+            "name": "冴月麟的生日蛋糕-青",
+            "kind": "MS",
+            "effect": 10,
+            "stack": 4
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 6,
+          "spawnTier": "ground",
+          "item": {
+            "name": "冴月麟的生日蛋糕-蓝",
+            "kind": "MV",
+            "effect": 10,
+            "stack": 4
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 6,
+          "spawnTier": "ground",
+          "item": {
+            "name": "冴月麟的生日蛋糕-紫",
+            "kind": "WC",
+            "effect": 100,
+            "stack": 40,
+            "flags": [
+              "d"
+            ]
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 20,
+          "spawnTier": "ground",
+          "item": {
+            "name": "重装子弹",
+            "kind": "GBh",
+            "effect": 1,
+            "stack": 5
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "★闪光迎击神话★",
+            "kind": "A",
+            "effect": 1,
+            "stack": 1,
+            "flags": [
+              "m"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 15,
+          "spawnTier": "ground",
+          "item": {
+            "name": "月光碎片",
+            "kind": "HB",
+            "effect": 100,
+            "stack": 2
+          }
+        },
+        {
+          "areaStage": 2,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "鲜红的生血",
+            "kind": "PB",
+            "effect": 580,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "《东方幻想乡》",
+            "kind": "VF",
+            "effect": 120,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "★I-力场★",
+            "kind": "DB",
+            "effect": 200,
+            "stack": 5,
+            "flags": [
+              "b"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 20,
+          "spawnTier": "ground",
+          "item": {
+            "name": "火把",
+            "kind": "WP",
+            "effect": 40,
+            "stack": 3,
+            "flags": [
+              "u"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 50,
+          "spawnTier": "ground",
+          "item": {
+            "name": "伏特加",
+            "kind": "HS",
+            "effect": 35,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 15,
+          "spawnTier": "ground",
+          "item": {
+            "name": "牛肉汤",
+            "kind": "HB",
+            "effect": 100,
+            "stack": 2
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "鲨鱼鳍",
+            "kind": "HB",
+            "effect": 120,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "疗伤药",
+            "kind": "HH",
+            "effect": 40,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "疗伤药",
+            "kind": "PH",
+            "effect": 40,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "针筒",
+            "kind": "WK",
+            "effect": 10,
+            "stack": 2
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "针筒",
+            "kind": "WK",
+            "effect": 10,
+            "stack": 2
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "某种机械设备",
+            "kind": "WP",
+            "effect": 100,
+            "stack": 2
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "某种电子零件",
+            "kind": "A",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "音乐录像",
+            "kind": "HM",
+            "effect": 50,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "五线乐谱",
+            "kind": "HT",
+            "effect": 50,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 20,
+          "spawnTier": "ground",
+          "item": {
+            "name": "葱娘肉包",
+            "kind": "HM",
+            "effect": 50,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "V家蔬菜汁",
+            "kind": "HT",
+            "effect": 50,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "破旧录音机",
+            "kind": "HM",
+            "effect": 80,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "神奇的八音盒",
+            "kind": "HT",
+            "effect": 80,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "魂之结晶",
+            "kind": "HM",
+            "effect": 90,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "歌手之魂",
+            "kind": "HT",
+            "effect": 90,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 7,
+          "spawnTier": "ground",
+          "item": {
+            "name": "【Alicemagic】",
+            "kind": "ss",
+            "effect": 30,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 7,
+          "spawnTier": "ground",
+          "item": {
+            "name": "【Crow Song】",
+            "kind": "ss",
+            "effect": 90,
+            "stack": 1
+          }
+        }
+      ],
+      "npcSpawns": {
+        "14": 1,
+        "90": 1,
+        "91": 1
+      },
+      "spatial": {
+        "width": 60,
+        "height": 60
+      }
+    }
+  ]
+}

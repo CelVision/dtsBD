@@ -1,0 +1,192 @@
+{
+  "id": 6,
+  "name": "梦幻馆",
+  "tag": "equip",
+  "branches": [
+    {
+      "branchId": 0,
+      "name": "梦幻馆",
+      "gridCoord": "H-6",
+      "description": "建筑里外都充满了向日葵的香味，然而四处散布的妖怪气息依然让人不寒而栗。\n自动防御系统还在忠实地工作着，看来需要随时保持警惕。",
+      "bg": "6",
+      "isIndoor": false,
+      "tag": "equip",
+      "itemSpawns": [
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "向日葵",
+            "kind": "HS",
+            "effect": 50,
+            "stack": 2
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "向日葵",
+            "kind": "HS",
+            "effect": 50,
+            "stack": 2
+          }
+        },
+        {
+          "areaStage": 2,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "向日葵",
+            "kind": "HS",
+            "effect": 50,
+            "stack": 2
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "镰刀",
+            "kind": "WK",
+            "effect": 70,
+            "stack": 12
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "艾丽的镰刀",
+            "kind": "WK",
+            "effect": 240,
+            "stack": 20
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 8,
+          "spawnTier": "ground",
+          "item": {
+            "name": "地板砖块",
+            "kind": "WC",
+            "effect": 32,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "梦幻馆防御装置",
+            "kind": "TO",
+            "effect": 400,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "梦幻馆防御装置",
+            "kind": "TO",
+            "effect": 500,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 2,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "梦幻馆防御装置",
+            "kind": "TO",
+            "effect": 600,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "空白符卡",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "月光碎片",
+            "kind": "HB",
+            "effect": 80,
+            "stack": 2
+          }
+        }
+      ],
+      "spatial": {
+        "width": 60,
+        "height": 60,
+        "landmarks": [
+          {
+            "name": "梦幻馆中心",
+            "kind": "zone_center",
+            "x": 30,
+            "y": 30
+          }
+        ],
+        "chestPoints": [
+          {
+            "x": 15,
+            "y": 15
+          },
+          {
+            "x": 45,
+            "y": 45
+          }
+        ]
+      }
+    },
+    {
+      "branchId": 1,
+      "name": "红魔馆",
+      "gridCoord": "H-6",
+      "description": "坐落于雾之湖湖畔的洋馆。建筑内阴暗逼仄，大雾弥漫，是恶魔居住的地方。\n自动防御系统还在忠实地工作着，看来需要随时保持警惕。",
+      "bg": "6",
+      "isIndoor": false,
+      "tag": "equip",
+      "spatial": {
+        "width": 60,
+        "height": 60,
+        "landmarks": [
+          {
+            "name": "红魔馆中心",
+            "kind": "zone_center",
+            "x": 30,
+            "y": 30
+          }
+        ],
+        "chestPoints": [
+          {
+            "x": 15,
+            "y": 15
+          },
+          {
+            "x": 45,
+            "y": 45
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "id": 5,
+  "name": "指挥中心",
+  "tag": "growth",
+  "branches": [
+    {
+      "branchId": 0,
+      "name": "指挥中心",
+      "gridCoord": "D-6",
+      "description": "海风的腥味表明这幢建筑似乎是从某个岛屿上移动过来的。\n自动防御系统还在忠实地工作着，看来需要随时保持警惕。\n这里似乎有一个能够寄放物品的神奇箱子……",
+      "bg": "5",
+      "isIndoor": false,
+      "tag": "growth",
+      "itemSpawns": [
+        {
+          "areaStage": 99,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "手枪子弹",
+            "kind": "GB",
+            "effect": 1,
+            "stack": 12
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "手枪子弹",
+            "kind": "GB",
+            "effect": 1,
+            "stack": 12
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "电池",
+            "kind": "BE",
+            "effect": 2,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "探测器电池",
+            "kind": "BR",
+            "effect": 2,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "玩具手枪",
+            "kind": "WG",
+            "effect": 6,
+            "stack": 6
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "飞刀",
+            "kind": "WC",
+            "effect": 12,
+            "stack": 6
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "项圈",
+            "kind": "DH",
+            "effect": 100,
+            "stack": 12
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "某种机械设备",
+            "kind": "WP",
+            "effect": 100,
+            "stack": 2
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "某种电子零件",
+            "kind": "A",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "饼干",
+            "kind": "HH",
+            "effect": 50,
+            "stack": 2
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "饼干",
+            "kind": "PH",
+            "effect": 50,
+            "stack": 2
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "指挥中心防御装置",
+            "kind": "TO",
+            "effect": 400,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "指挥中心防御装置",
+            "kind": "TO",
+            "effect": 500,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 2,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "指挥中心防御装置",
+            "kind": "TO",
+            "effect": 600,
+            "stack": 1
+          }
+        }
+      ],
+      "spatial": {
+        "width": 60,
+        "height": 60,
+        "landmarks": [
+          {
+            "name": "指挥中心中心",
+            "kind": "zone_center",
+            "x": 30,
+            "y": 30
+          }
+        ],
+        "chestPoints": [
+          {
+            "x": 15,
+            "y": 15
+          },
+          {
+            "x": 45,
+            "y": 45
+          }
+        ]
+      }
+    },
+    {
+      "branchId": 1,
+      "name": "荒废的河岸街",
+      "gridCoord": "D-6",
+      "description": "腐臭的河水两侧是灰色的河堤，一排仓库在那里等待着造访的人。\n这里似乎有一个能够寄放物品的神奇箱子……",
+      "bg": "5",
+      "isIndoor": false,
+      "tag": "growth",
+      "spatial": {
+        "width": 60,
+        "height": 60,
+        "landmarks": [
+          {
+            "name": "荒废的河岸街中心",
+            "kind": "zone_center",
+            "x": 30,
+            "y": 30
+          }
+        ],
+        "chestPoints": [
+          {
+            "x": 15,
+            "y": 15
+          },
+          {
+            "x": 45,
+            "y": 45
+          }
+        ]
+      }
+    }
+  ]
+}

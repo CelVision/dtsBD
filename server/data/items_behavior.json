@@ -1,0 +1,145 @@
+{
+  "version": "dts2d-m0",
+  "rules": {
+    "BANDAGE": {
+      "key": "BANDAGE",
+      "kindPrefix": "U",
+      "name": "绷带/战中包扎",
+      "actionMode": "channel_consume",
+      "channelSec": 2.2,
+      "moveCancels": true,
+      "damageCancels": true,
+      "effectSummary": "治疗部位致伤，非战中可通过右侧菜单消耗体力包扎"
+    },
+    "C": {
+      "key": "C",
+      "kindPrefix": "C",
+      "name": "药剂/异常治疗药",
+      "actionMode": "channel_consume",
+      "channelSec": 0.5,
+      "moveCancels": false,
+      "damageCancels": true,
+      "effectSummary": "战中快速治愈伤势或异常状态"
+    },
+    "HB": {
+      "key": "HB",
+      "kindPrefix": "HB",
+      "name": "生命体力双补给",
+      "actionMode": "channel_consume",
+      "channelSec": 0.5,
+      "moveCancels": false,
+      "damageCancels": true,
+      "effectSummary": "读条同时恢复 HP 与 SP"
+    },
+    "HH": {
+      "key": "HH",
+      "kindPrefix": "HH",
+      "name": "生命回复品",
+      "actionMode": "channel_consume",
+      "channelSec": 0.5,
+      "moveCancels": false,
+      "damageCancels": true,
+      "effectSummary": "读条恢复 HP"
+    },
+    "HR": {
+      "key": "HR",
+      "kindPrefix": "HR",
+      "name": "全恢复大补给",
+      "actionMode": "channel_consume",
+      "channelSec": 0.5,
+      "moveCancels": false,
+      "damageCancels": true,
+      "effectSummary": "读条恢复高额 HP/SP"
+    },
+    "HS": {
+      "key": "HS",
+      "kindPrefix": "HS",
+      "name": "体力回复品",
+      "actionMode": "channel_consume",
+      "channelSec": 0.5,
+      "moveCancels": false,
+      "damageCancels": true,
+      "effectSummary": "读条恢复 SP"
+    },
+    "M": {
+      "key": "M",
+      "kindPrefix": "M",
+      "name": "属性强化药物",
+      "actionMode": "channel_consume",
+      "channelSec": 0.5,
+      "moveCancels": false,
+      "damageCancels": true,
+      "effectSummary": "永久提升攻防或生命上限"
+    },
+    "MOBILE_PC": {
+      "key": "MOBILE_PC",
+      "kindPrefix": "EE",
+      "name": "移动PC",
+      "actionMode": "toggle_panel",
+      "channelSec": 3,
+      "moveCancels": true,
+      "damageCancels": true,
+      "effectSummary": "骇入终端触发阶段事件、禁用移动或解除锁定结局"
+    },
+    "PB": {
+      "key": "PB",
+      "kindPrefix": "PB",
+      "name": "毒物双补给",
+      "actionMode": "channel_consume",
+      "channelSec": 0.5,
+      "moveCancels": false,
+      "damageCancels": true,
+      "effectSummary": "触发中毒伤害与异常状态"
+    },
+    "PH": {
+      "key": "PH",
+      "kindPrefix": "PH",
+      "name": "毒物生命药",
+      "actionMode": "channel_consume",
+      "channelSec": 0.5,
+      "moveCancels": false,
+      "damageCancels": true,
+      "effectSummary": "触发中毒伤害与异常状态"
+    },
+    "PS": {
+      "key": "PS",
+      "kindPrefix": "PS",
+      "name": "毒物耐力药",
+      "actionMode": "channel_consume",
+      "channelSec": 0.5,
+      "moveCancels": false,
+      "damageCancels": true,
+      "effectSummary": "触发中毒伤害与异常状态"
+    },
+    "RADAR": {
+      "key": "RADAR",
+      "kindPrefix": "ER",
+      "name": "广域雷达",
+      "actionMode": "scan_pulse",
+      "channelSec": 0.8,
+      "moveCancels": false,
+      "damageCancels": false,
+      "effectSummary": "在右上角雷达短时标记周围敌方声纹/方位"
+    },
+    "TN": {
+      "key": "TN",
+      "kindPrefix": "TN",
+      "name": "脉冲防线陷阱",
+      "actionMode": "deploy_trap",
+      "channelSec": 1,
+      "moveCancels": true,
+      "damageCancels": true,
+      "effectSummary": "在当前位置部署脉冲防线"
+    },
+    "TO": {
+      "key": "TO",
+      "kindPrefix": "TO",
+      "name": "固定/布设陷阱",
+      "actionMode": "deploy_trap",
+      "channelSec": 1,
+      "moveCancels": true,
+      "damageCancels": true,
+      "effectSummary": "在当前位置埋设触发型陷阱"
+    }
+  }
+}

@@ -1,0 +1,332 @@
+package lobby
+
+import (
+	"context"
+	"encoding/json"
+	"log"
+	"net/http"
+	"strconv"
+	"strings"
+	"time"
+
+	"github.com/coder/websocket"
+
+	"dts2d/internal/engine"
+	"dts2d/internal/protocol"
+)
+
+func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
+	if s.Rooms == nil {
+		http.Error(w, "room manager not initialized", http.StatusServiceUnavailable)
+		return
+	}
+
+	q := r.URL.Query()
+	roomID := strings.TrimSpace(q.Get("roomId"))
+	var room *engine.Room
+	if roomID == "" {
+		room = s.Rooms.DefaultRoom()
+	} else {
+		var ok bool
+		room, ok = s.Rooms.GetRoom(roomID)
+		if !ok {
+			http.Error(w, "room not found", http.StatusNotFound)
+			return
+		}
+	}
+	if room == nil {
+		http.Error(w, "no active room available", http.StatusServiceUnavailable)
+		return
+	}
+
+	var userID int64
+	name := strings.TrimSpace(q.Get("name"))
+	avatar := strings.TrimSpace(q.Get("avatar"))
+	if s.Auth != nil {
+		if user, err := s.Auth.ExtractUser(r); err == nil && user != nil {
+			userID = user.ID
+			if name == "" {
+				name = user.DisplayName
+			}
+			if avatar == "" {
+				avatar = user.Avatar
+			}
+		}
+	}
+	if name == "" {
+		name = "常磐测试者"
+	}
+	if avatar == "" {
+		avatar = "f_0.gif"
+	}
+	clubID := 2
+	if c, err := strconv.Atoi(q.Get("club")); err == nil {
+		clubID = c
+	}
+	sessionToken := strings.TrimSpace(q.Get("sessionToken"))
+
+	conn, err := websocket.Accept(w, r, &websocket.AcceptOptions{
+		InsecureSkipVerify: true,
+	})
+	if err != nil {
+		log.Printf("ws accept error: %v", err)
+		return
+	}
+	defer conn.CloseNow()
+
+	sub, resumed := room.JoinOrResume(sessionToken, userID, name, avatar, clubID)
+	explicitLeave := false
+	detachedToLobby := false
+	defer func() {
+		if explicitLeave {
+			room.Leave(sub)
+		} else if detachedToLobby {
+			room.DetachToLobby(sub)
+		} else {
+			room.Disconnect(sub)
+		}
+	}()
+
+	ctx, cancel := context.WithCancel(r.Context())
+	defer cancel()
+
+	// Send initial welcome payload containing club definitions, room metadata, sessionToken, and assigned actor ID.
+	welcomeBytes, _ := json.Marshal(map[string]any{
+		"actorId":      sub.ActorID,
+		"roomId":       room.ID,
+		"roomName":     room.Name,
+		"sessionToken": sub.SessionToken,
+		"resumed":      resumed,
+		"clubs":        s.GameData.Clubs,
+	})
+	if err := writeEnvelope(ctx, conn, protocol.EventEnvelope{
+		Type:    "welcome",
+		Payload: welcomeBytes,
+	}); err != nil {
+		return
+	}
+
+	pongCh := make(chan []byte, 4)
+
+	// Writer goroutine pushes 30Hz AOI snapshots, discrete log events, and RTT pong frames.
+	errCh := make(chan error, 1)
+	go func() {
+		for {
+			select {
+			case <-ctx.Done():
+				return
+			case <-sub.Closed:
+				return
+			case pb := <-pongCh:
+				if err := writeEnvelope(ctx, conn, protocol.EventEnvelope{Type: "pong", Payload: pb}); err != nil {
+					errCh <- err
+					return
+				}
+			case lg := <-sub.Logs:
+				b, _ := json.Marshal(lg)
+				if err := writeEnvelope(ctx, conn, protocol.EventEnvelope{Type: "log", Payload: b}); err != nil {
+					errCh <- err
+					return
+				}
+			case snap := <-sub.Out:
+				b, _ := json.Marshal(snap)
+				if err := writeEnvelope(ctx, conn, protocol.EventEnvelope{Type: "snapshot", Seq: snap.Tick, Payload: b}); err != nil {
+					errCh <- err
+					return
+				}
+			}
+		}
+	}()
+
+	// Reader loop handles 30Hz InputFrame and discrete gameplay commands.
+	for {
+		select {
+		case <-errCh:
+			return
+		case <-sub.Closed:
+			return
+		default:
+		}
+		_, data, err := conn.Read(ctx)
+		if err != nil {
+			return
+		}
+		var env protocol.EventEnvelope
+		if err := json.Unmarshal(data, &env); err != nil {
+			continue
+		}
+		switch env.Type {
+		case "leave_room":
+			explicitLeave = true
+			return
+		case "detach_to_lobby":
+			detachedToLobby = true
+			return
+		case "ping":
+			var p struct {
+				ClientTimeMs int64 `json:"clientTimeMs"`
+			}
+			_ = json.Unmarshal(env.Payload, &p)
+			pb, _ := json.Marshal(map[string]any{
+				"clientTimeMs": p.ClientTimeMs,
+				"serverTick":   room.TickCount(),
+				"serverTimeMs": time.Now().UnixMilli(),
+			})
+			select {
+			case pongCh <- pb:
+			default:
+			}
+		case "input":
+			var frame protocol.InputFrame
+			if err := json.Unmarshal(env.Payload, &frame); err == nil {
+				room.Sim.SetInput(sub.ActorID, frame)
+			}
+		case "switch_club":
+			var p struct {
+				ClubID int `json:"clubId"`
+			}
+			if err := json.Unmarshal(env.Payload, &p); err == nil {
+				room.Sim.SwitchClub(sub.ActorID, p.ClubID)
+			}
+		case "stance_cycle":
+			room.Sim.CycleStance(sub.ActorID)
+		case "toggle_talent":
+			room.Sim.ToggleUnbrokenTalent(sub.ActorID)
+		case "interact":
+			room.Sim.Interact(sub.ActorID)
+		case "detonate":
+			room.Sim.DetonateMines(sub.ActorID)
+		case "use_slot":
+			var p struct {
+				Slot int `json:"slot"`
+			}
+			if err := json.Unmarshal(env.Payload, &p); err == nil {
+				room.Sim.UseBagSlot(sub.ActorID, p.Slot)
+			}
+		case "equip_slot":
+			var p struct {
+				Slot int `json:"slot"`
+			}
+			if err := json.Unmarshal(env.Payload, &p); err == nil {
+				room.Sim.EquipFromBag(sub.ActorID, p.Slot)
+			}
+		case "unequip_slot":
+			var p struct {
+				Slot string `json:"slot"`
+			}
+			if err := json.Unmarshal(env.Payload, &p); err == nil {
+				room.Sim.UnequipSlot(sub.ActorID, p.Slot)
+			}
+		case "heal_injury":
+			room.Sim.HealInjury(sub.ActorID)
+		case "heal_ailment":
+			room.Sim.HealAilment(sub.ActorID)
+		case "craft":
+			var p struct {
+				RecipeIdx int `json:"recipeIdx"`
+			}
+			if err := json.Unmarshal(env.Payload, &p); err == nil {
+				room.Sim.CraftRecipe(sub.ActorID, p.RecipeIdx)
+			}
+		case "upgrade_skill":
+			var p struct {
+				SkillID string `json:"skillId"`
+			}
+			if err := json.Unmarshal(env.Payload, &p); err == nil {
+				room.Sim.UpgradeSkill(sub.ActorID, p.SkillID)
+			}
+		case "buy_item":
+			var p struct {
+				ItemIdx int `json:"itemIdx"`
+			}
+			if err := json.Unmarshal(env.Payload, &p); err == nil {
+				room.Sim.BuyShopItem(sub.ActorID, p.ItemIdx)
+			}
+		case "teleport":
+			var p struct {
+				MapID int `json:"mapId"`
+			}
+			if err := json.Unmarshal(env.Payload, &p); err == nil {
+				room.Sim.StartTeleport(sub.ActorID, p.MapID)
+			}
+		case "demo_inflict":
+			room.Sim.ApplyDemoStatus(sub.ActorID)
+		case "respawn_bots":
+			room.Sim.RespawnBots(sub.ActorID)
+		case "advance_restrict":
+			room.Sim.AdvanceRestrictionStage(sub.ActorID)
+		case "reload":
+			room.Sim.ManualReload(sub.ActorID)
+		case "loot_corpse":
+			var p struct {
+				CorpseID   uint64 `json:"corpseId"`
+				ItemIdx    int    `json:"itemIdx"`
+				TargetSlot int    `json:"targetSlot"`
+			}
+			if err := json.Unmarshal(env.Payload, &p); err == nil {
+				room.Sim.StartLootCorpse(sub.ActorID, p.CorpseID, p.ItemIdx, p.TargetSlot)
+			}
+		case "pickup_item":
+			var p struct {
+				ItemID     uint64 `json:"itemId"`
+				TargetSlot int    `json:"targetSlot"`
+			}
+			if err := json.Unmarshal(env.Payload, &p); err == nil {
+				room.Sim.PickupGroundItem(sub.ActorID, p.ItemID, p.TargetSlot)
+			}
+		case "swap_bag_slots":
+			var p struct {
+				FromSlot int `json:"fromSlot"`
+				ToSlot   int `json:"toSlot"`
+			}
+			if err := json.Unmarshal(env.Payload, &p); err == nil {
+				room.Sim.SwapBagSlots(sub.ActorID, p.FromSlot, p.ToSlot)
+			}
+		case "drop_slot":
+			var p struct {
+				Slot int `json:"slot"`
+			}
+			if err := json.Unmarshal(env.Payload, &p); err == nil {
+				room.Sim.DropBagSlot(sub.ActorID, p.Slot)
+			}
+		case "cancel_channel":
+			room.Sim.CancelChannel(sub.ActorID)
+		case "chat":
+			var p struct {
+				Scope string `json:"scope"`
+				Text  string `json:"text"`
+			}
+			if err := json.Unmarshal(env.Payload, &p); err == nil {
+				room.Sim.SendChat(sub.ActorID, p.Scope, p.Text)
+			}
+		case "team_create":
+			var p struct {
+				Name     string `json:"name"`
+				Password string `json:"password"`
+			}
+			if err := json.Unmarshal(env.Payload, &p); err == nil {
+				room.Sim.CreateTeam(sub.ActorID, p.Name, p.Password)
+			}
+		case "team_join":
+			var p struct {
+				Name     string `json:"name"`
+				Password string `json:"password"`
+			}
+			if err := json.Unmarshal(env.Payload, &p); err == nil {
+				room.Sim.JoinTeam(sub.ActorID, p.Name, p.Password)
+			}
+		case "team_leave":
+			room.Sim.LeaveTeam(sub.ActorID)
+		}
+	}
+}
+
+func writeEnvelope(ctx context.Context, conn *websocket.Conn, env protocol.EventEnvelope) error {
+	wCtx, cancel := context.WithTimeout(ctx, 2*time.Second)
+	defer cancel()
+	data, err := json.Marshal(env)
+	if err != nil {
+		return err
+	}
+	return conn.Write(wCtx, websocket.MessageText, data)
+}

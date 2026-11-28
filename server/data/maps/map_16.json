@@ -1,0 +1,427 @@
+{
+  "id": 16,
+  "name": "常磐森林",
+  "tag": "equip",
+  "branches": [
+    {
+      "branchId": 0,
+      "name": "常磐森林",
+      "gridCoord": "I-2",
+      "description": "浓郁的树叶遮住了阳光，是容易被袭击的地方啊……\n林间不时还有奇怪的生物出没……\n听说这附近每隔十年都会有超能力者诞生。",
+      "bg": "16",
+      "events": [
+        "pikachu"
+      ],
+      "isIndoor": true,
+      "tag": "equip",
+      "itemSpawns": [
+        {
+          "areaStage": 99,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "毒药",
+            "kind": "Y",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "独角虫角",
+            "kind": "WK",
+            "effect": 15,
+            "stack": 2,
+            "flags": [
+              "p"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "铁甲蛹壳",
+            "kind": "DB",
+            "effect": 30,
+            "stack": 10,
+            "flags": [
+              "E"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "蝴蝶鳞粉",
+            "kind": "WC",
+            "effect": 20,
+            "stack": 2,
+            "flags": [
+              "p"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "精灵球",
+            "kind": "WC",
+            "effect": 10,
+            "stack": 6
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "坂木老人的半身像",
+            "kind": "WP",
+            "effect": 55,
+            "stack": 2,
+            "flags": [
+              "r"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "树叶",
+            "kind": "DB",
+            "effect": 1,
+            "stack": 30
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "蘑菇",
+            "kind": "HS",
+            "effect": 30,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "蘑菇",
+            "kind": "PS",
+            "effect": 30,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 8,
+          "spawnTier": "ground",
+          "item": {
+            "name": "香菇",
+            "kind": "HS",
+            "effect": 35,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "香菇",
+            "kind": "PS",
+            "effect": 35,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "松茸",
+            "kind": "HS",
+            "effect": 50,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "松茸",
+            "kind": "PS",
+            "effect": 50,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "香蕉",
+            "kind": "HB",
+            "effect": 25,
+            "stack": 1,
+            "meta": "🍎"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "苹果",
+            "kind": "HB",
+            "effect": 45,
+            "stack": 1,
+            "meta": "🍎"
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 6,
+          "spawnTier": "ground",
+          "item": {
+            "name": "香蕉",
+            "kind": "HB",
+            "effect": 25,
+            "stack": 1,
+            "meta": "🍎"
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 6,
+          "spawnTier": "ground",
+          "item": {
+            "name": "苹果",
+            "kind": "HB",
+            "effect": 45,
+            "stack": 1,
+            "meta": "🍎"
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "香蕉",
+            "kind": "PB",
+            "effect": 25,
+            "stack": 1,
+            "meta": "🍎"
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "苹果",
+            "kind": "PB",
+            "effect": 45,
+            "stack": 1,
+            "meta": "🍎"
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "烂苹果",
+            "kind": "PB2",
+            "effect": 90,
+            "stack": 1,
+            "meta": "🍎"
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "捕兽器",
+            "kind": "TN",
+            "effect": 240,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "捕兽器",
+            "kind": "TO",
+            "effect": 240,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "《小黄的草帽》",
+            "kind": "DH",
+            "effect": 50,
+            "stack": 70
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "《小黄的背心》",
+            "kind": "DB",
+            "effect": 60,
+            "stack": 70,
+            "flags": [
+              "G"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "《小黄的钓鱼竿》",
+            "kind": "DA",
+            "effect": 50,
+            "stack": 70
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "《小黄的行军靴》",
+            "kind": "DF",
+            "effect": 50,
+            "stack": 70
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "《小黄的草帽》",
+            "kind": "DH",
+            "effect": 70,
+            "stack": 100
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "《小黄的背心》",
+            "kind": "DB",
+            "effect": 80,
+            "stack": 100,
+            "flags": [
+              "G"
+            ]
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "《小黄的钓鱼竿》",
+            "kind": "DA",
+            "effect": 70,
+            "stack": 100
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "《小黄的行军靴》",
+            "kind": "DF",
+            "effect": 70,
+            "stack": 100
+          }
+        }
+      ],
+      "spatial": {
+        "width": 60,
+        "height": 60,
+        "landmarks": [
+          {
+            "name": "常磐森林中心",
+            "kind": "zone_center",
+            "x": 30,
+            "y": 30
+          }
+        ],
+        "chestPoints": [
+          {
+            "x": 15,
+            "y": 15
+          },
+          {
+            "x": 45,
+            "y": 45
+          }
+        ]
+      }
+    },
+    {
+      "branchId": 1,
+      "name": "常磐森林",
+      "bg": "16",
+      "isIndoor": false,
+      "tag": "equip",
+      "spatial": {
+        "width": 60,
+        "height": 60,
+        "landmarks": [
+          {
+            "name": "常磐森林中心",
+            "kind": "zone_center",
+            "x": 30,
+            "y": 30
+          }
+        ],
+        "chestPoints": [
+          {
+            "x": 15,
+            "y": 15
+          },
+          {
+            "x": 45,
+            "y": 45
+          }
+        ]
+      }
+    }
+  ]
+}

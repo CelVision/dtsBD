@@ -1,0 +1,284 @@
+{
+  "id": 13,
+  "name": "三体星",
+  "tag": "growth",
+  "branches": [
+    {
+      "branchId": 0,
+      "name": "三体星",
+      "gridCoord": "H-4",
+      "description": "这里连时令都错乱了么？\n不仅昼夜错乱、忽冷忽热，有时甚至有两三个太阳同时升起……",
+      "bg": "13",
+      "isIndoor": false,
+      "tag": "growth",
+      "itemSpawns": [
+        {
+          "areaStage": 0,
+          "count": 15,
+          "spawnTier": "ground",
+          "item": {
+            "name": "钟摆",
+            "kind": "WP",
+            "effect": 30,
+            "stack": 5
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "巨大钟摆",
+            "kind": "WP",
+            "effect": 75,
+            "stack": 5
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "超距作用【智子】",
+            "kind": "WF",
+            "effect": 50,
+            "stack": 10
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "超距作用【智子】",
+            "kind": "WF",
+            "effect": 100,
+            "stack": 10
+          }
+        },
+        {
+          "areaStage": 2,
+          "count": 4,
+          "spawnTier": "ground",
+          "item": {
+            "name": "强相互作用【水滴】",
+            "kind": "WC",
+            "effect": 650,
+            "stack": 3
+          }
+        },
+        {
+          "areaStage": 3,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "维度跌落【二向箔】",
+            "kind": "WF",
+            "effect": 700,
+            "stack": 1,
+            "flags": [
+              "d"
+            ]
+          }
+        },
+        {
+          "areaStage": 4,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "奇怪的按钮",
+            "kind": "Z",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "驱云弹",
+            "kind": "EW",
+            "effect": 1,
+            "stack": 1,
+            "meta": "1"
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 0,
+          "spawnTier": "ground",
+          "item": {
+            "name": "驱云弹",
+            "kind": "EW",
+            "effect": 1,
+            "stack": 1,
+            "meta": "1"
+          }
+        },
+        {
+          "areaStage": 2,
+          "count": 0,
+          "spawnTier": "ground",
+          "item": {
+            "name": "驱云弹",
+            "kind": "EW",
+            "effect": 1,
+            "stack": 1,
+            "meta": "1"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "手机",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "手机",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "笔记本电脑",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "笔记本电脑",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "增幅设备",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "增幅设备",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "枪械电池",
+            "kind": "GBe",
+            "effect": 1,
+            "stack": 10
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "压缩气罐",
+            "kind": "GBi",
+            "effect": 1,
+            "stack": 10
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "水",
+            "kind": "HS",
+            "effect": 75,
+            "stack": 2
+          }
+        }
+      ],
+      "spatial": {
+        "width": 60,
+        "height": 60,
+        "landmarks": [
+          {
+            "name": "三体星中心",
+            "kind": "zone_center",
+            "x": 30,
+            "y": 30
+          }
+        ],
+        "chestPoints": [
+          {
+            "x": 15,
+            "y": 15
+          },
+          {
+            "x": 45,
+            "y": 45
+          }
+        ]
+      }
+    },
+    {
+      "branchId": 1,
+      "name": "三体星",
+      "bg": "13",
+      "isIndoor": false,
+      "tag": "growth",
+      "spatial": {
+        "width": 60,
+        "height": 60,
+        "landmarks": [
+          {
+            "name": "三体星中心",
+            "kind": "zone_center",
+            "x": 30,
+            "y": 30
+          }
+        ],
+        "chestPoints": [
+          {
+            "x": 15,
+            "y": 15
+          },
+          {
+            "x": 45,
+            "y": 45
+          }
+        ]
+      }
+    }
+  ]
+}

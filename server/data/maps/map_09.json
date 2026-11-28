@@ -1,0 +1,487 @@
+{
+  "id": 9,
+  "name": "墓地",
+  "tag": "equip",
+  "branches": [
+    {
+      "branchId": 0,
+      "name": "墓地",
+      "gridCoord": "J-4",
+      "description": "这里埋葬着很多被当做祭品杀死的怪兽。\n不知道是怎样奇怪的召唤仪式呢……",
+      "bg": "9",
+      "isIndoor": true,
+      "tag": "equip",
+      "itemSpawns": [
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "落穴",
+            "kind": "TN",
+            "effect": 300,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "落穴",
+            "kind": "TO",
+            "effect": 300,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "爆裂装甲",
+            "kind": "TN",
+            "effect": 500,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 15,
+          "spawnTier": "ground",
+          "item": {
+            "name": "爆裂装甲",
+            "kind": "TO",
+            "effect": 500,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 2,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "【奈落的落穴】",
+            "kind": "TN",
+            "effect": 700,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 2,
+          "count": 15,
+          "spawnTier": "ground",
+          "item": {
+            "name": "【奈落的落穴】",
+            "kind": "TO",
+            "effect": 700,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "落穴",
+            "kind": "TN",
+            "effect": 300,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "落穴",
+            "kind": "TO",
+            "effect": 300,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "爆裂装甲",
+            "kind": "TN",
+            "effect": 500,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "爆裂装甲",
+            "kind": "TO",
+            "effect": 500,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 2,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "【奈落的落穴】",
+            "kind": "TN",
+            "effect": 700,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 2,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "【奈落的落穴】",
+            "kind": "TO",
+            "effect": 700,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 8,
+          "spawnTier": "ground",
+          "item": {
+            "name": "沉默磨刀石",
+            "kind": "Y",
+            "effect": 5,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "黑磨刀石",
+            "kind": "Y",
+            "effect": 25,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "幽灵",
+            "kind": "PB2",
+            "effect": 100,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "怨灵",
+            "kind": "PB2",
+            "effect": 100,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "肥料",
+            "kind": "PB2",
+            "effect": 250,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "Vampire Killer",
+            "kind": "WP",
+            "effect": 150,
+            "stack": -1,
+            "flags": [
+              "r",
+              "p",
+              "y"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "德古拉的斗篷",
+            "kind": "DB",
+            "effect": 520,
+            "stack": -1,
+            "flags": [
+              "B"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "德古拉的牙",
+            "kind": "WK",
+            "effect": 120,
+            "stack": -1,
+            "flags": [
+              "p"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "【纳吉尼的毒牙】",
+            "kind": "WK",
+            "effect": 63,
+            "stack": 21,
+            "flags": [
+              "p"
+            ]
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "「被封印的艾克佐迪亚」",
+            "kind": "WC03",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "「被封印者的左腕」",
+            "kind": "WC01",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "「被封印者的右腕」",
+            "kind": "WC01",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "「被封印者的左足」",
+            "kind": "WC01",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "「被封印者的右足」",
+            "kind": "WC01",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 7,
+          "spawnTier": "ground",
+          "item": {
+            "name": "「栗子球」★1",
+            "kind": "WC01",
+            "effect": 30,
+            "stack": 20,
+            "flags": [
+              "d",
+              "j"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "「骷髅指挥」-仮",
+            "kind": "WC",
+            "effect": 150,
+            "stack": 10
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "「僵尸之主」-仮",
+            "kind": "WC",
+            "effect": 160,
+            "stack": 8
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "「死灵之颜」-仮",
+            "kind": "WC",
+            "effect": 130,
+            "stack": 15
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "「吸血鬼领主」-仮",
+            "kind": "WC",
+            "effect": 180,
+            "stack": 15
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 8,
+          "spawnTier": "ground",
+          "item": {
+            "name": "僵尸带菌者 ★2",
+            "kind": "WC02",
+            "effect": 10,
+            "stack": 50,
+            "flags": [
+              "p",
+              "s"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "曾经的荣光-晦暗",
+            "kind": "DH04",
+            "effect": 193,
+            "stack": 4
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "曾经的荣光-巨盾",
+            "kind": "DA04",
+            "effect": 260,
+            "stack": 4
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "曾经的荣光-迷宫",
+            "kind": "DF05",
+            "effect": 300,
+            "stack": 5
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "鲜红的生血",
+            "kind": "HB",
+            "effect": 580,
+            "stack": 1
+          }
+        }
+      ],
+      "spatial": {
+        "width": 60,
+        "height": 60,
+        "landmarks": [
+          {
+            "name": "墓地中心",
+            "kind": "zone_center",
+            "x": 30,
+            "y": 30
+          }
+        ],
+        "chestPoints": [
+          {
+            "x": 15,
+            "y": 15
+          },
+          {
+            "x": 45,
+            "y": 45
+          }
+        ]
+      }
+    },
+    {
+      "branchId": 1,
+      "name": "墓地",
+      "bg": "9",
+      "isIndoor": false,
+      "tag": "equip",
+      "spatial": {
+        "width": 60,
+        "height": 60,
+        "landmarks": [
+          {
+            "name": "墓地中心",
+            "kind": "zone_center",
+            "x": 30,
+            "y": 30
+          }
+        ],
+        "chestPoints": [
+          {
+            "x": 15,
+            "y": 15
+          },
+          {
+            "x": 45,
+            "y": 45
+          }
+        ]
+      }
+    }
+  ]
+}

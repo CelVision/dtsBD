@@ -1,0 +1,179 @@
+{
+  "id": 10,
+  "name": "麦斯克林",
+  "tag": "growth",
+  "branches": [
+    {
+      "branchId": 0,
+      "name": "麦斯克林",
+      "gridCoord": "I-8",
+      "description": "一踏入这里，身躯就觉得沉重，而且气压也好像陡然增加了许多。\n大概是个不宜久留的地方。",
+      "bg": "10",
+      "isIndoor": true,
+      "tag": "growth",
+      "itemSpawns": [
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "长矛",
+            "kind": "WC",
+            "effect": 50,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "巨大透镜",
+            "kind": "WP",
+            "effect": 150,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "手机",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "笔记本电脑",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "生命探测器",
+            "kind": "ER",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "甲烷",
+            "kind": "PB2",
+            "effect": 250,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "氯化氢",
+            "kind": "PB2",
+            "effect": 300,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "一氧化二氢",
+            "kind": "HS",
+            "effect": 50,
+            "stack": 2
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "岩石",
+            "kind": "WC",
+            "effect": 10,
+            "stack": 30
+          }
+        },
+        {
+          "areaStage": 2,
+          "count": 8,
+          "spawnTier": "ground",
+          "item": {
+            "name": "岩石",
+            "kind": "WC",
+            "effect": 10,
+            "stack": 30
+          }
+        }
+      ],
+      "spatial": {
+        "width": 60,
+        "height": 60,
+        "landmarks": [
+          {
+            "name": "麦斯克林中心",
+            "kind": "zone_center",
+            "x": 30,
+            "y": 30
+          }
+        ],
+        "chestPoints": [
+          {
+            "x": 15,
+            "y": 15
+          },
+          {
+            "x": 45,
+            "y": 45
+          }
+        ]
+      }
+    },
+    {
+      "branchId": 1,
+      "name": "麦斯克林",
+      "bg": "10",
+      "isIndoor": false,
+      "tag": "growth",
+      "spatial": {
+        "width": 60,
+        "height": 60,
+        "landmarks": [
+          {
+            "name": "麦斯克林中心",
+            "kind": "zone_center",
+            "x": 30,
+            "y": 30
+          }
+        ],
+        "chestPoints": [
+          {
+            "x": 15,
+            "y": 15
+          },
+          {
+            "x": 45,
+            "y": 45
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,461 @@
+{
+  "id": 12,
+  "name": "夏之镇",
+  "tag": "seed",
+  "branches": [
+    {
+      "branchId": 0,
+      "name": "夏之镇",
+      "gridCoord": "F-9",
+      "description": "洒满了阳光的靠海的村庄，青色的天空吸引人久久凝望、不能罢怀。",
+      "bg": "12",
+      "events": [
+        "crows"
+      ],
+      "isIndoor": false,
+      "tag": "seed",
+      "itemSpawns": [
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "碗",
+            "kind": "WC",
+            "effect": 5,
+            "stack": 24
+          }
+        },
+        {
+          "areaStage": 2,
+          "count": 0,
+          "spawnTier": "ground",
+          "item": {
+            "name": "碗",
+            "kind": "WC",
+            "effect": 5,
+            "stack": 24
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "锅",
+            "kind": "WC",
+            "effect": 5,
+            "stack": 12
+          }
+        },
+        {
+          "areaStage": 2,
+          "count": 0,
+          "spawnTier": "ground",
+          "item": {
+            "name": "锅",
+            "kind": "WC",
+            "effect": 5,
+            "stack": 12
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "玻璃杯",
+            "kind": "WC",
+            "effect": 5,
+            "stack": 30
+          }
+        },
+        {
+          "areaStage": 2,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "玻璃杯",
+            "kind": "WC",
+            "effect": 5,
+            "stack": 30
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "杯子",
+            "kind": "WC",
+            "effect": 5,
+            "stack": 20
+          }
+        },
+        {
+          "areaStage": 2,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "杯子",
+            "kind": "WC",
+            "effect": 5,
+            "stack": 30
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "空瓶",
+            "kind": "WC",
+            "effect": 5,
+            "stack": 30
+          }
+        },
+        {
+          "areaStage": 3,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "电视机",
+            "kind": "WC",
+            "effect": 30,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 3,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "饭桌",
+            "kind": "WC",
+            "effect": 30,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "针线包",
+            "kind": "Y",
+            "effect": 6,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 2,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "针线包",
+            "kind": "Y",
+            "effect": 10,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 3,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "针线包",
+            "kind": "Y",
+            "effect": 20,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 3,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "柜子",
+            "kind": "WC",
+            "effect": 30,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 3,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "沙发",
+            "kind": "WC",
+            "effect": 30,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 3,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "冰箱",
+            "kind": "WC",
+            "effect": 35,
+            "stack": 1,
+            "flags": [
+              "i"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 20,
+          "spawnTier": "ground",
+          "item": {
+            "name": "水",
+            "kind": "HS",
+            "effect": 75,
+            "stack": 2
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 7,
+          "spawnTier": "ground",
+          "item": {
+            "name": "咖啡酒",
+            "kind": "HS",
+            "effect": 35,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "咖啡酒",
+            "kind": "HS",
+            "effect": 35,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 7,
+          "spawnTier": "ground",
+          "item": {
+            "name": "百利甜",
+            "kind": "HS",
+            "effect": 35,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "百利甜",
+            "kind": "HS",
+            "effect": 35,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "水果刀",
+            "kind": "Z",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "恐龙玩偶",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "甜生姜",
+            "kind": "HB",
+            "effect": 42,
+            "stack": 5
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 4,
+          "spawnTier": "ground",
+          "item": {
+            "name": "甜生姜",
+            "kind": "PB2",
+            "effect": 42,
+            "stack": 5
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "浓厚粘稠果汁",
+            "kind": "HB",
+            "effect": 50,
+            "stack": 20
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "浓厚粘稠果汁",
+            "kind": "PB",
+            "effect": 50,
+            "stack": 20
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "救生服",
+            "kind": "DB",
+            "effect": 120,
+            "stack": 25,
+            "flags": [
+              "I"
+            ]
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 0,
+          "spawnTier": "ground",
+          "item": {
+            "name": "潜水服",
+            "kind": "DB",
+            "effect": 20,
+            "stack": 25,
+            "flags": [
+              "I"
+            ]
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 8,
+          "spawnTier": "ground",
+          "item": {
+            "name": "磨刀石",
+            "kind": "Y",
+            "effect": 5,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 2,
+          "count": 4,
+          "spawnTier": "ground",
+          "item": {
+            "name": "磨刀石",
+            "kind": "Y",
+            "effect": 8,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 3,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "磨刀石",
+            "kind": "Y",
+            "effect": 12,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "密封的酒瓶",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1
+          }
+        }
+      ],
+      "npcSpawns": {
+        "92": 1
+      },
+      "spatial": {
+        "width": 60,
+        "height": 60,
+        "landmarks": [
+          {
+            "name": "夏之镇中心",
+            "kind": "zone_center",
+            "x": 30,
+            "y": 30
+          }
+        ],
+        "chestPoints": [
+          {
+            "x": 15,
+            "y": 15
+          },
+          {
+            "x": 45,
+            "y": 45
+          }
+        ]
+      }
+    },
+    {
+      "branchId": 1,
+      "name": "夏之镇",
+      "bg": "12",
+      "isIndoor": false,
+      "tag": "seed",
+      "npcSpawns": {
+        "92": 1
+      },
+      "spatial": {
+        "width": 60,
+        "height": 60,
+        "landmarks": [
+          {
+            "name": "夏之镇中心",
+            "kind": "zone_center",
+            "x": 30,
+            "y": 30
+          }
+        ],
+        "chestPoints": [
+          {
+            "x": 15,
+            "y": 15
+          },
+          {
+            "x": 45,
+            "y": 45
+          }
+        ]
+      }
+    }
+  ]
+}

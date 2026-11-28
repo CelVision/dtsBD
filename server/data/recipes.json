@@ -1,0 +1,6080 @@
+{
+  "version": "dts2d-m0",
+  "recipes": [
+    {
+      "class": "h",
+      "stuff": [
+        "杂炊",
+        "松茸"
+      ],
+      "result": {
+        "name": "松茸御饭",
+        "kind": "HS",
+        "effect": 120,
+        "stack": 10
+      }
+    },
+    {
+      "class": "h",
+      "stuff": [
+        "咖喱",
+        "面包"
+      ],
+      "result": {
+        "name": "咖喱面包",
+        "kind": "HH",
+        "effect": 140,
+        "stack": 2
+      }
+    },
+    {
+      "class": "h",
+      "stuff": [
+        "牛奶",
+        "立顿茶包",
+        "糯米丸子"
+      ],
+      "result": {
+        "name": "珍珠奶茶",
+        "kind": "HB",
+        "effect": 200,
+        "stack": 12
+      }
+    },
+    {
+      "class": "h",
+      "stuff": [
+        "早苗面包",
+        "像围棋子一样的饼干",
+        "浓厚粘稠果汁",
+        "桔黄色的果酱"
+      ],
+      "result": {
+        "name": "KEY系儿童套餐",
+        "kind": "HB",
+        "effect": 333,
+        "stack": 33
+      }
+    },
+    {
+      "class": "h",
+      "stuff": [
+        "针筒",
+        "疗伤药"
+      ],
+      "result": {
+        "name": "治疗针",
+        "kind": "HH",
+        "effect": 200,
+        "stack": 5
+      }
+    },
+    {
+      "class": "h",
+      "stuff": [
+        "精神制剂",
+        "解毒剂"
+      ],
+      "result": {
+        "name": "体力回复药",
+        "kind": "HS",
+        "effect": 200,
+        "stack": 5
+      }
+    },
+    {
+      "class": "h",
+      "stuff": [
+        "面包",
+        "矿泉水",
+        "锅？"
+      ],
+      "result": {
+        "name": "☆法式长棍面包☆",
+        "kind": "HB",
+        "effect": 100,
+        "stack": 3
+      }
+    },
+    {
+      "class": "h",
+      "stuff": [
+        "治疗针",
+        "体力回复药",
+        "蒸馏水"
+      ],
+      "result": {
+        "name": "特级恢复药",
+        "kind": "HB",
+        "effect": 120,
+        "stack": 2
+      }
+    },
+    {
+      "class": "h",
+      "stuff": [
+        "甜生姜",
+        "地雷酥糖"
+      ],
+      "result": {
+        "name": "曾经的荣光-橙黄",
+        "kind": "HB",
+        "effect": 50,
+        "stack": 2
+      }
+    },
+    {
+      "class": "h",
+      "stuff": [
+        "曾经的荣光-橙黄",
+        "面包"
+      ],
+      "result": {
+        "name": "更改菜谱后的不甜酱包",
+        "kind": "PB",
+        "effect": 300,
+        "stack": 8,
+        "meta": "20"
+      }
+    },
+    {
+      "class": "wc",
+      "stuff": [
+        "汽油",
+        "空瓶"
+      ],
+      "result": {
+        "name": "☆火焰瓶☆",
+        "kind": "WC",
+        "effect": 80,
+        "stack": 50,
+        "flags": [
+          "u",
+          "d"
+        ]
+      }
+    },
+    {
+      "class": "wc",
+      "stuff": [
+        "喷雾器罐",
+        "毒药"
+      ],
+      "result": {
+        "name": "☆毒气弹☆",
+        "kind": "WC",
+        "effect": 80,
+        "stack": 50,
+        "flags": [
+          "p",
+          "d"
+        ]
+      }
+    },
+    {
+      "class": "wc",
+      "stuff": [
+        "灯油",
+        "钉"
+      ],
+      "result": {
+        "name": "☆仙女棒☆",
+        "kind": "WC",
+        "effect": 20,
+        "stack": 60,
+        "flags": [
+          "r",
+          "d"
+        ]
+      }
+    },
+    {
+      "class": "wc",
+      "stuff": [
+        "红色方块",
+        "走失的猫咪",
+        "铁甲蛹壳"
+      ],
+      "result": {
+        "name": "●雄猫红甲虫●",
+        "kind": "WC",
+        "effect": 88,
+        "stack": 600,
+        "flags": [
+          "r",
+          "w",
+          "u",
+          "M"
+        ]
+      }
+    },
+    {
+      "class": "wc",
+      "stuff": [
+        "原型武器C",
+        "电磁护盾",
+        "花天牛"
+      ],
+      "result": {
+        "name": "●驱电马车●",
+        "kind": "WC",
+        "effect": 180,
+        "stack": 300,
+        "flags": [
+          "e",
+          "c"
+        ]
+      }
+    },
+    {
+      "class": "wc",
+      "stuff": [
+        "美味水",
+        "KEY系儿童套餐",
+        "独角虫角"
+      ],
+      "result": {
+        "name": "●好味之键●",
+        "kind": "HB",
+        "effect": 655,
+        "stack": 120
+      }
+    },
+    {
+      "class": "wc",
+      "stuff": [
+        "白色的羽毛",
+        "白色的羽毛",
+        "空气护盾",
+        "『特尔斯的龙旋风型』"
+      ],
+      "result": {
+        "name": "𖥅圣洁沙鹰𖥅",
+        "kind": "WC",
+        "effect": 180,
+        "stack": 240,
+        "flags": [
+          "r",
+          "n"
+        ]
+      }
+    },
+    {
+      "class": "wc",
+      "stuff": [
+        "●雄猫红甲虫●",
+        "●驱电马车●",
+        "●好味之键●"
+      ],
+      "result": {
+        "name": "𖥅帝皇凯撒𖥅",
+        "kind": "WC",
+        "effect": 380,
+        "stack": 240,
+        "flags": [
+          "r",
+          "c",
+          "H",
+          "N",
+          "n"
+        ]
+      }
+    },
+    {
+      "class": "wc",
+      "stuff": [
+        "𖥅帝皇凯撒𖥅",
+        "𖥅圣洁沙鹰𖥅"
+      ],
+      "result": {
+        "name": "⬠白泽甲虫⬠",
+        "kind": "WC",
+        "effect": 500,
+        "stack": -1,
+        "flags": [
+          "r",
+          "c",
+          "n",
+          "A",
+          "a",
+          "Z"
+        ]
+      }
+    },
+    {
+      "class": "wc",
+      "stuff": [
+        "○白泽甲虫○",
+        "☆爆裂模式☆",
+        "黑色方块",
+        "☆★☆大打击☆★☆"
+      ],
+      "result": {
+        "name": "⬢达克赛德总统⬢",
+        "kind": "WC",
+        "effect": 2000,
+        "stack": -1,
+        "flags": [
+          "r",
+          "c",
+          "n",
+          "N",
+          "A",
+          "j"
+        ]
+      }
+    },
+    {
+      "class": "wc",
+      "stuff": [
+        "幻之使魔",
+        "永恒之桶"
+      ],
+      "result": {
+        "name": "灵魂的结晶",
+        "kind": "WC",
+        "effect": 180,
+        "stack": 240,
+        "flags": [
+          "r",
+          "n"
+        ]
+      }
+    },
+    {
+      "class": "wc",
+      "stuff": [
+        "幻符【杀人玩偶】",
+        "★时停怀表★",
+        "永恒飞刃"
+      ],
+      "result": {
+        "name": "幻葬『夜雾幻影杀人鬼』",
+        "kind": "WC",
+        "effect": 300,
+        "stack": -1,
+        "flags": [
+          "Z",
+          "k",
+          "r",
+          "n",
+          "y"
+        ]
+      }
+    },
+    {
+      "class": "wk",
+      "stuff": [
+        "针筒",
+        "毒药"
+      ],
+      "result": {
+        "name": "毒针",
+        "kind": "WK",
+        "effect": 32,
+        "stack": 20,
+        "flags": [
+          "p"
+        ]
+      }
+    },
+    {
+      "class": "wk",
+      "stuff": [
+        "毒针",
+        "毒针"
+      ],
+      "result": {
+        "name": "D.毒针",
+        "kind": "WK",
+        "effect": 64,
+        "stack": 40,
+        "flags": [
+          "p"
+        ]
+      }
+    },
+    {
+      "class": "wk",
+      "stuff": [
+        "D.毒针",
+        "D.毒针",
+        "D.毒针"
+      ],
+      "result": {
+        "name": "D.D.D",
+        "kind": "WK",
+        "effect": 192,
+        "stack": 120,
+        "flags": [
+          "p",
+          "N"
+        ]
+      }
+    },
+    {
+      "class": "wk",
+      "stuff": [
+        "西瓜",
+        "水果刀",
+        "磨刀石"
+      ],
+      "result": {
+        "name": "西瓜刀",
+        "kind": "WK",
+        "effect": 99,
+        "stack": -1,
+        "flags": [
+          "N",
+          "n",
+          "c"
+        ]
+      }
+    },
+    {
+      "class": "wk",
+      "stuff": [
+        "白色的羽毛",
+        "白色的羽毛",
+        "白色的羽毛",
+        "白色的羽毛",
+        "白色的羽毛"
+      ],
+      "result": {
+        "name": "纯白片翼",
+        "kind": "WK",
+        "effect": 300,
+        "stack": 200,
+        "flags": [
+          "i",
+          "a"
+        ]
+      }
+    },
+    {
+      "class": "wk",
+      "stuff": [
+        "白色的羽毛",
+        "闪耀的羽毛",
+        "彩虹光芒的羽毛",
+        "翼人的羽毛"
+      ],
+      "result": {
+        "name": "悲叹片翼",
+        "kind": "WK",
+        "effect": 3200,
+        "stack": 200,
+        "flags": [
+          "a",
+          "i"
+        ]
+      }
+    },
+    {
+      "class": "wk",
+      "stuff": [
+        "白色的羽毛",
+        "凤凰之羽",
+        "露琪亚之羽",
+        "绿宝石方块"
+      ],
+      "result": {
+        "name": "精灵片翼",
+        "kind": "WK",
+        "effect": 300,
+        "stack": 200,
+        "flags": [
+          "u",
+          "i",
+          "d"
+        ]
+      }
+    },
+    {
+      "class": "wk",
+      "stuff": [
+        "『祝福宝石』",
+        "『风魔激光刃』"
+      ],
+      "result": {
+        "name": "Azurewrath",
+        "kind": "WK",
+        "effect": 50,
+        "stack": 9999,
+        "flags": [
+          "N",
+          "r",
+          "c",
+          "i"
+        ]
+      }
+    },
+    {
+      "class": "wk",
+      "stuff": [
+        "绿色方块",
+        "绿色方块"
+      ],
+      "result": {
+        "name": "沾满绿锈的铜刀",
+        "kind": "WK",
+        "effect": 52,
+        "stack": 52,
+        "flags": [
+          "p"
+        ]
+      }
+    },
+    {
+      "class": "wk",
+      "stuff": [
+        "沾满绿锈的铜刀",
+        "『祝福宝石』"
+      ],
+      "result": {
+        "name": "妖刀【飞叶】",
+        "kind": "WK",
+        "effect": 52,
+        "stack": 52,
+        "flags": [
+          "X",
+          "r",
+          "p"
+        ]
+      }
+    },
+    {
+      "class": "wk",
+      "stuff": [
+        "妖刀【飞叶】",
+        "★全地图唯一的野生高伤阔剑地雷★"
+      ],
+      "result": {
+        "name": "影刀【秋岚】",
+        "kind": "WK",
+        "effect": 522,
+        "stack": 522,
+        "flags": [
+          "Z",
+          "r",
+          "p",
+          "y",
+          "n"
+        ]
+      }
+    },
+    {
+      "class": "wk",
+      "stuff": [
+        "冰封的『Oathkeeper』",
+        "火把"
+      ],
+      "result": {
+        "name": "『Oathkeeper』",
+        "kind": "WK",
+        "effect": 300,
+        "stack": 10,
+        "flags": [
+          "u"
+        ]
+      }
+    },
+    {
+      "class": "wk",
+      "stuff": [
+        "冰封的『Oathkeeper』",
+        "解冻药水"
+      ],
+      "result": {
+        "name": "『Oathkeeper』",
+        "kind": "WK",
+        "effect": 300,
+        "stack": 10,
+        "flags": [
+          "u"
+        ]
+      }
+    },
+    {
+      "class": "wk",
+      "stuff": [
+        "冰封的『Oblivion』",
+        "火把"
+      ],
+      "result": {
+        "name": "『Oblivion』",
+        "kind": "WK",
+        "effect": 120,
+        "stack": 10,
+        "flags": [
+          "i"
+        ]
+      }
+    },
+    {
+      "class": "wk",
+      "stuff": [
+        "冰封的『Oblivion』",
+        "解冻药水"
+      ],
+      "result": {
+        "name": "『Oblivion』",
+        "kind": "WK",
+        "effect": 120,
+        "stack": 10,
+        "flags": [
+          "i"
+        ]
+      }
+    },
+    {
+      "class": "wk",
+      "stuff": [
+        "『Oathkeeper』",
+        "『Oblivion』"
+      ],
+      "result": {
+        "name": "『Two Become One』",
+        "kind": "WK",
+        "effect": 240,
+        "stack": 20,
+        "flags": [
+          "u",
+          "i"
+        ]
+      }
+    },
+    {
+      "class": "wk",
+      "stuff": [
+        "悲叹之种",
+        "《寻星流奥义书》",
+        "D.D.D",
+        "『Two Become One』"
+      ],
+      "result": {
+        "name": "『Last Remote』",
+        "kind": "WK",
+        "effect": 10000,
+        "stack": 1000,
+        "flags": [
+          "Z",
+          "N",
+          "r",
+          "f",
+          "k"
+        ]
+      }
+    },
+    {
+      "class": "wk",
+      "stuff": [
+        "长矛",
+        "美工刀"
+      ],
+      "result": {
+        "name": "护手剑",
+        "kind": "WK",
+        "effect": 50,
+        "stack": 45,
+        "flags": [
+          "N",
+          "K"
+        ]
+      }
+    },
+    {
+      "class": "wk",
+      "stuff": [
+        "护手剑",
+        "毒药"
+      ],
+      "result": {
+        "name": "浸毒刺剑",
+        "kind": "WK",
+        "effect": 50,
+        "stack": 45,
+        "flags": [
+          "N",
+          "K",
+          "p"
+        ]
+      }
+    },
+    {
+      "class": "wk",
+      "stuff": [
+        "浸毒刺剑",
+        "妖精的羽翼",
+        "『祝福宝石』"
+      ],
+      "result": {
+        "name": "☆公主细剑☆",
+        "kind": "WK",
+        "effect": 225,
+        "stack": 80,
+        "flags": [
+          "N",
+          "n",
+          "p"
+        ]
+      }
+    },
+    {
+      "class": "wk",
+      "stuff": [
+        "☆公主细剑☆",
+        "★荆棘王冠★",
+        "真 - 幻想戏服"
+      ],
+      "result": {
+        "name": "★女王细剑★",
+        "kind": "WK",
+        "effect": 655,
+        "stack": 255,
+        "flags": [
+          "H",
+          "N",
+          "n",
+          "p",
+          "c"
+        ]
+      }
+    },
+    {
+      "class": "wk",
+      "stuff": [
+        "★女王细剑★",
+        "神之操控",
+        "职人的拿手",
+        "传说的绒边手套",
+        "安雅人体冰雕"
+      ],
+      "result": {
+        "name": "「女王蔷薇」",
+        "kind": "WK",
+        "effect": 1926,
+        "stack": -1,
+        "flags": [
+          "H",
+          "N",
+          "n",
+          "r",
+          "p",
+          "c"
+        ]
+      }
+    },
+    {
+      "class": "wk",
+      "stuff": [
+        "「女王蔷薇」",
+        "■DeathNote■",
+        "悲叹之种",
+        "魔法蜂针"
+      ],
+      "result": {
+        "name": "「皇家蔷薇」",
+        "kind": "WK",
+        "effect": 17740,
+        "stack": -1,
+        "flags": [
+          "N",
+          "n",
+          "r",
+          "p",
+          "c",
+          "v"
+        ]
+      }
+    },
+    {
+      "class": "wk",
+      "stuff": [
+        "「皇家蔷薇」",
+        "龙虎旗帜",
+        "红（＊）"
+      ],
+      "result": {
+        "name": "「猩红蔷薇」",
+        "kind": "WK",
+        "effect": 179310,
+        "stack": -1,
+        "flags": [
+          "B",
+          "N",
+          "n",
+          "r",
+          "f",
+          "c",
+          "V"
+        ]
+      }
+    },
+    {
+      "class": "wp",
+      "stuff": [
+        "电击鞭",
+        "原型武器P",
+        "实验装甲A"
+      ],
+      "result": {
+        "name": "『T-LINK念动冲拳』",
+        "kind": "WP",
+        "effect": 180,
+        "stack": -1,
+        "flags": [
+          "e",
+          "N"
+        ]
+      }
+    },
+    {
+      "class": "wp",
+      "stuff": [
+        "☆电击器☆",
+        "原型武器P",
+        "实验装甲A"
+      ],
+      "result": {
+        "name": "『T-LINK念动冲拳』",
+        "kind": "WP",
+        "effect": 240,
+        "stack": -1,
+        "flags": [
+          "e",
+          "N"
+        ]
+      }
+    },
+    {
+      "class": "wp",
+      "stuff": [
+        "『T-LINK念动冲拳』",
+        "增幅设备",
+        "☆爆裂模式☆"
+      ],
+      "result": {
+        "name": "『T-LINK天上天下念动连击拳』",
+        "kind": "WP",
+        "effect": 450,
+        "stack": -1,
+        "flags": [
+          "Z",
+          "e",
+          "r",
+          "n",
+          "N"
+        ]
+      }
+    },
+    {
+      "class": "wp",
+      "stuff": [
+        "【北斗百裂拳】",
+        "《北斗神拳》"
+      ],
+      "result": {
+        "name": "【北斗有情破颜拳】",
+        "kind": "WP",
+        "effect": 390,
+        "stack": -1,
+        "flags": [
+          "d",
+          "r",
+          "n",
+          "y"
+        ]
+      }
+    },
+    {
+      "class": "wp",
+      "stuff": [
+        "☆金属拳套☆",
+        "压缩气罐"
+      ],
+      "result": {
+        "name": "☆简易火箭飞拳☆",
+        "kind": "WP",
+        "effect": 160,
+        "stack": -1,
+        "flags": [
+          "c",
+          "d"
+        ]
+      }
+    },
+    {
+      "class": "wp",
+      "stuff": [
+        "☆简易火箭飞拳☆",
+        "电磁发射装置"
+      ],
+      "result": {
+        "name": "★火箭飞拳★",
+        "kind": "WP",
+        "effect": 400,
+        "stack": -1,
+        "flags": [
+          "c",
+          "d",
+          "N"
+        ]
+      }
+    },
+    {
+      "class": "wp",
+      "stuff": [
+        "《哲♂学》",
+        "小棍棒",
+        "增幅设备"
+      ],
+      "result": {
+        "name": "森之妖精的棍棒",
+        "kind": "WP",
+        "effect": 200,
+        "stack": 60,
+        "flags": [
+          "r",
+          "e"
+        ]
+      }
+    },
+    {
+      "class": "wp",
+      "stuff": [
+        "冰沙",
+        "小棍棒",
+        "御神签"
+      ],
+      "result": {
+        "name": "冰棍棒",
+        "kind": "WP",
+        "effect": 19,
+        "stack": 39,
+        "flags": [
+          "i",
+          "r"
+        ]
+      }
+    },
+    {
+      "class": "wp",
+      "stuff": [
+        "御币",
+        "【风神的神德】",
+        "☆守矢神签☆"
+      ],
+      "result": {
+        "name": "☆守矢风祝的御币☆",
+        "kind": "WP",
+        "effect": 128,
+        "stack": 28,
+        "flags": [
+          "y",
+          "r",
+          "e",
+          "w"
+        ]
+      }
+    },
+    {
+      "class": "wp",
+      "stuff": [
+        "小棍棒",
+        "白色方块",
+        "黑色方块",
+        "悲叹之种",
+        "悲叹之种"
+      ],
+      "result": {
+        "name": "★悔悟之棍棒★",
+        "kind": "WP",
+        "effect": 777,
+        "stack": -1,
+        "flags": [
+          "Z",
+          "y",
+          "d",
+          "k",
+          "z"
+        ]
+      }
+    },
+    {
+      "class": "wp",
+      "stuff": [
+        "☆法式长棍面包☆",
+        "水"
+      ],
+      "result": {
+        "name": "法式面包棍棒",
+        "kind": "WP",
+        "effect": 120,
+        "stack": 25,
+        "flags": [
+          "N",
+          "R",
+          "z"
+        ]
+      }
+    },
+    {
+      "class": "wp",
+      "stuff": [
+        "棍棒",
+        "岩石",
+        "钉",
+        "毒药"
+      ],
+      "result": {
+        "name": "绽花毒藤",
+        "kind": "WKP",
+        "effect": 180,
+        "stack": 150,
+        "flags": [
+          "N",
+          "p"
+        ]
+      }
+    },
+    {
+      "class": "wp",
+      "stuff": [
+        "向日葵",
+        "月光碎片",
+        "铁链",
+        "超级重锤"
+      ],
+      "result": {
+        "name": "太极",
+        "kind": "WP",
+        "effect": 180,
+        "stack": 150,
+        "flags": [
+          "N",
+          "w",
+          "c"
+        ]
+      }
+    },
+    {
+      "class": "wp",
+      "stuff": [
+        "红宝石方块",
+        "★制御棒★",
+        "『延展御柱』",
+        "夜雀歌谱"
+      ],
+      "result": {
+        "name": "晨星链刃",
+        "kind": "WKP",
+        "effect": 827,
+        "stack": 260,
+        "flags": [
+          "r",
+          "d",
+          "f",
+          "c"
+        ]
+      }
+    },
+    {
+      "class": "wp",
+      "stuff": [
+        "岩石",
+        "火把",
+        "★阔剑地雷★"
+      ],
+      "result": {
+        "name": "阳炎之怒",
+        "kind": "WP",
+        "effect": 188,
+        "stack": 30,
+        "flags": [
+          "d",
+          "u"
+        ]
+      }
+    },
+    {
+      "class": "wp",
+      "stuff": [
+        "阳炎之怒",
+        "雏人形",
+        "『祝福宝石』"
+      ],
+      "result": {
+        "name": "风滚草",
+        "kind": "WP",
+        "effect": 156,
+        "stack": 77,
+        "flags": [
+          "r",
+          "c",
+          "d"
+        ]
+      }
+    },
+    {
+      "class": "wp",
+      "stuff": [
+        "风滚草",
+        "晨星链刃",
+        "太极",
+        "海胆链球"
+      ],
+      "result": {
+        "name": "龙魂破",
+        "kind": "WKP",
+        "effect": 6600,
+        "stack": 2200,
+        "flags": [
+          "Z",
+          "r",
+          "d",
+          "f",
+          "N"
+        ]
+      }
+    },
+    {
+      "class": "wg",
+      "stuff": [
+        "火把",
+        "红宝石方块"
+      ],
+      "result": {
+        "name": "『红石电路』",
+        "kind": "X",
+        "effect": 1,
+        "stack": 1
+      }
+    },
+    {
+      "class": "wg",
+      "stuff": [
+        "★阔剑地雷★",
+        "地雷",
+        "『红石电路』"
+      ],
+      "result": {
+        "name": "『红石光束炮』",
+        "kind": "WG",
+        "effect": 280,
+        "stack": 280,
+        "flags": [
+          "y",
+          "f",
+          "d",
+          "o"
+        ]
+      }
+    },
+    {
+      "class": "wg",
+      "stuff": [
+        "老式火枪",
+        "原型武器G",
+        "定时炸弹",
+        "某种电子零件"
+      ],
+      "result": {
+        "name": "★发条式突击步枪★",
+        "kind": "WG",
+        "effect": 150,
+        "stack": 100,
+        "flags": [
+          "r"
+        ]
+      }
+    },
+    {
+      "class": "wg",
+      "stuff": [
+        "原型武器G",
+        "鲨鱼鳍"
+      ],
+      "result": {
+        "name": "『迷你鲨』",
+        "kind": "WG",
+        "effect": 72,
+        "stack": 120,
+        "flags": [
+          "r",
+          "c"
+        ]
+      }
+    },
+    {
+      "class": "wg",
+      "stuff": [
+        "『迷你鲨』",
+        "攻击之源",
+        "某种电子零件",
+        "触手的力量"
+      ],
+      "result": {
+        "name": "『巨兽鲨』",
+        "kind": "WG",
+        "effect": 344,
+        "stack": 240,
+        "flags": [
+          "r",
+          "c"
+        ]
+      }
+    },
+    {
+      "class": "wg",
+      "stuff": [
+        "『巨兽鲨』",
+        "悲叹之种",
+        "礼品盒"
+      ],
+      "result": {
+        "name": "『链式机枪』",
+        "kind": "WG",
+        "effect": 431,
+        "stack": 175,
+        "flags": [
+          "Z",
+          "N",
+          "n",
+          "r",
+          "c"
+        ]
+      }
+    },
+    {
+      "class": "wg",
+      "stuff": [
+        "喷雾器罐",
+        "打火机"
+      ],
+      "result": {
+        "name": "★简易火焰放射器★",
+        "kind": "WG",
+        "effect": 150,
+        "stack": 80,
+        "flags": [
+          "u"
+        ]
+      }
+    },
+    {
+      "class": "wg",
+      "stuff": [
+        "★阔剑地雷★",
+        "电磁发射装置",
+        "某种电子零件"
+      ],
+      "result": {
+        "name": "【定向阔剑发射器】",
+        "kind": "WG",
+        "effect": 810,
+        "stack": 3,
+        "flags": [
+          "d",
+          "N",
+          "o",
+          "y"
+        ]
+      }
+    },
+    {
+      "class": "wg",
+      "stuff": [
+        "★阔剑地雷★",
+        "【定向阔剑发射器】"
+      ],
+      "result": {
+        "name": "【定向阔剑发射器】",
+        "kind": "WG",
+        "effect": 810,
+        "stack": 3,
+        "flags": [
+          "d",
+          "N",
+          "o",
+          "y"
+        ]
+      }
+    },
+    {
+      "class": "wg",
+      "stuff": [
+        "★M-200狙击步枪★",
+        "电磁发射装置"
+      ],
+      "result": {
+        "name": "【磁轨狙击步枪】",
+        "kind": "WJ",
+        "effect": 240,
+        "stack": 12,
+        "flags": [
+          "e",
+          "n",
+          "o"
+        ]
+      }
+    },
+    {
+      "class": "wg",
+      "stuff": [
+        "『高性能环形激光』",
+        "『高性能黑洞激光』",
+        "『高性能双重激光』"
+      ],
+      "result": {
+        "name": "☆金色闪光☆",
+        "kind": "WJ",
+        "effect": 700,
+        "stack": 1,
+        "flags": [
+          "N",
+          "S"
+        ]
+      }
+    },
+    {
+      "class": "wg",
+      "stuff": [
+        "恐龙玩偶",
+        "天使玩偶",
+        "团子玩偶"
+      ],
+      "result": {
+        "name": "观铃的嘎哦嘎哦恐龙喷火分队",
+        "kind": "WG",
+        "effect": 333,
+        "stack": 10,
+        "flags": [
+          "u",
+          "f",
+          "r"
+        ]
+      }
+    },
+    {
+      "class": "wg",
+      "stuff": [
+        "水濑 名雪的半身像",
+        "立华 奏的半身像",
+        "冷冻光束枪"
+      ],
+      "result": {
+        "name": "佐佑理学姐的塑料水枪",
+        "kind": "WG",
+        "effect": 333,
+        "stack": 10,
+        "flags": [
+          "i",
+          "k",
+          "r"
+        ]
+      }
+    },
+    {
+      "class": "wg",
+      "stuff": [
+        "『高性能环形激光』",
+        "增幅设备",
+        "巨大透镜"
+      ],
+      "result": {
+        "name": "【质子撞击炮】",
+        "kind": "WG",
+        "effect": 450,
+        "stack": 200,
+        "flags": [
+          "u",
+          "d",
+          "o"
+        ]
+      }
+    },
+    {
+      "class": "wg",
+      "stuff": [
+        "『高性能黑洞激光』",
+        "增幅设备",
+        "巨大透镜"
+      ],
+      "result": {
+        "name": "【重力冲击炮】",
+        "kind": "WG",
+        "effect": 450,
+        "stack": 200,
+        "flags": [
+          "N",
+          "d",
+          "o"
+        ]
+      }
+    },
+    {
+      "class": "wg",
+      "stuff": [
+        "『高性能双重激光』",
+        "增幅设备",
+        "巨大透镜"
+      ],
+      "result": {
+        "name": "【最终鬼畜兵器】",
+        "kind": "WG",
+        "effect": 640,
+        "stack": 200,
+        "flags": [
+          "u",
+          "N",
+          "d",
+          "o"
+        ]
+      }
+    },
+    {
+      "class": "wg",
+      "stuff": [
+        "【最终鬼畜兵器】",
+        "『奥丁巨核装备』",
+        "非法枪械部件"
+      ],
+      "result": {
+        "name": "【霜火协奏曲】",
+        "kind": "WG",
+        "effect": 1024,
+        "stack": 256,
+        "flags": [
+          "Z",
+          "u",
+          "w",
+          "d",
+          "r"
+        ]
+      }
+    },
+    {
+      "class": "wd",
+      "stuff": [
+        "轻油",
+        "肥料"
+      ],
+      "result": {
+        "name": "火药",
+        "kind": "X",
+        "effect": 1,
+        "stack": 1
+      }
+    },
+    {
+      "class": "wd",
+      "stuff": [
+        "信管",
+        "火药"
+      ],
+      "result": {
+        "name": "★炸药★",
+        "kind": "WD",
+        "effect": 160,
+        "stack": 60,
+        "flags": [
+          "d"
+        ]
+      }
+    },
+    {
+      "class": "wd",
+      "stuff": [
+        "导火线",
+        "火药"
+      ],
+      "result": {
+        "name": "★炸药★",
+        "kind": "WD",
+        "effect": 160,
+        "stack": 60,
+        "flags": [
+          "d"
+        ]
+      }
+    },
+    {
+      "class": "wd",
+      "stuff": [
+        "水",
+        "地雷"
+      ],
+      "result": {
+        "name": "水鸳鸯",
+        "kind": "WD",
+        "effect": 50,
+        "stack": 36,
+        "flags": [
+          "d"
+        ]
+      }
+    },
+    {
+      "class": "wd",
+      "stuff": [
+        "★炸药★",
+        "水鸳鸯"
+      ],
+      "result": {
+        "name": "★C4★",
+        "kind": "WD",
+        "effect": 250,
+        "stack": 60,
+        "flags": [
+          "d",
+          "y"
+        ]
+      }
+    },
+    {
+      "class": "wd",
+      "stuff": [
+        "探测器电池",
+        "打火机"
+      ],
+      "result": {
+        "name": "☆自爆电池☆",
+        "kind": "WD",
+        "effect": 140,
+        "stack": 32,
+        "flags": [
+          "d"
+        ]
+      }
+    },
+    {
+      "class": "wd",
+      "stuff": [
+        "☆自爆电池☆",
+        "电磁IED",
+        "脉冲防线"
+      ],
+      "result": {
+        "name": "脉冲蓄电池",
+        "kind": "WD",
+        "effect": 140,
+        "stack": 60,
+        "flags": [
+          "e",
+          "d"
+        ]
+      }
+    },
+    {
+      "class": "wd",
+      "stuff": [
+        "☆自爆电池☆",
+        "辐射IED",
+        "『破坏之杖』"
+      ],
+      "result": {
+        "name": "辐射蓄电池",
+        "kind": "WD",
+        "effect": 178,
+        "stack": 100,
+        "flags": [
+          "p",
+          "d"
+        ]
+      }
+    },
+    {
+      "class": "wd",
+      "stuff": [
+        "伏特加",
+        "一杯八分满的啤酒"
+      ],
+      "result": {
+        "name": "深水炸弹『depth charge』",
+        "kind": "WD",
+        "effect": 133,
+        "stack": 45,
+        "flags": [
+          "d"
+        ]
+      }
+    },
+    {
+      "class": "wd",
+      "stuff": [
+        "深水炸弹『depth charge』",
+        "火药"
+      ],
+      "result": {
+        "name": "莫洛托夫鸡尾酒",
+        "kind": "WD",
+        "effect": 150,
+        "stack": 40,
+        "flags": [
+          "u",
+          "d"
+        ]
+      }
+    },
+    {
+      "class": "wd",
+      "stuff": [
+        "咖啡酒",
+        "百利甜",
+        "伏特加"
+      ],
+      "result": {
+        "name": "奇怪的三色饮料",
+        "kind": "HB",
+        "effect": 133,
+        "stack": 2
+      }
+    },
+    {
+      "class": "wd",
+      "stuff": [
+        "奇怪的三色饮料",
+        "打火机",
+        "杯子"
+      ],
+      "result": {
+        "name": "B-52轰炸机",
+        "kind": "WD",
+        "effect": 160,
+        "stack": 35,
+        "flags": [
+          "u",
+          "d"
+        ]
+      }
+    },
+    {
+      "class": "wd",
+      "stuff": [
+        "密封的酒瓶",
+        "★阔剑地雷★",
+        "莫洛托夫鸡尾酒"
+      ],
+      "result": {
+        "name": "烈焰风暴",
+        "kind": "WD",
+        "effect": 92,
+        "stack": 300,
+        "flags": [
+          "u",
+          "r",
+          "d",
+          "Z"
+        ]
+      }
+    },
+    {
+      "class": "wd",
+      "stuff": [
+        "密封的酒瓶",
+        "★阔剑地雷★",
+        "B-52轰炸机"
+      ],
+      "result": {
+        "name": "烈焰风暴",
+        "kind": "WD",
+        "effect": 92,
+        "stack": 250,
+        "flags": [
+          "u",
+          "r",
+          "d",
+          "Z"
+        ]
+      }
+    },
+    {
+      "class": "wd",
+      "stuff": [
+        "伏特加",
+        "柠檬汁",
+        "红石榴汁"
+      ],
+      "result": {
+        "name": "【烈焰红唇】",
+        "kind": "HB",
+        "effect": 233,
+        "stack": 2
+      }
+    },
+    {
+      "class": "wd",
+      "stuff": [
+        "【烈焰红唇】",
+        "密封的酒瓶"
+      ],
+      "result": {
+        "name": "★血腥玛丽★Bloody Mary",
+        "kind": "WD",
+        "effect": 310,
+        "stack": 150,
+        "flags": [
+          "d",
+          "w"
+        ]
+      }
+    },
+    {
+      "class": "wd",
+      "stuff": [
+        "伏特加",
+        "牛肉汤",
+        "バカ⑨制冰块"
+      ],
+      "result": {
+        "name": "【燃烧的鸡尾酒】",
+        "kind": "HB",
+        "effect": 233,
+        "stack": 2
+      }
+    },
+    {
+      "class": "wd",
+      "stuff": [
+        "【燃烧的鸡尾酒】",
+        "密封的酒瓶"
+      ],
+      "result": {
+        "name": "★公牛子弹★Bull Shot",
+        "kind": "WD",
+        "effect": 210,
+        "stack": 300,
+        "flags": [
+          "d",
+          "r"
+        ]
+      }
+    },
+    {
+      "class": "wd",
+      "stuff": [
+        "★血腥玛丽★Bloody Mary",
+        "★公牛子弹★Bull Shot",
+        "密封的酒瓶"
+      ],
+      "result": {
+        "name": "★血腥公牛★Bloody Bull",
+        "kind": "WD",
+        "effect": 520,
+        "stack": 450,
+        "flags": [
+          "d",
+          "w",
+          "r",
+          "y"
+        ]
+      }
+    },
+    {
+      "class": "wd",
+      "stuff": [
+        "☆自爆电池☆",
+        "★时停怀表★"
+      ],
+      "result": {
+        "name": "寒冰炸弹",
+        "kind": "WD",
+        "effect": 260,
+        "stack": 45,
+        "flags": [
+          "i"
+        ]
+      }
+    },
+    {
+      "class": "wd",
+      "stuff": [
+        "『祝福宝石』",
+        "★瓶装幽灵★",
+        "某种电子零件"
+      ],
+      "result": {
+        "name": "★幽灵冲击★",
+        "kind": "WD",
+        "effect": 320,
+        "stack": 200,
+        "flags": [
+          "N",
+          "n"
+        ]
+      }
+    },
+    {
+      "class": "wd",
+      "stuff": [
+        "★幽灵冲击★",
+        "《魔女的魔导书》",
+        "笔记本电脑"
+      ],
+      "result": {
+        "name": "奥术飞弹",
+        "kind": "WD",
+        "effect": 400,
+        "stack": 300,
+        "flags": [
+          "N",
+          "n",
+          "r"
+        ]
+      }
+    },
+    {
+      "class": "wd",
+      "stuff": [
+        "寒冰炸弹",
+        "奥术飞弹",
+        "烈焰风暴"
+      ],
+      "result": {
+        "name": "★BIUBIUBIU★",
+        "kind": "WD",
+        "effect": 600,
+        "stack": 400,
+        "flags": [
+          "Z",
+          "n",
+          "N",
+          "d",
+          "r",
+          "y"
+        ]
+      }
+    },
+    {
+      "class": "wd",
+      "stuff": [
+        "脉冲蓄电池",
+        "增幅设备",
+        "高压线圈"
+      ],
+      "result": {
+        "name": "【高斯脉冲】",
+        "kind": "WD",
+        "effect": 160,
+        "stack": 60,
+        "flags": [
+          "e",
+          "d",
+          "N"
+        ]
+      }
+    },
+    {
+      "class": "wd",
+      "stuff": [
+        "辐射蓄电池",
+        "巨大透镜",
+        "某种机械设备"
+      ],
+      "result": {
+        "name": "【伦琴辐射】",
+        "kind": "WD",
+        "effect": 270,
+        "stack": 60,
+        "flags": [
+          "p",
+          "d"
+        ]
+      }
+    },
+    {
+      "class": "wd",
+      "stuff": [
+        "【高斯脉冲】",
+        "【伦琴辐射】",
+        "★C4★"
+      ],
+      "result": {
+        "name": "【辐能风暴】",
+        "kind": "WD",
+        "effect": 440,
+        "stack": 240,
+        "flags": [
+          "p",
+          "e",
+          "d",
+          "N",
+          "y",
+          "Z"
+        ]
+      }
+    },
+    {
+      "class": "wmu",
+      "stuff": [
+        "《计算机硬件概论》",
+        "《MIPS汇编导论》",
+        "《初探游戏引擎》"
+      ],
+      "result": {
+        "name": "《深入游戏引擎》",
+        "kind": "WCP",
+        "effect": 361,
+        "stack": 60,
+        "flags": [
+          "e",
+          "d"
+        ]
+      }
+    },
+    {
+      "class": "wmu",
+      "stuff": [
+        "★Monster Energy★",
+        "★Canada Dry★",
+        "★Eska Sparking Water★"
+      ],
+      "result": {
+        "name": "★Ultimate Mix★",
+        "kind": "WCF",
+        "effect": 223,
+        "stack": 52,
+        "flags": [
+          "f",
+          "k",
+          "Z"
+        ]
+      }
+    },
+    {
+      "class": "w",
+      "stuff": [
+        "数据……碎片",
+        "电子马克笔",
+        "天然属性也是很可怕的！"
+      ],
+      "result": {
+        "name": "黑色夺魂曲",
+        "kind": "DB",
+        "effect": 57,
+        "stack": 77,
+        "flags": [
+          "Z",
+          "B",
+          "b"
+        ]
+      }
+    },
+    {
+      "class": "w",
+      "stuff": [
+        "『午夜钟声』",
+        "『午夜钟声』",
+        "『午夜钟声』"
+      ],
+      "result": {
+        "name": "电子马克笔",
+        "kind": "DA",
+        "effect": 53,
+        "stack": 75,
+        "flags": [
+          "Z"
+        ]
+      }
+    },
+    {
+      "class": "item",
+      "stuff": [
+        "打火机",
+        "地雷"
+      ],
+      "result": {
+        "name": "驱云弹（？）",
+        "kind": "EW",
+        "effect": 1,
+        "stack": 1,
+        "meta": "0"
+      }
+    },
+    {
+      "class": "item",
+      "stuff": [
+        "生命探测器",
+        "增幅设备"
+      ],
+      "result": {
+        "name": "广域生命探测器",
+        "kind": "ER",
+        "effect": 1,
+        "stack": 1,
+        "meta": "2"
+      }
+    },
+    {
+      "class": "item",
+      "stuff": [
+        "早苗面包",
+        "仙贝面包",
+        "咖喱面包",
+        "红豆面包"
+      ],
+      "result": {
+        "name": "天然呆四面的奖赏",
+        "kind": "Z",
+        "effect": 1,
+        "stack": 1,
+        "flags": [
+          "z"
+        ]
+      }
+    },
+    {
+      "class": "item",
+      "stuff": [
+        "安雅人体冰雕",
+        "火把"
+      ],
+      "result": {
+        "name": "武器师安雅的奖赏",
+        "kind": "Y",
+        "effect": 1,
+        "stack": 1
+      }
+    },
+    {
+      "class": "item",
+      "stuff": [
+        "安雅人体冰雕",
+        "解冻药水"
+      ],
+      "result": {
+        "name": "武器师安雅的奖赏",
+        "kind": "Y",
+        "effect": 1,
+        "stack": 1
+      }
+    },
+    {
+      "class": "item",
+      "stuff": [
+        "手机",
+        "笔记本电脑"
+      ],
+      "result": {
+        "name": "移动PC",
+        "kind": "EE",
+        "effect": 1,
+        "stack": 1
+      }
+    },
+    {
+      "class": "item",
+      "stuff": [
+        "高压线圈",
+        "原型武器G",
+        "原型武器C",
+        "某种机械设备"
+      ],
+      "result": {
+        "name": "电磁发射装置",
+        "kind": "X",
+        "effect": 1,
+        "stack": 1
+      }
+    },
+    {
+      "class": "item",
+      "stuff": [
+        "数据……碎片",
+        "全息幻象的自律回路"
+      ],
+      "result": {
+        "name": "调制解调器",
+        "kind": "Y",
+        "effect": 1,
+        "stack": 1
+      }
+    },
+    {
+      "class": "item",
+      "stuff": [
+        "社员专用的ID卡",
+        "社员专用的ID卡",
+        "社员专用的ID卡"
+      ],
+      "result": {
+        "name": "游戏解除钥匙",
+        "kind": "Y",
+        "effect": 1,
+        "stack": 1,
+        "flags": [
+          "v"
+        ]
+      }
+    },
+    {
+      "class": "item",
+      "stuff": [
+        "冰炎钥匙·炎",
+        "冰炎钥匙·冰"
+      ],
+      "result": {
+        "name": "游戏解除钥匙",
+        "kind": "Y",
+        "effect": 1,
+        "stack": 1,
+        "flags": [
+          "Z",
+          "v"
+        ]
+      }
+    },
+    {
+      "class": "item",
+      "stuff": [
+        "★荆棘式电子地雷★",
+        "★阔剑地雷★",
+        "★全图不唯一的野生巨大香蕉★"
+      ],
+      "result": {
+        "name": "★一发逆转神话★",
+        "kind": "TNc",
+        "effect": 1,
+        "stack": 1,
+        "flags": [
+          "x"
+        ]
+      }
+    },
+    {
+      "class": "item",
+      "stuff": [
+        "水",
+        "黑色雏菊",
+        "白色方块"
+      ],
+      "result": {
+        "name": "风祭河水",
+        "kind": "Y",
+        "effect": 1,
+        "stack": 1
+      }
+    },
+    {
+      "class": "item",
+      "stuff": [
+        "水",
+        "黑色方块",
+        "白色雏菊"
+      ],
+      "result": {
+        "name": "仪水镜",
+        "kind": "Y",
+        "effect": 1,
+        "stack": 1
+      }
+    },
+    {
+      "class": "item",
+      "stuff": [
+        "风祭河水",
+        "仪水镜",
+        "白色雏菊",
+        "黑色雏菊"
+      ],
+      "result": {
+        "name": "八咫镜",
+        "kind": "DH",
+        "effect": 1,
+        "stack": 1,
+        "flags": [
+          "b"
+        ]
+      }
+    },
+    {
+      "class": "item",
+      "stuff": [
+        "乌黑的脸",
+        "乌黑的脸",
+        "乌黑的脸",
+        "乌黑的脸",
+        "乌黑的脸"
+      ],
+      "result": {
+        "name": "😂我太酷啦！😂",
+        "kind": "Y",
+        "effect": 1,
+        "stack": 1,
+        "flags": [
+          "x",
+          "X"
+        ]
+      }
+    },
+    {
+      "class": "item",
+      "stuff": [
+        "【我太帅啦！】",
+        "【我太棒啦！】",
+        "【我太牛啦！】",
+        "【我太强啦！】"
+      ],
+      "result": {
+        "name": "「我头四」",
+        "kind": "TNe",
+        "effect": 300,
+        "stack": 1,
+        "flags": [
+          "e",
+          "i",
+          "p",
+          "u",
+          "z"
+        ]
+      }
+    },
+    {
+      "class": "item",
+      "stuff": [
+        "【我太帅啦！】",
+        "【我太棒啦！】",
+        "【我太牛啦！】",
+        "【我太强啦！】",
+        "神秘条件"
+      ],
+      "result": {
+        "name": "破则战术「我头四」",
+        "kind": "TNd",
+        "effect": 1,
+        "stack": 1,
+        "flags": [
+          "x",
+          "X"
+        ]
+      }
+    },
+    {
+      "class": "pokemon",
+      "stuff": [
+        "《小黄的草帽》",
+        "《小黄的钓鱼竿》",
+        "《小黄的行军靴》"
+      ],
+      "result": {
+        "name": "《小黄的精灵球》",
+        "kind": "WC",
+        "effect": 386,
+        "stack": -1
+      }
+    },
+    {
+      "class": "pokemon",
+      "stuff": [
+        "《小黄的精灵球》",
+        "《小黄的收服特训》"
+      ],
+      "result": {
+        "name": "《小黄的超级球》",
+        "kind": "WC",
+        "effect": 386,
+        "stack": -1,
+        "flags": [
+          "Z",
+          "i",
+          "r"
+        ]
+      }
+    },
+    {
+      "class": "pokemon",
+      "stuff": [
+        "白色的羽毛",
+        "金色方块"
+      ],
+      "result": {
+        "name": "凤凰之羽",
+        "kind": "WK",
+        "effect": 20,
+        "stack": 200,
+        "flags": [
+          "u"
+        ]
+      }
+    },
+    {
+      "class": "pokemon",
+      "stuff": [
+        "白色的羽毛",
+        "银色方块"
+      ],
+      "result": {
+        "name": "露琪亚之羽",
+        "kind": "WK",
+        "effect": 50,
+        "stack": 200,
+        "flags": [
+          "i"
+        ]
+      }
+    },
+    {
+      "class": "pokemon",
+      "stuff": [
+        "《小黄的收服特训》",
+        "《小黄的超级球》",
+        "《小黄的常磐之力》"
+      ],
+      "result": {
+        "name": "《小黄的大师球》",
+        "kind": "WC",
+        "effect": 493,
+        "stack": -1,
+        "flags": [
+          "Z",
+          "r",
+          "d"
+        ]
+      }
+    },
+    {
+      "class": "pokemon",
+      "stuff": [
+        "凤凰之羽",
+        "《小黄的超级球》",
+        "《小黄的常磐之力》"
+      ],
+      "result": {
+        "name": "《小黄的大师球》",
+        "kind": "WC",
+        "effect": 493,
+        "stack": -1,
+        "flags": [
+          "u",
+          "c",
+          "r",
+          "d"
+        ]
+      }
+    },
+    {
+      "class": "pokemon",
+      "stuff": [
+        "露琪亚之羽",
+        "《小黄的超级球》",
+        "《小黄的常磐之力》"
+      ],
+      "result": {
+        "name": "《小黄的大师球》",
+        "kind": "WC",
+        "effect": 493,
+        "stack": -1,
+        "flags": [
+          "i",
+          "c",
+          "r",
+          "d"
+        ]
+      }
+    },
+    {
+      "class": "pokemon",
+      "stuff": [
+        "凤凰之羽",
+        "露琪亚之羽",
+        "《小黄的超级球》",
+        "《小黄的常磐之力》"
+      ],
+      "result": {
+        "name": "《小黄的大师球》",
+        "kind": "WC",
+        "effect": 493,
+        "stack": -1,
+        "flags": [
+          "Z",
+          "c",
+          "r",
+          "d"
+        ]
+      }
+    },
+    {
+      "class": "key",
+      "stuff": [
+        "月宫 亚由的半身像",
+        "神尾 观铃的半身像",
+        "古河 渚的半身像"
+      ],
+      "result": {
+        "name": "四季流转的咏叹调",
+        "kind": "WP",
+        "effect": 750,
+        "stack": 1,
+        "flags": [
+          "N"
+        ]
+      }
+    },
+    {
+      "class": "key",
+      "stuff": [
+        "天泽 郁末的半身像",
+        "长森 瑞佳的半身像",
+        "枣 铃的半身像"
+      ],
+      "result": {
+        "name": "旁观轮回的覆唱诗",
+        "kind": "WK",
+        "effect": 750,
+        "stack": 1,
+        "flags": [
+          "n"
+        ]
+      }
+    },
+    {
+      "class": "key",
+      "stuff": [
+        "神北 小毬的半身像",
+        "一之濑 琴美的半身像",
+        "SSS团长的半身像"
+      ],
+      "result": {
+        "name": "天然属性也是很可怕的！",
+        "kind": "WD",
+        "effect": 160,
+        "stack": 46,
+        "flags": [
+          "z",
+          "d"
+        ]
+      }
+    },
+    {
+      "class": "key",
+      "stuff": [
+        "天然属性也是很可怕的！",
+        "篝酱的奇迹☆胶带～刃"
+      ],
+      "result": {
+        "name": "【KEY系巴嘎弹】",
+        "kind": "WD",
+        "effect": 1800,
+        "stack": 5,
+        "flags": [
+          "R",
+          "z"
+        ]
+      }
+    },
+    {
+      "class": "key",
+      "stuff": [
+        "【KEY系巴嘎弹】",
+        "红色的丝带"
+      ],
+      "result": {
+        "name": "【KEY系超级巴嘎弹】",
+        "kind": "WD",
+        "effect": 1800,
+        "stack": 5,
+        "flags": [
+          "z",
+          "d"
+        ]
+      }
+    },
+    {
+      "class": "key",
+      "stuff": [
+        "四季流转的咏叹调",
+        "旁观轮回的覆唱诗"
+      ],
+      "result": {
+        "name": "【KEY系催泪弹】",
+        "kind": "WD",
+        "effect": 7200,
+        "stack": 5,
+        "flags": [
+          "z",
+          "d"
+        ]
+      }
+    },
+    {
+      "class": "key",
+      "stuff": [
+        "手机",
+        "二重战斗匕首",
+        "《ACFUN大逃杀攻略》",
+        "『寻星勇者』"
+      ],
+      "result": {
+        "name": "【KEY系未来弹】",
+        "kind": "WP",
+        "effect": 860,
+        "stack": 5,
+        "flags": [
+          "z",
+          "d"
+        ]
+      }
+    },
+    {
+      "class": "key",
+      "stuff": [
+        "提示纸条K",
+        "提示纸条E",
+        "提示纸条Y",
+        "提示纸条D"
+      ],
+      "result": {
+        "name": "【KEY系生命弹】",
+        "kind": "WG",
+        "effect": 860,
+        "stack": 5,
+        "flags": [
+          "z",
+          "d",
+          "r"
+        ]
+      }
+    },
+    {
+      "class": "key",
+      "stuff": [
+        "【KEY系未来弹】",
+        "【恋歌】",
+        "破灭未来的残光",
+        "来自未来的奇迹"
+      ],
+      "result": {
+        "name": "【春雨夏海，秋叶冬雪】",
+        "kind": "DB",
+        "effect": 600,
+        "stack": 600,
+        "flags": [
+          "Z",
+          "B",
+          "b"
+        ]
+      }
+    },
+    {
+      "class": "key",
+      "stuff": [
+        "水",
+        "黑色雏菊",
+        "白色雏菊",
+        "树叶"
+      ],
+      "result": {
+        "name": "生命之源",
+        "kind": "Z",
+        "effect": 1200,
+        "stack": 1,
+        "flags": [
+          "z"
+        ]
+      }
+    },
+    {
+      "class": "key",
+      "stuff": [
+        "生命之源",
+        "黑色方块",
+        "白色雏菊"
+      ],
+      "result": {
+        "name": "红色的丝带",
+        "kind": "DB",
+        "effect": 1200,
+        "stack": 1,
+        "flags": [
+          "A",
+          "a"
+        ]
+      }
+    },
+    {
+      "class": "key",
+      "stuff": [
+        "生命之源",
+        "黑色雏菊",
+        "白色方块"
+      ],
+      "result": {
+        "name": "红色的丝带",
+        "kind": "DA",
+        "effect": 1200,
+        "stack": 1,
+        "flags": [
+          "A",
+          "a"
+        ]
+      }
+    },
+    {
+      "class": "key",
+      "stuff": [
+        "生命之源",
+        "黑色方块",
+        "白色方块"
+      ],
+      "result": {
+        "name": "红色的丝带",
+        "kind": "WP",
+        "effect": 1200,
+        "stack": 1,
+        "flags": [
+          "u"
+        ]
+      }
+    },
+    {
+      "class": "key",
+      "stuff": [
+        "生命之源",
+        "黑色雏菊",
+        "白色雏菊"
+      ],
+      "result": {
+        "name": "红色的丝带",
+        "kind": "WK",
+        "effect": 1200,
+        "stack": 1,
+        "flags": [
+          "N"
+        ]
+      }
+    },
+    {
+      "class": "key",
+      "stuff": [
+        "红色的丝带",
+        "红色的丝带",
+        "生命之源"
+      ],
+      "result": {
+        "name": "【KEY系燃烧弹】",
+        "kind": "WF",
+        "effect": 4800,
+        "stack": 2,
+        "flags": [
+          "N",
+          "u",
+          "z"
+        ]
+      }
+    },
+    {
+      "class": "key",
+      "stuff": [
+        "生命之源",
+        "对魔物用卵石"
+      ],
+      "result": {
+        "name": "舍身成就之羁绊",
+        "kind": "WCF",
+        "effect": 233,
+        "stack": 20,
+        "flags": [
+          "Z"
+        ]
+      }
+    },
+    {
+      "class": "key",
+      "stuff": [
+        "生命之源",
+        "二重战斗匕首"
+      ],
+      "result": {
+        "name": "微小日常之爱恋",
+        "kind": "WGK",
+        "effect": 233,
+        "stack": 20,
+        "flags": [
+          "Z"
+        ]
+      }
+    },
+    {
+      "class": "key",
+      "stuff": [
+        "生命之源",
+        "巨大路灯柱"
+      ],
+      "result": {
+        "name": "无尽散花之涅磐",
+        "kind": "WKP",
+        "effect": 233,
+        "stack": 20,
+        "flags": [
+          "Z"
+        ]
+      }
+    },
+    {
+      "class": "key",
+      "stuff": [
+        "生命之源",
+        "黑魔法-权利"
+      ],
+      "result": {
+        "name": "无法推卸的命运",
+        "kind": "WDG",
+        "effect": 233,
+        "stack": 20,
+        "flags": [
+          "Z"
+        ]
+      }
+    },
+    {
+      "class": "key",
+      "stuff": [
+        "生命之源",
+        "『9mm鲁格枪』"
+      ],
+      "result": {
+        "name": "破灭未来的残光",
+        "kind": "WFK",
+        "effect": 233,
+        "stack": 20,
+        "flags": [
+          "Z"
+        ]
+      }
+    },
+    {
+      "class": "key",
+      "stuff": [
+        "生命之源",
+        "红色的丝带"
+      ],
+      "result": {
+        "name": "来自未来的奇迹",
+        "kind": "WCP",
+        "effect": 233,
+        "stack": 20,
+        "flags": [
+          "Z"
+        ]
+      }
+    },
+    {
+      "class": "key",
+      "stuff": [
+        "生命之源",
+        "微小日常之爱恋"
+      ],
+      "result": {
+        "name": "【恋歌】",
+        "kind": "ss",
+        "effect": 98,
+        "stack": 98,
+        "flags": [
+          "Z"
+        ]
+      }
+    },
+    {
+      "class": "key",
+      "stuff": [
+        "红色的丝带",
+        "红色的丝带",
+        "红色的丝带",
+        "红色的丝带",
+        "红色的丝带"
+      ],
+      "result": {
+        "name": "篝酱的奇迹☆丝带～刃",
+        "kind": "WK",
+        "effect": 4200,
+        "stack": 100,
+        "flags": [
+          "c",
+          "j",
+          "N"
+        ]
+      }
+    },
+    {
+      "class": "key",
+      "stuff": [
+        "黑色雏菊",
+        "白色雏菊"
+      ],
+      "result": {
+        "name": "篝酱的奇迹☆胶带～刃",
+        "kind": "WK",
+        "effect": 42,
+        "stack": 100,
+        "flags": [
+          "c",
+          "j",
+          "N"
+        ]
+      }
+    },
+    {
+      "class": "hidden",
+      "stuff": [
+        "银色盒子",
+        "移动PC"
+      ],
+      "result": {
+        "name": "越狱后的银色盒子",
+        "kind": "Z",
+        "effect": 1,
+        "stack": 1,
+        "flags": [
+          "Z"
+        ]
+      }
+    },
+    {
+      "class": "hidden",
+      "stuff": [
+        "银色盒子",
+        "笔记本电脑"
+      ],
+      "result": {
+        "name": "越狱后的银色盒子",
+        "kind": "Z",
+        "effect": 1,
+        "stack": 1,
+        "flags": [
+          "Z"
+        ]
+      }
+    },
+    {
+      "class": "key",
+      "stuff": [
+        "■秋刀鱼罐头■",
+        "■银白口哨■",
+        "越狱后的银色盒子"
+      ],
+      "result": {
+        "name": "群青多面体",
+        "kind": "Z",
+        "effect": 1,
+        "stack": 1,
+        "flags": [
+          "Z"
+        ]
+      }
+    },
+    {
+      "class": "key",
+      "stuff": [
+        "■彩色玻璃珠■",
+        "■奇怪的袋子■",
+        "越狱后的银色盒子"
+      ],
+      "result": {
+        "name": "群青多面体",
+        "kind": "Z",
+        "effect": 1,
+        "stack": 1,
+        "flags": [
+          "Z"
+        ]
+      }
+    },
+    {
+      "class": "key",
+      "stuff": [
+        "■机械花束■",
+        "■巨大灯泡■",
+        "越狱后的银色盒子"
+      ],
+      "result": {
+        "name": "群青多面体",
+        "kind": "Z",
+        "effect": 1,
+        "stack": 1,
+        "flags": [
+          "Z"
+        ]
+      }
+    },
+    {
+      "class": "key",
+      "stuff": [
+        "■速溶咖啡■",
+        "Untainted Glory",
+        "越狱后的银色盒子"
+      ],
+      "result": {
+        "name": "群青多面体",
+        "kind": "Z",
+        "effect": 1,
+        "stack": 1,
+        "flags": [
+          "Z"
+        ]
+      }
+    },
+    {
+      "class": "cube",
+      "stuff": [
+        "绿色方块",
+        "银色方块"
+      ],
+      "result": {
+        "name": "炙热的绶带",
+        "kind": "DH",
+        "effect": 180,
+        "stack": 80
+      }
+    },
+    {
+      "class": "cube",
+      "stuff": [
+        "红色方块",
+        "黄色方块"
+      ],
+      "result": {
+        "name": "坚强戒指",
+        "kind": "DA",
+        "effect": 180,
+        "stack": 80
+      }
+    },
+    {
+      "class": "cube",
+      "stuff": [
+        "金色方块",
+        "水晶方块"
+      ],
+      "result": {
+        "name": "活力之靴",
+        "kind": "DF",
+        "effect": 180,
+        "stack": 80
+      }
+    },
+    {
+      "class": "cube",
+      "stuff": [
+        "红色方块",
+        "银色方块"
+      ],
+      "result": {
+        "name": "红宝石方块",
+        "kind": "X",
+        "effect": 1,
+        "stack": 1
+      }
+    },
+    {
+      "class": "cube",
+      "stuff": [
+        "金色方块",
+        "绿色方块"
+      ],
+      "result": {
+        "name": "蓝宝石方块",
+        "kind": "X",
+        "effect": 1,
+        "stack": 1
+      }
+    },
+    {
+      "class": "cube",
+      "stuff": [
+        "蓝色方块",
+        "黄色方块"
+      ],
+      "result": {
+        "name": "绿宝石方块",
+        "kind": "X",
+        "effect": 1,
+        "stack": 1
+      }
+    },
+    {
+      "class": "cube",
+      "stuff": [
+        "红宝石方块",
+        "蓝宝石方块"
+      ],
+      "result": {
+        "name": "绿宝石方块",
+        "kind": "X",
+        "effect": 1,
+        "stack": 2
+      }
+    },
+    {
+      "class": "cube",
+      "stuff": [
+        "绿宝石方块",
+        "黄色方块"
+      ],
+      "result": {
+        "name": "黄色的宝石枪",
+        "kind": "WG",
+        "effect": 240,
+        "stack": 180,
+        "flags": [
+          "e",
+          "z"
+        ]
+      }
+    },
+    {
+      "class": "cube",
+      "stuff": [
+        "绿宝石方块",
+        "红色方块"
+      ],
+      "result": {
+        "name": "红色的宝石刀",
+        "kind": "WK",
+        "effect": 240,
+        "stack": 180,
+        "flags": [
+          "u",
+          "z"
+        ]
+      }
+    },
+    {
+      "class": "cube",
+      "stuff": [
+        "绿宝石方块",
+        "蓝色方块"
+      ],
+      "result": {
+        "name": "蓝色的宝石锤",
+        "kind": "WP",
+        "effect": 240,
+        "stack": 180,
+        "flags": [
+          "i",
+          "z"
+        ]
+      }
+    },
+    {
+      "class": "cube",
+      "stuff": [
+        "绿宝石方块",
+        "绿色方块"
+      ],
+      "result": {
+        "name": "绿色的宝石镖",
+        "kind": "WC",
+        "effect": 240,
+        "stack": 180,
+        "flags": [
+          "p",
+          "z"
+        ]
+      }
+    },
+    {
+      "class": "cube",
+      "stuff": [
+        "绿宝石方块",
+        "金色方块"
+      ],
+      "result": {
+        "name": "金色的宝石炸弹",
+        "kind": "WD",
+        "effect": 240,
+        "stack": 180,
+        "flags": [
+          "d",
+          "z"
+        ]
+      }
+    },
+    {
+      "class": "cube",
+      "stuff": [
+        "绿宝石方块",
+        "银色方块"
+      ],
+      "result": {
+        "name": "银色的宝石符卡",
+        "kind": "WF",
+        "effect": 240,
+        "stack": 180,
+        "flags": [
+          "w",
+          "z"
+        ]
+      }
+    },
+    {
+      "class": "cube",
+      "stuff": [
+        "红色的宝石刀",
+        "悲叹之种"
+      ],
+      "result": {
+        "name": "★恐惧的黑色安息日★",
+        "kind": "WK",
+        "effect": 240,
+        "stack": 320,
+        "flags": [
+          "r",
+          "u",
+          "d",
+          "z"
+        ]
+      }
+    },
+    {
+      "class": "cube",
+      "stuff": [
+        "银色的宝石符卡",
+        "悲叹之种"
+      ],
+      "result": {
+        "name": "★失落的银色镇魂歌★",
+        "kind": "WF",
+        "effect": 240,
+        "stack": 320,
+        "flags": [
+          "r",
+          "w",
+          "d",
+          "z"
+        ]
+      }
+    },
+    {
+      "class": "cube",
+      "stuff": [
+        "绿宝石方块",
+        "水晶方块"
+      ],
+      "result": {
+        "name": "水晶宝石盾",
+        "kind": "DA",
+        "effect": 240,
+        "stack": 180,
+        "flags": [
+          "P",
+          "C"
+        ]
+      }
+    },
+    {
+      "class": "cube",
+      "stuff": [
+        "绿宝石方块",
+        "红宝石方块"
+      ],
+      "result": {
+        "name": "珍珠头盔",
+        "kind": "DH",
+        "effect": 360,
+        "stack": 180,
+        "flags": [
+          "K",
+          "D",
+          "a"
+        ]
+      }
+    },
+    {
+      "class": "cube",
+      "stuff": [
+        "绿宝石方块",
+        "蓝宝石方块"
+      ],
+      "result": {
+        "name": "钻石靴子",
+        "kind": "DF",
+        "effect": 360,
+        "stack": 180,
+        "flags": [
+          "G",
+          "F",
+          "a"
+        ]
+      }
+    },
+    {
+      "class": "cube",
+      "stuff": [
+        "红宝石方块",
+        "红色方块"
+      ],
+      "result": {
+        "name": "深红色的项链",
+        "kind": "A",
+        "effect": 240,
+        "stack": 180,
+        "flags": [
+          "a",
+          "M"
+        ]
+      }
+    },
+    {
+      "class": "cube",
+      "stuff": [
+        "蓝宝石方块",
+        "蓝色方块"
+      ],
+      "result": {
+        "name": "蔚蓝色的项链",
+        "kind": "A",
+        "effect": 240,
+        "stack": 180,
+        "flags": [
+          "H",
+          "c"
+        ]
+      }
+    },
+    {
+      "class": "cube",
+      "stuff": [
+        "红宝石方块",
+        "黑色方块"
+      ],
+      "result": {
+        "name": "终极红宝石之秘药",
+        "kind": "HB",
+        "effect": 386,
+        "stack": 76,
+        "flags": [
+          "z"
+        ]
+      }
+    },
+    {
+      "class": "cube",
+      "stuff": [
+        "蓝宝石方块",
+        "白色方块"
+      ],
+      "result": {
+        "name": "始源蓝宝石之秘药",
+        "kind": "MV",
+        "effect": 76,
+        "stack": 2,
+        "flags": [
+          "z"
+        ]
+      }
+    },
+    {
+      "class": "cube",
+      "stuff": [
+        "黄色方块",
+        "黄色方块",
+        "黄色方块"
+      ],
+      "result": {
+        "name": "★高压电击★",
+        "kind": "WD",
+        "effect": 122,
+        "stack": 251,
+        "flags": [
+          "r",
+          "e",
+          "d",
+          "z"
+        ]
+      }
+    },
+    {
+      "class": "cube",
+      "stuff": [
+        "红色方块",
+        "红色方块",
+        "红色方块"
+      ],
+      "result": {
+        "name": "★烈焰冲撞★",
+        "kind": "WP",
+        "effect": 122,
+        "stack": 122,
+        "flags": [
+          "r",
+          "u",
+          "z"
+        ]
+      }
+    },
+    {
+      "class": "cube",
+      "stuff": [
+        "绿色方块",
+        "绿色方块",
+        "绿色方块"
+      ],
+      "result": {
+        "name": "★飞叶快刀★",
+        "kind": "WK",
+        "effect": 122,
+        "stack": 122,
+        "flags": [
+          "Z",
+          "r",
+          "p",
+          "z"
+        ]
+      }
+    },
+    {
+      "class": "cube",
+      "stuff": [
+        "蓝色方块",
+        "蓝色方块",
+        "蓝色方块"
+      ],
+      "result": {
+        "name": "★急冻光线★",
+        "kind": "WG",
+        "effect": 122,
+        "stack": 251,
+        "flags": [
+          "r",
+          "i",
+          "c",
+          "z"
+        ]
+      }
+    },
+    {
+      "class": "cube",
+      "stuff": [
+        "金色方块",
+        "金色方块",
+        "金色方块"
+      ],
+      "result": {
+        "name": "★齿轮飞碟★",
+        "kind": "WC",
+        "effect": 122,
+        "stack": 386,
+        "flags": [
+          "r",
+          "d",
+          "z"
+        ]
+      }
+    },
+    {
+      "class": "cube",
+      "stuff": [
+        "银色方块",
+        "银色方块",
+        "银色方块"
+      ],
+      "result": {
+        "name": "★精神破坏★",
+        "kind": "WF",
+        "effect": 122,
+        "stack": 122,
+        "flags": [
+          "r",
+          "w",
+          "z"
+        ]
+      }
+    },
+    {
+      "class": "cube",
+      "stuff": [
+        "水晶方块",
+        "水晶方块",
+        "水晶方块"
+      ],
+      "result": {
+        "name": "★灭亡之歌★",
+        "kind": "TN",
+        "effect": 960,
+        "stack": 2,
+        "flags": [
+          "z"
+        ]
+      }
+    },
+    {
+      "class": "cube",
+      "stuff": [
+        "水晶方块",
+        "白色方块",
+        "黑色方块"
+      ],
+      "result": {
+        "name": "★便当盒★",
+        "kind": "WC",
+        "effect": 99,
+        "stack": -1,
+        "flags": [
+          "i",
+          "p",
+          "r"
+        ]
+      }
+    },
+    {
+      "class": "wf",
+      "stuff": [
+        "空白符卡",
+        "☆博丽护符☆"
+      ],
+      "result": {
+        "name": "梦符『梦想妙珠』",
+        "kind": "WF",
+        "effect": 40,
+        "stack": -1,
+        "flags": [
+          "r"
+        ]
+      }
+    },
+    {
+      "class": "wf",
+      "stuff": [
+        "空白符卡",
+        "☆山蘑菇粉☆"
+      ],
+      "result": {
+        "name": "星符『星尘狂欢』",
+        "kind": "WF",
+        "effect": 60,
+        "stack": -1,
+        "flags": [
+          "u"
+        ]
+      }
+    },
+    {
+      "class": "wf",
+      "stuff": [
+        "空白符卡",
+        "☆守矢神签☆"
+      ],
+      "result": {
+        "name": "秘术『一子单传的弹幕』",
+        "kind": "WF",
+        "effect": 70,
+        "stack": -1,
+        "flags": [
+          "d"
+        ]
+      }
+    },
+    {
+      "class": "wf",
+      "stuff": [
+        "空白符卡",
+        "★时停怀表★"
+      ],
+      "result": {
+        "name": "时符『Private Square』",
+        "kind": "WF",
+        "effect": 150,
+        "stack": -1,
+        "flags": [
+          "i"
+        ]
+      }
+    },
+    {
+      "class": "wf",
+      "stuff": [
+        "空白符卡",
+        "★瓶装幽灵★"
+      ],
+      "result": {
+        "name": "幽鬼剑『妖童饿鬼之断食』",
+        "kind": "WF",
+        "effect": 150,
+        "stack": -1,
+        "flags": [
+          "c"
+        ]
+      }
+    },
+    {
+      "class": "wf",
+      "stuff": [
+        "空白符卡",
+        "《文文。新闻》"
+      ],
+      "result": {
+        "name": "风符『风神一扇』",
+        "kind": "WF",
+        "effect": 200,
+        "stack": -1,
+        "flags": [
+          "d"
+        ]
+      }
+    },
+    {
+      "class": "wf",
+      "stuff": [
+        "空白符卡",
+        "★制御棒★",
+        "向日葵"
+      ],
+      "result": {
+        "name": "『地狱的人造太阳』",
+        "kind": "WF",
+        "effect": 522,
+        "stack": -1,
+        "flags": [
+          "u",
+          "d",
+          "r"
+        ]
+      }
+    },
+    {
+      "class": "wf",
+      "stuff": [
+        "空白符卡",
+        "冰冻青蛙",
+        "バカ⑨制冰块"
+      ],
+      "result": {
+        "name": "冰符『Icicle Fall』",
+        "kind": "WF",
+        "effect": 9,
+        "stack": -1,
+        "flags": [
+          "i",
+          "r"
+        ]
+      }
+    },
+    {
+      "class": "wf",
+      "stuff": [
+        "冰符『Icicle Fall』",
+        "西瓜刀",
+        "冰棍棒"
+      ],
+      "result": {
+        "name": "曾经的荣光-深蓝",
+        "kind": "WF",
+        "effect": 99,
+        "stack": -1,
+        "flags": [
+          "c",
+          "r",
+          "i"
+        ]
+      }
+    },
+    {
+      "class": "wf",
+      "stuff": [
+        "空白符卡",
+        "【触手的萃取液】",
+        "《东方永夜抄》"
+      ],
+      "result": {
+        "name": "紫奥义『弹幕结界』",
+        "kind": "WF",
+        "effect": 320,
+        "stack": -1,
+        "flags": [
+          "r",
+          "d"
+        ]
+      }
+    },
+    {
+      "class": "wf",
+      "stuff": [
+        "时符『Private Square』",
+        "幻之刃",
+        "永恒飞刃",
+        "银色方块"
+      ],
+      "result": {
+        "name": "『咲夜的世界』",
+        "kind": "WF",
+        "effect": 350,
+        "stack": -1,
+        "flags": [
+          "i",
+          "r",
+          "c"
+        ]
+      }
+    },
+    {
+      "class": "wf",
+      "stuff": [
+        "『咲夜的世界』",
+        "鲜红的生血",
+        "灵魂的结晶"
+      ],
+      "result": {
+        "name": "『收缩的世界』",
+        "kind": "WF",
+        "effect": 450,
+        "stack": -1,
+        "flags": [
+          "i",
+          "r",
+          "c"
+        ]
+      }
+    },
+    {
+      "class": "wf",
+      "stuff": [
+        "幽鬼剑『妖童饿鬼之断食』",
+        "☆楼观剑☆",
+        "☆白楼剑☆"
+      ],
+      "result": {
+        "name": "空观剑『六根清净斩』",
+        "kind": "WF",
+        "effect": 360,
+        "stack": -1,
+        "flags": [
+          "r",
+          "c"
+        ]
+      }
+    },
+    {
+      "class": "wf",
+      "stuff": [
+        "蓝色方块",
+        "水",
+        "空白符卡"
+      ],
+      "result": {
+        "name": "水符「Princess Undine」",
+        "kind": "WF",
+        "effect": 30,
+        "stack": -1,
+        "flags": [
+          "i",
+          "I"
+        ]
+      }
+    },
+    {
+      "class": "wf",
+      "stuff": [
+        "红宝石方块",
+        "打火机",
+        "空白符卡"
+      ],
+      "result": {
+        "name": "火符「Agni Shine」",
+        "kind": "WF",
+        "effect": 40,
+        "stack": -1,
+        "flags": [
+          "u",
+          "U"
+        ]
+      }
+    },
+    {
+      "class": "wf",
+      "stuff": [
+        "绿宝石方块",
+        "空白符卡",
+        "树叶"
+      ],
+      "result": {
+        "name": "木符『Sylphy Horn』",
+        "kind": "WF",
+        "effect": 50,
+        "stack": -1,
+        "flags": [
+          "w",
+          "W",
+          "c"
+        ]
+      }
+    },
+    {
+      "class": "wf",
+      "stuff": [
+        "蓝宝石方块",
+        "天然水",
+        "水符「Princess Undine」"
+      ],
+      "result": {
+        "name": "水符『Jerry Fish Princess』",
+        "kind": "WF",
+        "effect": 70,
+        "stack": -1,
+        "flags": [
+          "r",
+          "i",
+          "I"
+        ]
+      }
+    },
+    {
+      "class": "wf",
+      "stuff": [
+        "土符「Lazy Trilithon」",
+        "水符「Princess Undine」",
+        "空白符卡"
+      ],
+      "result": {
+        "name": "土＆水符『Noachian Deluge』",
+        "kind": "WF",
+        "effect": 220,
+        "stack": 50,
+        "flags": [
+          "i",
+          "c"
+        ]
+      }
+    },
+    {
+      "class": "wf",
+      "stuff": [
+        "黄色方块",
+        "岩石",
+        "空白符卡"
+      ],
+      "result": {
+        "name": "土符「Lazy Trilithon」",
+        "kind": "WF",
+        "effect": 100,
+        "stack": -1,
+        "flags": [
+          "c"
+        ]
+      }
+    },
+    {
+      "class": "wf",
+      "stuff": [
+        "土符「Lazy Trilithon」",
+        "火符「Agni Shine」",
+        "岩石"
+      ],
+      "result": {
+        "name": "火＆土符『Lava Cromlech』",
+        "kind": "WF",
+        "effect": 240,
+        "stack": 180,
+        "flags": [
+          "d"
+        ]
+      }
+    },
+    {
+      "class": "wf",
+      "stuff": [
+        "金色方块",
+        "电池",
+        "空白符卡"
+      ],
+      "result": {
+        "name": "金符「Metal Fatigue」",
+        "kind": "WF",
+        "effect": 130,
+        "stack": -1,
+        "flags": [
+          "e",
+          "E"
+        ]
+      }
+    },
+    {
+      "class": "wf",
+      "stuff": [
+        "水符「Princess Undine」",
+        "金符「Metal Fatigue」"
+      ],
+      "result": {
+        "name": "金＆水符『Mercury Poison』",
+        "kind": "WF",
+        "effect": 94,
+        "stack": -1,
+        "flags": [
+          "p",
+          "a",
+          "Z"
+        ]
+      }
+    },
+    {
+      "class": "wf",
+      "stuff": [
+        "鲜红的生血",
+        "长矛",
+        "造雾设备"
+      ],
+      "result": {
+        "name": "神枪『Spear The Gungnir』",
+        "kind": "WF",
+        "effect": 5500,
+        "stack": 1,
+        "flags": [
+          "c"
+        ]
+      }
+    },
+    {
+      "class": "wf",
+      "stuff": [
+        "《东方幻想乡》",
+        "触手的力量",
+        "【触手的萃取液】"
+      ],
+      "result": {
+        "name": "梦幻『幻月』",
+        "kind": "WF",
+        "effect": 900,
+        "stack": -1,
+        "flags": [
+          "r",
+          "d",
+          "c",
+          "m"
+        ]
+      }
+    },
+    {
+      "class": "wf",
+      "stuff": [
+        "空白符卡",
+        "《魔女的魔导书》"
+      ],
+      "result": {
+        "name": "《魔导师速成攻略》",
+        "kind": "VF",
+        "effect": 233,
+        "stack": 1
+      }
+    },
+    {
+      "class": "wf",
+      "stuff": [
+        "向日葵",
+        "☆残页的魔导书☆",
+        "空白符卡"
+      ],
+      "result": {
+        "name": "日符「Royal Flare」-劣",
+        "kind": "WF",
+        "effect": 80,
+        "stack": -1,
+        "flags": [
+          "d",
+          "c"
+        ]
+      }
+    },
+    {
+      "class": "wf",
+      "stuff": [
+        "月光碎片",
+        "☆残页的魔导书☆",
+        "空白符卡"
+      ],
+      "result": {
+        "name": "月符「Silent Serena」-劣",
+        "kind": "WF",
+        "effect": 40,
+        "stack": -1,
+        "flags": [
+          "r",
+          "c"
+        ]
+      }
+    },
+    {
+      "class": "wf",
+      "stuff": [
+        "日符「Royal Flare」-劣",
+        "《魔女的魔导书》"
+      ],
+      "result": {
+        "name": "日符「Royal Flare」",
+        "kind": "WF",
+        "effect": 260,
+        "stack": -1,
+        "flags": [
+          "u",
+          "d",
+          "c"
+        ]
+      }
+    },
+    {
+      "class": "wf",
+      "stuff": [
+        "月符「Silent Serena」-劣",
+        "《魔女的魔导书》"
+      ],
+      "result": {
+        "name": "月符「Silent Serena」",
+        "kind": "WF",
+        "effect": 120,
+        "stack": -1,
+        "flags": [
+          "i",
+          "r",
+          "c"
+        ]
+      }
+    },
+    {
+      "class": "wf",
+      "stuff": [
+        "月符「Silent Serena」-劣",
+        "日符「Royal Flare」-劣"
+      ],
+      "result": {
+        "name": "日\u0026月符『Royal Diamond Ring』-劣",
+        "kind": "WF",
+        "effect": 99,
+        "stack": 999,
+        "flags": [
+          "z"
+        ]
+      }
+    },
+    {
+      "class": "wf",
+      "stuff": [
+        "月符「Silent Serena」",
+        "日符「Royal Flare」"
+      ],
+      "result": {
+        "name": "日＆月符『Royal Diamond Ring』",
+        "kind": "WF",
+        "effect": 432,
+        "stack": -1,
+        "flags": [
+          "r",
+          "i",
+          "u",
+          "d"
+        ]
+      }
+    },
+    {
+      "class": "wf",
+      "stuff": [
+        "金符「Metal Fatigue」",
+        "火符「Agni Shine」",
+        "《魔女的魔导书》"
+      ],
+      "result": {
+        "name": "火＆金符『St. Elmo Pillar』",
+        "kind": "WF",
+        "effect": 330,
+        "stack": -1,
+        "flags": [
+          "n",
+          "d",
+          "f",
+          "c"
+        ]
+      }
+    },
+    {
+      "class": "wf",
+      "stuff": [
+        "水符『Jerry Fish Princess』",
+        "月符「Silent Serena」",
+        "消音器",
+        "天然水"
+      ],
+      "result": {
+        "name": "水＆月符『Silent Deluge』",
+        "kind": "WF",
+        "effect": 233,
+        "stack": -1,
+        "flags": [
+          "k",
+          "Z",
+          "z"
+        ]
+      }
+    },
+    {
+      "class": "wf",
+      "stuff": [
+        "火符「Agni Shine」",
+        "水符「Princess Undine」",
+        "木符『Sylphy Horn』",
+        "金符「Metal Fatigue」",
+        "土符「Lazy Trilithon」"
+      ],
+      "result": {
+        "name": "火水木金土符『贤者之石』",
+        "kind": "WF",
+        "effect": 5000,
+        "stack": -1,
+        "flags": [
+          "u",
+          "i",
+          "p",
+          "w",
+          "e"
+        ]
+      }
+    },
+    {
+      "class": "wf",
+      "stuff": [
+        "月符「Silent Serena」",
+        "月符「Silent Serena」",
+        "火水木金土符『贤者之石』",
+        "金符「Metal Fatigue」"
+      ],
+      "result": {
+        "name": "月月火水木金金符『年中无休』（笑）",
+        "kind": "WF",
+        "effect": 65500,
+        "stack": -1,
+        "flags": [
+          "r",
+          "d"
+        ]
+      }
+    },
+    {
+      "class": "wf",
+      "stuff": [
+        "日＆月符『Royal Diamond Ring』",
+        "梦幻『幻月』",
+        "神枪『Spear The Gungnir』",
+        "紫奥义『弹幕结界』"
+      ],
+      "result": {
+        "name": "模式『EX』",
+        "kind": "WF",
+        "effect": 72000,
+        "stack": -1,
+        "flags": [
+          "c",
+          "r",
+          "d",
+          "Z"
+        ]
+      }
+    },
+    {
+      "class": "fseed",
+      "stuff": [
+        "◆愈合数据",
+        "◆焰火"
+      ],
+      "result": {
+        "name": "◆◆◆愈合数据",
+        "kind": "🎆H",
+        "effect": 60,
+        "stack": -1
+      }
+    },
+    {
+      "class": "fseed",
+      "stuff": [
+        "◆熟练数据",
+        "◆焰火"
+      ],
+      "result": {
+        "name": "◆◆◆熟练数据",
+        "kind": "🎆V",
+        "effect": 100,
+        "stack": 1
+      }
+    },
+    {
+      "class": "fseed",
+      "stuff": [
+        "◆生命数据",
+        "◆焰火"
+      ],
+      "result": {
+        "name": "◆◆◆生命数据",
+        "kind": "🎆O",
+        "effect": 50,
+        "stack": 1
+      }
+    },
+    {
+      "class": "fseed",
+      "stuff": [
+        "◆意念数据",
+        "◆焰火"
+      ],
+      "result": {
+        "name": "◆◆◆意念数据",
+        "kind": "🎆D",
+        "effect": 250,
+        "stack": 1
+      }
+    },
+    {
+      "class": "fseed",
+      "stuff": [
+        "◆焰火",
+        "◆焰火",
+        "◆火之碎片"
+      ],
+      "result": {
+        "name": "✦烈焰火",
+        "kind": "A",
+        "effect": 50,
+        "stack": 50,
+        "flags": [
+          "x"
+        ]
+      }
+    },
+    {
+      "class": "fseed",
+      "stuff": [
+        "◆◆◆愈合数据",
+        "✦烈焰火"
+      ],
+      "result": {
+        "name": "✦愈合数据",
+        "kind": "🎆H",
+        "effect": 120,
+        "stack": -1
+      }
+    },
+    {
+      "class": "fseed",
+      "stuff": [
+        "◆◆◆熟练数据",
+        "✦烈焰火"
+      ],
+      "result": {
+        "name": "✦熟练数据",
+        "kind": "🎆V",
+        "effect": 75,
+        "stack": 1
+      }
+    },
+    {
+      "class": "fseed",
+      "stuff": [
+        "◆◆◆生命数据",
+        "✦烈焰火"
+      ],
+      "result": {
+        "name": "✦生命数据",
+        "kind": "🎆O",
+        "effect": 100,
+        "stack": 1
+      }
+    },
+    {
+      "class": "fseed",
+      "stuff": [
+        "◆◆◆意念数据",
+        "✦烈焰火"
+      ],
+      "result": {
+        "name": "✦意念数据",
+        "kind": "🎆D",
+        "effect": 500,
+        "stack": 1
+      }
+    },
+    {
+      "class": "fseed",
+      "stuff": [
+        "◆焰火",
+        "◆焰火",
+        "◆焰火",
+        "◆火之碎片",
+        "◆火之碎片"
+      ],
+      "result": {
+        "name": "★华焰火★",
+        "kind": "A",
+        "effect": 200,
+        "stack": 100,
+        "flags": [
+          "x",
+          "Z"
+        ]
+      }
+    },
+    {
+      "class": "fseed",
+      "stuff": [
+        "✦愈合数据",
+        "★华焰火★"
+      ],
+      "result": {
+        "name": "★愈合数据★",
+        "kind": "🎆H",
+        "effect": 350,
+        "stack": -1
+      }
+    },
+    {
+      "class": "fseed",
+      "stuff": [
+        "✦熟练数据",
+        "★华焰火★"
+      ],
+      "result": {
+        "name": "★熟练数据★",
+        "kind": "🎆V",
+        "effect": 400,
+        "stack": 1
+      }
+    },
+    {
+      "class": "fseed",
+      "stuff": [
+        "✦生命数据",
+        "★华焰火★"
+      ],
+      "result": {
+        "name": "★生命数据★",
+        "kind": "🎆O",
+        "effect": 250,
+        "stack": 1
+      }
+    },
+    {
+      "class": "fseed",
+      "stuff": [
+        "✦意念数据",
+        "★华焰火★"
+      ],
+      "result": {
+        "name": "★意念数据★",
+        "kind": "🎆D",
+        "effect": 1000,
+        "stack": 1
+      }
+    },
+    {
+      "class": "fseed",
+      "stuff": [
+        "★愈合数据★",
+        "☾真焰火☽"
+      ],
+      "result": {
+        "name": "☾愈合数据☽",
+        "kind": "🎆H",
+        "effect": 500,
+        "stack": -1
+      }
+    },
+    {
+      "class": "fseed",
+      "stuff": [
+        "★熟练数据★",
+        "☾真焰火☽"
+      ],
+      "result": {
+        "name": "☾熟练数据☽",
+        "kind": "🎆V",
+        "effect": 1000,
+        "stack": 1
+      }
+    },
+    {
+      "class": "fseed",
+      "stuff": [
+        "★生命数据★",
+        "☾真焰火☽"
+      ],
+      "result": {
+        "name": "☾生命数据☽",
+        "kind": "🎆O",
+        "effect": 500,
+        "stack": 1
+      }
+    },
+    {
+      "class": "fseed",
+      "stuff": [
+        "★意念数据★",
+        "☾真焰火☽"
+      ],
+      "result": {
+        "name": "☾意念数据☽",
+        "kind": "🎆D",
+        "effect": 2000,
+        "stack": 1
+      }
+    },
+    {
+      "class": "fseed",
+      "stuff": [
+        "◆篝火",
+        "◆篝火",
+        "◆篝火"
+      ],
+      "result": {
+        "name": "◆◆◆篝火",
+        "kind": "DB",
+        "effect": 50,
+        "stack": 1,
+        "flags": [
+          "H"
+        ]
+      }
+    },
+    {
+      "class": "fseed",
+      "stuff": [
+        "◆埋火",
+        "◆埋火",
+        "◆埋火"
+      ],
+      "result": {
+        "name": "◆◆◆埋火",
+        "kind": "DH",
+        "effect": 50,
+        "stack": 1,
+        "flags": [
+          "A"
+        ]
+      }
+    },
+    {
+      "class": "fseed",
+      "stuff": [
+        "◆永火",
+        "◆永火",
+        "◆永火"
+      ],
+      "result": {
+        "name": "◆◆◆永火",
+        "kind": "DF",
+        "effect": 50,
+        "stack": 1,
+        "flags": [
+          "M"
+        ]
+      }
+    },
+    {
+      "class": "fseed",
+      "stuff": [
+        "◆残火",
+        "◆残火",
+        "◆残火"
+      ],
+      "result": {
+        "name": "◆◆◆残火",
+        "kind": "DA",
+        "effect": 50,
+        "stack": 1,
+        "flags": [
+          "a"
+        ]
+      }
+    },
+    {
+      "class": "fseed",
+      "stuff": [
+        "◆◆◆篝火",
+        "✦烈焰火"
+      ],
+      "result": {
+        "name": "✦烈篝火",
+        "kind": "DB",
+        "effect": 50,
+        "stack": 5,
+        "flags": [
+          "H"
+        ]
+      }
+    },
+    {
+      "class": "fseed",
+      "stuff": [
+        "◆◆◆埋火",
+        "✦烈焰火"
+      ],
+      "result": {
+        "name": "✦烈埋火",
+        "kind": "DH",
+        "effect": 50,
+        "stack": 5,
+        "flags": [
+          "A"
+        ]
+      }
+    },
+    {
+      "class": "fseed",
+      "stuff": [
+        "◆◆◆永火",
+        "✦烈焰火"
+      ],
+      "result": {
+        "name": "✦烈永火",
+        "kind": "DF",
+        "effect": 50,
+        "stack": 5,
+        "flags": [
+          "M"
+        ]
+      }
+    },
+    {
+      "class": "fseed",
+      "stuff": [
+        "◆◆◆残火",
+        "✦烈焰火"
+      ],
+      "result": {
+        "name": "✦烈残火",
+        "kind": "DA",
+        "effect": 50,
+        "stack": 5,
+        "flags": [
+          "a"
+        ]
+      }
+    },
+    {
+      "class": "fseed",
+      "stuff": [
+        "✦烈篝火",
+        "✦烈篝火",
+        "✦烈篝火"
+      ],
+      "result": {
+        "name": "✦✦✦烈篝火",
+        "kind": "DB",
+        "effect": 200,
+        "stack": 50,
+        "flags": [
+          "H"
+        ]
+      }
+    },
+    {
+      "class": "fseed",
+      "stuff": [
+        "✦烈埋火",
+        "✦烈埋火",
+        "✦烈埋火"
+      ],
+      "result": {
+        "name": "✦✦✦烈埋火",
+        "kind": "DH",
+        "effect": 200,
+        "stack": 50,
+        "flags": [
+          "A"
+        ]
+      }
+    },
+    {
+      "class": "fseed",
+      "stuff": [
+        "✦烈永火",
+        "✦烈永火",
+        "✦烈永火"
+      ],
+      "result": {
+        "name": "✦✦✦烈永火",
+        "kind": "DF",
+        "effect": 200,
+        "stack": 50,
+        "flags": [
+          "M"
+        ]
+      }
+    },
+    {
+      "class": "fseed",
+      "stuff": [
+        "✦烈残火",
+        "✦烈残火",
+        "✦烈残火"
+      ],
+      "result": {
+        "name": "✦✦✦烈残火",
+        "kind": "DA",
+        "effect": 200,
+        "stack": 50,
+        "flags": [
+          "a"
+        ]
+      }
+    },
+    {
+      "class": "fseed",
+      "stuff": [
+        "✦✦✦烈篝火",
+        "★华焰火★"
+      ],
+      "result": {
+        "name": "★华篝火★",
+        "kind": "DB",
+        "effect": 200,
+        "stack": 100,
+        "flags": [
+          "a",
+          "Z"
+        ]
+      }
+    },
+    {
+      "class": "fseed",
+      "stuff": [
+        "✦✦✦烈埋火",
+        "★华焰火★"
+      ],
+      "result": {
+        "name": "★华埋火★",
+        "kind": "DH",
+        "effect": 200,
+        "stack": 100,
+        "flags": [
+          "B",
+          "Z"
+        ]
+      }
+    },
+    {
+      "class": "fseed",
+      "stuff": [
+        "✦✦✦烈永火",
+        "★华焰火★"
+      ],
+      "result": {
+        "name": "★华永火★",
+        "kind": "DF",
+        "effect": 200,
+        "stack": 100,
+        "flags": [
+          "M",
+          "Z"
+        ]
+      }
+    },
+    {
+      "class": "fseed",
+      "stuff": [
+        "✦✦✦烈残火",
+        "★华焰火★"
+      ],
+      "result": {
+        "name": "★华残火★",
+        "kind": "DA",
+        "effect": 200,
+        "stack": 100,
+        "flags": [
+          "b",
+          "Z"
+        ]
+      }
+    },
+    {
+      "class": "fseed",
+      "stuff": [
+        "★华焰火★",
+        "◆火之碎片"
+      ],
+      "result": {
+        "name": "☾真焰火☽",
+        "kind": "A",
+        "effect": 500,
+        "stack": 500,
+        "flags": [
+          "x",
+          "Z"
+        ]
+      }
+    },
+    {
+      "class": "fseed",
+      "stuff": [
+        "★华篝火★",
+        "☾真焰火☽"
+      ],
+      "result": {
+        "name": "☾真篝火☽",
+        "kind": "DB",
+        "effect": 500,
+        "stack": 500,
+        "flags": [
+          "a",
+          "Z"
+        ]
+      }
+    },
+    {
+      "class": "fseed",
+      "stuff": [
+        "★华埋火★",
+        "☾真焰火☽"
+      ],
+      "result": {
+        "name": "☾真埋火☽",
+        "kind": "DH",
+        "effect": 500,
+        "stack": 500,
+        "flags": [
+          "B",
+          "Z"
+        ]
+      }
+    },
+    {
+      "class": "fseed",
+      "stuff": [
+        "★华永火★",
+        "☾真焰火☽"
+      ],
+      "result": {
+        "name": "☾真永火☽",
+        "kind": "DF",
+        "effect": 500,
+        "stack": 500,
+        "flags": [
+          "M",
+          "Z"
+        ]
+      }
+    },
+    {
+      "class": "fseed",
+      "stuff": [
+        "★华残火★",
+        "☾真焰火☽"
+      ],
+      "result": {
+        "name": "☾真残火☽",
+        "kind": "DA",
+        "effect": 500,
+        "stack": 500,
+        "flags": [
+          "b",
+          "Z"
+        ]
+      }
+    },
+    {
+      "class": "fseed",
+      "stuff": [
+        "☾真焰火☽",
+        "☾真焰火☽"
+      ],
+      "result": {
+        "name": "☼焰火☼",
+        "kind": "A",
+        "effect": 3000,
+        "stack": 3000,
+        "flags": [
+          "x",
+          "Z"
+        ]
+      }
+    },
+    {
+      "class": "fseed",
+      "stuff": [
+        "☾真篝火☽",
+        "☼焰火☼"
+      ],
+      "result": {
+        "name": "☼篝火☼",
+        "kind": "DB",
+        "effect": 3000,
+        "stack": 3000,
+        "flags": [
+          "a",
+          "Z"
+        ]
+      }
+    },
+    {
+      "class": "fseed",
+      "stuff": [
+        "☾真埋火☽",
+        "☼焰火☼"
+      ],
+      "result": {
+        "name": "☼埋火☼",
+        "kind": "DH",
+        "effect": 3000,
+        "stack": 3000,
+        "flags": [
+          "B",
+          "Z"
+        ]
+      }
+    },
+    {
+      "class": "fseed",
+      "stuff": [
+        "☾真永火☽",
+        "☼焰火☼"
+      ],
+      "result": {
+        "name": "☼永火☼",
+        "kind": "DF",
+        "effect": 3000,
+        "stack": 3000,
+        "flags": [
+          "M",
+          "Z"
+        ]
+      }
+    },
+    {
+      "class": "fseed",
+      "stuff": [
+        "☾真残火☽",
+        "☼焰火☼"
+      ],
+      "result": {
+        "name": "☼残火☼",
+        "kind": "DA",
+        "effect": 3000,
+        "stack": 3000,
+        "flags": [
+          "b",
+          "Z"
+        ]
+      }
+    },
+    {
+      "class": "fseed",
+      "stuff": [
+        "✦钥匙碎片",
+        "✦烈焰火"
+      ],
+      "result": {
+        "name": "✦种火钥匙",
+        "kind": "Z",
+        "effect": 1,
+        "stack": 1
+      }
+    },
+    {
+      "class": "fseed",
+      "stuff": [
+        "✦钥匙碎片",
+        "✦烈焰火",
+        "◆焰火"
+      ],
+      "result": {
+        "name": "电掣召唤仪",
+        "kind": "Z",
+        "effect": 1,
+        "stack": 1
+      }
+    },
+    {
+      "class": "fseed",
+      "stuff": [
+        "✦种火钥匙",
+        "★华焰火★"
+      ],
+      "result": {
+        "name": "✦NPC钥匙·一阶段",
+        "kind": "Z",
+        "effect": 1,
+        "stack": 1
+      }
+    },
+    {
+      "class": "fseed",
+      "stuff": [
+        "✦NPC钥匙·一阶段",
+        "☾真焰火☽"
+      ],
+      "result": {
+        "name": "✦✦NPC钥匙·二阶段",
+        "kind": "Z",
+        "effect": 1,
+        "stack": 1
+      }
+    },
+    {
+      "class": "ocg",
+      "stuff": [
+        "「被封印的艾克佐迪亚」",
+        "「被封印者的左腕」",
+        "「被封印者的右腕」",
+        "「被封印者的左足」",
+        "「被封印者的右足」"
+      ],
+      "result": {
+        "name": "「被封印的黑暗大法师」",
+        "kind": "WC",
+        "effect": 8192,
+        "stack": 1
+      }
+    },
+    {
+      "class": "ocg",
+      "stuff": [
+        "「被封印的黑暗大法师」",
+        "★神卡认证★"
+      ],
+      "result": {
+        "name": "『黑暗大法师』",
+        "kind": "WC12",
+        "effect": 8192,
+        "stack": -1,
+        "flags": [
+          "R",
+          "x"
+        ]
+      }
+    },
+    {
+      "class": "ocg",
+      "stuff": [
+        "「隼骑士」-仮",
+        "☆四星认证☆"
+      ],
+      "result": {
+        "name": "「隼骑士」",
+        "kind": "WC03",
+        "effect": 100,
+        "stack": -1,
+        "flags": [
+          "r",
+          "j"
+        ]
+      }
+    },
+    {
+      "class": "ocg",
+      "stuff": [
+        "「V-喷气虎」-仮",
+        "☆四星认证☆"
+      ],
+      "result": {
+        "name": "「V-喷气虎」",
+        "kind": "WC04",
+        "effect": 160,
+        "stack": 180,
+        "flags": [
+          "p"
+        ]
+      }
+    },
+    {
+      "class": "ocg",
+      "stuff": [
+        "「W-弹射飞翼」-仮",
+        "☆四星认证☆"
+      ],
+      "result": {
+        "name": "「W-弹射飞翼」",
+        "kind": "WC04",
+        "effect": 130,
+        "stack": 150,
+        "flags": [
+          "u"
+        ]
+      }
+    },
+    {
+      "class": "ocg",
+      "stuff": [
+        "「X-首领加农」-仮",
+        "☆四星认证☆"
+      ],
+      "result": {
+        "name": "「X-首领加农」",
+        "kind": "WC04",
+        "effect": 180,
+        "stack": 150,
+        "flags": [
+          "i"
+        ]
+      }
+    },
+    {
+      "class": "ocg",
+      "stuff": [
+        "「Y-龙头」-仮",
+        "☆四星认证☆"
+      ],
+      "result": {
+        "name": "「Y-龙头」",
+        "kind": "WC04",
+        "effect": 150,
+        "stack": 160,
+        "flags": [
+          "e"
+        ]
+      }
+    },
+    {
+      "class": "ocg",
+      "stuff": [
+        "「Z-金属履带」-仮",
+        "☆四星认证☆"
+      ],
+      "result": {
+        "name": "「Z-金属履带」",
+        "kind": "WC04",
+        "effect": 150,
+        "stack": 130,
+        "flags": [
+          "w"
+        ]
+      }
+    },
+    {
+      "class": "ocg",
+      "stuff": [
+        "「V-喷气虎」",
+        "「W-弹射飞翼」"
+      ],
+      "result": {
+        "name": "「VW-强击虎」",
+        "kind": "WC06",
+        "effect": 200,
+        "stack": -1,
+        "flags": [
+          "p",
+          "u"
+        ]
+      }
+    },
+    {
+      "class": "ocg",
+      "stuff": [
+        "「X-首领加农」",
+        "「Y-龙头」",
+        "「Z-金属履带」"
+      ],
+      "result": {
+        "name": "「XYZ-神龙炮」",
+        "kind": "WC08",
+        "effect": 280,
+        "stack": -1,
+        "flags": [
+          "i",
+          "e",
+          "w"
+        ]
+      }
+    },
+    {
+      "class": "ocg",
+      "stuff": [
+        "「VW-强击虎」",
+        "「XYZ-神龙炮」"
+      ],
+      "result": {
+        "name": "「VWXYZ-神龙强击炮」",
+        "kind": "WC08",
+        "effect": 320,
+        "stack": -1,
+        "flags": [
+          "p",
+          "u",
+          "i",
+          "e",
+          "w"
+        ]
+      }
+    },
+    {
+      "class": "ocg",
+      "stuff": [
+        "「V-喷气虎」",
+        "「W-弹射飞翼」",
+        "「X-首领加农」",
+        "「Y-龙头」",
+        "「Z-金属履带」"
+      ],
+      "result": {
+        "name": "「VWXYZ-神龙强击炮」",
+        "kind": "WC08",
+        "effect": 450,
+        "stack": -1,
+        "flags": [
+          "p",
+          "u",
+          "i",
+          "e",
+          "w"
+        ]
+      }
+    },
+    {
+      "class": "ocg",
+      "stuff": [
+        "「绝对防御将军」-仮",
+        "☆六星认证☆"
+      ],
+      "result": {
+        "name": "「绝对防御将军」",
+        "kind": "WC06",
+        "effect": 250,
+        "stack": -1,
+        "flags": [
+          "A"
+        ]
+      }
+    },
+    {
+      "class": "ocg",
+      "stuff": [
+        "「人造人-念力震慑者」-仮",
+        "☆六星认证☆"
+      ],
+      "result": {
+        "name": "「人造人-念力震慑者」",
+        "kind": "WC06",
+        "effect": 240,
+        "stack": -1,
+        "flags": [
+          "N",
+          "M"
+        ]
+      }
+    },
+    {
+      "class": "ocg",
+      "stuff": [
+        "「恶魔召唤」-仮",
+        "☆六星认证☆"
+      ],
+      "result": {
+        "name": "「恶魔召唤」",
+        "kind": "WC06",
+        "effect": 250,
+        "stack": -1,
+        "flags": [
+          "c"
+        ]
+      }
+    },
+    {
+      "class": "ocg",
+      "stuff": [
+        "「真紅眼黑龍」-仮",
+        "☆八星认证☆"
+      ],
+      "result": {
+        "name": "「真紅眼黑龍」",
+        "kind": "WC07",
+        "effect": 240,
+        "stack": -1,
+        "flags": [
+          "u"
+        ]
+      }
+    },
+    {
+      "class": "ocg",
+      "stuff": [
+        "「真紅眼黑龍」",
+        "★神卡认证★"
+      ],
+      "result": {
+        "name": "「真紅眼闇龍」",
+        "kind": "WC09",
+        "effect": 2400,
+        "stack": -1,
+        "flags": [
+          "c",
+          "r",
+          "u",
+          "Z"
+        ]
+      }
+    },
+    {
+      "class": "ocg",
+      "stuff": [
+        "「真紅眼黑龍」",
+        "「金属化·魔法反射装甲」"
+      ],
+      "result": {
+        "name": "「真紅眼黑龍鐵龍」",
+        "kind": "WC08",
+        "effect": 280,
+        "stack": -1,
+        "flags": [
+          "u",
+          "A"
+        ]
+      }
+    },
+    {
+      "class": "ocg",
+      "stuff": [
+        "「恶魔召唤」",
+        "「真紅眼黑龍」"
+      ],
+      "result": {
+        "name": "「暗黑魔龙」",
+        "kind": "WC09",
+        "effect": 320,
+        "stack": -1,
+        "flags": [
+          "c",
+          "r",
+          "u"
+        ]
+      }
+    },
+    {
+      "class": "ocg",
+      "stuff": [
+        "「左轮手枪龙」-仮",
+        "☆八星认证☆"
+      ],
+      "result": {
+        "name": "「左轮手枪龙」",
+        "kind": "WC07",
+        "effect": 260,
+        "stack": -1,
+        "flags": [
+          "r"
+        ]
+      }
+    },
+    {
+      "class": "ocg",
+      "stuff": [
+        "「破龙剑士」-仮",
+        "☆八星认证☆"
+      ],
+      "result": {
+        "name": "「破龙剑士」",
+        "kind": "WC07",
+        "effect": 260,
+        "stack": -1,
+        "flags": [
+          "c",
+          "C"
+        ]
+      }
+    },
+    {
+      "class": "ocg",
+      "stuff": [
+        "「黑魔术师」-仮",
+        "☆八星认证☆"
+      ],
+      "result": {
+        "name": "「黑魔术师」",
+        "kind": "WC07",
+        "effect": 250,
+        "stack": -1,
+        "flags": [
+          "c",
+          "C"
+        ]
+      }
+    },
+    {
+      "class": "ocg",
+      "stuff": [
+        "「黑魔术师」",
+        "「破龙剑士」"
+      ],
+      "result": {
+        "name": "「超魔导剑士-黑暗帕拉丁」",
+        "kind": "WC08",
+        "effect": 300,
+        "stack": -1,
+        "flags": [
+          "c",
+          "r",
+          "d",
+          "Z"
+        ]
+      }
+    },
+    {
+      "class": "ocg",
+      "stuff": [
+        "「青眼白龙」-仮",
+        "☆八星认证☆"
+      ],
+      "result": {
+        "name": "「青眼白龙」",
+        "kind": "WC08",
+        "effect": 300,
+        "stack": -1,
+        "flags": [
+          "d"
+        ]
+      }
+    },
+    {
+      "class": "ocg",
+      "stuff": [
+        "「青眼白龙」",
+        "「青眼白龙」",
+        "【逆转的女神】"
+      ],
+      "result": {
+        "name": "「青眼究极龙」",
+        "kind": "WC10",
+        "effect": 450,
+        "stack": -1,
+        "flags": [
+          "c",
+          "r",
+          "u",
+          "d"
+        ]
+      }
+    },
+    {
+      "class": "ocg",
+      "stuff": [
+        "「奥西里斯之天空龙」-仮",
+        "★神卡认证★"
+      ],
+      "result": {
+        "name": "『奥西里斯之天空龙』",
+        "kind": "WC10",
+        "effect": 4000,
+        "stack": -1,
+        "flags": [
+          "A",
+          "c",
+          "r",
+          "e",
+          "Z"
+        ]
+      }
+    },
+    {
+      "class": "ocg",
+      "stuff": [
+        "「欧贝利斯克之巨神兵」-仮",
+        "★神卡认证★"
+      ],
+      "result": {
+        "name": "『欧贝利斯克之巨神兵』",
+        "kind": "WC10",
+        "effect": 4000,
+        "stack": -1,
+        "flags": [
+          "A",
+          "c",
+          "r",
+          "i",
+          "Z"
+        ]
+      }
+    },
+    {
+      "class": "ocg",
+      "stuff": [
+        "「太阳神之翼神龙」-仮",
+        "★神卡认证★"
+      ],
+      "result": {
+        "name": "『太阳神之翼神龙』",
+        "kind": "WC10",
+        "effect": 4000,
+        "stack": -1,
+        "flags": [
+          "A",
+          "c",
+          "r",
+          "u",
+          "Z"
+        ]
+      }
+    },
+    {
+      "class": "ocg",
+      "stuff": [
+        "『奥西里斯之天空龙』",
+        "『欧贝利斯克之巨神兵』",
+        "『太阳神之翼神龙』"
+      ],
+      "result": {
+        "name": "◎光之创造神◎",
+        "kind": "WC12",
+        "effect": 65535,
+        "stack": -1,
+        "flags": [
+          "A",
+          "c",
+          "r",
+          "d",
+          "Z"
+        ]
+      }
+    },
+    {
+      "class": "ocg",
+      "stuff": [
+        "「电子龙」-仮",
+        "☆五星认证☆"
+      ],
+      "result": {
+        "name": "「电子龙」 ★5",
+        "kind": "WC05",
+        "effect": 200,
+        "stack": -1,
+        "flags": [
+          "e",
+          "j"
+        ]
+      }
+    },
+    {
+      "class": "ocg",
+      "stuff": [
+        "「电子龙」 ★5",
+        "「电子龙」 ★5",
+        "「电子龙」 ★5"
+      ],
+      "result": {
+        "name": "「电子终结龙」",
+        "kind": "WC10",
+        "effect": 256,
+        "stack": -1,
+        "flags": [
+          "N",
+          "n",
+          "r",
+          "c"
+        ]
+      }
+    },
+    {
+      "class": "ocg",
+      "stuff": [
+        "「骷髅指挥」-仮",
+        "☆四星认证☆"
+      ],
+      "result": {
+        "name": "「骷髅指挥」 ★4",
+        "kind": "WC04",
+        "effect": 100,
+        "stack": -1,
+        "flags": [
+          "r",
+          "j"
+        ]
+      }
+    },
+    {
+      "class": "ocg",
+      "stuff": [
+        "「僵尸之主」-仮",
+        "☆四星认证☆"
+      ],
+      "result": {
+        "name": "「僵尸之主」 ★4",
+        "kind": "WC04",
+        "effect": 170,
+        "stack": 90,
+        "flags": [
+          "p",
+          "j"
+        ]
+      }
+    },
+    {
+      "class": "ocg",
+      "stuff": [
+        "「死灵之颜」-仮",
+        "☆四星认证☆"
+      ],
+      "result": {
+        "name": "「死灵之颜」 ★4",
+        "kind": "WC04",
+        "effect": 170,
+        "stack": -1,
+        "flags": [
+          "e",
+          "j"
+        ]
+      }
+    },
+    {
+      "class": "ocg",
+      "stuff": [
+        "「吸血鬼领主」-仮",
+        "☆五星认证☆"
+      ],
+      "result": {
+        "name": "「吸血鬼领主」 ★5",
+        "kind": "WC05",
+        "effect": 200,
+        "stack": -1,
+        "flags": [
+          "A",
+          "a",
+          "j"
+        ]
+      }
+    },
+    {
+      "class": "ocg",
+      "stuff": [
+        "水灵使-艾莉娅 ★3",
+        "☆四星认证☆"
+      ],
+      "result": {
+        "name": "凭依装着-艾莉娅 ★4",
+        "kind": "WC04",
+        "effect": 160,
+        "stack": 60,
+        "flags": [
+          "i",
+          "j"
+        ]
+      }
+    },
+    {
+      "class": "ocg",
+      "stuff": [
+        "火灵使-希塔 ★3",
+        "☆四星认证☆"
+      ],
+      "result": {
+        "name": "凭依装着-希塔 ★4",
+        "kind": "WC04",
+        "effect": 160,
+        "stack": 80,
+        "flags": [
+          "u",
+          "j"
+        ]
+      }
+    },
+    {
+      "class": "ocg",
+      "stuff": [
+        "风灵使-薇茵 ★3",
+        "☆四星认证☆"
+      ],
+      "result": {
+        "name": "凭依装着-薇茵 ★4",
+        "kind": "WC04",
+        "effect": 160,
+        "stack": 80,
+        "flags": [
+          "c",
+          "j"
+        ]
+      }
+    },
+    {
+      "class": "ocg",
+      "stuff": [
+        "暗灵使-达克 ★3",
+        "☆四星认证☆"
+      ],
+      "result": {
+        "name": "凭依装着-达克 ★4",
+        "kind": "WC04",
+        "effect": 160,
+        "stack": 80,
+        "flags": [
+          "p",
+          "j"
+        ]
+      }
+    },
+    {
+      "class": "ocg",
+      "stuff": [
+        "地灵使-奥丝 ★3",
+        "☆四星认证☆"
+      ],
+      "result": {
+        "name": "凭依装着-奥丝 ★4",
+        "kind": "WC04",
+        "effect": 160,
+        "stack": 80,
+        "flags": [
+          "w",
+          "j"
+        ]
+      }
+    },
+    {
+      "class": "ocg",
+      "stuff": [
+        "光灵使-莱娜 ★3",
+        "☆四星认证☆"
+      ],
+      "result": {
+        "name": "凭依装着-莱娜 ★4",
+        "kind": "WC04",
+        "effect": 160,
+        "stack": 80,
+        "flags": [
+          "e",
+          "j"
+        ]
+      }
+    },
+    {
+      "class": "ocg",
+      "stuff": [
+        "英豪冠军 草雉剑王",
+        "《寻星流奥义书》"
+      ],
+      "result": {
+        "name": "英♂豪冠军 断♂肛♂剑♂王",
+        "kind": "WK",
+        "effect": 444,
+        "stack": -1,
+        "flags": [
+          "Z",
+          "n",
+          "d"
+        ]
+      }
+    },
+    {
+      "class": "ocg",
+      "stuff": [
+        "始祖守护者 提拉斯 ☆5 -仮",
+        "☆五星认证☆"
+      ],
+      "result": {
+        "name": "始祖守护者 提拉斯 ☆5",
+        "kind": "WC",
+        "effect": 240,
+        "stack": -1,
+        "flags": [
+          "u",
+          "e",
+          "p",
+          "w",
+          "i"
+        ]
+      }
+    },
+    {
+      "class": "ocg",
+      "stuff": [
+        "流星龙 ★10 -仮",
+        "☆十星认证☆"
+      ],
+      "result": {
+        "name": "流星龙 ★10",
+        "kind": "WC10",
+        "effect": 700,
+        "stack": -1,
+        "flags": [
+          "c",
+          "r",
+          "j"
+        ]
+      }
+    },
+    {
+      "class": "ocg",
+      "stuff": [
+        "红莲魔龙 ★8 -仮",
+        "☆八星认证☆"
+      ],
+      "result": {
+        "name": "红莲魔龙 ★8",
+        "kind": "WC08",
+        "effect": 500,
+        "stack": 25,
+        "flags": [
+          "c",
+          "d",
+          "u"
+        ]
+      }
+    },
+    {
+      "class": "ocg",
+      "stuff": [
+        "红莲魔龙 ★8",
+        "☆爆裂模式☆"
+      ],
+      "result": {
+        "name": "真红魔龙/爆裂体 ★10",
+        "kind": "WC10",
+        "effect": 250,
+        "stack": -1,
+        "flags": [
+          "c",
+          "d",
+          "Z"
+        ]
+      }
+    },
+    {
+      "class": "ocg",
+      "stuff": [
+        "星尘龙 ★8",
+        "☆爆裂模式☆"
+      ],
+      "result": {
+        "name": "星尘龙/爆裂体 ★10",
+        "kind": "WC10",
+        "effect": 627,
+        "stack": -1,
+        "flags": [
+          "m",
+          "r"
+        ]
+      }
+    },
+    {
+      "class": "ocg",
+      "stuff": [
+        "正义盟军 光明守望者 ★8 -仮",
+        "☆八星认证☆"
+      ],
+      "result": {
+        "name": "正义盟军 光明守望者 ★8",
+        "kind": "WC08",
+        "effect": 260,
+        "stack": -1,
+        "flags": [
+          "r",
+          "Z"
+        ]
+      }
+    },
+    {
+      "class": "ocg",
+      "stuff": [
+        "救世魔龙 -仮",
+        "☆十星认证☆"
+      ],
+      "result": {
+        "name": "「救世魔龙」 ★10",
+        "kind": "WC10",
+        "effect": 950,
+        "stack": -1,
+        "flags": [
+          "u",
+          "f"
+        ]
+      }
+    },
+    {
+      "class": "ocg",
+      "stuff": [
+        "救世星龙 -仮",
+        "☆十星认证☆",
+        "★神卡认证★"
+      ],
+      "result": {
+        "name": "『流天类星龙』 ★12",
+        "kind": "WC12",
+        "effect": 4000,
+        "stack": -1,
+        "flags": [
+          "m",
+          "c",
+          "r",
+          "w",
+          "Z"
+        ]
+      }
+    },
+    {
+      "class": "titles",
+      "stuff": [
+        "键 希望弹模样的杏仁豆腐",
+        "☆爆裂模式☆",
+        "★神卡认证★"
+      ],
+      "result": {
+        "name": "键 希望弹",
+        "kind": "WC",
+        "effect": 5000,
+        "stack": 998,
+        "flags": [
+          "z",
+          "d",
+          "f",
+          "k",
+          "c"
+        ]
+      }
+    },
+    {
+      "class": "titles",
+      "stuff": [
+        "键 燃烧弹模样的杏仁豆腐",
+        "☆爆裂模式☆",
+        "★神卡认证★"
+      ],
+      "result": {
+        "name": "键 燃烧弹",
+        "kind": "WF",
+        "effect": 4800,
+        "stack": -1,
+        "flags": [
+          "N",
+          "f",
+          "z",
+          "r"
+        ]
+      }
+    },
+    {
+      "class": "titles",
+      "stuff": [
+        "键 生命弹模样的杏仁豆腐",
+        "☆爆裂模式☆",
+        "★神卡认证★"
+      ],
+      "result": {
+        "name": "键 生命弹",
+        "kind": "WG",
+        "effect": 5000,
+        "stack": 998,
+        "flags": [
+          "z",
+          "d",
+          "r",
+          "f",
+          "k"
+        ]
+      }
+    },
+    {
+      "class": "titles",
+      "stuff": [
+        "键 未来弹模样的杏仁豆腐",
+        "☆爆裂模式☆",
+        "★神卡认证★"
+      ],
+      "result": {
+        "name": "键 未来弹",
+        "kind": "WP",
+        "effect": 5000,
+        "stack": -1,
+        "flags": [
+          "r",
+          "c",
+          "d",
+          "f",
+          "N"
+        ]
+      }
+    },
+    {
+      "class": "titles",
+      "stuff": [
+        "键 催泪弹模样的杏仁豆腐",
+        "☆爆裂模式☆",
+        "★神卡认证★"
+      ],
+      "result": {
+        "name": "键 约定弹",
+        "kind": "WD",
+        "effect": 5000,
+        "stack": 998,
+        "flags": [
+          "r",
+          "k",
+          "d",
+          "z"
+        ]
+      }
+    },
+    {
+      "class": "titles",
+      "stuff": [
+        "键 旅途弹模样的杏仁豆腐",
+        "☆爆裂模式☆",
+        "★神卡认证★"
+      ],
+      "result": {
+        "name": "键 旅途弹",
+        "kind": "WK",
+        "effect": 5000,
+        "stack": 998,
+        "flags": [
+          "z",
+          "d",
+          "N",
+          "k",
+          "c"
+        ]
+      }
+    },
+    {
+      "class": "titles",
+      "stuff": [
+        "AZURE RONDO模样的杏仁豆腐",
+        "☆爆裂模式☆",
+        "★神卡认证★"
+      ],
+      "result": {
+        "name": "『AZURE RONDO · AQUAMARINE』Mk-II",
+        "kind": "WFK",
+        "effect": 1999,
+        "stack": 9999,
+        "flags": [
+          "r",
+          "k",
+          "n",
+          "v"
+        ]
+      }
+    },
+    {
+      "class": "titles",
+      "stuff": [
+        "红杀铁剑",
+        "某种电子零件",
+        "造雾设备"
+      ],
+      "result": {
+        "name": "喷气式红杀铁剑",
+        "kind": "WGK",
+        "effect": 368,
+        "stack": 102,
+        "flags": [
+          "j",
+          "d",
+          "N",
+          "u"
+        ]
+      }
+    },
+    {
+      "class": "hidden",
+      "stuff": [
+        "红宝石方块",
+        "蓝宝石方块",
+        "绿宝石方块",
+        "非法枪械部件"
+      ],
+      "result": {
+        "name": "『宝石光束炮-试作型』",
+        "kind": "WG",
+        "effect": 1800,
+        "stack": 144,
+        "flags": [
+          "n",
+          "d",
+          "o"
+        ]
+      }
+    },
+    {
+      "class": "hidden",
+      "stuff": [
+        "歌词卡片【海洋】",
+        "歌词卡片【大地】",
+        "歌词卡片【星空】"
+      ],
+      "result": {
+        "name": "破灭之诗",
+        "kind": "Y",
+        "effect": 1,
+        "stack": 1,
+        "meta": "95"
+      }
+    },
+    {
+      "class": "hidden",
+      "stuff": [
+        "矿泉水",
+        "面包",
+        "女生校服"
+      ],
+      "result": {
+        "name": "Untainted Glory",
+        "kind": "A",
+        "effect": 1,
+        "stack": 1,
+        "flags": [
+          "Z"
+        ]
+      }
+    },
+    {
+      "class": "hidden",
+      "stuff": [
+        "矿泉水",
+        "面包",
+        "男生校服"
+      ],
+      "result": {
+        "name": "Untainted Glory",
+        "kind": "A",
+        "effect": 1,
+        "stack": 1,
+        "flags": [
+          "Z"
+        ]
+      }
+    },
+    {
+      "class": "hidden",
+      "stuff": [
+        "COCO☆酱",
+        "YES♂SIR",
+        "鼓舞士气的头带"
+      ],
+      "result": {
+        "name": "FFF团集体出动",
+        "kind": "WG",
+        "effect": 233,
+        "stack": 998,
+        "flags": [
+          "B",
+          "b",
+          "d",
+          "c",
+          "N"
+        ]
+      }
+    },
+    {
+      "class": "hidden",
+      "stuff": [
+        "武神之魂",
+        "琉璃血"
+      ],
+      "result": {
+        "name": "『C.H.A.O.S』",
+        "kind": "Y",
+        "effect": 1,
+        "stack": 1
+      },
+      "karma1": "-500",
+      "karma2": "2000"
+    },
+    {
+      "class": "hidden",
+      "stuff": [
+        "《董子语录》",
+        "琉璃血"
+      ],
+      "result": {
+        "name": "『C.H.A.O.S』",
+        "kind": "Y",
+        "effect": 1,
+        "stack": 1
+      },
+      "karma1": "-500",
+      "karma2": "2000"
+    },
+    {
+      "class": "hidden",
+      "stuff": [
+        "圣光啊!你有看到那个敌人吗！",
+        "琉璃血"
+      ],
+      "result": {
+        "name": "『C.H.A.O.S』",
+        "kind": "Y",
+        "effect": 1,
+        "stack": 1
+      },
+      "karma1": "-500",
+      "karma2": "2000"
+    },
+    {
+      "class": "hidden",
+      "stuff": [
+        "黑色碎片",
+        "十字发卡"
+      ],
+      "result": {
+        "name": "黑色发卡",
+        "kind": "X",
+        "effect": 1,
+        "stack": 1
+      }
+    },
+    {
+      "class": "hidden",
+      "stuff": [
+        "『T.E.R.R.A』",
+        "『A.Q.U.A』",
+        "『V.E.N.T.U.S』"
+      ],
+      "result": {
+        "name": "『G.A.M.E.O.V.E.R』",
+        "kind": "Y",
+        "effect": 1,
+        "stack": 1,
+        "flags": [
+          "v"
+        ]
+      }
+    },
+    {
+      "class": "hidden",
+      "stuff": [
+        "提示纸条K",
+        "提示纸条E"
+      ],
+      "result": {
+        "name": "提示纸条Y",
+        "kind": "WC",
+        "effect": 1,
+        "stack": 1,
+        "flags": [
+          "z",
+          "d"
+        ]
+      }
+    },
+    {
+      "class": "hidden",
+      "stuff": [
+        "［ＩＮＮＯＣＥＮＣＥ］",
+        "［ＤＩＬＩＧＥＮＣＥ］",
+        "［ＣＯＮＳＣＩＥＮＣＥ］"
+      ],
+      "result": {
+        "name": "【E.S.C.A.P.E】",
+        "kind": "Y",
+        "effect": 1,
+        "stack": 1
+      }
+    },
+    {
+      "class": "hidden",
+      "stuff": [
+        "［ΨТОВХ］",
+        "［ЫΑИЙВХΨ］",
+        "［ΩЙΑТΨ］"
+      ],
+      "result": {
+        "name": "【E.S.C.A.P.E】",
+        "kind": "Y",
+        "effect": 1,
+        "stack": 1
+      }
+    },
+    {
+      "class": "hidden",
+      "stuff": [
+        "［ｒｍ］",
+        "［－ｒ］",
+        "［－ｆ］"
+      ],
+      "result": {
+        "name": "【E.S.C.A.P.E】",
+        "kind": "Y",
+        "effect": 1,
+        "stack": 1
+      }
+    }
+  ]
+}

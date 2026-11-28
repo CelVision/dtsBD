@@ -1,0 +1,949 @@
+{
+  "version": "dts2d-m0",
+  "synchro": [
+    {
+      "result": {
+        "name": "星尘龙 ★8",
+        "kind": "WC08",
+        "effect": 170,
+        "stack": 100,
+        "flags": [
+          "w",
+          "M",
+          "c"
+        ]
+      },
+      "star": 8
+    },
+    {
+      "result": {
+        "name": "救世星龙 -仮",
+        "kind": "WC",
+        "effect": 100,
+        "stack": -1,
+        "flags": [
+          "c",
+          "Z"
+        ]
+      },
+      "star": 9,
+      "reqTuner": "救世龙 ★1+星尘龙 ★8"
+    },
+    {
+      "result": {
+        "name": "救世魔龙 -仮",
+        "kind": "WC",
+        "effect": 100,
+        "stack": -1,
+        "flags": [
+          "c",
+          "d"
+        ]
+      },
+      "star": 9,
+      "reqTuner": "救世龙 ★1+红莲魔龙 ★8"
+    },
+    {
+      "result": {
+        "name": "红莲魔龙 ★8 -仮",
+        "kind": "WC",
+        "effect": 130,
+        "stack": -1,
+        "flags": [
+          "c",
+          "u"
+        ]
+      },
+      "star": 8
+    },
+    {
+      "result": {
+        "name": "正义盟军 光明守望者 ★8 -仮",
+        "kind": "WC",
+        "effect": 101,
+        "stack": -1,
+        "flags": [
+          "Z"
+        ]
+      },
+      "star": 8
+    },
+    {
+      "result": {
+        "name": "阿尔法大日 ★9",
+        "kind": "WC09",
+        "effect": 33,
+        "stack": 99,
+        "flags": [
+          "e",
+          "b",
+          "r",
+          "j"
+        ]
+      },
+      "star": 9
+    },
+    {
+      "result": {
+        "name": "超念力枪手 ★9",
+        "kind": "WC09",
+        "effect": 180,
+        "stack": -1,
+        "flags": [
+          "N",
+          "H"
+        ]
+      },
+      "star": 9
+    },
+    {
+      "result": {
+        "name": "黑蔷薇龙 ★7",
+        "kind": "WC07",
+        "effect": 180,
+        "stack": 70,
+        "flags": [
+          "u"
+        ]
+      },
+      "star": 7
+    },
+    {
+      "result": {
+        "name": "机巧将军 无零 ★7",
+        "kind": "WC07",
+        "effect": 252,
+        "stack": -1,
+        "flags": [
+          "Z"
+        ]
+      },
+      "star": 7
+    },
+    {
+      "result": {
+        "name": "流星龙 ★10 -仮",
+        "kind": "WC",
+        "effect": 120,
+        "stack": -1,
+        "flags": [
+          "c"
+        ]
+      },
+      "star": 10
+    }
+  ],
+  "overlay": [
+    {
+      "result": {
+        "name": "No91.雷闪龙 ☆4",
+        "kind": "WC",
+        "effect": 380,
+        "stack": -1,
+        "flags": [
+          "A",
+          "a",
+          "r"
+        ]
+      },
+      "star": 4,
+      "materialCount": 5
+    },
+    {
+      "result": {
+        "name": "No39.希望皇 霍普 ☆4",
+        "kind": "WC",
+        "effect": 240,
+        "stack": -1,
+        "flags": [
+          "A"
+        ]
+      },
+      "star": 4,
+      "materialCount": 2
+    },
+    {
+      "result": {
+        "name": "英豪冠军 英弓王",
+        "kind": "WB",
+        "effect": 210,
+        "stack": -1,
+        "flags": [
+          "d"
+        ]
+      },
+      "star": 4,
+      "materialCount": 2
+    },
+    {
+      "result": {
+        "name": "No9.天盖星 戴森球 ☆9",
+        "kind": "WC",
+        "effect": 233,
+        "stack": -1,
+        "flags": [
+          "e",
+          "a"
+        ]
+      },
+      "star": 9,
+      "materialCount": 2
+    },
+    {
+      "result": {
+        "name": "星圣 欧米伽星云 ☆4",
+        "kind": "WC",
+        "effect": 251,
+        "stack": -1,
+        "flags": [
+          "M",
+          "i"
+        ]
+      },
+      "star": 4,
+      "materialCount": 2
+    },
+    {
+      "result": {
+        "name": "机甲忍者 刃心 ☆4",
+        "kind": "WC",
+        "effect": 160,
+        "stack": -1,
+        "flags": [
+          "c",
+          "r"
+        ]
+      },
+      "star": 4,
+      "materialCount": 2
+    },
+    {
+      "result": {
+        "name": "英豪冠军 草雉剑王",
+        "kind": "WK",
+        "effect": 150,
+        "stack": 200,
+        "flags": [
+          "n",
+          "c"
+        ]
+      },
+      "star": 4,
+      "materialCount": 3
+    },
+    {
+      "result": {
+        "name": "始祖守护者 提拉斯 ☆5 -仮",
+        "kind": "WC",
+        "effect": 200,
+        "stack": -1
+      },
+      "star": 5,
+      "materialCount": 2
+    },
+    {
+      "result": {
+        "name": "NO7.幸运条纹人 ☆7",
+        "kind": "WC",
+        "effect": 300,
+        "stack": -1,
+        "flags": [
+          "r",
+          "c"
+        ]
+      },
+      "star": 7,
+      "materialCount": 3
+    },
+    {
+      "result": {
+        "name": "超次元机器人 银河破坏王 ☆10",
+        "kind": "WC",
+        "effect": 800,
+        "stack": -1,
+        "flags": [
+          "r",
+          "d",
+          "c",
+          "m"
+        ]
+      },
+      "star": 10,
+      "materialCount": 3
+    }
+  ],
+  "wepchange": [
+    {
+      "from": "薛定谔的棒球棍",
+      "result": {
+        "name": "薛定谔的狂战斧",
+        "kind": "WK",
+        "effect": 3000,
+        "stack": 300,
+        "flags": [
+          "n",
+          "j"
+        ]
+      }
+    },
+    {
+      "from": "薛定谔的狂战斧",
+      "result": {
+        "name": "薛定谔的喷火枪",
+        "kind": "WG",
+        "effect": 3000,
+        "stack": 300,
+        "flags": [
+          "u",
+          "j"
+        ]
+      }
+    },
+    {
+      "from": "薛定谔的喷火枪",
+      "result": {
+        "name": "薛定谔的火箭筒",
+        "kind": "WJ",
+        "effect": 3000,
+        "stack": 300,
+        "flags": [
+          "N",
+          "j"
+        ]
+      }
+    },
+    {
+      "from": "薛定谔的火箭筒",
+      "result": {
+        "name": "薛定谔的超级球",
+        "kind": "WC",
+        "effect": 3000,
+        "stack": -1,
+        "flags": [
+          "r",
+          "j"
+        ]
+      }
+    },
+    {
+      "from": "薛定谔的超级球",
+      "result": {
+        "name": "薛定谔的炸药包",
+        "kind": "WD",
+        "effect": 3000,
+        "stack": -1,
+        "flags": [
+          "d",
+          "j"
+        ]
+      }
+    },
+    {
+      "from": "薛定谔的炸药包",
+      "result": {
+        "name": "薛定谔的狂想曲",
+        "kind": "WF",
+        "effect": 3000,
+        "stack": -1,
+        "flags": [
+          "w",
+          "j"
+        ]
+      }
+    },
+    {
+      "from": "薛定谔的狂想曲",
+      "result": {
+        "name": "薛定谔的棒球棍",
+        "kind": "WP",
+        "effect": 3000,
+        "stack": 300,
+        "flags": [
+          "c",
+          "j"
+        ]
+      }
+    },
+    {
+      "from": "SCAR-H",
+      "result": {
+        "name": "SCAR-H Greande Launcher",
+        "kind": "WJ",
+        "effect": 200,
+        "stack": 1,
+        "flags": [
+          "N",
+          "d",
+          "j"
+        ]
+      }
+    },
+    {
+      "from": "SCAR-H Greande Launcher",
+      "result": {
+        "name": "SCAR-H",
+        "kind": "WG",
+        "effect": 115,
+        "stack": 20,
+        "flags": [
+          "u",
+          "j"
+        ]
+      }
+    },
+    {
+      "from": "G36C",
+      "result": {
+        "name": "G36C Shotgun",
+        "kind": "WG",
+        "effect": 300,
+        "stack": 4,
+        "flags": [
+          "N",
+          "j"
+        ]
+      }
+    },
+    {
+      "from": "G36C Shotgun",
+      "result": {
+        "name": "G36C",
+        "kind": "WG",
+        "effect": 110,
+        "stack": 30,
+        "flags": [
+          "r",
+          "j"
+        ]
+      }
+    },
+    {
+      "from": "QBZ95 Burst Fire",
+      "result": {
+        "name": "QBZ95 Bayonet",
+        "kind": "WK",
+        "effect": 360,
+        "stack": 10,
+        "flags": [
+          "n",
+          "j"
+        ]
+      }
+    },
+    {
+      "from": "QBZ95 Bayonet",
+      "result": {
+        "name": "QBZ95",
+        "kind": "WG",
+        "effect": 90,
+        "stack": 30,
+        "flags": [
+          "r",
+          "j"
+        ]
+      }
+    },
+    {
+      "from": "QBZ95",
+      "result": {
+        "name": "QBZ95 Burst Fire",
+        "kind": "WG",
+        "effect": 140,
+        "stack": 30,
+        "flags": [
+          "u",
+          "j"
+        ]
+      }
+    },
+    {
+      "from": "『巴雷特M82A1』",
+      "result": {
+        "name": "『巴雷特M95』",
+        "kind": "WJ",
+        "effect": 600,
+        "stack": -1,
+        "flags": [
+          "c",
+          "f",
+          "j"
+        ]
+      }
+    },
+    {
+      "from": "『巴雷特M95』",
+      "result": {
+        "name": "『巴雷特M82A1』",
+        "kind": "WJ",
+        "effect": 600,
+        "stack": -1,
+        "flags": [
+          "N",
+          "n",
+          "j"
+        ]
+      }
+    },
+    {
+      "from": "篝酱的奇迹☆丝带～棍",
+      "result": {
+        "name": "篝酱的奇迹☆丝带～刃",
+        "kind": "WK",
+        "effect": 4200,
+        "stack": 300,
+        "flags": [
+          "c",
+          "N",
+          "j"
+        ]
+      }
+    },
+    {
+      "from": "篝酱的奇迹☆丝带～炎",
+      "result": {
+        "name": "篝酱的奇迹☆丝带～棍",
+        "kind": "WP",
+        "effect": 4200,
+        "stack": 300,
+        "flags": [
+          "d",
+          "e",
+          "j"
+        ]
+      }
+    },
+    {
+      "from": "篝酱的奇迹☆丝带～刃",
+      "result": {
+        "name": "篝酱的奇迹☆丝带～炎",
+        "kind": "WF",
+        "effect": 4200,
+        "stack": 300,
+        "flags": [
+          "l",
+          "u",
+          "j"
+        ]
+      }
+    },
+    {
+      "from": "篝酱的奇迹☆胶带～棍",
+      "result": {
+        "name": "篝酱的奇迹☆胶带～刃",
+        "kind": "WK",
+        "effect": 42,
+        "stack": 300,
+        "flags": [
+          "c",
+          "N",
+          "j"
+        ]
+      }
+    },
+    {
+      "from": "篝酱的奇迹☆胶带～炎",
+      "result": {
+        "name": "篝酱的奇迹☆胶带～棍",
+        "kind": "WP",
+        "effect": 42,
+        "stack": 300,
+        "flags": [
+          "d",
+          "e",
+          "j"
+        ]
+      }
+    },
+    {
+      "from": "篝酱的奇迹☆胶带～刃",
+      "result": {
+        "name": "篝酱的奇迹☆胶带～炎",
+        "kind": "WF",
+        "effect": 42,
+        "stack": 300,
+        "flags": [
+          "l",
+          "u",
+          "j"
+        ]
+      }
+    },
+    {
+      "from": "喷气式红杀铁剑",
+      "result": {
+        "name": "重斩式红杀铁剑",
+        "kind": "WKP",
+        "effect": 368,
+        "stack": 102,
+        "flags": [
+          "j",
+          "d",
+          "N",
+          "u"
+        ]
+      }
+    },
+    {
+      "from": "重斩式红杀铁剑",
+      "result": {
+        "name": "精神系红杀铁剑",
+        "kind": "WFK",
+        "effect": 368,
+        "stack": 102,
+        "flags": [
+          "j",
+          "d",
+          "N",
+          "u"
+        ]
+      }
+    },
+    {
+      "from": "精神系红杀铁剑",
+      "result": {
+        "name": "喷气式红杀铁剑",
+        "kind": "WGK",
+        "effect": 368,
+        "stack": 102,
+        "flags": [
+          "j",
+          "d",
+          "N",
+          "u"
+        ]
+      }
+    },
+    {
+      "from": "卡片汽车 D ★2",
+      "result": {
+        "name": "游戏王两星素材",
+        "kind": "WK02",
+        "effect": 1,
+        "stack": 1,
+        "flags": [
+          "J"
+        ]
+      }
+    },
+    {
+      "from": "水灵使-艾莉娅 ★3",
+      "result": {
+        "name": "游戏王三星素材",
+        "kind": "WK03",
+        "effect": 1,
+        "stack": 2,
+        "flags": [
+          "J"
+        ]
+      }
+    },
+    {
+      "from": "火灵使-希塔 ★3",
+      "result": {
+        "name": "游戏王三星素材",
+        "kind": "WK03",
+        "effect": 1,
+        "stack": 1,
+        "flags": [
+          "J"
+        ]
+      }
+    },
+    {
+      "from": "风灵使-薇茵 ★3",
+      "result": {
+        "name": "游戏王三星素材",
+        "kind": "WK03",
+        "effect": 1,
+        "stack": 1,
+        "flags": [
+          "J"
+        ]
+      }
+    },
+    {
+      "from": "暗灵使-达克 ★3",
+      "result": {
+        "name": "游戏王三星素材",
+        "kind": "WK03",
+        "effect": 1,
+        "stack": 1,
+        "flags": [
+          "J"
+        ]
+      }
+    },
+    {
+      "from": "地灵使-奥丝 ★3",
+      "result": {
+        "name": "游戏王三星素材",
+        "kind": "WK03",
+        "effect": 1,
+        "stack": 1,
+        "flags": [
+          "J"
+        ]
+      }
+    },
+    {
+      "from": "光灵使-莱娜 ★3",
+      "result": {
+        "name": "游戏王三星素材",
+        "kind": "WK03",
+        "effect": 1,
+        "stack": 1,
+        "flags": [
+          "J"
+        ]
+      }
+    },
+    {
+      "from": "「栗子球」★1",
+      "result": {
+        "name": "游戏王一星素材",
+        "kind": "WK01",
+        "effect": 1,
+        "stack": 1,
+        "flags": [
+          "J"
+        ]
+      }
+    },
+    {
+      "from": "梦魇马 ★2",
+      "result": {
+        "name": "游戏王两星素材",
+        "kind": "WK02",
+        "effect": 1,
+        "stack": 1,
+        "flags": [
+          "J"
+        ]
+      }
+    },
+    {
+      "from": "「骷髅指挥」 ★4",
+      "result": {
+        "name": "游戏王四星素材",
+        "kind": "WK04",
+        "effect": 1,
+        "stack": 1,
+        "flags": [
+          "J"
+        ]
+      }
+    },
+    {
+      "from": "「僵尸之主」 ★4",
+      "result": {
+        "name": "游戏王四星素材",
+        "kind": "WK04",
+        "effect": 1,
+        "stack": 1,
+        "flags": [
+          "J"
+        ]
+      }
+    },
+    {
+      "from": "「僵尸之主」 ★4",
+      "result": {
+        "name": "游戏王四星素材",
+        "kind": "WK04",
+        "effect": 1,
+        "stack": 1,
+        "flags": [
+          "J"
+        ]
+      }
+    },
+    {
+      "from": "「死灵之颜」 ★4",
+      "result": {
+        "name": "游戏王四星素材",
+        "kind": "WK04",
+        "effect": 1,
+        "stack": 1,
+        "flags": [
+          "J"
+        ]
+      }
+    },
+    {
+      "from": "「吸血鬼领主」 ★5",
+      "result": {
+        "name": "游戏王五星素材",
+        "kind": "WK05",
+        "effect": 1,
+        "stack": 1,
+        "flags": [
+          "J"
+        ]
+      }
+    },
+    {
+      "from": "凭依装着-艾莉娅 ★4",
+      "result": {
+        "name": "游戏王四星素材",
+        "kind": "WK04",
+        "effect": 1,
+        "stack": 1,
+        "flags": [
+          "J"
+        ]
+      }
+    },
+    {
+      "from": "凭依装着-希塔 ★4",
+      "result": {
+        "name": "游戏王四星素材",
+        "kind": "WK04",
+        "effect": 1,
+        "stack": 1,
+        "flags": [
+          "J"
+        ]
+      }
+    },
+    {
+      "from": "凭依装着-薇茵 ★4",
+      "result": {
+        "name": "游戏王四星素材",
+        "kind": "WK04",
+        "effect": 1,
+        "stack": 1,
+        "flags": [
+          "J"
+        ]
+      }
+    },
+    {
+      "from": "凭依装着-达克 ★4",
+      "result": {
+        "name": "游戏王四星素材",
+        "kind": "WK04",
+        "effect": 1,
+        "stack": 1,
+        "flags": [
+          "J"
+        ]
+      }
+    },
+    {
+      "from": "凭依装着-奥丝 ★4",
+      "result": {
+        "name": "游戏王四星素材",
+        "kind": "WK04",
+        "effect": 1,
+        "stack": 1,
+        "flags": [
+          "J"
+        ]
+      }
+    },
+    {
+      "from": "凭依装着-莱娜 ★4",
+      "result": {
+        "name": "游戏王四星素材",
+        "kind": "WK04",
+        "effect": 1,
+        "stack": 1,
+        "flags": [
+          "J"
+        ]
+      }
+    },
+    {
+      "from": "「电子龙」 ★5",
+      "result": {
+        "name": "游戏王五星素材",
+        "kind": "WK05",
+        "effect": 1,
+        "stack": 1,
+        "flags": [
+          "J",
+          "j"
+        ]
+      }
+    },
+    {
+      "from": "游戏王五星素材 ",
+      "result": {
+        "name": "「电子龙」 ★5",
+        "kind": "X",
+        "effect": 1,
+        "stack": 1,
+        "flags": [
+          "j"
+        ]
+      }
+    },
+    {
+      "from": "阿尔法大日 ★9",
+      "result": {
+        "name": "游戏王九星素材",
+        "kind": "WK09",
+        "effect": 1,
+        "stack": 1,
+        "flags": [
+          "J"
+        ]
+      }
+    },
+    {
+      "from": "超念力枪手 ★9",
+      "result": {
+        "name": "游戏王九星素材",
+        "kind": "WK09",
+        "effect": 1,
+        "stack": 1,
+        "flags": [
+          "J"
+        ]
+      }
+    },
+    {
+      "from": "流星龙 ★10",
+      "result": {
+        "name": "游戏王十星素材",
+        "kind": "WK10",
+        "effect": 1,
+        "stack": 1,
+        "flags": [
+          "J"
+        ]
+      }
+    },
+    {
+      "from": "⬢达克赛德总统⬢",
+      "result": {
+        "name": "⬡达克赛德总统⬡",
+        "kind": "WC",
+        "effect": 120000,
+        "stack": -1,
+        "flags": [
+          "R",
+          "x",
+          "j"
+        ]
+      }
+    },
+    {
+      "from": "⬡达克赛德总统⬡",
+      "result": {
+        "name": "⬢达克赛德总统⬢",
+        "kind": "WC",
+        "effect": 2000,
+        "stack": -1,
+        "flags": [
+          "r",
+          "c",
+          "n",
+          "N",
+          "A",
+          "j"
+        ]
+      }
+    }
+  ]
+}

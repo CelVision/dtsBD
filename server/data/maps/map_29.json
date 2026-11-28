@@ -1,0 +1,377 @@
+{
+  "id": 29,
+  "name": "风祭森林",
+  "tag": "seed",
+  "branches": [
+    {
+      "branchId": 0,
+      "name": "风祭森林",
+      "gridCoord": "F-5",
+      "description": "传说有神秘力量的森林。\n谁知道这个地方会出现什么。",
+      "bg": "29",
+      "isIndoor": true,
+      "tag": "seed",
+      "itemSpawns": [
+        {
+          "areaStage": 99,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "天然水",
+            "kind": "HS",
+            "effect": 55,
+            "stack": 3,
+            "flags": [
+              "z"
+            ]
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "水",
+            "kind": "HS",
+            "effect": 60,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "水",
+            "kind": "HS",
+            "effect": 60,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "水",
+            "kind": "PS",
+            "effect": 60,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "天然水",
+            "kind": "HS",
+            "effect": 55,
+            "stack": 3,
+            "flags": [
+              "z"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "香蕉",
+            "kind": "HB",
+            "effect": 25,
+            "stack": 1,
+            "meta": "🍎"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "西瓜",
+            "kind": "HB",
+            "effect": 60,
+            "stack": 1,
+            "meta": "🍎"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "苹果",
+            "kind": "HB",
+            "effect": 45,
+            "stack": 1,
+            "meta": "🍎"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "甜生姜",
+            "kind": "HB",
+            "effect": 42,
+            "stack": 5
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "甜生姜",
+            "kind": "PB2",
+            "effect": 42,
+            "stack": 5
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "绳索",
+            "kind": "TN",
+            "effect": 120,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "绳索",
+            "kind": "TO",
+            "effect": 120,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "野生的雪貂",
+            "kind": "PH",
+            "effect": 400,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "花天牛",
+            "kind": "PH",
+            "effect": 300,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "圣石之种",
+            "kind": "TN",
+            "effect": 240,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "圣石之种",
+            "kind": "TO",
+            "effect": 240,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "走失的猫咪",
+            "kind": "PH",
+            "effect": 400,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "轮椅",
+            "kind": "DF",
+            "effect": 99,
+            "stack": -1
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "香蕉",
+            "kind": "HB",
+            "effect": 25,
+            "stack": 1,
+            "meta": "🍎"
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "西瓜",
+            "kind": "HB",
+            "effect": 60,
+            "stack": 1,
+            "meta": "🍎"
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "苹果",
+            "kind": "HB",
+            "effect": 45,
+            "stack": 1,
+            "meta": "🍎"
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "香蕉",
+            "kind": "PB",
+            "effect": 25,
+            "stack": 1,
+            "meta": "🍎"
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "西瓜",
+            "kind": "PB",
+            "effect": 60,
+            "stack": 1,
+            "meta": "🍎"
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "苹果",
+            "kind": "PB",
+            "effect": 45,
+            "stack": 1,
+            "meta": "🍎"
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "烂苹果",
+            "kind": "PB2",
+            "effect": 90,
+            "stack": 1,
+            "meta": "🍎"
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "空白符卡",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1
+          }
+        }
+      ],
+      "npcSpawns": {
+        "92": 1
+      },
+      "spatial": {
+        "width": 60,
+        "height": 60,
+        "landmarks": [
+          {
+            "name": "风祭森林中心",
+            "kind": "zone_center",
+            "x": 30,
+            "y": 30
+          }
+        ],
+        "chestPoints": [
+          {
+            "x": 15,
+            "y": 15
+          },
+          {
+            "x": 45,
+            "y": 45
+          }
+        ]
+      }
+    },
+    {
+      "branchId": 1,
+      "name": "风祭森林",
+      "bg": "29",
+      "isIndoor": false,
+      "tag": "seed",
+      "npcSpawns": {
+        "92": 1
+      },
+      "spatial": {
+        "width": 60,
+        "height": 60,
+        "landmarks": [
+          {
+            "name": "风祭森林中心",
+            "kind": "zone_center",
+            "x": 30,
+            "y": 30
+          }
+        ],
+        "chestPoints": [
+          {
+            "x": 15,
+            "y": 15
+          },
+          {
+            "x": 45,
+            "y": 45
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,391 @@
+{
+  "id": 28,
+  "name": "FARGO前基地",
+  "tag": "growth",
+  "branches": [
+    {
+      "branchId": 0,
+      "name": "FARGO前基地",
+      "gridCoord": "E-1",
+      "description": "现在已经是一团废墟的遗迹。\n可能能找到有用的物品也说不定。\n\n这里似乎有一个能够寄放物品的神奇箱子……",
+      "bg": "28",
+      "isIndoor": true,
+      "tag": "growth",
+      "itemSpawns": [
+        {
+          "areaStage": 0,
+          "count": 12,
+          "spawnTier": "ground",
+          "item": {
+            "name": "铁链",
+            "kind": "WP",
+            "effect": 65,
+            "stack": 5
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 8,
+          "spawnTier": "ground",
+          "item": {
+            "name": "铁棒",
+            "kind": "WP",
+            "effect": 80,
+            "stack": 5
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 7,
+          "spawnTier": "ground",
+          "item": {
+            "name": "钉棍棒",
+            "kind": "WP",
+            "effect": 60,
+            "stack": 15
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "钉棍棒",
+            "kind": "WP",
+            "effect": 120,
+            "stack": 15
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "☆电击器☆",
+            "kind": "WP",
+            "effect": 100,
+            "stack": 30,
+            "flags": [
+              "e"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "电击鞭",
+            "kind": "WP",
+            "effect": 64,
+            "stack": 16,
+            "flags": [
+              "e"
+            ]
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "☆电击器☆",
+            "kind": "WP",
+            "effect": 160,
+            "stack": 30,
+            "flags": [
+              "e"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "焦臭的哑弹",
+            "kind": "WD",
+            "effect": 150,
+            "stack": 1,
+            "flags": [
+              "d"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "微温的哑弹",
+            "kind": "WD",
+            "effect": 150,
+            "stack": 1,
+            "flags": [
+              "d"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "开孔的哑弹",
+            "kind": "WD",
+            "effect": 150,
+            "stack": 1,
+            "flags": [
+              "d"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "泥泞的哑弹",
+            "kind": "WD",
+            "effect": 150,
+            "stack": 1,
+            "flags": [
+              "d"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "变形的哑弹",
+            "kind": "WD",
+            "effect": 150,
+            "stack": 1,
+            "flags": [
+              "d"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "裂缝的哑弹",
+            "kind": "WD",
+            "effect": 150,
+            "stack": 1,
+            "flags": [
+              "d"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "潮湿的哑弹",
+            "kind": "WD",
+            "effect": 150,
+            "stack": 1,
+            "flags": [
+              "d"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "定时炸弹",
+            "kind": "WD",
+            "effect": 60,
+            "stack": 15,
+            "flags": [
+              "d"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "☆遥控炸弹☆",
+            "kind": "WD",
+            "effect": 120,
+            "stack": 8,
+            "flags": [
+              "d"
+            ]
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "★玩具直升机炸弹★",
+            "kind": "WD",
+            "effect": 180,
+            "stack": 14,
+            "flags": [
+              "d"
+            ]
+          }
+        },
+        {
+          "areaStage": 2,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "【心灵风暴】",
+            "kind": "WD",
+            "effect": 256,
+            "stack": 6,
+            "flags": [
+              "w",
+              "d"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "电焊刀",
+            "kind": "WK",
+            "effect": 80,
+            "stack": 3,
+            "flags": [
+              "e",
+              "u"
+            ]
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 32,
+          "spawnTier": "ground",
+          "item": {
+            "name": "地雷",
+            "kind": "TN",
+            "effect": 300,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 8,
+          "spawnTier": "ground",
+          "item": {
+            "name": "地雷",
+            "kind": "TO",
+            "effect": 300,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 4,
+          "spawnTier": "ground",
+          "item": {
+            "name": "★阔剑地雷★",
+            "kind": "TN",
+            "effect": 450,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 4,
+          "spawnTier": "ground",
+          "item": {
+            "name": "★阔剑地雷★",
+            "kind": "TO",
+            "effect": 450,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 6,
+          "spawnTier": "ground",
+          "item": {
+            "name": "★中子地雷★",
+            "kind": "TN",
+            "effect": 800,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "★中子地雷★",
+            "kind": "TO",
+            "effect": 800,
+            "stack": 1
+          }
+        }
+      ],
+      "spatial": {
+        "width": 60,
+        "height": 60,
+        "landmarks": [
+          {
+            "name": "FARGO前基地中心",
+            "kind": "zone_center",
+            "x": 30,
+            "y": 30
+          }
+        ],
+        "chestPoints": [
+          {
+            "x": 15,
+            "y": 15
+          },
+          {
+            "x": 45,
+            "y": 45
+          }
+        ]
+      }
+    },
+    {
+      "branchId": 1,
+      "name": "FARGO前基地",
+      "bg": "28",
+      "isIndoor": false,
+      "tag": "growth",
+      "spatial": {
+        "width": 60,
+        "height": 60,
+        "landmarks": [
+          {
+            "name": "FARGO前基地中心",
+            "kind": "zone_center",
+            "x": 30,
+            "y": 30
+          }
+        ],
+        "chestPoints": [
+          {
+            "x": 15,
+            "y": 15
+          },
+          {
+            "x": 45,
+            "y": 45
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "id": 25,
+  "name": "妖精驿站",
+  "tag": "growth",
+  "branches": [
+    {
+      "branchId": 0,
+      "name": "妖精驿站",
+      "gridCoord": "D-2",
+      "description": "一间孤独的小屋子。\n貌似没有人住在这里了。\n门上贴着告示：\nTRAIN WITH MY HOLOGRAM IF YOU WANT TO --- GA-04",
+      "bg": "25",
+      "isIndoor": false,
+      "tag": "growth",
+      "itemSpawns": [
+        {
+          "areaStage": 0,
+          "count": 8,
+          "spawnTier": "ground",
+          "item": {
+            "name": "奇异甜食",
+            "kind": "ME",
+            "effect": 12,
+            "stack": 2
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 4,
+          "spawnTier": "ground",
+          "item": {
+            "name": "攻击之源",
+            "kind": "MA",
+            "effect": 12,
+            "stack": 2
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 4,
+          "spawnTier": "ground",
+          "item": {
+            "name": "防御之源",
+            "kind": "MD",
+            "effect": 12,
+            "stack": 2
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 4,
+          "spawnTier": "ground",
+          "item": {
+            "name": "奇异甜食",
+            "kind": "ME",
+            "effect": 12,
+            "stack": 4
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 4,
+          "spawnTier": "ground",
+          "item": {
+            "name": "攻击之源",
+            "kind": "MA",
+            "effect": 12,
+            "stack": 4
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 4,
+          "spawnTier": "ground",
+          "item": {
+            "name": "防御之源",
+            "kind": "MD",
+            "effect": 12,
+            "stack": 4
+          }
+        }
+      ],
+      "spatial": {
+        "width": 60,
+        "height": 60,
+        "landmarks": [
+          {
+            "name": "妖精驿站中心",
+            "kind": "zone_center",
+            "x": 30,
+            "y": 30
+          }
+        ],
+        "chestPoints": [
+          {
+            "x": 15,
+            "y": 15
+          },
+          {
+            "x": 45,
+            "y": 45
+          }
+        ]
+      }
+    },
+    {
+      "branchId": 1,
+      "name": "妖精驿站",
+      "bg": "25",
+      "isIndoor": false,
+      "tag": "growth",
+      "spatial": {
+        "width": 60,
+        "height": 60,
+        "landmarks": [
+          {
+            "name": "妖精驿站中心",
+            "kind": "zone_center",
+            "x": 30,
+            "y": 30
+          }
+        ],
+        "chestPoints": [
+          {
+            "x": 15,
+            "y": 15
+          },
+          {
+            "x": 45,
+            "y": 45
+          }
+        ]
+      }
+    }
+  ]
+}

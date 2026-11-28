@@ -1,0 +1,221 @@
+{
+  "version": "dts2d-m0",
+  "mapSizeMeters": 60,
+  "mapIds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    99
+  ],
+  "summary": {
+    "0": {
+      "name": "无月之影",
+      "branches": 1
+    },
+    "1": {
+      "name": "端点",
+      "branches": 2,
+      "tag": "growth"
+    },
+    "10": {
+      "name": "麦斯克林",
+      "branches": 2,
+      "tag": "growth"
+    },
+    "11": {
+      "name": "对天使用作战本部",
+      "branches": 2,
+      "tag": "equip"
+    },
+    "12": {
+      "name": "夏之镇",
+      "branches": 2,
+      "tag": "seed"
+    },
+    "13": {
+      "name": "三体星",
+      "branches": 2,
+      "tag": "growth"
+    },
+    "14": {
+      "name": "光坂高校",
+      "branches": 2,
+      "tag": "shop"
+    },
+    "15": {
+      "name": "守矢神社",
+      "branches": 2,
+      "tag": "equip"
+    },
+    "16": {
+      "name": "常磐森林",
+      "branches": 2,
+      "tag": "equip"
+    },
+    "17": {
+      "name": "常磐台中学",
+      "branches": 2,
+      "tag": "equip"
+    },
+    "18": {
+      "name": "秋之镇",
+      "branches": 2,
+      "tag": "seed"
+    },
+    "19": {
+      "name": "精灵中心",
+      "branches": 2,
+      "tag": "growth"
+    },
+    "2": {
+      "name": "RF高校",
+      "branches": 2,
+      "tag": "equip"
+    },
+    "20": {
+      "name": "春之镇",
+      "branches": 2,
+      "tag": "seed"
+    },
+    "21": {
+      "name": "圣Gradius学园",
+      "branches": 2,
+      "tag": "equip"
+    },
+    "22": {
+      "name": "初始之树",
+      "branches": 2,
+      "tag": "seed"
+    },
+    "23": {
+      "name": "幻想世界",
+      "branches": 2,
+      "tag": "seed"
+    },
+    "24": {
+      "name": "永恒的世界",
+      "branches": 2,
+      "tag": "seed"
+    },
+    "25": {
+      "name": "妖精驿站",
+      "branches": 2,
+      "tag": "growth"
+    },
+    "26": {
+      "name": "键刃墓场",
+      "branches": 2,
+      "tag": "equip"
+    },
+    "27": {
+      "name": "花菱商厦",
+      "branches": 2,
+      "tag": "shop"
+    },
+    "28": {
+      "name": "FARGO前基地",
+      "branches": 2,
+      "tag": "growth"
+    },
+    "29": {
+      "name": "风祭森林",
+      "branches": 2,
+      "tag": "seed"
+    },
+    "3": {
+      "name": "雪之镇",
+      "branches": 2,
+      "tag": "growth"
+    },
+    "30": {
+      "name": "天使队移动格纳库",
+      "branches": 2,
+      "tag": "equip"
+    },
+    "31": {
+      "name": "和田町研究所",
+      "branches": 2,
+      "tag": "growth"
+    },
+    "32": {
+      "name": "SCP研究设施",
+      "branches": 2,
+      "tag": "growth"
+    },
+    "33": {
+      "name": "雏菊之丘",
+      "branches": 1,
+      "tag": "equip"
+    },
+    "34": {
+      "name": "英灵殿",
+      "branches": 1
+    },
+    "4": {
+      "name": "索拉利斯",
+      "branches": 2,
+      "tag": "growth"
+    },
+    "5": {
+      "name": "指挥中心",
+      "branches": 2,
+      "tag": "growth"
+    },
+    "6": {
+      "name": "梦幻馆",
+      "branches": 2,
+      "tag": "equip"
+    },
+    "7": {
+      "name": "清水池",
+      "branches": 2,
+      "tag": "equip"
+    },
+    "8": {
+      "name": "白穗神社",
+      "branches": 2,
+      "tag": "growth"
+    },
+    "9": {
+      "name": "墓地",
+      "branches": 2,
+      "tag": "equip"
+    },
+    "99": {
+      "name": "全图随机池",
+      "branches": 1
+    }
+  }
+}

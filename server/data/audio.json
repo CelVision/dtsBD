@@ -1,0 +1,204 @@
+{
+  "version": "dts2d-m0",
+  "defaultVolume": 20,
+  "eventBgm": {
+    "test": [
+      "event"
+    ],
+    "wth18": [
+      "wth18"
+    ]
+  },
+  "plsBgm": {
+    "0": [
+      "introduction"
+    ],
+    "33": [
+      "pls33"
+    ],
+    "34": [
+      "valhalla"
+    ]
+  },
+  "regularBgm": [
+    "besynthed"
+  ],
+  "bgmBook": {
+    "besynthed": [
+      0,
+      1,
+      2,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      18,
+      19,
+      20,
+      23,
+      24
+    ],
+    "event": [
+      11,
+      12,
+      13
+    ],
+    "introduction": [
+      22
+    ],
+    "notYMCA": [
+      25
+    ],
+    "pls33": [
+      21
+    ],
+    "realcrimzure": [
+      17
+    ],
+    "tutorial": [
+      16
+    ],
+    "valhalla": [
+      3,
+      4
+    ],
+    "wth18": [
+      14,
+      15
+    ]
+  },
+  "bgmList": [
+    {
+      "name": "Skaven252 - Beetle Of Man",
+      "url": "https://res.dts.gay/BGM/Skaven252-MMC-2017-Dec-BeetleOfMan.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "name": "Skaven252 - 3864 Jumps",
+      "url": "https://res.dts.gay/BGM/Skaven252-MMC-2018-Nov-3864Jumps.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "name": "Skaven252 - Path to a Lenient Dusk",
+      "url": "https://res.dts.gay/BGM/Skaven252-MMC-2019-Feb-PathtoaLenientDusk.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "name": "林苍月 ~ Pale Moon Rising",
+      "url": "https://res.brdts.online/BGM/Pale%20Moon%20Rising.ogg",
+      "type": "audio/ogg"
+    },
+    {
+      "name": "Skaven252 - Neubruder",
+      "url": "https://res.brdts.online/BGM/mmc-2017-jan-neubruder_mix03.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "name": "Skaven252 - Survivor One",
+      "url": "https://res.dts.gay/BGM/Skaven252-MMC-2020-jan-SurvivorOne.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "name": "Skaven252 - Proton Halo",
+      "url": "https://res.dts.gay/BGM/Skaven252-MMC-2020-Mar-ProtonHalo.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "name": "Skaven252 - Aqua Regia",
+      "url": "https://res.dts.gay/BGM/Skaven252-MMC-2021-07-AquaRegia.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "name": "Skaven252 - RMC Nighthawk",
+      "url": "https://res.dts.gay/BGM/Skaven252-MMC-2022-08-RMCNighthawk.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "name": "Skaven252 - Gamma Katana",
+      "url": "https://res.dts.gay/BGM/Skaven252-MMC-2019-Jun-GammaKatana.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "name": "Skaven252 - Sublime Geometries",
+      "url": "https://res.dts.gay/BGM/Skaven252-MMC-2022-11_SublimeGeometries.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "name": "Skaven252 - Oathlands",
+      "url": "https://res.dts.gay/BGM/Skaven252-MMC-2020-Feb-Oathlands.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "name": "ElectricMudkip - Tons of Good Deeds...",
+      "url": "https://res.dts.gay/BGM/BW2_DecisiveBattle.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "name": "EternalSushi \u0026 ElectricMudkip - ... and One Sin",
+      "url": "https://res.dts.gay/BGM/XY_DecisiveBattle.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "name": "ruha(Pastel Tone Music) - Ｆｌｕｆｆｙ×Ｄｒｅａｍｙ",
+      "url": "https://res.dts.gay/BGM/fuwafuwa/Tr09_Fluffy_Dreamy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "name": "ruha(Pastel Tone Music) - Ｐｕｒｅ Ｗｉｓｈ",
+      "url": "https://res.dts.gay/BGM/fuwafuwa/Tr10_PureWish.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "name": "Skaven252 - Minimum Viable People",
+      "url": "https://res.dts.gay/BGM/Skaven252-MMC-2022-06-MinimumViablePeople.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "name": "真红暮·真蓝凝 ~ Azure Swear",
+      "url": "https://res.dts.gay/BGM/AzureSwear.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "name": "Skaven252 - A Defender Rises",
+      "url": "https://res.dts.gay/BGM/Skaven252-MMC-2019-Jan-ADefenderRises.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "name": "Skaven252 - Data Chase",
+      "url": "https://res.dts.gay/BGM/Skaven252-MMC-2023-02_DataChase.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "name": "Skaven252 - Spectradrome",
+      "url": "https://res.dts.gay/BGM/Skaven252-MMC-2022-03-Spectradrome.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "name": "Skaven252 - Sateensyömä",
+      "url": "https://res.dts.gay/BGM/Skaven252-MMC-2022-04-Sateensyoma.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "name": "Skaven252 - Thoughtless",
+      "url": "https://res.dts.gay/BGM/Skaven252-MMC-2023-01-Thoughtless.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "name": "Skaven252 - Loserboy",
+      "url": "https://res.dts.gay/BGM/Skaven252-MMC-2023-04_Loserboy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "name": "Skaven252 - Life As A Hole",
+      "url": "https://res.dts.gay/BGM/Skaven252-MMC-2023-03_LifeAsAHole.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "name": "Turbo - Ikouze Paradise - Eurobeat Version",
+      "url": "https://res.dts.gay/BGM/ikouze_paradise_eurobeat.mp3",
+      "type": "audio/mpeg"
+    }
+  ]
+}

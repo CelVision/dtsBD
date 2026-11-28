@@ -1,0 +1,573 @@
+{
+  "id": 2,
+  "name": "RF高校",
+  "tag": "equip",
+  "branches": [
+    {
+      "branchId": 0,
+      "name": "RF高校",
+      "gridCoord": "H-3",
+      "description": "这是一所位于郊区的高校。\n之前毕业旅行的学生似乎遇到了惨烈的交通事故，幸存的学生们大概接受心理疏导去了吧。",
+      "bg": "2",
+      "events": [
+        "mask_stranger"
+      ],
+      "isIndoor": false,
+      "tag": "equip",
+      "itemSpawns": [
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": ".357 Magnum",
+            "kind": "WG",
+            "effect": 56,
+            "stack": 6,
+            "flags": [
+              "d"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": ".50 Magnum",
+            "kind": "WG",
+            "effect": 80,
+            "stack": 6,
+            "flags": [
+              "c",
+              "d"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "★沙漠之鹰★",
+            "kind": "WG",
+            "effect": 98,
+            "stack": 6,
+            "flags": [
+              "d"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "贝雷塔92F手枪",
+            "kind": "WG",
+            "effect": 46,
+            "stack": 6
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "霰弹枪",
+            "kind": "WG",
+            "effect": 120,
+            "stack": 4,
+            "flags": [
+              "d",
+              "o"
+            ]
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "霰弹枪",
+            "kind": "WG",
+            "effect": 150,
+            "stack": 4,
+            "flags": [
+              "d",
+              "o"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "★RPG-7★",
+            "kind": "WG",
+            "effect": 240,
+            "stack": 1,
+            "flags": [
+              "d",
+              "o"
+            ]
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 0,
+          "spawnTier": "ground",
+          "item": {
+            "name": "★RPG-7★",
+            "kind": "WG",
+            "effect": 320,
+            "stack": 1,
+            "flags": [
+              "d",
+              "o"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "★M-134 Minigun★",
+            "kind": "WG",
+            "effect": 138,
+            "stack": -1,
+            "flags": [
+              "r"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 7,
+          "spawnTier": "ground",
+          "item": {
+            "name": "棒球",
+            "kind": "WC",
+            "effect": 12,
+            "stack": 15
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "棒球",
+            "kind": "WC",
+            "effect": 12,
+            "stack": 15
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "雷神喵喵球",
+            "kind": "WC",
+            "effect": 280,
+            "stack": 5,
+            "flags": [
+              "c"
+            ]
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "雷神喵喵球",
+            "kind": "WC",
+            "effect": 320,
+            "stack": 5,
+            "flags": [
+              "c"
+            ]
+          }
+        },
+        {
+          "areaStage": 2,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "★多鲁基★",
+            "kind": "WC",
+            "effect": 2000,
+            "stack": 1,
+            "flags": [
+              "c"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "罐子",
+            "kind": "WC",
+            "effect": 5,
+            "stack": 10
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "轻质球棒",
+            "kind": "WP",
+            "effect": 22,
+            "stack": 8
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "棒球手套",
+            "kind": "DA",
+            "effect": 30,
+            "stack": 30,
+            "flags": [
+              "C"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "塑料瓶火箭",
+            "kind": "WD",
+            "effect": 132,
+            "stack": 20,
+            "flags": [
+              "d"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "☆礼花弹☆",
+            "kind": "WD",
+            "effect": 150,
+            "stack": 5,
+            "flags": [
+              "d"
+            ]
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "手枪子弹",
+            "kind": "GB",
+            "effect": 1,
+            "stack": 12
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "机枪子弹",
+            "kind": "GBr",
+            "effect": 1,
+            "stack": 20
+          }
+        },
+        {
+          "areaStage": 2,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "手机",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "地雷",
+            "kind": "TN",
+            "effect": 300,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "地雷",
+            "kind": "TN",
+            "effect": 300,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 12,
+          "spawnTier": "ground",
+          "item": {
+            "name": "地雷",
+            "kind": "TO",
+            "effect": 300,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "杀人激光束",
+            "kind": "TO",
+            "effect": 600,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 20,
+          "spawnTier": "ground",
+          "item": {
+            "name": "「电子龙」-仮",
+            "kind": "WC",
+            "effect": 50,
+            "stack": 20
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "卡片汽车 D ★2",
+            "kind": "WC02",
+            "effect": 1,
+            "stack": 2,
+            "flags": [
+              "b",
+              "j"
+            ]
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "水灵使-艾莉娅 ★3",
+            "kind": "WC03",
+            "effect": 40,
+            "stack": 40,
+            "flags": [
+              "i",
+              "j"
+            ]
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "火灵使-希塔 ★3",
+            "kind": "WC03",
+            "effect": 60,
+            "stack": 40,
+            "flags": [
+              "u",
+              "j"
+            ]
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "风灵使-薇茵 ★3",
+            "kind": "WC03",
+            "effect": 60,
+            "stack": 40,
+            "flags": [
+              "c",
+              "j"
+            ]
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "暗灵使-达克 ★3",
+            "kind": "WC03",
+            "effect": 60,
+            "stack": 40,
+            "flags": [
+              "p",
+              "j"
+            ]
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "地灵使-奥丝 ★3",
+            "kind": "WC03",
+            "effect": 60,
+            "stack": 40,
+            "flags": [
+              "w",
+              "j"
+            ]
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "光灵使-莱娜 ★3",
+            "kind": "WC03",
+            "effect": 60,
+            "stack": 40,
+            "flags": [
+              "e",
+              "j"
+            ]
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 7,
+          "spawnTier": "ground",
+          "item": {
+            "name": "盟军 次时代鸟人 ★3",
+            "kind": "WC03",
+            "effect": 100,
+            "stack": 20,
+            "flags": [
+              "w",
+              "s"
+            ]
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 4,
+          "spawnTier": "ground",
+          "item": {
+            "name": "游戏王十星素材",
+            "kind": "WK10",
+            "effect": 1,
+            "stack": 1,
+            "flags": [
+              "J"
+            ]
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 7,
+          "spawnTier": "ground",
+          "item": {
+            "name": "救世龙 ★1",
+            "kind": "WC01",
+            "effect": 100,
+            "stack": 50,
+            "flags": [
+              "M",
+              "s"
+            ]
+          }
+        }
+      ],
+      "npcSpawns": {
+        "92": 1
+      },
+      "spatial": {
+        "width": 60,
+        "height": 60,
+        "landmarks": [
+          {
+            "name": "RF高校中心",
+            "kind": "zone_center",
+            "x": 30,
+            "y": 30
+          }
+        ],
+        "chestPoints": [
+          {
+            "x": 15,
+            "y": 15
+          },
+          {
+            "x": 45,
+            "y": 45
+          }
+        ]
+      }
+    },
+    {
+      "branchId": 1,
+      "name": "空无一人的高校",
+      "gridCoord": "H-3",
+      "description": "这是一所空无一人的高校。\n学生们大概都放暑假去了吧。",
+      "bg": "2",
+      "isIndoor": false,
+      "tag": "equip",
+      "npcSpawns": {
+        "92": 1
+      },
+      "spatial": {
+        "width": 60,
+        "height": 60,
+        "landmarks": [
+          {
+            "name": "空无一人的高校中心",
+            "kind": "zone_center",
+            "x": 30,
+            "y": 30
+          }
+        ],
+        "chestPoints": [
+          {
+            "x": 15,
+            "y": 15
+          },
+          {
+            "x": 45,
+            "y": 45
+          }
+        ]
+      }
+    }
+  ]
+}

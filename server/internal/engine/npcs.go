@@ -1,0 +1,850 @@
+package engine
+
+import (
+	"fmt"
+	"math"
+	"strings"
+
+	"dts2d/internal/config"
+	"dts2d/internal/protocol"
+)
+
+// NpcTypeName maps legacy PHPDTS $typeinfo numeric codes to display titles.
+func NpcTypeName(typeID int) string {
+	switch typeID {
+	case 0:
+		return "参战者"
+	case 1:
+		return "红杀将军"
+	case 2:
+		return "全息幻象"
+	case 4:
+		return "拟似意识"
+	case 5:
+		return "杏仁豆腐"
+	case 6:
+		return "黑幕"
+	case 7:
+		return "幻影执行官"
+	case 8:
+		return "管理员"
+	case 9:
+		return "红杀菁英（？）"
+	case 11:
+		return "真职人"
+	case 12:
+		return "未名存在"
+	case 13:
+		return "循环使者"
+	case 14:
+		return "数据碎片"
+	case 15:
+		return "抹杀使徒"
+	case 19:
+		return "参战者"
+	case 20:
+		return "英雄"
+	case 21:
+		return "武神"
+	case 22:
+		return "天神"
+	case 25:
+		return "佣兵"
+	case 26:
+		return "歌神"
+	case 88:
+		return "■■"
+	case 89:
+		return "残像回声"
+	case 90, 91:
+		return "各路党派"
+	case 92:
+		return "种火"
+	case 99:
+		return "迷之搬运工"
+	default:
+		return "战场 NPC"
+	}
+}
+
+func isSentinelNpcType(typeID int) bool {
+	switch typeID {
+	case 1, 4, 7, 9, 13, 20, 21, 22, 26, 88, 92:
+		return true
+	default:
+		return false
+	}
+}
+
+func (w *SimWorld) npcDefsByType(typeID int) []*config.NpcDef {
+	var out []*config.NpcDef
+	for i := range w.gd.NPCs.NPCs {
+		n := &w.gd.NPCs.NPCs[i]
+		if n.TypeID == typeID {
+			out = append(out, n)
+		}
+	}
+	return out
+}
+
+func (w *SimWorld) findNpcDef(typeID int, name string) *config.NpcDef {
+	for i := range w.gd.NPCs.NPCs {
+		n := &w.gd.NPCs.NPCs[i]
+		if n.TypeID == typeID && n.Name == name {
+			return n
+		}
+	}
+	return nil
+}
+
+func cloneValidItem(it *config.ItemSpec) *config.ItemSpec {
+	if it == nil {
+		return nil
+	}
+	name := strings.TrimSpace(it.Name)
+	kind := strings.TrimSpace(it.Kind)
+	if name == "" || kind == "" || kind == "N" {
+		return nil
+	}
+	cp := *it
+	cp.Name = name
+	cp.Kind = kind
+	if len(it.Flags) > 0 {
+		cp.Flags = append([]string(nil), it.Flags...)
+		_ = cp.Compile()
+	}
+	return &cp
+}
+
+func (w *SimWorld) pickNpcWeapon(def *config.NpcDef) (config.ItemSpec, int) {
+	if def != nil {
+		if wep := cloneValidItem(def.Equipment.Weapon); wep != nil {
+			if cid, ok := ClubIDForWeaponKind(wep.Kind); ok {
+				if _, exists := w.gd.ClubsByID[cid]; exists {
+					return *wep, cid
+				}
+			}
+			return *wep, 2
+		}
+	}
+	return config.ItemSpec{Name: "制式长刀", Kind: "WK", Effect: 85, Stack: -1}, 2
+}
+
+func (w *SimWorld) buildNpcEquipmentAndInventory(def *config.NpcDef) (map[string]*config.ItemSpec, []config.ItemSpec, int) {
+	wep, clubID := w.pickNpcWeapon(def)
+	eq := map[string]*config.ItemSpec{
+		"weapon": &wep,
+	}
+	if def != nil {
+		slotSrc := map[string]*config.ItemSpec{
+			"body":      def.Equipment.Body,
+			"head":      def.Equipment.Head,
+			"arm":       def.Equipment.Arm,
+			"foot":      def.Equipment.Foot,
+			"accessory": def.Equipment.Accessory,
+		}
+		for slot, item := range slotSrc {
+			if valid := cloneValidItem(item); valid != nil {
+				eq[slot] = valid
+			}
+		}
+	}
+
+	var inv []config.ItemSpec
+	if def != nil {
+		for i := range def.Inventory {
+			if valid := cloneValidItem(&def.Inventory[i]); valid != nil {
+				inv = append(inv, *valid)
+			}
+		}
+		for i := range def.Drops {
+			if valid := cloneValidItem(&def.Drops[i]); valid != nil {
+				inv = append(inv, *valid)
+			}
+		}
+	}
+	return eq, inv, clubID
+}
+
+func buildNpcProficiencies(def *config.NpcDef) map[string]int {
+	base := 20
+	if def != nil && def.Stats.Skill > 0 {
+		base = def.Stats.Skill
+	}
+	pick := func(v int) int {
+		if v > 0 {
+			return v
+		}
+		return base
+	}
+	if def == nil {
+		return map[string]int{"WP": base, "WK": base, "WC": base, "WG": base, "WD": base, "WF": base}
+	}
+	return map[string]int{
+		"WP": pick(def.Proficiencies.WP),
+		"WK": pick(def.Proficiencies.WK),
+		"WC": pick(def.Proficiencies.WC),
+		"WG": pick(def.Proficiencies.WG),
+		"WD": pick(def.Proficiencies.WD),
+		"WF": pick(def.Proficiencies.WF),
+	}
+}
+
+func (w *SimWorld) spawnNpcFromDef(mapID int, def *config.NpcDef, x, y float64) *Actor {
+	id := w.allocID()
+	eq, inv, clubID := w.buildNpcEquipmentAndInventory(def)
+	wep := eq["weapon"]
+	avatar := fmt.Sprintf("n_%d.gif", def.Avatar)
+	if def.Avatar < 0 {
+		avatar = "n_0.gif"
+	}
+
+	tier := "minion"
+	radius := 0.48
+	speedMult := 1.0 / 3.0
+	hp := 220
+	att := 26
+	defStat := 14
+	evolved := false
+
+	switch def.TypeID {
+	case 90, 91: // 各路党派 (0禁杂兵)
+		tier = "minion"
+		radius = 0.48
+		speedMult = 1.0 / 3.0
+		hp = 220
+		att = 26
+		defStat = 14
+	case 92: // 种火 (0禁哨兵小怪)
+		tier = "minion"
+		radius = 0.45
+		speedMult = 1.0 / 3.0
+		hp = 130
+		att = 22
+		defStat = 24
+	case 2: // 全息幻象 (1禁)
+		tier = "hologram"
+		radius = 0.62
+		speedMult = 0.5
+		hp = 480
+		att = 40
+		defStat = 28
+	case 13: // 循环使者 / 妖精幻象 (1禁)
+		tier = "hologram"
+		radius = 0.62
+		speedMult = 0.5
+		hp = 600
+		att = 44
+		defStat = 32
+	case 11: // 真职人 (1禁)
+		tier = "artisan"
+		radius = 0.55
+		speedMult = 0.5
+		hp = 680
+		att = 50
+		defStat = 36
+		if def.Name == "便当盒" {
+			hp = 1600
+			att = 18
+			defStat = 80
+		}
+	case 5: // 杏仁豆腐 (2禁)
+		tier = "artisan"
+		radius = 0.62
+		speedMult = 2.0 / 3.0
+		hp = 920
+		att = 62
+		defStat = 45
+	case 6: // 黑幕 Acg_Xilin (2禁)
+		tier = "boss"
+		radius = 0.68
+		speedMult = 2.0 / 3.0
+		hp = 1350
+		att = 68
+		defStat = 50
+	case 14: // 数据碎片 三女主 (2禁, 支持二阶段进化)
+		tier = "boss"
+		radius = 0.66
+		isPhase2 := def.Name == "守卫者 静流" || def.Name == "战斗模式 梦美" || def.Name == "本气（？） 叶留佳"
+		if isPhase2 {
+			speedMult = 1.0
+			hp = 1280
+			att = 72
+			defStat = 52
+			evolved = true
+		} else {
+			speedMult = 0.85
+			hp = 760
+			att = 52
+			defStat = 38
+		}
+	case 99: // 迷之搬运工 (3禁+补给)
+		tier = "artisan"
+		radius = 0.54
+		speedMult = 1.0
+		hp = 360
+		att = 20
+		defStat = 18
+	}
+
+	npcLevel := def.Stats.Level
+	if npcLevel < 1 {
+		npcLevel = 1
+	}
+	npcMoney := def.Stats.Money
+	if npcMoney < 0 {
+		npcMoney = 0
+	}
+	magSize := w.magSizeForWeapon(wep.Kind)
+	a := &Actor{
+		ID:       id,
+		MapID:    mapID,
+		Name:     def.Name,
+		IsBot:    true,
+		Tier:     tier,
+		NpcType:  def.TypeID,
+		NpcDefID: def.ID,
+		Evolved:  evolved,
+		NPC: &NPCRuntime{
+			TypeID:     def.TypeID,
+			DefID:      def.ID,
+			Evolved:    evolved,
+			BossPhase:  1,
+			HomeX:      x,
+			HomeY:      y,
+			CustomVars: make(map[string]any),
+		},
+		Level:          npcLevel,
+		RadiusM:        radius,
+		SpeedMult:      speedMult,
+		Avatar:         avatar,
+		ClubID:         clubID,
+		StanceIdx:      1, // combat
+		X:              x,
+		Y:              y,
+		HP:             hp,
+		MaxHP:          hp,
+		SP:             350,
+		MaxSP:          350,
+		BaseAtt:        att,
+		BaseDef:        defStat,
+		Rage:           maxInt(15, def.Stats.Rage),
+		Money:          npcMoney,
+		Proficiencies:  buildNpcProficiencies(def),
+		SkillLevels:    map[string]int{},
+		Equipment:      eq,
+		Inventory:      inv,
+		MagAmmo:        magSize,
+		MagMax:         magSize,
+		Alive:          true,
+		BotStrafeDir:   1,
+		BotStrafeTimer: 1.1,
+	}
+	w.actors[id] = a
+	return a
+}
+
+// spawnInitialWave seeds Stage 0 (0禁): strictly Minions (TypeID 90/91/92).
+func (w *SimWorld) spawnInitialWave() {
+	type90 := w.npcDefsByType(90)
+	type91 := w.npcDefsByType(91)
+	var type92 []*config.NpcDef
+	for _, n := range w.npcDefsByType(92) {
+		if n.Name != "✦真实的火种" {
+			type92 = append(type92, n)
+		}
+	}
+
+	for zi, mid := range w.zoneOrder {
+		z := w.zones[mid]
+		if z == nil {
+			continue
+		}
+		if mid == 0 && len(type90) > 0 {
+			spawnSpots := [][2]float64{{43, 30}, {16, 30}, {30, 14}}
+			for idx, pt := range spawnSpots {
+				def := type90[idx%len(type90)]
+				w.spawnNpcFromDef(mid, def, pt[0], pt[1])
+			}
+			continue
+		}
+		// Skip the non-anchor zone already closed in 0禁 initial 2-area restriction
+		if z.Meta.Restricted {
+			continue
+		}
+
+		// Non-zero open maps receive 2各路党派 + 1种火
+		if len(type90) > 0 {
+			pts := [][2]float64{{20, 22}, {40, 24}}
+			for k, pt := range pts {
+				def := type90[(zi+k)%len(type90)]
+				w.spawnNpcFromDef(mid, def, pt[0], pt[1])
+			}
+		}
+
+		// Check spawn_rules.json subMapOverrides for TypeID 92 (种火)
+		var pickedSeed *config.NpcDef
+		if subMap, ok := w.gd.SpawnRules.SubMapOverrides[92]; ok {
+			for seedName, mapIDs := range subMap {
+				for _, candidateID := range mapIDs {
+					if candidateID == mid {
+						if d := w.findNpcDef(92, seedName); d != nil {
+							pickedSeed = d
+							break
+						}
+					}
+				}
+				if pickedSeed != nil {
+					break
+				}
+			}
+		}
+		if pickedSeed == nil && len(type92) > 0 {
+			pickedSeed = type92[zi%len(type92)]
+		}
+		if pickedSeed != nil {
+			w.spawnNpcFromDef(mid, pickedSeed, 28, 42)
+		}
+	}
+
+	// Single TypeID 91 (数据残影-？？？) on an active open non-zero map
+	if len(type91) > 0 {
+		targetMap := 0
+		for _, mid := range w.zoneOrder {
+			if mid != 0 {
+				if z := w.zones[mid]; z != nil && !z.Meta.Restricted {
+					targetMap = mid
+					break
+				}
+			}
+		}
+		if z := w.zones[targetMap]; z != nil {
+			sx, sy := w.findSafeSpawn(z)
+			w.spawnNpcFromDef(targetMap, type91[0], sx, sy)
+		}
+	}
+}
+
+// AdvanceRestrictionStage triggers the next禁区 stage (0->1->2->3+ forced end).
+func (w *SimWorld) AdvanceRestrictionStage(requesterID uint64) {
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	w.advanceRestrictionStageLocked(true)
+	_ = requesterID
+}
+
+func (w *SimWorld) broadcastGlobalLog(channel, text string) {
+	for _, a := range w.actors {
+		if !a.IsBot {
+			w.pushLog(a.ID, channel, text)
+		}
+	}
+}
+
+func (w *SimWorld) openMapIDsLocked() []int {
+	var out []int
+	for _, mid := range w.zoneOrder {
+		if z := w.zones[mid]; z != nil && !z.Meta.Restricted {
+			out = append(out, mid)
+		}
+	}
+	return out
+}
+
+func (w *SimWorld) advanceAreasLocked() (closedNames []string, allClosed bool) {
+	start := w.Match.RestrictedCount
+	end := start + w.Match.Rules.AreaAdd
+	if end > len(w.Match.AreaOrder) {
+		end = len(w.Match.AreaOrder)
+	}
+	for i := start; i < end; i++ {
+		mid := w.Match.AreaOrder[i]
+		if cz := w.zones[mid]; cz != nil {
+			cz.Meta.Restricted = true
+			closedNames = append(closedNames, cz.Meta.Name)
+		}
+	}
+	w.Match.RestrictedCount = end
+
+	open := w.openMapIDsLocked()
+	if len(open) == 0 || w.Match.RestrictStage >= w.Match.Rules.MaxRestrictStages {
+		return closedNames, true
+	}
+
+	// Evacuate all live players & non-sentinel NPCs from any restricted map (including Map 0)
+	for _, a := range w.actors {
+		if !a.Alive {
+			continue
+		}
+		az := w.zones[a.MapID]
+		if az == nil || !az.Meta.Restricted {
+			continue
+		}
+		if a.IsBot && isSentinelNpcType(a.NpcType) {
+			continue
+		}
+		destID := open[w.rng.Intn(len(open))]
+		if dz := w.zones[destID]; dz != nil {
+			a.MapID = destID
+			a.X, a.Y = w.findSafeSpawn(dz)
+			if !a.IsBot {
+				w.pushLog(a.ID, "system", fmt.Sprintf("「%s」已是禁区，紧急撤离至「%s」！", az.Meta.Name, dz.Meta.Name))
+			}
+		}
+	}
+	return closedNames, false
+}
+
+func (w *SimWorld) spawnAcrossOpenMaps(def *config.NpcDef, openMaps []int, slotIdx int, preferMap0 bool) {
+	if def == nil || len(openMaps) == 0 {
+		return
+	}
+	targetMap := openMaps[slotIdx%len(openMaps)]
+	if preferMap0 {
+		for _, mid := range openMaps {
+			if mid == 0 {
+				targetMap = 0
+				break
+			}
+		}
+	}
+	tz := w.zones[targetMap]
+	if tz == nil {
+		return
+	}
+	sx, sy := w.findSafeSpawn(tz)
+	w.spawnNpcFromDef(targetMap, def, sx, sy)
+}
+
+func (w *SimWorld) advanceRestrictionStageLocked(broadcast bool) {
+	if w.Match.IsEnded() {
+		return
+	}
+	w.Match.RestrictStage++
+	w.Match.RestrictSec = w.Match.Rules.RestrictIntervalSec
+	if w.Match.WeatherID <= 9 {
+		w.Match.WeatherID = w.rng.Intn(10)
+	}
+
+	closedNames, allClosed := w.advanceAreasLocked()
+	closedStr := strings.Join(closedNames, "、")
+	if allClosed {
+		w.Match.Phase = MatchPhaseEnded
+		w.Match.RestrictSec = 0
+		w.Match.EndingType = "end1_all_restricted"
+		w.Match.EndingReason = fmt.Sprintf("第 %d 禁（%s）关闭后，全图 11 区已全部沦为禁区，本局强制结束！", w.Match.RestrictStage, closedStr)
+		if broadcast {
+			w.broadcastGlobalLog("broadcast", "【终局 · 禁区全封强制结束】"+w.Match.EndingReason)
+		}
+		return
+	}
+
+	if w.Match.RestrictStage >= 2 {
+		w.Match.Phase = MatchPhaseCombo
+	}
+	openMaps := w.openMapIDsLocked()
+
+	switch w.Match.RestrictStage {
+	case 1: // 1禁：全息幻象 (Type 2) + 真职人 (Type 11) + 循环使者/妖精幻象 (Type 13)
+		holos := w.npcDefsByType(2)
+		for i, d := range holos {
+			w.spawnAcrossOpenMaps(d, openMaps, i, false)
+		}
+		artisans := w.npcDefsByType(11)
+		for i, d := range artisans {
+			w.spawnAcrossOpenMaps(d, openMaps, i+2, false)
+		}
+		fairies := w.npcDefsByType(13)
+		for i, d := range fairies {
+			w.spawnAcrossOpenMaps(d, openMaps, i+4, false)
+		}
+		if broadcast {
+			w.broadcastGlobalLog("broadcast", fmt.Sprintf("【1禁开启 · 新增禁区: %s｜天气: %s】全息幻象与真职人（1/2 移速）及循环使者已部署！", closedStr, WeatherName(w.Match.WeatherID)))
+		}
+
+	case 2: // 2禁（连斗）：杏仁豆腐 (Type 5) + 黑幕 (Type 6) + 数据碎片三女主 (Type 14 Phase-1)
+		tofus := w.npcDefsByType(5)
+		idx := 0
+		for round := 0; round < 2; round++ {
+			for _, d := range tofus {
+				w.spawnAcrossOpenMaps(d, openMaps, idx, false)
+				idx++
+			}
+		}
+		if xilin := w.findNpcDef(6, "Acg_Xilin"); xilin != nil {
+			w.spawnAcrossOpenMaps(xilin, openMaps, 0, false)
+			w.spawnAcrossOpenMaps(xilin, openMaps, 1, false)
+		}
+		heroinePhase1 := []string{"风纪委员 静流", "讲解员 梦美", "喧哗少女 叶留佳"}
+		for hi, hName := range heroinePhase1 {
+			if hd := w.findNpcDef(14, hName); hd != nil {
+				if hi == 0 {
+					if z33 := w.zones[33]; z33 != nil && !z33.Meta.Restricted {
+						sx, sy := w.findSafeSpawn(z33)
+						w.spawnNpcFromDef(33, hd, sx, sy)
+						continue
+					}
+				}
+				w.spawnAcrossOpenMaps(hd, openMaps, hi, false)
+			}
+		}
+		if broadcast {
+			w.broadcastGlobalLog("broadcast", fmt.Sprintf("【2禁 · 连斗开启｜新增禁区: %s｜天气: %s】杏仁豆腐、黑幕(Acg_Xilin)（2/3 移速）与 数据碎片·三女主（二段进化）已降临剩余安全区！", closedStr, WeatherName(w.Match.WeatherID)))
+		}
+	}
+}
+
+func (w *SimWorld) tryEvolveHeroine(target *Actor) bool {
+	if !target.IsBot || target.Evolved || target.NpcType != 14 {
+		return false
+	}
+	evoMap, ok := w.gd.NPCs.EvolveMap[target.NpcType]
+	if !ok {
+		return false
+	}
+	evoName, ok := evoMap[target.Name]
+	if !ok || evoName == "" {
+		return false
+	}
+	evoDef := w.findNpcDef(target.NpcType, evoName)
+	if evoDef == nil {
+		return false
+	}
+	oldName := target.Name
+	eq, inv, clubID := w.buildNpcEquipmentAndInventory(evoDef)
+	wep := eq["weapon"]
+	target.Name = evoDef.Name
+	if evoDef.Avatar >= 0 {
+		target.Avatar = fmt.Sprintf("n_%d.gif", evoDef.Avatar)
+	}
+	target.Evolved = true
+	if target.NPC != nil {
+		target.NPC.Evolved = true
+		target.NPC.BossPhase = 2
+	}
+	target.Alive = true
+	if evoDef.Stats.Level > 0 {
+		target.Level = evoDef.Stats.Level
+	}
+	target.MaxHP = 1280
+	target.HP = 1280
+	target.SP = 400
+	target.MaxSP = 400
+	target.BaseAtt = 72
+	target.BaseDef = 52
+	target.SpeedMult = 1.0
+	target.ClubID = clubID
+	target.Equipment = eq
+	target.Inventory = inv
+	target.Proficiencies = buildNpcProficiencies(evoDef)
+	target.MagMax = w.magSizeForWeapon(wep.Kind)
+	target.MagAmmo = target.MagMax
+	target.ReloadLeft = 0
+	target.Injuries = ""
+	target.Ailments = ""
+	target.StunLeft = 0
+	target.SlowLeft = 0
+	if evoDef.Stats.Money >= 0 {
+		target.Money = evoDef.Stats.Money
+	}
+
+	w.broadcastGlobalLog("broadcast", fmt.Sprintf("【数据碎片觉醒】「%s」突破限制，形态进化为「%s」（全速二阶段）！", oldName, evoDef.Name))
+	return true
+}
+
+func (w *SimWorld) fireBossDanmaku(z *MapZone, b *Actor) {
+	prof := w.gd.Weapons.Profiles["WG"]
+	b.AttackCD = 1.25
+	for _, off := range []float64{-0.32, -0.16, 0, 0.16, 0.32} {
+		w.spawnProjectile(z, b, "bullet", b.AimYaw+off, prof.ProjectileMps*0.55, 16.0, "WG", 0.65, 0, 0, "", 0)
+	}
+	z.SoundPings = append(z.SoundPings, SoundPing{ID: w.allocID(), Kind: "gunshot", X: b.X, Y: b.Y, TTL: 1.8})
+}
+
+func (w *SimWorld) driveBot(b *Actor) {
+	b.BotPatrolAngle += Dt * 0.45
+	b.BotThinkTimer -= Dt
+	b.BotStrafeTimer -= Dt
+	if b.BotStrafeTimer <= 0 {
+		b.BotStrafeTimer = 1.1
+		if b.BotStrafeDir >= 0 {
+			b.BotStrafeDir = -1
+		} else {
+			b.BotStrafeDir = 1
+		}
+	}
+
+	var provokedID uint64
+	if b.NPC != nil {
+		if b.NPC.AggroTimer > 0 {
+			b.NPC.AggroTimer -= Dt
+			if b.NPC.AggroTimer <= 0 {
+				b.NPC.AggroTimer = 0
+				b.NPC.AggroTargetID = 0
+			}
+		}
+		provokedID = b.NPC.AggroTargetID
+	}
+
+	// Tier-specific aggro & leash rules (Gameplay 2 Sec 7)
+	passiveR := 4.0 // neutral minions only aggro when very close
+	aggroR := 8.5   // minion leash radius after provoked
+	switch b.Tier {
+	case "hologram":
+		passiveR = 7.5
+		aggroR = 13.5
+	case "artisan":
+		if b.NpcType == 5 { // 杏仁豆腐 active hunter
+			passiveR = 18.0
+			aggroR = 18.0
+		} else {
+			passiveR = 13.5
+			aggroR = 15.0
+		}
+	case "boss":
+		if b.NpcType == 14 && !b.Evolved { // Neutral Phase-1 Data-Fragment heroine until approached/hit
+			passiveR = 5.5
+			aggroR = 14.0
+		} else {
+			passiveR = 18.0
+			aggroR = 18.0
+		}
+	}
+
+	var nearest *Actor
+	bestD2 := aggroR * aggroR
+	for _, cand := range w.actors {
+		if cand.IsBot || !cand.Alive || cand.MapID != b.MapID {
+			continue
+		}
+		d2 := TorusDistSq(b.X, b.Y, cand.X, cand.Y, MapSize)
+		if w.isHiddenFrom(cand, b, d2) || d2 >= bestD2 {
+			continue
+		}
+		if cand.ID == provokedID || d2 <= passiveR*passiveR {
+			bestD2 = d2
+			nearest = cand
+		}
+	}
+
+	in := protocol.InputFrame{MoveX: math.Cos(b.BotPatrolAngle), MoveY: math.Sin(b.BotPatrolAngle)}
+	if nearest == nil {
+		in.AimYaw = b.BotPatrolAngle
+		b.LastInput = in
+		return
+	}
+
+	dx := WrapDelta(nearest.X-b.X, MapSize)
+	dy := WrapDelta(nearest.Y-b.Y, MapSize)
+	dist := math.Hypot(dx, dy)
+	if dist < 1e-4 {
+		dist = 1e-4
+	}
+	fx, fy := dx/dist, dy/dist
+	sx, sy := -fy*b.BotStrafeDir, fx*b.BotStrafeDir
+	in.AimYaw = math.Atan2(dy, dx)
+
+	wepKey := w.equippedWeaponKey(b)
+	isCloseMelee := wepKey == "WK" || wepKey == "WP" || wepKey == "WN"
+	atkRange := 11.5
+	idealMin, idealMax := 5.5, 9.5
+	switch {
+	case isCloseMelee:
+		atkRange = 2.3
+		idealMin, idealMax = 0.9, 1.9
+	case wepKey == "WF":
+		atkRange = 4.3
+		idealMin, idealMax = 2.0, 3.8
+	case wepKey == "WD":
+		atkRange = 4.5
+		idealMin, idealMax = 2.2, 4.0
+	}
+
+	switch b.Tier {
+	case "minion":
+		if dist > idealMax {
+			in.MoveX, in.MoveY = fx, fy
+		} else if dist < idealMin*0.75 {
+			in.MoveX, in.MoveY = -fx, -fy
+		} else {
+			in.MoveX, in.MoveY = 0, 0
+		}
+	case "hologram":
+		if dist > idealMax {
+			in.MoveX, in.MoveY = fx*0.85+sx*0.4, fy*0.85+sy*0.4
+		} else if dist < idealMin {
+			in.MoveX, in.MoveY = -fx*0.8+sx*0.5, -fy*0.8+sy*0.5
+		} else {
+			in.MoveX, in.MoveY = sx*0.8, sy*0.8
+		}
+	default: // artisan & boss: full-speed aggressive weaving + mobility + skills
+		if dist > idealMax {
+			in.MoveX, in.MoveY = fx*0.85+sx*0.5, fy*0.85+sy*0.5
+		} else if dist < idealMin {
+			in.MoveX, in.MoveY = -fx*0.7+sx*0.7, -fy*0.7+sy*0.7
+		} else {
+			in.MoveX, in.MoveY = sx, sy
+		}
+		if b.MobilityCD == 0 && w.isClubWeaponMatched(b) {
+			if (isCloseMelee && dist > 3.2 && dist < 7.5) || (!isCloseMelee && dist < 3.5) {
+				in.ActionBit |= protocol.ActionMobilityTap
+			}
+		}
+	}
+
+	in.AimDistM = math.Min(11.5, math.Max(2.0, dist))
+	cadence := 1.35
+	switch b.Tier {
+	case "hologram":
+		cadence = 0.95
+	case "artisan":
+		cadence = 0.72
+	case "boss":
+		cadence = 0.62
+	}
+
+	if b.BotThinkTimer <= 0 && b.AttackCD == 0 && dist <= atkRange {
+		if b.NpcType == 6 && b.Name == "Acg_Xilin" {
+			if z := w.zones[b.MapID]; z != nil {
+				w.fireBossDanmaku(z, b)
+				b.BotThinkTimer = 1.3
+				b.LastInput = in
+				return
+			}
+		}
+		if (b.Tier == "artisan" || b.Tier == "boss") && b.ActiveCD == 0 && w.isClubWeaponMatched(b) && !strings.HasPrefix(wepKey, "WD") {
+			in.ActionBit |= protocol.ActionActive
+		} else {
+			in.ActionBit |= protocol.ActionAttack
+		}
+		b.BotThinkTimer = cadence
+	}
+
+	// WD bots detonate armed mines when target comes within blast radius
+	if wepKey == "WD" {
+		if z := w.zones[b.MapID]; z != nil {
+			for _, m := range z.Mines {
+				if m.OwnerID == b.ID && m.ArmLeft == 0 && TorusDistSq(m.X, m.Y, nearest.X, nearest.Y, MapSize) <= m.RadiusM*m.RadiusM {
+					w.detonateMinesLocked(b)
+					break
+				}
+			}
+		}
+	}
+
+	b.LastInput = in
+}
+
+// AllBotsSummary returns live bot ActorViews across all maps for tests and diagnostics.
+func (w *SimWorld) AllBotsSummary() []protocol.ActorView {
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	var out []protocol.ActorView
+	for _, a := range w.actors {
+		if a.IsBot && a.Alive {
+			v := w.toActorView(a, true)
+			out = append(out, v)
+		}
+	}
+	return out
+}

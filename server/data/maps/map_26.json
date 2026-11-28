@@ -1,0 +1,279 @@
+{
+  "id": 26,
+  "name": "键刃墓场",
+  "tag": "equip",
+  "branches": [
+    {
+      "branchId": 0,
+      "name": "键刃墓场",
+      "gridCoord": "A-1",
+      "description": "代表火与血的牺牲的曾经的战场。\n冰封的力量已经不在。\n你仍然感觉到一股苍凉的杀气！是你的错觉么！",
+      "bg": "26",
+      "events": [
+        "kagari_graveyard"
+      ],
+      "isIndoor": true,
+      "tag": "equip",
+      "itemSpawns": [
+        {
+          "areaStage": 0,
+          "count": 4,
+          "spawnTier": "ground",
+          "item": {
+            "name": "『王国之键』",
+            "kind": "WK",
+            "effect": 134,
+            "stack": 34
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "『王国之键D』",
+            "kind": "WK",
+            "effect": 168,
+            "stack": 34
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "『去往黎明』",
+            "kind": "WK",
+            "effect": 188,
+            "stack": 18,
+            "flags": [
+              "e"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "『约定守护』",
+            "kind": "WK",
+            "effect": 77,
+            "stack": 17,
+            "flags": [
+              "r"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 4,
+          "spawnTier": "ground",
+          "item": {
+            "name": "『地裂坚刃』",
+            "kind": "WK",
+            "effect": 140,
+            "stack": 30,
+            "flags": [
+              "c"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 4,
+          "spawnTier": "ground",
+          "item": {
+            "name": "『大地尽头』",
+            "kind": "WK",
+            "effect": 180,
+            "stack": 16,
+            "flags": [
+              "c"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "『寻星勇者』",
+            "kind": "WK",
+            "effect": 90,
+            "stack": 35,
+            "flags": [
+              "d"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "『英雄之证』",
+            "kind": "WK",
+            "effect": 50,
+            "stack": 19,
+            "flags": [
+              "r"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "『精灵之翼』",
+            "kind": "WK",
+            "effect": 160,
+            "stack": 19,
+            "flags": [
+              "e"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 6,
+          "spawnTier": "ground",
+          "item": {
+            "name": "『午夜钟声』",
+            "kind": "WK",
+            "effect": 160,
+            "stack": 19,
+            "flags": [
+              "w"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "冰封的『Oathkeeper』",
+            "kind": "WK",
+            "effect": 30,
+            "stack": 10,
+            "flags": [
+              "u"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "冰封的『Oblivion』",
+            "kind": "WK",
+            "effect": 30,
+            "stack": 10,
+            "flags": [
+              "i"
+            ]
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "冰封的『χ-blade』",
+            "kind": "WK",
+            "effect": 60,
+            "stack": 3,
+            "flags": [
+              "p",
+              "u",
+              "i"
+            ]
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "冰封的『虚空装备』",
+            "kind": "WK",
+            "effect": 40,
+            "stack": 4,
+            "flags": [
+              "p",
+              "w"
+            ]
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "冰封的『无名』",
+            "kind": "WK",
+            "effect": 40,
+            "stack": 4,
+            "flags": [
+              "u"
+            ]
+          }
+        }
+      ],
+      "spatial": {
+        "width": 60,
+        "height": 60,
+        "landmarks": [
+          {
+            "name": "键刃墓场中心",
+            "kind": "zone_center",
+            "x": 30,
+            "y": 30
+          }
+        ],
+        "chestPoints": [
+          {
+            "x": 15,
+            "y": 15
+          },
+          {
+            "x": 45,
+            "y": 45
+          }
+        ]
+      }
+    },
+    {
+      "branchId": 1,
+      "name": "键刃墓场",
+      "bg": "26",
+      "isIndoor": false,
+      "tag": "equip",
+      "spatial": {
+        "width": 60,
+        "height": 60,
+        "landmarks": [
+          {
+            "name": "键刃墓场中心",
+            "kind": "zone_center",
+            "x": 30,
+            "y": 30
+          }
+        ],
+        "chestPoints": [
+          {
+            "x": 15,
+            "y": 15
+          },
+          {
+            "x": 45,
+            "y": 45
+          }
+        ]
+      }
+    }
+  ]
+}

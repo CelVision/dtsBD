@@ -1,0 +1,238 @@
+{
+  "version": "dts2d-m0",
+  "baseMoveSpeedMps": 3,
+  "mapSizeMeters": 60,
+  "universalSkills": [
+    {
+      "id": "s_hp",
+      "name": "生命强化",
+      "description": "消耗技能点提高最大生命值 (HP/MHP)",
+      "maxLevel": 5
+    },
+    {
+      "id": "s_ad",
+      "name": "攻防强化",
+      "description": "消耗技能点提高基础攻击力与防御力",
+      "maxLevel": 5
+    },
+    {
+      "id": "f_heal",
+      "name": "自愈",
+      "description": "消耗技能点快速恢复生命与体力并清除异常伤势",
+      "maxLevel": 3
+    }
+  ],
+  "counters": {
+    "WC": "WF",
+    "WF": "WP",
+    "WG": "WC",
+    "WK": "WG",
+    "WP": "WK"
+  },
+  "clubs": [
+    {
+      "id": 2,
+      "name": "见敌必斩",
+      "primaryWeaponKey": "WK",
+      "countersTarget": "WG",
+      "mobility": {
+        "id": "wk_dash",
+        "name": "定向冲刺",
+        "type": "dash",
+        "talentScalable": true,
+        "distanceM": 2.5,
+        "durationSec": 0.16,
+        "cooldownSec": 4,
+        "staminaCost": 18
+      },
+      "passive": {
+        "id": "wk_triple_combo",
+        "name": "三段连斩",
+        "description": "第三刀触发强力斩击连段与额外破防判定",
+        "talentScalable": true,
+        "maxLevel": 5
+      },
+      "active": {
+        "id": "wk_deflect",
+        "name": "偏折",
+        "description": "主动偏折并反弹射系子弹/投射物",
+        "talentScalable": true,
+        "maxLevel": 5,
+        "cooldownSec": 6,
+        "staminaCost": 20
+      }
+    },
+    {
+      "id": 1,
+      "name": "街头霸王",
+      "primaryWeaponKey": "WP",
+      "countersTarget": "WK",
+      "mobility": {
+        "id": "wp_charge",
+        "name": "野蛮冲撞",
+        "type": "charge",
+        "talentScalable": true,
+        "speedMps": 4.4,
+        "accelSec": 0.3,
+        "durationSec": 2,
+        "staggerSec": 0.2,
+        "superArmor": true,
+        "canEarlyBrake": true,
+        "cooldownSec": 7,
+        "staminaCost": 25
+      },
+      "passive": {
+        "id": "wp_brawler_guard",
+        "name": "强韧体魄",
+        "description": "平 A 抬手携带霸体并常驻提升近身抗性与防御",
+        "talentScalable": true,
+        "maxLevel": 5
+      },
+      "active": {
+        "id": "wp_charged_stun",
+        "name": "蓄力闷棍",
+        "description": "蓄力挥击造成高额击晕硬直，正面压制高频近战",
+        "talentScalable": true,
+        "maxLevel": 5,
+        "cooldownSec": 8,
+        "staminaCost": 22
+      }
+    },
+    {
+      "id": 9,
+      "name": "超能力者",
+      "primaryWeaponKey": "WF",
+      "countersTarget": "WP",
+      "mobility": {
+        "id": "wf_phase",
+        "name": "虚化飘飞",
+        "type": "phase_float",
+        "talentScalable": true,
+        "speedMps": 3.7,
+        "windupSec": 0.35,
+        "durationSec": 3,
+        "invulnerable": true,
+        "cooldownSec": 10,
+        "staminaCost": 30
+      },
+      "passive": {
+        "id": "wf_true_damage",
+        "name": "灵力贯通",
+        "description": "额外消耗体力使符札/法器附带无视防御真实伤害与减速",
+        "talentScalable": true,
+        "maxLevel": 5
+      },
+      "active": {
+        "id": "wf_talismans",
+        "name": "灵符急袭",
+        "description": "释放不同射程组合的灵符压制并附加减速 Debuff",
+        "talentScalable": true,
+        "maxLevel": 5,
+        "cooldownSec": 6,
+        "staminaCost": 18
+      }
+    },
+    {
+      "id": 3,
+      "name": "灌篮高手",
+      "primaryWeaponKey": "WC",
+      "countersTarget": "WF",
+      "mobility": {
+        "id": "wc_sprint",
+        "name": "高速疾跑",
+        "type": "sprint",
+        "talentScalable": true,
+        "speedMps": 4.2,
+        "accelSec": 0.5,
+        "holdToSustain": true,
+        "interruptedByAction": true,
+        "interruptTalentId": "wc_sprint_unbroken",
+        "cooldownSec": 1.5,
+        "staminaCost": 12
+      },
+      "passive": {
+        "id": "wc_homing",
+        "name": "智能预判",
+        "description": "投掷物具备落点预判提示与轻微飞行轨迹追踪修正",
+        "talentScalable": true,
+        "maxLevel": 5
+      },
+      "active": {
+        "id": "wc_burst_throw",
+        "name": "急停急起连投",
+        "description": "快速抛射多发带弧线追踪的投掷物拉开安全距离",
+        "talentScalable": true,
+        "maxLevel": 5,
+        "cooldownSec": 5.5,
+        "staminaCost": 16
+      }
+    },
+    {
+      "id": 4,
+      "name": "狙击鹰眼",
+      "primaryWeaponKey": "WG",
+      "countersTarget": "WC",
+      "mobility": {
+        "id": "wg_roll",
+        "name": "持枪翻滚",
+        "type": "roll",
+        "talentScalable": true,
+        "distanceM": 2.2,
+        "durationSec": 0.5,
+        "cooldownSec": 4.5,
+        "staminaCost": 18
+      },
+      "passive": {
+        "id": "wg_eagle_sector",
+        "name": "鹰眼扇形侦察",
+        "description": "瞄准方向的扇形区域额外增加索敌视野距离",
+        "talentScalable": true,
+        "maxLevel": 5
+      },
+      "active": {
+        "id": "wg_suppress",
+        "name": "精密压制",
+        "description": "瞬时高初速射击，压制中远距离投掷与施法前摇",
+        "talentScalable": true,
+        "maxLevel": 5,
+        "cooldownSec": 6.5,
+        "staminaCost": 20
+      }
+    },
+    {
+      "id": 5,
+      "name": "拆弹专家",
+      "primaryWeaponKey": "WD",
+      "countersTarget": "NONE",
+      "mobility": {
+        "id": "wd_camouflage",
+        "name": "环境伪装潜行",
+        "type": "stealth_camouflage",
+        "talentScalable": true,
+        "speedMps": 0.8,
+        "detectRadiusM": 2.5,
+        "holdToSustain": true,
+        "cooldownSec": 2,
+        "staminaCost": 8
+      },
+      "passive": {
+        "id": "wd_multi_mine",
+        "name": "多雷同步部署",
+        "description": "初始最多同时部署 1 枚遥控爆炸物；每升 1 级最大部署上限 +1（满级 6 枚），按 E 同步起爆",
+        "talentScalable": true,
+        "maxLevel": 5
+      },
+      "active": {
+        "id": "wd_smoke_bomb",
+        "name": "烟雾弹",
+        "description": "立刻在脚下或指定落点生成遮蔽视野的烟幕掩护撤退",
+        "talentScalable": true,
+        "maxLevel": 5,
+        "cooldownSec": 11,
+        "staminaCost": 24,
+        "smokeRadiusM": 4.5,
+        "smokeDurationSec": 5
+      }
+    }
+  ]
+}

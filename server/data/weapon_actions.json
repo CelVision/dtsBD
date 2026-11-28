@@ -1,0 +1,107 @@
+{
+  "version": "dts2d-m0",
+  "profiles": {
+    "WC": {
+      "kind": "WC",
+      "name": "投系抛物投掷物",
+      "category": "lob",
+      "rangeM": 11.5,
+      "windupSec": 0.12,
+      "activeSec": 0.06,
+      "recoverySec": 0.3,
+      "projectileMps": 8.5,
+      "homingDegPerSec": 18,
+      "blastRadiusM": 1.4,
+      "staminaCost": 9
+    },
+    "WD": {
+      "kind": "WD",
+      "name": "爆系爆炸物",
+      "category": "trap",
+      "rangeM": 5.5,
+      "windupSec": 0.22,
+      "activeSec": 0.05,
+      "recoverySec": 0.3,
+      "fuseDelaySec": 2,
+      "blastRadiusM": 3.5,
+      "baseMaxMines": 1,
+      "staminaCost": 12
+    },
+    "WF": {
+      "kind": "WF",
+      "name": "灵系长条魔法波",
+      "category": "wave",
+      "rangeM": 4.5,
+      "widthM": 1.5,
+      "windupSec": 0.16,
+      "activeSec": 0.12,
+      "recoverySec": 0.34,
+      "staminaCost": 10
+    },
+    "WG": {
+      "kind": "WG",
+      "name": "射系枪械",
+      "category": "hitscan",
+      "rangeM": 18,
+      "windupSec": 0.1,
+      "activeSec": 0.04,
+      "recoverySec": 0.58,
+      "projectileMps": 36,
+      "magazineSize": 6,
+      "reloadSec": 1.8,
+      "staminaCost": 6
+    },
+    "WJ": {
+      "kind": "WJ",
+      "name": "射系重型枪械",
+      "category": "hitscan",
+      "rangeM": 21,
+      "windupSec": 0.18,
+      "activeSec": 0.05,
+      "recoverySec": 0.87,
+      "projectileMps": 42,
+      "magazineSize": 4,
+      "reloadSec": 2.2,
+      "staminaCost": 12
+    },
+    "WK": {
+      "kind": "WK",
+      "name": "斩系锐器",
+      "category": "melee",
+      "rangeM": 2.2,
+      "arcDeg": 115,
+      "windupSec": 0.12,
+      "activeSec": 0.09,
+      "recoverySec": 0.18,
+      "comboSteps": 3,
+      "comboWindowSec": 0.45,
+      "staminaCost": 8
+    },
+    "WN": {
+      "kind": "WN",
+      "name": "空手/拳脚",
+      "category": "melee",
+      "rangeM": 1.4,
+      "arcDeg": 85,
+      "windupSec": 0.14,
+      "activeSec": 0.08,
+      "recoverySec": 0.22,
+      "comboSteps": 2,
+      "comboWindowSec": 0.4,
+      "staminaCost": 4
+    },
+    "WP": {
+      "kind": "WP",
+      "name": "殴系钝器",
+      "category": "melee",
+      "rangeM": 2,
+      "arcDeg": 105,
+      "windupSec": 0.26,
+      "activeSec": 0.12,
+      "recoverySec": 0.34,
+      "comboSteps": 2,
+      "comboWindowSec": 0.5,
+      "staminaCost": 10
+    }
+  }
+}

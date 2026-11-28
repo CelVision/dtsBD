@@ -1,0 +1,141 @@
+{
+  "id": 0,
+  "name": "无月之影",
+  "branches": [
+    {
+      "branchId": 0,
+      "name": "无月之影",
+      "gridCoord": "B-2",
+      "description": "充满了灵力的永久禁区，也是整个战场的入口。\n逗留在这里也许会被时空吞噬……\n买完东西就快点离开吧。",
+      "bg": "0",
+      "isIndoor": false,
+      "flags": [
+        "deepzone",
+        "norandom_drop",
+        "norandom_npc",
+        "lockbranch"
+      ],
+      "itemSpawns": [
+        {
+          "areaStage": 0,
+          "count": 16,
+          "spawnTier": "ground",
+          "item": {
+            "name": "【最终机枪防线】",
+            "kind": "TO",
+            "effect": 400,
+            "stack": 1,
+            "meta": "1"
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 16,
+          "spawnTier": "ground",
+          "item": {
+            "name": "【最终火炮防线】",
+            "kind": "TO",
+            "effect": 500,
+            "stack": 1,
+            "meta": "1"
+          }
+        },
+        {
+          "areaStage": 2,
+          "count": 16,
+          "spawnTier": "ground",
+          "item": {
+            "name": "【最终结界防线】",
+            "kind": "TO",
+            "effect": 600,
+            "stack": 1,
+            "meta": "1"
+          }
+        },
+        {
+          "areaStage": 3,
+          "count": 16,
+          "spawnTier": "ground",
+          "item": {
+            "name": "【最终能量防线】",
+            "kind": "TO",
+            "effect": 800,
+            "stack": 1,
+            "meta": "1"
+          }
+        },
+        {
+          "areaStage": 4,
+          "count": 16,
+          "spawnTier": "ground",
+          "item": {
+            "name": "【最终数据防线】",
+            "kind": "TO",
+            "effect": 1000,
+            "stack": 1,
+            "meta": "1"
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "煤气罐",
+            "kind": "GBi",
+            "effect": 1,
+            "stack": 10
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "曾经的荣光-煤气",
+            "kind": "EW",
+            "effect": 1,
+            "stack": 1,
+            "meta": "10"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "chest",
+          "item": {
+            "name": "→【神器任意门】←",
+            "kind": "ZA",
+            "effect": 1,
+            "stack": 1
+          }
+        }
+      ],
+      "npcSpawns": {
+        "1": 1
+      },
+      "spatial": {
+        "width": 60,
+        "height": 60,
+        "landmarks": [
+          {
+            "name": "无月之影中心",
+            "kind": "zone_center",
+            "x": 30,
+            "y": 30
+          }
+        ],
+        "chestPoints": [
+          {
+            "x": 15,
+            "y": 15
+          },
+          {
+            "x": 45,
+            "y": 45
+          }
+        ]
+      }
+    }
+  ]
+}

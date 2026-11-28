@@ -1,0 +1,195 @@
+{
+  "version": "dts2d-m0",
+  "gameMapsMode": {
+    "entry": 0,
+    "pick": {
+      "equip": 3,
+      "growth": 3,
+      "seed": 2,
+      "shop": 1
+    },
+    "exclude": [
+      34
+    ]
+  },
+  "rules": [
+    {
+      "typeId": 14,
+      "spawnStage": "init",
+      "num": 0,
+      "targetMode": "any"
+    },
+    {
+      "typeId": 15,
+      "spawnStage": "init",
+      "num": 0,
+      "targetMode": "any"
+    },
+    {
+      "typeId": 19,
+      "spawnStage": "init",
+      "num": 0,
+      "targetMode": "map_ids",
+      "mapIds": [
+        0
+      ]
+    },
+    {
+      "typeId": 90,
+      "spawnStage": "init",
+      "num": 280,
+      "targetMode": "any"
+    },
+    {
+      "typeId": 91,
+      "spawnStage": "init",
+      "num": 1,
+      "targetMode": "any"
+    },
+    {
+      "typeId": 92,
+      "spawnStage": "init",
+      "num": 100,
+      "targetMode": "any",
+      "exclude": [
+        "✦真实的火种"
+      ]
+    },
+    {
+      "typeId": 1,
+      "spawnStage": "add",
+      "num": 1,
+      "targetMode": "map_ids",
+      "mapIds": [
+        0
+      ]
+    },
+    {
+      "typeId": 2,
+      "spawnStage": "add",
+      "num": 16,
+      "targetMode": "any"
+    },
+    {
+      "typeId": 4,
+      "spawnStage": "add",
+      "num": 1,
+      "targetMode": "map_name",
+      "mapName": "雏菊之丘"
+    },
+    {
+      "typeId": 5,
+      "spawnStage": "add",
+      "num": 2,
+      "targetMode": "any"
+    },
+    {
+      "typeId": 6,
+      "spawnStage": "add",
+      "num": 1,
+      "targetMode": "any"
+    },
+    {
+      "typeId": 7,
+      "spawnStage": "add",
+      "num": 3,
+      "targetMode": "any"
+    },
+    {
+      "typeId": 9,
+      "spawnStage": "add",
+      "num": 1,
+      "targetMode": "map_ids",
+      "mapIds": [
+        0
+      ]
+    },
+    {
+      "typeId": 11,
+      "spawnStage": "add",
+      "num": 6,
+      "targetMode": "any"
+    },
+    {
+      "typeId": 12,
+      "spawnStage": "add",
+      "num": 1,
+      "targetMode": "any"
+    },
+    {
+      "typeId": 13,
+      "spawnStage": "add",
+      "num": 3,
+      "targetMode": "any"
+    },
+    {
+      "typeId": 15,
+      "spawnStage": "add",
+      "num": 1,
+      "targetMode": "any"
+    },
+    {
+      "typeId": 19,
+      "spawnStage": "add",
+      "num": 1,
+      "targetMode": "map_ids",
+      "mapIds": [
+        0
+      ]
+    },
+    {
+      "typeId": 25,
+      "spawnStage": "add",
+      "num": 0,
+      "targetMode": "any"
+    },
+    {
+      "typeId": 89,
+      "spawnStage": "add",
+      "num": 1,
+      "targetMode": "any"
+    },
+    {
+      "typeId": 90,
+      "spawnStage": "add",
+      "num": 1,
+      "targetMode": "any"
+    },
+    {
+      "typeId": 92,
+      "spawnStage": "add",
+      "num": 100,
+      "targetMode": "any"
+    },
+    {
+      "typeId": 99,
+      "spawnStage": "add",
+      "num": 1,
+      "targetMode": "any"
+    }
+  ],
+  "subMapOverrides": {
+    "92": {
+      "✦希望的焰火": [
+        12,
+        29
+      ],
+      "✦怜悯的永火": [
+        18,
+        23
+      ],
+      "✦执念的残火": [
+        20,
+        24
+      ],
+      "✦爱恋的埋火": [
+        3,
+        22
+      ],
+      "✦覆唱的篝火": [
+        2,
+        15
+      ]
+    }
+  }
+}

@@ -1,0 +1,429 @@
+{
+  "id": 14,
+  "name": "光坂高校",
+  "tag": "shop",
+  "branches": [
+    {
+      "branchId": 0,
+      "name": "光坂高校",
+      "gridCoord": "H-8",
+      "description": "长长的坂道的尽头是一所学校。\n学校规模不小，但总给人寂寥无人之感。\n从校内的自动售货机似乎能买到些什么。",
+      "bg": "14",
+      "isIndoor": true,
+      "tag": "shop",
+      "itemSpawns": [
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "手枪子弹",
+            "kind": "GB",
+            "effect": 1,
+            "stack": 12
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "粉笔",
+            "kind": "WC",
+            "effect": 2,
+            "stack": 30
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 6,
+          "spawnTier": "ground",
+          "item": {
+            "name": "一整盒粉笔",
+            "kind": "WC",
+            "effect": 60,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "彩色粉笔",
+            "kind": "WC",
+            "effect": 5,
+            "stack": 30
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 6,
+          "spawnTier": "ground",
+          "item": {
+            "name": "一整盒彩色粉笔",
+            "kind": "WC",
+            "effect": 150,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "粉笔灰",
+            "kind": "WC",
+            "effect": 1,
+            "stack": 1,
+            "flags": [
+              "p"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "黑板擦",
+            "kind": "WC",
+            "effect": 30,
+            "stack": 2
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "灯油",
+            "kind": "WC",
+            "effect": 8,
+            "stack": 1,
+            "flags": [
+              "u"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "装有未知试剂的烧瓶",
+            "kind": "WC",
+            "effect": 128,
+            "stack": 10,
+            "flags": [
+              "p"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "拖把",
+            "kind": "WP",
+            "effect": 35,
+            "stack": 2
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "疗伤药",
+            "kind": "HH",
+            "effect": 40,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "疗伤药",
+            "kind": "HH",
+            "effect": 40,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "疗伤药",
+            "kind": "PH",
+            "effect": 40,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "疗伤药",
+            "kind": "PH",
+            "effect": 40,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "人体模型",
+            "kind": "WP",
+            "effect": 20,
+            "stack": -1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "巨大三角板",
+            "kind": "WP",
+            "effect": 80,
+            "stack": -1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "巨大圆规",
+            "kind": "WK",
+            "effect": 80,
+            "stack": -1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "椅子",
+            "kind": "WP",
+            "effect": 100,
+            "stack": -1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "name": "椅子",
+            "kind": "WP",
+            "effect": 150,
+            "stack": -1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 7,
+          "spawnTier": "ground",
+          "item": {
+            "name": "冰沙",
+            "kind": "HH",
+            "effect": 80,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "冰沙",
+            "kind": "PH2",
+            "effect": 80,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "木质球棒",
+            "kind": "WP",
+            "effect": 32,
+            "stack": 10
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "铝球棒",
+            "kind": "WP",
+            "effect": 99,
+            "stack": 9
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 4,
+          "spawnTier": "ground",
+          "item": {
+            "name": "地雷",
+            "kind": "TN",
+            "effect": 300,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 8,
+          "spawnTier": "ground",
+          "item": {
+            "name": "地雷",
+            "kind": "TO",
+            "effect": 300,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "【智代专用熊装】",
+            "kind": "DB",
+            "effect": 80,
+            "stack": 20,
+            "flags": [
+              "G",
+              "D"
+            ]
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 0,
+          "spawnTier": "ground",
+          "item": {
+            "name": "【智代专用熊装】",
+            "kind": "DB",
+            "effect": 80,
+            "stack": 20,
+            "flags": [
+              "G",
+              "D"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 20,
+          "spawnTier": "ground",
+          "item": {
+            "name": "「电子龙」-仮",
+            "kind": "WC",
+            "effect": 50,
+            "stack": 20
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "光坂高校校服",
+            "kind": "DB",
+            "effect": 22,
+            "stack": 22
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "《221的照片》",
+            "kind": "WC",
+            "effect": 221,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "《广辞苑》",
+            "kind": "WC",
+            "effect": 100,
+            "stack": 1
+          }
+        }
+      ],
+      "spatial": {
+        "width": 60,
+        "height": 60,
+        "landmarks": [
+          {
+            "name": "光坂高校中心",
+            "kind": "zone_center",
+            "x": 30,
+            "y": 30
+          }
+        ],
+        "chestPoints": [
+          {
+            "x": 15,
+            "y": 15
+          },
+          {
+            "x": 45,
+            "y": 45
+          }
+        ]
+      }
+    },
+    {
+      "branchId": 1,
+      "name": "澄空学园",
+      "gridCoord": "H-8",
+      "description": "整座学园坐落在小山丘上。\n学校规模不小，但总给人寂寥无人之感。\n从校内的自动售货机似乎能买到些什么。",
+      "bg": "14",
+      "isIndoor": true,
+      "tag": "shop",
+      "spatial": {
+        "width": 60,
+        "height": 60,
+        "landmarks": [
+          {
+            "name": "澄空学园中心",
+            "kind": "zone_center",
+            "x": 30,
+            "y": 30
+          }
+        ],
+        "chestPoints": [
+          {
+            "x": 15,
+            "y": 15
+          },
+          {
+            "x": 45,
+            "y": 45
+          }
+        ]
+      }
+    }
+  ]
+}

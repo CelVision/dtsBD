@@ -1,0 +1,230 @@
+{
+  "id": 8,
+  "name": "白穗神社",
+  "tag": "growth",
+  "branches": [
+    {
+      "branchId": 0,
+      "name": "白穗神社",
+      "gridCoord": "E-10",
+      "description": "神社空无一人。\n但是，在这里仰望天空的话，总觉得会被某种忧伤的思绪所感染。",
+      "bg": "8",
+      "isIndoor": false,
+      "tag": "growth",
+      "itemSpawns": [
+        {
+          "areaStage": 99,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "空白符卡",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "御神签",
+            "kind": "Y",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "name": "御神签",
+            "kind": "Y",
+            "effect": 1,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "落魂符",
+            "kind": "WF",
+            "effect": 20,
+            "stack": 30,
+            "flags": [
+              "d"
+            ]
+          }
+        },
+        {
+          "areaStage": 2,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "落魂符",
+            "kind": "WF",
+            "effect": 20,
+            "stack": 30,
+            "flags": [
+              "d"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "面具",
+            "kind": "DH",
+            "effect": 4,
+            "stack": 5
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "巫女服",
+            "kind": "DB",
+            "effect": 10,
+            "stack": 15
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "name": "白色的羽毛",
+            "kind": "WK",
+            "effect": 20,
+            "stack": 200,
+            "flags": [
+              "i"
+            ]
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 8,
+          "spawnTier": "ground",
+          "item": {
+            "name": "闪耀的羽毛",
+            "kind": "WK",
+            "effect": 40,
+            "stack": 400,
+            "flags": [
+              "i"
+            ]
+          }
+        },
+        {
+          "areaStage": 2,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "name": "彩虹光芒的羽毛",
+            "kind": "WK",
+            "effect": 75,
+            "stack": 750,
+            "flags": [
+              "i"
+            ]
+          }
+        },
+        {
+          "areaStage": 3,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "翼人的羽毛",
+            "kind": "WK",
+            "effect": 125,
+            "stack": 1250,
+            "flags": [
+              "i"
+            ]
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "地雷",
+            "kind": "TN",
+            "effect": 300,
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "name": "地雷",
+            "kind": "TO",
+            "effect": 300,
+            "stack": 1
+          }
+        }
+      ],
+      "spatial": {
+        "width": 60,
+        "height": 60,
+        "landmarks": [
+          {
+            "name": "白穗神社中心",
+            "kind": "zone_center",
+            "x": 30,
+            "y": 30
+          }
+        ],
+        "chestPoints": [
+          {
+            "x": 15,
+            "y": 15
+          },
+          {
+            "x": 45,
+            "y": 45
+          }
+        ]
+      }
+    },
+    {
+      "branchId": 1,
+      "name": "白穗神社",
+      "bg": "8",
+      "isIndoor": false,
+      "tag": "growth",
+      "spatial": {
+        "width": 60,
+        "height": 60,
+        "landmarks": [
+          {
+            "name": "白穗神社中心",
+            "kind": "zone_center",
+            "x": 30,
+            "y": 30
+          }
+        ],
+        "chestPoints": [
+          {
+            "x": 15,
+            "y": 15
+          },
+          {
+            "x": 45,
+            "y": 45
+          }
+        ]
+      }
+    }
+  ]
+}

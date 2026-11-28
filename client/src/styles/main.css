@@ -1,0 +1,416 @@
+@import "tailwindcss";
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+}
+
+input,
+textarea,
+select {
+  user-select: text;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #0b0d12;
+  color: #ddd;
+  font-family: Tahoma, Verdana, "Microsoft YaHei", sans-serif;
+  font-size: 12px;
+}
+
+/* --- In-Game Arena HUD Utilities (GameArena.vue / RightMenu.vue) --- */
+.dts-panel {
+  background: rgba(18, 21, 28, 0.88);
+  border: 1px solid #495264;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+}
+
+.dts-btn {
+  background: linear-gradient(to bottom, #343b48, #1c2029);
+  color: #e6ecf5;
+  border: 1px solid #606c82;
+  padding: 3px 8px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.dts-btn:hover:not(:disabled) {
+  border-color: #98fb98;
+  color: #98fb98;
+}
+
+.dts-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.dts-btn.active {
+  border-color: #98fb98;
+  background: linear-gradient(to bottom, #244032, #15281f);
+  color: #98fb98;
+}
+
+/* --- Classic PHPDTS Portal & Shell Styling (header.htm / style_20190718.css / frontend/main.css) --- */
+.dts-shell-bg {
+  background-color: #111;
+  background-position: 50% 50%;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  color: #ddd;
+  font: 12px Tahoma, Verdana, "Microsoft YaHei", sans-serif;
+  text-align: center;
+}
+
+.dts-shell-bg a {
+  color: #ddd;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.dts-shell-bg a:hover {
+  color: #98fb98;
+  text-decoration: underline;
+}
+
+.dts-shell-bg input,
+.dts-shell-bg select,
+.dts-shell-bg textarea {
+  background-color: #1c1c1c;
+  color: #eee;
+  border: 1px solid #666;
+  font: 12px Tahoma, Verdana, "Microsoft YaHei", sans-serif;
+  padding: 3px 6px;
+  outline: none;
+}
+
+.dts-shell-bg input:focus,
+.dts-shell-bg select:focus,
+.dts-shell-bg textarea:focus {
+  border-color: #98fb98;
+}
+
+.dts-classic-btn,
+.b_button {
+  display: inline-block;
+  background: linear-gradient(to bottom, #3a3a3a, #1f1f1f);
+  color: #eee;
+  border: 1px solid #777;
+  padding: 3px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.bc_black {
+  background: linear-gradient(to bottom, #3c3c3c, #171717);
+}
+
+.dts-classic-btn:hover:not(:disabled),
+.b_button:hover:not(:disabled) {
+  border-color: #98fb98;
+  color: #98fb98;
+  text-decoration: none;
+}
+
+.dts-classic-btn:disabled,
+.b_button:disabled {
+  background: #232323;
+  color: #7d7d7d;
+  border-color: #444;
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+
+.title {
+  color: #cceafa;
+  font-size: 30px;
+  font-weight: bold;
+  font-family: "微软雅黑", "Microsoft YaHei", sans-serif;
+  text-decoration: underline;
+  text-align: center;
+  margin: 10px 0 6px;
+  letter-spacing: 2px;
+}
+
+.subtitle {
+  color: #cceafa;
+  font-size: 18px;
+  font-weight: bold;
+  font-family: "微软雅黑", "Microsoft YaHei", sans-serif;
+  text-align: center;
+  margin: 8px 0;
+}
+
+.subtitle2 {
+  font-family: "微软雅黑", "Microsoft YaHei", sans-serif;
+  color: #98fb98;
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.headerlink {
+  font-size: 12px;
+  line-height: 24px;
+  margin: 4px auto 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 2px 8px;
+  padding: 0 12px;
+}
+
+.headerlink a {
+  color: #ddd;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.headerlink a:hover,
+.headerlink a.is-active {
+  color: #98fb98;
+  text-decoration: underline;
+}
+
+.drop {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 156px;
+  background-color: rgba(42, 18, 56, 0.94);
+  border: 1px solid #9648be;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.85);
+  z-index: 200;
+  padding: 4px 0;
+  text-align: left;
+}
+
+.drop:hover .dropdown-menu,
+.drop:focus-within .dropdown-menu {
+  display: block;
+}
+
+.dropdown-menu a,
+.dropdown-menu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 4px 10px;
+  background: transparent;
+  border: 0;
+  color: #eee;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.dropdown-menu a:hover,
+.dropdown-menu button:hover {
+  background-color: rgba(150, 72, 190, 0.45);
+  color: #98fb98;
+  text-decoration: none;
+}
+
+/* Emerald-dark classic PHPDTS bordered tables */
+table.dts-table {
+  border-collapse: collapse;
+  border: 1px solid #111;
+  margin-left: auto;
+  margin-right: auto;
+  color: #ddd;
+}
+
+table.dts-table td,
+table.dts-table th {
+  border-right: 1px solid #111;
+  border-bottom: 1px solid #111;
+  padding: 5px 8px;
+  vertical-align: middle;
+}
+
+.b1 {
+  background-color: rgba(24, 81, 56, 0.65);
+  color: #fff;
+  font-weight: bold;
+  text-align: center;
+  border-right: 1px solid #111;
+  border-bottom: 1px solid #111;
+}
+
+.b2 {
+  background-color: rgba(24, 81, 56, 0.44);
+  color: #eee;
+  font-weight: bold;
+  text-align: center;
+  border-right: 1px solid #111;
+  border-bottom: 1px solid #111;
+}
+
+.b3 {
+  background-color: rgba(17, 17, 17, 0.62);
+  color: #ddd;
+  border-right: 1px solid #111;
+  border-bottom: 1px solid #111;
+}
+
+.b4 {
+  background-color: rgba(28, 28, 28, 0.72);
+  color: #eee;
+  border: 1px solid #444;
+}
+
+.b5 {
+  background-color: rgba(24, 81, 56, 0.25);
+  border: 1px solid #444;
+}
+
+.yellow { color: #ff0; }
+.lime { color: #0f0; }
+.clan, .cyan { color: #0ff; }
+.evergreen { color: #98fb98; }
+.red { color: #f66; }
+.grey { color: #999; }
+.gold { color: #ffd700; }
+.linen { color: #faf0e6; }
+.orange { color: #ffa500; }
+.purple { color: #d87093; }
+.white { color: #fff; }
+.b { font-weight: bold; }
+
+/* Scoped Help Pages & Navigation Grid */
+.dts-help-intro {
+  text-align: left;
+  line-height: 1.7;
+  color: #ddd;
+  padding: 12px 16px;
+  background: rgba(12, 16, 14, 0.72);
+  border: 1px solid #28493b;
+}
+
+.menutbl {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+.menutbl td {
+  border: 1px solid #111;
+  padding: 6px 8px;
+}
+
+.menutbl a {
+  color: #ddd;
+  font-weight: bold;
+}
+
+.menutbl a:hover,
+.menutbl a.is-active {
+  color: #98fb98;
+  text-decoration: underline;
+}
+
+/* Classic Message Boxes */
+.message_line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.message_box {
+  width: 290px;
+  min-height: 140px;
+  background: rgba(17, 17, 17, 0.75);
+  border: 1px solid #666;
+  padding: 8px 10px;
+  text-align: left;
+}
+
+.message_hr {
+  border: 0;
+  border-top: 1px dashed #777;
+  margin: 5px 0;
+}
+
+/* Classic NPC Codex Frame (.icon) */
+.icon {
+  position: relative;
+  display: inline-block;
+  width: 140px;
+  height: 80px;
+  overflow: hidden;
+  vertical-align: middle;
+  border: 1px solid #444;
+  background: #0a0c10;
+}
+
+/* --- M2.4 Combat Status Borders & Recoil Screen VFX --- */
+@keyframes ailFlame {
+  0%, 100% { box-shadow: 0 0 8px 2px rgba(249, 115, 22, 0.85), inset 0 0 8px rgba(239, 68, 68, 0.65); border-color: #fb923c; }
+  50% { box-shadow: 0 0 15px 4px rgba(239, 68, 68, 0.95), inset 0 0 12px rgba(251, 146, 60, 0.8); border-color: #fef08a; }
+}
+
+@keyframes ailShock {
+  0%, 100% { box-shadow: 0 0 6px 2px rgba(250, 204, 21, 0.8); border-color: #facc15; }
+  45% { box-shadow: 0 0 16px 3px rgba(254, 240, 138, 1); border-color: #ffffff; }
+  60% { box-shadow: 0 0 3px 1px rgba(250, 204, 21, 0.4); border-color: #ca8a04; }
+}
+
+@keyframes ailChaos {
+  0%, 100% { box-shadow: 0 0 10px 2px rgba(232, 121, 249, 0.85); border-color: #e879f9; }
+  50% { box-shadow: 0 0 16px 4px rgba(192, 132, 252, 0.95); border-color: #f472b6; }
+}
+
+.ail-p {
+  border-color: #a855f7 !important;
+  box-shadow: 0 0 12px 3px rgba(168, 85, 247, 0.78), inset 0 0 10px rgba(126, 34, 206, 0.55);
+}
+
+.ail-u {
+  animation: ailFlame 0.65s infinite ease-in-out;
+}
+
+.ail-i {
+  border-color: #67e8f9 !important;
+  box-shadow: 0 0 12px 3px rgba(34, 211, 238, 0.8), inset 0 0 10px rgba(165, 243, 252, 0.55);
+}
+
+.ail-e {
+  animation: ailShock 0.35s infinite steps(2, end);
+}
+
+.ail-w {
+  animation: ailChaos 0.9s infinite ease-in-out;
+}
+
+@keyframes recoilHeavyPulse {
+  0% { opacity: 1; }
+  100% { opacity: 0.72; }
+}
+
+.dts-recoil-heavy {
+  background:
+    repeating-linear-gradient(125deg, rgba(220, 38, 38, 0.55) 0px, rgba(220, 38, 38, 0.55) 6px, transparent 6px, transparent 22px) top / 100% 26px no-repeat,
+    repeating-linear-gradient(-125deg, rgba(220, 38, 38, 0.55) 0px, rgba(220, 38, 38, 0.55) 6px, transparent 6px, transparent 22px) bottom / 100% 26px no-repeat,
+    radial-gradient(ellipse at center, transparent 58%, rgba(185, 28, 28, 0.55) 90%, rgba(239, 68, 68, 0.82) 100%);
+  box-shadow: inset 0 0 55px 18px rgba(220, 38, 38, 0.75);
+  animation: recoilHeavyPulse 0.18s infinite alternate;
+}
+
+.dts-recoil-light {
+  background: radial-gradient(ellipse at center, transparent 74%, rgba(239, 68, 68, 0.24) 100%);
+  box-shadow: inset 0 0 32px 8px rgba(248, 113, 113, 0.34);
+}
