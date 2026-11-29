@@ -372,10 +372,6 @@
           + 打开「附近」栏查看全部 ({{ nearbyOpenedChestItems.length + nearbyGroundItems.length }} 件)
         </button>
       </div>
-
-      <div class="text-xs text-slate-400 px-1 pt-1 border-t border-[#2c3342]">
-        [F] 开箱/附近/拾取 | 拖出地图可丢弃
-      </div>
     </div>
 
     <!-- Top-Right: Reused Location Thumbnail + 60m x 60m Radar + Key Zoom Controls -->
@@ -444,45 +440,33 @@
       </div>
     </div>
 
-    <!-- Bottom-Left: Dev Sandbox Bar (Demo Mode Only) + Tactical Controls & Hints -->
-    <div v-if="snap" data-ui-panel="true" class="dts-panel absolute bottom-3.5 left-3.5 p-2.5 rounded-sm space-y-1.5 max-w-[390px] xl:max-w-[440px]">
-      <template v-if="isDemoRoom">
-        <div class="flex flex-wrap items-center gap-2 text-[14px]">
-          <span class="text-[#cceafa] font-bold mr-1">六系试验切换 (Demo):</span>
-          <button
-            v-for="c in clubs"
-            :key="c.id"
-            class="dts-btn !py-1 !px-3 text-[14px]"
-            :class="{ active: snap.self.clubId === c.id }"
-            @click="sendCmd($event, 'switch_club', { clubId: c.id })"
-          >
-            {{ c.primaryWeaponKey }}·{{ c.name }}
-          </button>
-        </div>
-        <div class="flex flex-wrap items-center gap-2 text-[13px]">
-          <button class="dts-btn !py-1 !px-2.5 text-[13px]" :class="{ active: snap.self.unbrokenTalent }" @click="sendCmd($event, 'toggle_talent')">
-            投系天赋[疾跑不断流]: {{ snap.self.unbrokenTalent ? 'ON' : 'OFF' }}
-          </button>
-          <button class="dts-btn !py-1 !px-2.5 text-[13px]" @click="sendCmd($event, 'demo_inflict')">测试: 挂伤/异常</button>
-          <button
-            class="dts-btn !py-1 !px-2.5 text-[13px] text-amber-300"
-            :disabled="snap.matchPhase === 'ended'"
-            @click="sendCmd($event, 'advance_restrict')"
-          >
-            [推进禁区 {{ snap.restrictStage }}→{{ snap.restrictStage + 1 }}禁]
-          </button>
-          <button class="dts-btn !py-1 !px-2.5 text-[13px]" @click="sendCmd($event, 'respawn_bots')">重置至 0禁</button>
-        </div>
-      </template>
-
-      <div class="flex flex-wrap items-center gap-2 text-[12px]">
-        <button class="dts-btn !py-1 !px-2.5 text-[12px]" :class="{ active: showRings }" @click="toggleRings($event)">
-          视野/探测圈 ({{ (snap.self.trapDetectRadiusM ?? 1.3).toFixed(1) }}m雷): {{ showRings ? 'ON' : 'OFF' }}
+    <!-- Bottom-Left: Dev Sandbox Bar (Demo Mode Only; Hints moved to Esc System Menu) -->
+    <div v-if="snap && isDemoRoom" data-ui-panel="true" class="dts-panel absolute bottom-3.5 left-3.5 p-2.5 rounded-sm space-y-1.5 max-w-[390px] xl:max-w-[440px]">
+      <div class="flex flex-wrap items-center gap-2 text-[14px]">
+        <span class="text-[#cceafa] font-bold mr-1">六系试验切换 (Demo):</span>
+        <button
+          v-for="c in clubs"
+          :key="c.id"
+          class="dts-btn !py-1 !px-3 text-[14px]"
+          :class="{ active: snap.self.clubId === c.id }"
+          @click="sendCmd($event, 'switch_club', { clubId: c.id })"
+        >
+          {{ c.primaryWeaponKey }}·{{ c.name }}
         </button>
-        <button class="dts-btn !py-1 !px-2.5 text-[12px]" @click="sendCmd($event, 'detonate')" v-if="snap.self.weaponKey === 'WD' || (snap.self.armedMines + snap.self.pendingMines) > 0">[E] 手动引爆地雷</button>
       </div>
-      <div class="text-[11px] text-slate-300 leading-relaxed">
-        <b>操作:</b> WASD 移动 | 左键/J 攻击 | Shift/Space 位移 | 右键/K 主动 | Z/X/C 怒气技 | Ctrl 姿态 | Tab/M 背包 | F 拾取/箱 | R 换弹 | E 引爆 | Esc 菜单
+      <div class="flex flex-wrap items-center gap-2 text-[13px]">
+        <button class="dts-btn !py-1 !px-2.5 text-[13px]" :class="{ active: snap.self.unbrokenTalent }" @click="sendCmd($event, 'toggle_talent')">
+          投系天赋[疾跑不断流]: {{ snap.self.unbrokenTalent ? 'ON' : 'OFF' }}
+        </button>
+        <button class="dts-btn !py-1 !px-2.5 text-[13px]" @click="sendCmd($event, 'demo_inflict')">测试: 挂伤/异常</button>
+        <button
+          class="dts-btn !py-1 !px-2.5 text-[13px] text-amber-300"
+          :disabled="snap.matchPhase === 'ended'"
+          @click="sendCmd($event, 'advance_restrict')"
+        >
+          [推进禁区 {{ snap.restrictStage }}→{{ snap.restrictStage + 1 }}禁]
+        </button>
+        <button class="dts-btn !py-1 !px-2.5 text-[13px]" @click="sendCmd($event, 'respawn_bots')">重置至 0禁</button>
       </div>
     </div>
 
@@ -547,6 +531,37 @@
       >
         <div class="text-[10px] text-cyan-300 font-bold">{{ quickSwitchSkill.name }}</div>
         <div class="text-[11px] font-mono text-amber-200">{{ quickSwitchLabel(quickSwitchSkill.id) }}</div>
+      </button>
+
+      <!-- Equipped Song Card quick Sing button & Multi-mode weapon quick toggle -->
+      <button
+        v-if="equippedSongCardHud"
+        class="px-2 py-1 border border-fuchsia-500/70 bg-[#1a1026] hover:border-fuchsia-300 text-center cursor-pointer"
+        :disabled="(snap?.self.singCd ?? 0) > 0 || (snap?.self.ss ?? 0) < (equippedSongCardHud.effect || 1)"
+        @click="clickSingHud($event)"
+      >
+        <div class="text-[10px] text-fuchsia-300 font-bold truncate max-w-[84px]">♪ {{ equippedSongCardHud.name }}</div>
+        <div class="text-[11px] font-mono" :class="(snap?.self.singCd ?? 0) > 0 ? 'text-amber-300' : 'text-fuchsia-200'">
+          {{ (snap?.self.singCd ?? 0) > 0 ? `${(snap?.self.singCd ?? 0).toFixed(1)}s` : `歌唱 -${equippedSongCardHud.effect}` }}
+        </div>
+      </button>
+      <button
+        v-if="snap?.self.weaponFlags?.includes('j')"
+        class="px-2 py-1 border border-cyan-500/70 bg-[#0d1924] hover:border-cyan-300 text-center cursor-pointer"
+        title="切换当前多重(j)武器形态"
+        @click="clickWeaponSwapHud($event)"
+      >
+        <div class="text-[10px] text-cyan-300 font-bold">多重形态</div>
+        <div class="text-[11px] font-mono text-amber-200">点击切换</div>
+      </button>
+      <button
+        v-if="snap?.self.weaponKey === 'WD' || ((snap?.self.armedMines ?? 0) + (snap?.self.pendingMines ?? 0)) > 0"
+        class="px-2 py-1 border border-orange-500/70 bg-[#1f130a] hover:border-orange-300 text-center cursor-pointer"
+        title="按 E 或点击引爆已部署爆炸物"
+        @click="sendCmd($event, 'detonate')"
+      >
+        <div class="text-[10px] text-orange-300 font-bold">[E] 引爆</div>
+        <div class="text-[11px] font-mono text-amber-200">{{ snap?.self.armedMines ?? 0 }} 枚就绪</div>
       </button>
     </div>
 
@@ -680,7 +695,7 @@
 
         <div class="space-y-1.5 max-h-60 overflow-y-auto">
           <div v-if="!eligibleTargetBagItems.length" class="text-xs text-rose-300 py-3 text-center">
-            背包 2~7 号位暂无符合条件的物品。
+            {{ pendingTargetItem.source.targetKind === 'gem_equip' ? '背包与已穿戴装备暂无带 [Z/菁英/可强化] 词条的装备。' : '背包 2~7 号位暂无符合条件的物品。' }}
           </div>
           <button
             v-for="cand in eligibleTargetBagItems"
@@ -689,7 +704,7 @@
             @click="confirmTargetItemUse(cand.slot)"
           >
             <div>
-              <span class="text-slate-400 font-mono mr-1.5">[{{ cand.slot }}]</span>
+              <span class="font-mono mr-1.5" :class="cand.slot < 0 ? 'text-cyan-300' : 'text-slate-400'">{{ cand.slotLabel || `[${cand.slot}]` }}</span>
               <span class="font-bold text-slate-100">{{ cand.name }}</span>
               <span class="text-xs text-cyan-300 ml-1.5">({{ cand.kind }})</span>
             </div>
@@ -707,13 +722,21 @@
       :room-name="activeRoomName || roomId"
       :player-name="snap?.self.name || playerName"
       :show-rings="showRings"
+      :trap-detect-radius-m="snap?.self.trapDetectRadiusM"
       :zoom-pct="zoomPct"
+      :audio-state="audioState"
       @close="systemMenuOpen = false"
       @detach-lobby="onDetachToLobby"
       @leave-room="onLeaveRoom"
       @open-tactical="openTacticalFromSystem"
       @toggle-rings="toggleRingsFromSystem"
       @reset-zoom="resetZoomFromSystem"
+      @audio-toggle-play="audioMgr.togglePlay()"
+      @audio-prev="audioMgr.prevTrack()"
+      @audio-next="audioMgr.nextTrack()"
+      @audio-volume="(p) => audioMgr.setVolumePct(p)"
+      @audio-mute="audioMgr.toggleMute()"
+      @audio-toggle-auto="audioMgr.setAutoEvent(!audioState.autoEvent)"
     />
 
     <!-- Floating Drag Ghost Card (Pointer-based Cross-Panel Dragging) -->
@@ -760,6 +783,7 @@ import {
 } from '../game/net';
 import { ClientPredictor } from '../game/predictor';
 import { ArenaRenderer, MAP_SIZE } from '../game/renderer';
+import { GameAudioManager } from '../game/audio';
 import { formatDurability, formatItemFlags, itemKindLabel } from '../game/itemMeta';
 import type { ActorView, BagItemView, ChestView, ClubInfoSummary, ClubTreeSkill, GroundItemView, LogEntry, WorldSnapshot } from '../game/types';
 
@@ -821,9 +845,11 @@ const unreadNews = ref(0);
 const unreadChat = ref(0);
 const chatScope = ref<'public' | 'team'>('public');
 const chatInput = ref('');
-const showRings = ref(true);
+const showRings = ref(false);
 const logMinimized = ref(false);
 const zoomPct = ref(100);
+const audioMgr = new GameAudioManager();
+const audioState = audioMgr.state;
 
 const systemMenuOpen = ref(false);
 const menuOpen = ref(false);
@@ -849,24 +875,52 @@ const isDemoRoom = computed(() => (snap.value?.roomMode || roomMode.value) === '
 const currentMapRadarMarkers = computed(() =>
   (snap.value?.radarMarkers ?? []).filter((m) => m.mapId === snap.value?.mapId),
 );
+const EQUIP_SLOT_TARGET_MAP: Array<{ eqKey: string; targetSlot: number; label: string }> = [
+  { eqKey: 'weapon', targetSlot: -1, label: '[已装备·武器]' },
+  { eqKey: 'body', targetSlot: -2, label: '[已装备·身体]' },
+  { eqKey: 'head', targetSlot: -3, label: '[已装备·头部]' },
+  { eqKey: 'arm', targetSlot: -4, label: '[已装备·手臂]' },
+  { eqKey: 'foot', targetSlot: -5, label: '[已装备·腿部]' },
+  { eqKey: 'accessory', targetSlot: -6, label: '[已装备·饰物]' },
+];
+
 const eligibleTargetBagItems = computed(() => {
   const pend = pendingTargetItem.value;
   if (!pend) return [];
   const srcSlot = pend.source.slot;
   const kind = pend.source.targetKind;
-  return (snap.value?.inventory ?? []).filter((it) => {
-    if (it.slot === srcSlot) return false;
-    if (kind === 'food') {
-      return it.kind.startsWith('H') || it.kind.startsWith('P');
+  const out: Array<BagItemView & { slotLabel?: string }> = [];
+
+  if (kind === 'gem_equip' || kind === 'rename_item') {
+    for (const eqm of EQUIP_SLOT_TARGET_MAP) {
+      const eq = snap.value?.self.equipment?.find((e) => e.slot === eqm.eqKey);
+      if (!eq || !eq.name || (eqm.eqKey === 'weapon' && eq.kind === 'WN')) continue;
+      if (kind === 'gem_equip' && (!eq.flags?.includes('Z') || eq.name.includes('宝石』'))) continue;
+      out.push({
+        slot: eqm.targetSlot,
+        slotLabel: eqm.label,
+        name: eq.name,
+        kind: eq.kind,
+        effect: eq.effect,
+        stack: eq.stack,
+        flags: eq.flags,
+        isEquipment: true,
+        isAmmo: false,
+      });
     }
-    if (kind === 'gem_equip') {
-      return Boolean(it.flags?.includes('Z')) && !it.name.includes('宝石』');
+  }
+
+  for (const it of snap.value?.inventory ?? []) {
+    if (it.slot === srcSlot) continue;
+    if (kind === 'food' && (it.kind.startsWith('H') || it.kind.startsWith('P'))) {
+      out.push(it);
+    } else if (kind === 'gem_equip' && Boolean(it.flags?.includes('Z')) && !it.name.includes('宝石』')) {
+      out.push(it);
+    } else if (kind === 'rename_item' && it.isEquipment) {
+      out.push(it);
     }
-    if (kind === 'rename_item') {
-      return it.isEquipment;
-    }
-    return false;
-  });
+  }
+  return out;
 });
 const ailmentBorderClass = computed(() => {
   const ail = snap.value?.self.ailments ?? '';
@@ -1065,6 +1119,20 @@ function quickSwitchLabel(skillId: string): string {
   if (skillId === 'c3_offset') return val === 'off' ? '已关闭' : '已开启';
   if (skillId === 'c5_focus') return val === '1' ? '索敌+视野' : val === '2' ? '探物+寻宝' : '中立';
   return `防:${val || 'WD'}`;
+}
+
+const equippedSongCardHud = computed(() =>
+  (snap.value?.self.equipment ?? []).find((e) => e.slot === 'accessory' && e.name && e.kind?.startsWith('ss')) ?? null,
+);
+
+function clickSingHud(ev: Event): void {
+  blurTarget(ev);
+  net.sendCommand('sing');
+}
+
+function clickWeaponSwapHud(ev: Event): void {
+  blurTarget(ev);
+  net.sendCommand('weapon_swap', { slot: 1 });
 }
 
 function clickQuickSwitch(ev: Event, skillId: string): void {
@@ -1459,12 +1527,6 @@ function handleInteractKey(): void {
   net.sendCommand('interact');
 }
 
-function toggleRings(ev: Event): void {
-  blurTarget(ev);
-  showRings.value = !showRings.value;
-  renderer.showDebugRings = showRings.value;
-}
-
 function toggleLogCollapse(ev: Event): void {
   blurTarget(ev);
   logMinimized.value = !logMinimized.value;
@@ -1595,6 +1657,8 @@ function onContextMenu(e: MouseEvent): void {
 }
 
 onMounted(async () => {
+  renderer.showDebugRings = showRings.value;
+  audioMgr.init();
   if (canvasHost.value) {
     await renderer.init(canvasHost.value);
   }
@@ -1631,6 +1695,9 @@ onMounted(async () => {
         clubs.value = list;
         if (info?.roomName) activeRoomName.value = info.roomName;
         if (info?.roomMode) roomMode.value = info.roomMode;
+        if (info?.audio) {
+          audioMgr.setCatalog(info.audio);
+        }
         if (info?.sessionToken) {
           emit('session-ready', {
             roomId: info.roomId || props.roomId,
@@ -1653,6 +1720,7 @@ onMounted(async () => {
         snap.value = s;
         predictor.reconcile(s);
         rollbackCount.value = predictor.rollbackCount;
+        audioMgr.syncBooks(s.bgmBooks, s.bgmReason, s.mapId);
       },
       onLog: (entry) => {
         let destTab: 'status' | 'news' | 'chat' = 'status';
@@ -1737,6 +1805,7 @@ onBeforeUnmount(() => {
   if (inputTimer !== null) clearInterval(inputTimer);
   if (rafId !== null) cancelAnimationFrame(rafId);
   net.disconnect();
+  audioMgr.destroy();
   renderer.destroy();
 });
 </script>

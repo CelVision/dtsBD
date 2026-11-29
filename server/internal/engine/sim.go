@@ -5,6 +5,7 @@ import (
 	"math"
 	"math/rand"
 	"sort"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -81,6 +82,10 @@ type Actor struct {
 	SP, MaxSP     int
 	BaseAtt       int
 	BaseDef       int
+	SS            int
+	MaxSS         int
+	SingCD        float64
+	RP            int
 	Rage          int
 	Money         int
 	SkillPoints      int
@@ -569,6 +574,7 @@ func (w *SimWorld) initMatchScheduleLocked() {
 	w.Match.EndingType = ""
 	w.Match.EndingReason = ""
 	w.Match.WinnerName = ""
+	w.Match.Hacked = false
 	w.Match.HackLeftSec = 0
 	w.Match.WeatherID = starterWeatherPool[w.rng.Intn(len(starterWeatherPool))]
 	w.Match.Teams = make(map[string]string)
@@ -755,6 +761,8 @@ func (w *SimWorld) AddPlayerWithEntrySpec(userID int64, name, avatar string, clu
 		MaxSP:          maxSP,
 		BaseAtt:        baseAtt,
 		BaseDef:        baseDef,
+		SS:             100,
+		MaxSS:          100,
 		Money:          initMoney,
 		SkillPoints:    initSkillPts,
 		Exp:            initExp,
@@ -1508,6 +1516,11 @@ func (w *SimWorld) resetMatchLocked(requesterID uint64, logReset bool) {
 			a.Player.DamageDealt = 0
 			a.Player.DamageTaken = 0
 			a.Player.SurvivalSec = 0
+			a.Player.BgmCombatTag = ""
+			a.Player.BgmCombatLeft = 0
+			a.Player.BgmEventBook = nil
+			a.Player.BgmEventReason = ""
+			a.Player.BgmEventLeft = 0
 			a.Player.CustomVars = make(map[string]any)
 		}
 	}
@@ -1613,6 +1626,22 @@ func (w *SimWorld) Step(tickNum uint64) {
 
 	for _, a := range w.actors {
 		w.tickCooldowns(a)
+		if a.Player != nil {
+			if a.Player.BgmEventLeft > 0 {
+				a.Player.BgmEventLeft = math.Max(0, a.Player.BgmEventLeft-Dt)
+				if a.Player.BgmEventLeft == 0 {
+					a.Player.BgmEventBook = nil
+					a.Player.BgmEventReason = ""
+				}
+			}
+			if a.Player.BgmCombatLeft > 0 {
+				a.Player.BgmCombatLeft = math.Max(0, a.Player.BgmCombatLeft-Dt)
+				if a.Player.BgmCombatLeft == 0 || a.MapID != a.Player.BgmCombatMapID {
+					a.Player.BgmCombatLeft = 0
+					a.Player.BgmCombatTag = ""
+				}
+			}
+		}
 		if !a.Alive {
 			continue
 		}
@@ -1667,6 +1696,7 @@ func (w *SimWorld) tickCooldowns(a *Actor) {
 	dec(&a.MobilityCD)
 	dec(&a.ActiveCD)
 	dec(&a.AttackCD)
+	dec(&a.SingCD)
 	dec(&a.ComboResetT)
 	if a.ComboResetT == 0 {
 		a.ComboStep = 0
@@ -3559,6 +3589,7 @@ func (w *SimWorld) BuildSnapshotFor(tickNum, viewerID uint64) (protocol.WorldSna
 		}
 	}
 	sort.Slice(snap.Actors, func(i, j int) bool { return snap.Actors[i].ID < snap.Actors[j].ID })
+	snap.BgmBooks, snap.BgmReason = w.resolveViewerBGM(viewer, z.Meta.Name, snap.Actors)
 
 	itemSenseR := w.actorItemSenseM(viewer, stance.ItemSenseM)
 	senseR2 := itemSenseR * itemSenseR
@@ -3895,6 +3926,13 @@ func (w *SimWorld) toActorView(a *Actor, isSelf bool) protocol.ActorView {
 		view.MaxSP = a.MaxSP
 		view.Att = w.effectiveAtt(a)
 		view.Def = w.effectiveDef(a)
+		view.BaseAtt = a.BaseAtt
+		view.BaseDef = a.BaseDef
+		view.SS = a.SS
+		view.MaxSS = a.MaxSS
+		view.SingCD = a.SingCD
+		view.RP = a.RP
+		view.Hacked = w.Match.Hacked || w.Match.HackLeftSec > 0
 		view.Exp = a.Exp
 		view.ExpNext = w.expToNextLevel(a.Level)
 		view.Rage = a.Rage
@@ -4052,4 +4090,85 @@ func minInt(a, b int) int {
 		return a
 	}
 	return b
+}
+
+func classifyBossBgmTag(isBot bool, npcType int, tier, name string) string {
+	if !isBot {
+		return ""
+	}
+	if npcType == 1 || strings.Contains(name, "红暮") || strings.Contains(name, "蓝凝") {
+		return "realcrimzure"
+	}
+	if tier == "boss" {
+		return "event"
+	}
+	return ""
+}
+
+func (w *SimWorld) markCombatBossBGM(att, target *Actor) {
+	if target == nil {
+		return
+	}
+	if att != nil && att.Player != nil {
+		if tag := classifyBossBgmTag(target.IsBot, target.NpcType, target.Tier, target.Name); tag != "" {
+			att.Player.BgmCombatTag = tag
+			att.Player.BgmCombatMapID = att.MapID
+			att.Player.BgmCombatLeft = 12.0
+		}
+	}
+	if target.Player != nil && att != nil {
+		if tag := classifyBossBgmTag(att.IsBot, att.NpcType, att.Tier, att.Name); tag != "" {
+			target.Player.BgmCombatTag = tag
+			target.Player.BgmCombatMapID = target.MapID
+			target.Player.BgmCombatLeft = 12.0
+		}
+	}
+}
+
+// resolveViewerBGM resolves active BGM book(s) following legacy priority:
+// triggered event_bgmbook > weather 18 event > boss sight/combat > map pls_bgm > regular_bgm.
+func (w *SimWorld) resolveViewerBGM(viewer *Actor, mapName string, visibleActors []protocol.ActorView) ([]string, string) {
+	if viewer != nil && viewer.Player != nil && viewer.Player.BgmEventLeft > 0 && len(viewer.Player.BgmEventBook) > 0 {
+		reason := viewer.Player.BgmEventReason
+		if reason == "" {
+			reason = "事件BGM"
+		}
+		return append([]string(nil), viewer.Player.BgmEventBook...), reason
+	}
+	if w.Match.WeatherID == 18 {
+		if w.gd != nil && len(w.gd.Audio.EventBGM["wth18"]) > 0 {
+			return append([]string(nil), w.gd.Audio.EventBGM["wth18"]...), "天象事件 · 光玉雨"
+		}
+		return []string{"wth18"}, "天象事件 · 光玉雨"
+	}
+	sawBossTag := ""
+	for _, va := range visibleActors {
+		tag := classifyBossBgmTag(va.IsBot, va.NpcType, va.Tier, va.Name)
+		if tag == "realcrimzure" {
+			return []string{"realcrimzure"}, "首领遭遇 · 红暮"
+		}
+		if tag == "event" && sawBossTag == "" {
+			sawBossTag = "event"
+		}
+	}
+	if sawBossTag == "event" {
+		return []string{"event"}, "终局决战 · Boss战"
+	}
+	if viewer != nil && viewer.Player != nil && viewer.Player.BgmCombatLeft > 0 && viewer.Player.BgmCombatMapID == viewer.MapID {
+		switch viewer.Player.BgmCombatTag {
+		case "realcrimzure":
+			return []string{"realcrimzure"}, "首领交战 · 红暮"
+		case "event":
+			return []string{"event"}, "终局交战 · Boss战"
+		}
+	}
+	if w.gd != nil && viewer != nil {
+		if books := w.gd.Audio.PlsBGM[strconv.Itoa(viewer.MapID)]; len(books) > 0 {
+			return append([]string(nil), books...), fmt.Sprintf("区域主题 · %s", mapName)
+		}
+		if len(w.gd.Audio.RegularBGM) > 0 {
+			return append([]string(nil), w.gd.Audio.RegularBGM...), "常态探索"
+		}
+	}
+	return []string{"besynthed"}, "常态探索"
 }

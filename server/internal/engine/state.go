@@ -56,6 +56,7 @@ type MatchState struct {
 	AreaOrder       []int // Ordered list of map IDs for progressive restriction
 	RestrictedCount int   // Number of maps currently closed from the head of AreaOrder
 	WeatherID       int
+	Hacked          bool
 	HackLeftSec     float64
 
 	ValidPlayers int
@@ -124,6 +125,12 @@ type PlayerRuntime struct {
 	TrapImmuneLeft    float64
 	RadarLeftSec      float64
 	RadarMarkers      []protocol.RadarMarkerView
+	BgmCombatTag      string
+	BgmCombatMapID    int
+	BgmCombatLeft     float64
+	BgmEventBook      []string
+	BgmEventReason    string
+	BgmEventLeft      float64
 	CustomVars        map[string]any // Mirroring legacy player JSON clbpara
 }
 

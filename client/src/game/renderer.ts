@@ -5,6 +5,7 @@ import {
   Sprite,
   Text,
   TextStyle,
+  Texture,
   TilingSprite,
 } from 'pixi.js';
 import { getBiomeForMap, getOrLoadPortrait, loadDemoTextures, type BiomeId, type SpriteRegistry } from './assets';
@@ -96,6 +97,9 @@ export class ArenaRenderer {
   private actorLayer = new Container();
   private vfxGfx = new Graphics();
   private floatLayer = new Container();
+  private fogCanvas: HTMLCanvasElement | null = null;
+  private fogTex: Texture | null = null;
+  private fogSprite: Sprite | null = null;
   private fogGfx = new Graphics();
   private itemSenseLayer = new Container();
   private ringGfx = new Graphics();
@@ -133,7 +137,7 @@ export class ArenaRenderer {
     label: Text;
   }>();
 
-  public showDebugRings = true;
+  public showDebugRings = false;
   private ppm = BASE_PPM;
   private camX = 30;
   private camY = 30;
@@ -142,6 +146,11 @@ export class ArenaRenderer {
   private lastMapId = -1;
   private currentBiomeId: BiomeId = 'moonless';
   private lastScreenActors: Array<{ actor: ActorView; sx: number; sy: number; r: number }> = [];
+  private fogLastBaseR = -1;
+  private fogLastBonusR = -1;
+  private fogLastHalfRad = -1;
+  private fogLastYaw = -999;
+  private fogLastExtent = -1;
 
   constructor() {
     this.app = new Application();
@@ -168,6 +177,12 @@ export class ArenaRenderer {
       this.worldLayer.addChild(this.groundTiling);
     }
 
+    this.fogCanvas = document.createElement('canvas');
+    this.fogCanvas.width = 256;
+    this.fogCanvas.height = 256;
+    this.fogTex = Texture.from(this.fogCanvas);
+    this.fogSprite = new Sprite(this.fogTex);
+
     this.worldLayer.addChild(
       this.gridGfx,
       this.propLayer,
@@ -177,6 +192,7 @@ export class ArenaRenderer {
       this.vfxGfx,
       this.floatLayer,
       this.smokeGfx,
+      this.fogSprite,
       this.fogGfx,
       this.itemSenseLayer,
       this.ringGfx,
@@ -186,6 +202,10 @@ export class ArenaRenderer {
   }
 
   destroy(): void {
+    this.fogTex?.destroy(true);
+    this.fogTex = null;
+    this.fogCanvas = null;
+    this.fogSprite = null;
     this.app.destroy(true, { children: true });
   }
 
@@ -309,7 +329,9 @@ export class ArenaRenderer {
       const mx = toScreenX(m.x);
       const my = toScreenY(m.y);
       if (m.armed) {
-        this.mineGfx.circle(mx, my, m.radiusM * ppm).stroke({ color: 0xef4444, width: 1.2, alpha: 0.35 });
+        if (this.showDebugRings) {
+          this.mineGfx.circle(mx, my, m.radiusM * ppm).stroke({ color: 0xef4444, width: 1.2, alpha: 0.35 });
+        }
         this.mineGfx.circle(mx, my, 9).fill({ color: 0xdc2626, alpha: 0.95 }).stroke({ color: 0xfef08a, width: 2 });
       } else {
         this.mineGfx.circle(mx, my, 10).stroke({ color: 0xf59e0b, width: 2, alpha: 0.9 });
@@ -373,6 +395,10 @@ export class ArenaRenderer {
       } else if (s.kind === 'WC_land') {
         const alpha = Math.min(1, s.ttl * 4);
         this.vfxGfx.circle(sx, sy, s.radiusM * ppm).fill({ color: 0xfb923c, alpha: alpha * 0.28 }).stroke({ color: 0xfde047, width: 2.5, alpha });
+      } else if (s.kind === 'song_ring') {
+        const alpha = Math.min(1, s.ttl * 1.4);
+        const expand = 1.0 - Math.min(1, s.ttl / 0.75) * 0.65;
+        this.vfxGfx.circle(sx, sy, s.radiusM * expand * ppm).stroke({ color: 0xf472b6, width: 3, alpha }).stroke({ color: 0x38bdf8, width: 1.5, alpha: alpha * 0.7 });
       } else if (s.kind === 'WF_wave') {
         // Rectangular forward spirit energy strip (longer than melee)
         const len = s.radiusM * ppm;
@@ -442,25 +468,125 @@ export class ArenaRenderer {
 
   private renderFog(self: ActorView, sw: number, sh: number, cx: number, cy: number, ppm: number): void {
     this.fogGfx.clear();
-    const baseR = self.enemyVisionM * ppm;
-    const bonusR = (self.enemyVisionM + self.sectorBonusM) * ppm;
+    const baseR = Math.max(24, self.enemyVisionM * ppm);
+    const hasSector = self.sectorBonusM > 0.01 && self.sectorHalfDeg > 0.5;
+    const bonusR = hasSector ? (self.enemyVisionM + self.sectorBonusM) * ppm : baseR;
     const halfRad = (self.sectorHalfDeg * Math.PI) / 180;
+    const featherPx = Math.max(24, Math.min(78, baseR * 0.26));
+    const fadeInOffset = -featherPx * 0.62;
+    const fadeOutOffset = featherPx * 0.38;
+    const extent = Math.ceil(Math.max(baseR, bonusR) + fadeOutOffset + 8);
+    const fogMaxAlpha = 0.90;
 
-    this.fogGfx.rect(-200, -200, sw + 400, sh + 400).fill({ color: 0x020306, alpha: 0.92 });
+    if (this.fogCanvas && this.fogTex && this.fogSprite) {
+      const size = this.fogCanvas.width;
+      const half = size * 0.5;
+      const scale = half / extent;
+      const yawDiff = Math.abs(wrapDelta(self.aimYaw - this.fogLastYaw, Math.PI * 2));
+      const needsRedraw =
+        Math.abs(baseR - this.fogLastBaseR) > 1.0 ||
+        Math.abs(bonusR - this.fogLastBonusR) > 1.0 ||
+        Math.abs(halfRad - this.fogLastHalfRad) > 0.01 ||
+        this.fogLastExtent !== extent ||
+        (hasSector && yawDiff > 0.015);
 
-    const steps = 96;
-    for (let i = 0; i <= steps; i++) {
-      const a = (i / steps) * Math.PI * 2;
-      let d = a - self.aimYaw;
-      while (d > Math.PI) d -= Math.PI * 2;
-      while (d <= -Math.PI) d += Math.PI * 2;
-      const r = self.sectorBonusM > 0 && Math.abs(d) <= halfRad ? bonusR : baseR;
-      const px = cx + Math.cos(a) * r;
-      const py = cy + Math.sin(a) * r;
-      if (i === 0) this.fogGfx.moveTo(px, py);
-      else this.fogGfx.lineTo(px, py);
+      if (needsRedraw) {
+        const ctx = this.fogCanvas.getContext('2d');
+        if (ctx) {
+          ctx.clearRect(0, 0, size, size);
+          if (!hasSector) {
+            const rInner = Math.max(0, (baseR + fadeInOffset) * scale);
+            const rOuter = Math.min(half - 1, (baseR + fadeOutOffset) * scale);
+            const grad = ctx.createRadialGradient(half, half, rInner, half, half, Math.max(rInner + 1, rOuter));
+            grad.addColorStop(0.0, 'rgba(2, 3, 6, 0.00)');
+            grad.addColorStop(0.20, 'rgba(2, 3, 6, 0.094)');
+            grad.addColorStop(0.40, 'rgba(2, 3, 6, 0.317)');
+            grad.addColorStop(0.60, 'rgba(2, 3, 6, 0.583)');
+            grad.addColorStop(0.80, 'rgba(2, 3, 6, 0.806)');
+            grad.addColorStop(1.0, `rgba(2, 3, 6, ${fogMaxAlpha})`);
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, size, size);
+          } else {
+            ctx.fillStyle = `rgba(2, 3, 6, ${fogMaxAlpha})`;
+            ctx.fillRect(0, 0, size, size);
+            ctx.save();
+            ctx.globalCompositeOperation = 'destination-out';
+            const bandSteps = 20;
+            const angSteps = 96;
+            const coneBlend = Math.max(0.08, halfRad * 0.16);
+            let prevTarget = fogMaxAlpha;
+            for (let k = 1; k <= bandSteps; k++) {
+              const u = k / bandSteps;
+              const smoothU = u * u * (3 - 2 * u);
+              const nextTarget = fogMaxAlpha * (1 - smoothU);
+              const eraseAlpha = prevTarget > 1e-4 ? Math.min(1, Math.max(0, 1 - nextTarget / prevTarget)) : 1;
+              prevTarget = nextTarget;
+              const tOut = (k - 1) / (bandSteps - 1);
+              const rOffset = fadeOutOffset - tOut * (fadeOutOffset - fadeInOffset);
+              ctx.globalAlpha = eraseAlpha;
+              ctx.fillStyle = '#000000';
+              ctx.beginPath();
+              for (let i = 0; i <= angSteps; i++) {
+                const a = (i / angSteps) * Math.PI * 2;
+                const d = Math.abs(wrapDelta(a - self.aimYaw, Math.PI * 2));
+                let sectorFrac = 0;
+                if (d <= halfRad - coneBlend) {
+                  sectorFrac = 1;
+                } else if (d < halfRad + coneBlend) {
+                  const s = 1 - (d - (halfRad - coneBlend)) / (2 * coneBlend);
+                  sectorFrac = s * s * (3 - 2 * s);
+                }
+                const radPx = Math.max(1, (baseR + (bonusR - baseR) * sectorFrac + rOffset) * scale);
+                const px = half + Math.cos(a) * radPx;
+                const py = half + Math.sin(a) * radPx;
+                if (i === 0) ctx.moveTo(px, py);
+                else ctx.lineTo(px, py);
+              }
+              ctx.closePath();
+              ctx.fill();
+            }
+            ctx.restore();
+          }
+          this.fogTex.source.update();
+        }
+        this.fogLastBaseR = baseR;
+        this.fogLastBonusR = bonusR;
+        this.fogLastHalfRad = halfRad;
+        this.fogLastYaw = self.aimYaw;
+        this.fogLastExtent = extent;
+      }
+
+      const ix = Math.round(cx);
+      const iy = Math.round(cy);
+      this.fogSprite.position.set(ix - extent, iy - extent);
+      this.fogSprite.width = extent * 2;
+      this.fogSprite.height = extent * 2;
+
+      const x0 = -300;
+      const y0 = -300;
+      const x3 = sw + 300;
+      const y3 = sh + 300;
+      const x1 = ix - extent;
+      const x2 = ix + extent;
+      const y1 = iy - extent;
+      const y2 = iy + extent;
+
+      const topH = Math.min(y3, y1) - y0;
+      if (topH > 0) this.fogGfx.rect(x0, y0, x3 - x0, topH);
+      const botY = Math.max(y0, y2);
+      const botH = y3 - botY;
+      if (botH > 0) this.fogGfx.rect(x0, botY, x3 - x0, botH);
+      const bandTop = Math.max(y0, y1);
+      const bandBot = Math.min(y3, y2);
+      if (bandBot > bandTop) {
+        const leftW = Math.min(x3, x1) - x0;
+        if (leftW > 0) this.fogGfx.rect(x0, bandTop, leftW, bandBot - bandTop);
+        const rightX = Math.max(x0, x2);
+        const rightW = x3 - rightX;
+        if (rightW > 0) this.fogGfx.rect(rightX, bandTop, rightW, bandBot - bandTop);
+      }
+      this.fogGfx.fill({ color: 0x020306, alpha: fogMaxAlpha });
     }
-    this.fogGfx.closePath().cut();
   }
 
   private syncObstacles(snap: WorldSnapshot, toScreenX: (x: number) => number, toScreenY: (y: number) => number, ppm: number): void {
@@ -532,7 +658,9 @@ export class ArenaRenderer {
       node.ring.clear();
       const boxR = size * 0.62;
       if (isNear && !depleted) {
-        node.ring.circle(0, 0, 2.6 * ppm).stroke({ color: 0x98fb98, width: 1.2, alpha: 0.35 });
+        if (this.showDebugRings) {
+          node.ring.circle(0, 0, 2.6 * ppm).stroke({ color: 0x98fb98, width: 1.2, alpha: 0.35 });
+        }
         node.ring.circle(0, 0, boxR + 4).stroke({ color: isLarge ? 0xfacc15 : 0x5eead4, width: 2.2, alpha: 0.9 });
       } else if (!ch.opened) {
         node.ring.circle(0, 0, boxR + 2).stroke({
@@ -597,7 +725,7 @@ export class ArenaRenderer {
       node.root.position.set(toScreenX(cp.x), toScreenY(cp.y));
       const isNear = cp.id === snap.nearCorpseId;
       node.box.clear();
-      if (isNear) {
+      if (isNear && this.showDebugRings) {
         node.box.circle(0, 0, 2.5 * ppm).stroke({ color: 0x98fb98, width: 1.2, alpha: 0.4 });
       }
       node.box

@@ -90,12 +90,27 @@
                   <span v-else class="text-slate-500">-</span>
                 </td>
                 <td class="b3 py-1.5 px-1 text-center whitespace-nowrap">
-                  <button
-                    v-if="eq.name && !(eq.slot === 'weapon' && eq.kind === 'WN')"
-                    class="dts-btn !py-0.5 !px-2 text-xs text-amber-200"
-                    @click="$emit('cmd', 'unequip_slot', { slot: eq.slot })"
-                  >卸下</button>
-                  <span v-else class="text-slate-600">-</span>
+                  <div class="inline-flex items-center gap-1">
+                    <button
+                      v-if="eq.slot === 'weapon' && eq.name && eq.kind !== 'WN' && eq.flags?.includes('j')"
+                      class="dts-btn !py-0.5 !px-1.5 text-xs text-cyan-200"
+                      title="切换多重武器形态"
+                      @click="$emit('cmd', 'weapon_swap', { slot: 1 })"
+                    >切换形态</button>
+                    <button
+                      v-if="eq.slot === 'accessory' && eq.name && eq.kind.startsWith('ss')"
+                      class="dts-btn !py-0.5 !px-1.5 text-xs text-fuchsia-300"
+                      :disabled="(snap.self.singCd ?? 0) > 0"
+                      title="消耗歌魂唱响歌词卡片"
+                      @click="$emit('cmd', 'sing')"
+                    >{{ (snap.self.singCd ?? 0) > 0 ? `${(snap.self.singCd ?? 0).toFixed(0)}s` : '歌唱' }}</button>
+                    <button
+                      v-if="eq.name && !(eq.slot === 'weapon' && eq.kind === 'WN')"
+                      class="dts-btn !py-0.5 !px-2 text-xs text-amber-200"
+                      @click="$emit('cmd', 'unequip_slot', { slot: eq.slot })"
+                    >卸下</button>
+                    <span v-else class="text-slate-600">-</span>
+                  </div>
                 </td>
               </tr>
             </tbody>
@@ -164,6 +179,12 @@
                         class="dts-btn !py-0.5 !px-1.5 text-xs"
                         @click="$emit('cmd', 'equip_slot', { slot: slotNum })"
                       >装备</button>
+                      <button
+                        v-if="bagItemAt(slotNum)!.isEquipment && bagItemAt(slotNum)!.kind.startsWith('W') && bagItemAt(slotNum)!.flags?.includes('j')"
+                        class="dts-btn !py-0.5 !px-1.5 text-xs text-cyan-200"
+                        title="切换多重武器形态"
+                        @click="$emit('cmd', 'weapon_swap', { slot: slotNum })"
+                      >形态</button>
                       <button
                         v-else-if="bagItemAt(slotNum)!.isAmmo"
                         class="dts-btn !py-0.5 !px-1.5 text-xs text-amber-200"
@@ -263,8 +284,13 @@
 
       <!-- 3. 11图传送 (3s+1s) -->
       <template v-else-if="activeTab === 'teleport'">
-        <div class="text-xs text-slate-300 bg-[#0c0f15] p-2.5 border border-[#2c3342]">
-          快速模式已从全图池随机抽取 11 张图（固定无月之影+雏菊之丘+9图）。传送耗时 <b>3s + 1s</b>（前 1s 移动或受击打断）。
+        <div class="text-xs text-slate-300 bg-[#0c0f15] p-2.5 border border-[#2c3342]" :class="snap.self.hacked ? 'border-cyan-500/60 bg-cyan-950/20 text-cyan-200' : ''">
+          <template v-if="snap.self.hacked">
+            <b>【移动PC 已黑入解除禁区】</b>全部禁区限制（含无月之影商店区等原禁区）已解除，可自由传送进入！
+          </template>
+          <template v-else>
+            快速模式已从全图池随机抽取 11 张图（固定无月之影+雏菊之丘+9图）。传送耗时 <b>3s + 1s</b>（前 1s 移动或受击打断；使用「移动PC」可黑入解除禁区）。
+          </template>
         </div>
         <div class="space-y-2">
           <div
@@ -275,11 +301,12 @@
           >
             <img :src="`/img/location/${m.id}.jpg`" alt="loc" class="w-18 h-12 object-cover border border-[#495264] shrink-0" />
             <div class="flex-1 min-w-0">
-              <div class="flex items-center gap-1.5">
+              <div class="flex items-center gap-1.5 flex-wrap">
                 <span class="font-bold text-[#cceafa]">{{ m.name }}</span>
                 <span v-if="m.tag" class="px-1 py-0.2 text-[11px] bg-slate-800 text-slate-300 border border-slate-600">{{ m.tag }}</span>
                 <span v-if="m.isShop" class="px-1 py-0.2 text-[11px] bg-amber-950 text-amber-300 border border-amber-700">商店</span>
-                <span v-if="m.restricted" class="px-1 py-0.2 text-[11px] bg-rose-950 text-rose-300 border border-rose-700">已禁区</span>
+                <span v-if="m.restricted && !snap.self.hacked" class="px-1 py-0.2 text-[11px] bg-rose-950 text-rose-300 border border-rose-700">已禁区</span>
+                <span v-else-if="m.restricted && snap.self.hacked" class="px-1 py-0.2 text-[11px] bg-cyan-950 text-cyan-300 border border-cyan-600">已黑入解禁</span>
                 <span v-else-if="m.nextRestricted" class="px-1 py-0.2 text-[11px] bg-amber-950/90 text-amber-300 border border-amber-500/70">即将禁区</span>
                 <span v-else-if="m.isDeepZone" class="px-1 py-0.2 text-[11px] bg-slate-900 text-slate-400 border border-slate-700">深区</span>
               </div>
@@ -287,7 +314,7 @@
               <div class="text-xs text-slate-400 mt-0.5">NPC: {{ m.npcCount }} | 玩家: {{ m.playerCount }}</div>
             </div>
             <button
-              v-if="m.id !== snap.mapId && !m.restricted"
+              v-if="m.id !== snap.mapId && (!m.restricted || snap.self.hacked)"
               class="dts-btn shrink-0"
               @click="$emit('cmd', 'teleport', { mapId: m.id })"
             >传送</button>
@@ -298,9 +325,51 @@
 
       <!-- 4. 技能树 -->
       <template v-else-if="activeTab === 'skills'">
-        <div class="flex items-center justify-between p-2 bg-[#0e1118] border border-[#2c3342] text-xs">
-          <span class="text-slate-300">当前等级 <b class="text-amber-300 font-mono">Lv.{{ snap.self.level }}</b> · 怒气 <b class="text-rose-300 font-mono">{{ snap.self.rage ?? 0 }}</b></span>
-          <span class="text-slate-300">可用技能点 <b class="text-[#98fb98] font-mono text-sm">{{ snap.self.skillPoints ?? 0 }}</b></span>
+        <!-- Detailed player metrics & Song Soul panel (not shown in compact HUD) -->
+        <div class="p-2.5 bg-[#0e1118] border border-[#2c3342] space-y-2 text-xs">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="text-slate-300">
+              等级 <b class="text-amber-300 font-mono">Lv.{{ snap.self.level }}</b>
+              <span class="text-slate-400 font-mono ml-1">(EXP {{ snap.self.exp ?? 0 }}/{{ snap.self.expNext ?? 0 }})</span>
+              · 怒气 <b class="text-rose-300 font-mono">{{ snap.self.rage ?? 0 }}/255</b>
+            </span>
+            <span class="text-slate-300">可用技能点 <b class="text-[#98fb98] font-mono text-sm">{{ snap.self.skillPoints ?? 0 }}</b></span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-x-3 gap-y-1 text-[11px] text-slate-300 border-t border-[#202736] pt-1.5">
+            <div>总攻: <b class="text-rose-300 font-mono">{{ snap.self.att ?? 0 }}</b> <span class="text-slate-500">(基{{ snap.self.baseAtt ?? 0 }}+武{{ snap.self.weaponEffect ?? 0 }})</span></div>
+            <div>总防: <b class="text-sky-300 font-mono">{{ snap.self.def ?? 0 }}</b> <span class="text-slate-500">(基{{ snap.self.baseDef ?? 0 }})</span></div>
+            <div>击杀: <b class="text-amber-200 font-mono">{{ snap.self.kills }}</b> · RP: <b class="text-slate-200 font-mono">{{ snap.self.rp ?? 0 }}</b></div>
+          </div>
+          <!-- Six weapon proficiencies -->
+          <div class="grid grid-cols-3 sm:grid-cols-6 gap-1 pt-1 border-t border-[#202736]" v-if="snap.self.proficiencies">
+            <div
+              v-for="pm in profDisplayList"
+              :key="pm.key"
+              class="px-1.5 py-1 bg-[#131823] border text-center font-mono"
+              :class="pm.key === snap.self.clubWeaponKey ? 'border-amber-400/80 text-amber-200' : 'border-[#273042] text-slate-300'"
+            >
+              <div class="text-[10px] text-slate-400">{{ pm.label }}</div>
+              <div class="font-bold text-xs">{{ snap.self.proficiencies[pm.key] ?? 0 }}</div>
+            </div>
+          </div>
+          <!-- Song Soul (歌魂) & Lyric Card Singing -->
+          <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-[#202736]">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-fuchsia-300 font-bold shrink-0">歌魂 SS</span>
+              <span class="font-mono text-slate-100">{{ snap.self.ss ?? 0 }}/{{ snap.self.maxSs ?? 0 }}</span>
+              <span v-if="equippedSongCard" class="text-[11px] text-cyan-200 truncate">
+                已装备: {{ equippedSongCard.name }} (耗{{ equippedSongCard.effect }}点)
+              </span>
+              <span v-else class="text-[11px] text-slate-500">未装备歌词卡片(ss)</span>
+            </div>
+            <button
+              class="dts-btn !py-0.5 !px-2 text-xs text-fuchsia-200 shrink-0"
+              :disabled="!equippedSongCard || (snap.self.singCd ?? 0) > 0 || (snap.self.ss ?? 0) < (equippedSongCard?.effect ?? 0)"
+              @click="$emit('cmd', 'sing')"
+            >
+              {{ (snap.self.singCd ?? 0) > 0 ? `冷却 ${(snap.self.singCd ?? 0).toFixed(1)}s` : '歌唱' }}
+            </button>
+          </div>
         </div>
 
         <div class="font-bold text-[#cceafa]">通用基础技能（无上限，消耗 1 技能点）</div>
@@ -926,7 +995,7 @@ function onDragGround(ev: PointerEvent, gi: GroundItemView): void {
         effect: gi.effect,
         stack: gi.stack,
         flags: gi.flags,
-        isEquipment: gi.kind.startsWith('W') || gi.kind.startsWith('D') || gi.kind === 'A',
+        isEquipment: gi.kind.startsWith('W') || gi.kind.startsWith('D') || gi.kind.startsWith('A') || gi.kind.startsWith('ss'),
       },
     },
     props.onDragCommit,
@@ -997,6 +1066,19 @@ const readyRecipes = computed(() => categorizedRecipes.value.ready);
 const partialRecipes = computed(() => categorizedRecipes.value.partial);
 
 const currentClub = computed(() => props.clubs.find((c) => c.id === props.snap.self.clubId) ?? null);
+
+const profDisplayList = [
+  { key: 'WP', label: 'WP 殴熟' },
+  { key: 'WK', label: 'WK 斩熟' },
+  { key: 'WC', label: 'WC 投熟' },
+  { key: 'WG', label: 'WG 射熟' },
+  { key: 'WD', label: 'WD 爆熟' },
+  { key: 'WF', label: 'WF 灵熟' },
+];
+
+const equippedSongCard = computed(() =>
+  (props.snap.self.equipment ?? []).find((e) => e.slot === 'accessory' && e.name && e.kind?.startsWith('ss')) ?? null,
+);
 
 function nextSkillCost(sk: { id: string; maxLevel?: number; costs?: number[] }): number {
   const lv = props.snap.self.skillLevels?.[sk.id] ?? 0;

@@ -40,6 +40,7 @@ func (s *Server) Routes() http.Handler {
 	mux.HandleFunc("/api/config/recipes", s.handleRecipes)
 	mux.HandleFunc("/api/config/shops", s.handleShops)
 	mux.HandleFunc("/api/config/clubs", s.handleClubs)
+	mux.HandleFunc("/api/config/audio", s.handleAudio)
 
 	mux.HandleFunc("/api/auth/register", s.handleRegister)
 	mux.HandleFunc("/api/auth/login", s.handleLogin)
@@ -123,7 +124,7 @@ func (s *Server) handleLobbyOverview(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	writeJSON(w, http.StatusOK, map[string]any{
-		"version":       "PHPDTS-2D v0.3",
+		"version":       "PHPDTS-2D v0.2.0-beta.2",
 		"adminNotice":   s.Rooms.AdminNotice(),
 		"rooms":         s.Rooms.ListRooms(),
 		"recentMatches": recent,
@@ -196,6 +197,10 @@ func (s *Server) handleShops(w http.ResponseWriter, r *http.Request) {
 
 func (s *Server) handleClubs(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, s.GameData.Clubs)
+}
+
+func (s *Server) handleAudio(w http.ResponseWriter, r *http.Request) {
+	writeJSON(w, http.StatusOK, s.GameData.Audio)
 }
 
 func (s *Server) handleRoomAction(w http.ResponseWriter, r *http.Request) {

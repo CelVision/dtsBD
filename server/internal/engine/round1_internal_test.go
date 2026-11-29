@@ -168,3 +168,239 @@ func TestEndToEndUniversalSpecialItemActions(t *testing.T) {
 		t.Fatalf("expected p1W supply pack to open a weapon into empty slot [3], got inv=%+v", p.Inventory)
 	}
 }
+
+func TestMultiWepSwap_MobilePC_Anya_SoulGem_AndSinging(t *testing.T) {
+	gd := loadInternalTestData(t)
+	w := NewSimWorldWithMode(gd, 20261129, "quick")
+	pid := w.AddPlayerWithUser(88, "multi_tester", "f_0.gif", 2) // WK club
+	p := w.actors[pid]
+
+	// 1. Multi-mode ('j') weapon swap in BOTH equipped slot [1] and bag slot [2]
+	wepJ := config.ItemSpec{Name: "薛定谔的棒球棍", Kind: "WP", Effect: 3000, Stack: 300, Flags: []string{"c", "j"}}
+	_ = wepJ.Compile()
+	p.Equipment["weapon"] = &wepJ
+	bagWepJ := config.ItemSpec{Name: "SCAR-H", Kind: "WG", Effect: 115, Stack: 20, Flags: []string{"u", "j"}}
+	_ = bagWepJ.Compile()
+	p.Inventory = []config.ItemSpec{bagWepJ}
+
+	w.SwapWeaponMode(pid, 1) // -> 薛定谔的狂战斧 (WK)
+	if p.Equipment["weapon"].Name != "薛定谔的狂战斧" || p.Equipment["weapon"].Kind != "WK" {
+		t.Fatalf("expected equipped weapon to swap to 薛定谔的狂战斧(WK), got %+v", p.Equipment["weapon"])
+	}
+	w.SwapWeaponMode(pid, 1) // -> 薛定谔的喷火枪 (WG)
+	if p.Equipment["weapon"].Name != "薛定谔的喷火枪" || p.Equipment["weapon"].Kind != "WG" || p.MagMax != w.wgMagSize() {
+		t.Fatalf("expected equipped weapon to swap to 薛定谔的喷火枪(WG) & sync MagMax, got %+v mag=%d", p.Equipment["weapon"], p.MagMax)
+	}
+	w.SwapWeaponMode(pid, 2) // bag SCAR-H -> SCAR-H Greande Launcher -> SCAR-H
+	if p.Inventory[0].Name != "SCAR-H Greande Launcher" || p.Inventory[0].Kind != "WJ" {
+		t.Fatalf("expected bag SCAR-H to swap to SCAR-H Greande Launcher(WJ), got %+v", p.Inventory[0])
+	}
+	w.SwapWeaponMode(pid, 2)
+	if p.Inventory[0].Name != "SCAR-H" || p.Inventory[0].Kind != "WG" {
+		t.Fatalf("expected bag launcher to swap back to SCAR-H(WG), got %+v", p.Inventory[0])
+	}
+
+	// Anya reward rejects 'j' multi-mode weapon cleanly
+	anyaSpec := config.ItemSpec{Name: "武器师安雅的奖赏", Kind: "Y", Effect: 1, Stack: 1}
+	_ = anyaSpec.Compile()
+	p.Inventory = []config.ItemSpec{anyaSpec}
+	w.UseBagSlot(pid, 2)
+	if len(p.Inventory) != 1 || p.Inventory[0].Name != "武器师安雅的奖赏" {
+		t.Fatalf("expected Anya reward NOT to consume when equipped weapon has 'j' flag")
+	}
+
+	// 2. Anya reward & Soul Gem (+4) on equipped [Z] weapon (targetSlot=-1) & Blessing Gem limit at [+4]
+	enhWep := config.ItemSpec{Name: "契约胜利之剑[+3]", Kind: "WK", Effect: 200, Stack: 100, Flags: []string{"Z"}}
+	_ = enhWep.Compile()
+	p.Equipment["weapon"] = &enhWep
+	p.Inventory = []config.ItemSpec{
+		anyaSpec,
+		{Name: "『灵魂宝石』", Kind: "Y", Effect: 1, Stack: 2, Flags: []string{"Z"}},
+		{Name: "『祝福宝石』", Kind: "Y", Effect: 1, Stack: 2, Flags: []string{"Z"}},
+	}
+	for i := range p.Inventory {
+		_ = p.Inventory[i].Compile()
+	}
+	effBeforeAnya := p.Equipment["weapon"].Effect
+	stackBeforeAnya := p.Equipment["weapon"].Stack
+	w.UseBagSlot(pid, 2) // Anya upgrades equipped non-'j' weapon
+	if !strings.Contains(p.Equipment["weapon"].Name, "-改") ||
+		(p.Equipment["weapon"].Effect == effBeforeAnya && p.Equipment["weapon"].Stack == stackBeforeAnya && p.Equipment["weapon"].Kind == "WK") {
+		t.Fatalf("expected Anya reward to upgrade weapon + append '-改', got %+v", p.Equipment["weapon"])
+	}
+	effPreSoul := p.Equipment["weapon"].Effect
+	w.UseBagSlotWithTarget(pid, 3, -1, "") // 『灵魂宝石』 reinforces equipped slot -1 -> [+4]
+	if !strings.Contains(p.Equipment["weapon"].Name, "[+4]") || p.Equipment["weapon"].Effect <= effPreSoul {
+		t.Fatalf("expected 『灵魂宝石』 on targetSlot=-1 to upgrade equipped weapon to [+4], got %+v", p.Equipment["weapon"])
+	}
+	w.UseBagSlotWithTarget(pid, 4, -1, "") // 『祝福宝石』 cannot push [+4] -> [+5]
+	if !strings.Contains(p.Equipment["weapon"].Name, "[+4]") {
+		t.Fatalf("expected 『祝福宝石』 to reject [+4] -> [+5], got %+v", p.Equipment["weapon"])
+	}
+
+	// 3. Mobile PC ('移动PC') + Battery ('电池') unlocks restricted Shop Map 0 (无月之影)
+	w.StartTeleport(pid, 0)
+	if p.TeleportActive {
+		t.Fatalf("expected restricted Shop Map 0 teleport to fail BEFORE Mobile PC hack")
+	}
+	pcItem := config.ItemSpec{Name: "移动PC", Kind: "EE", Effect: 0, Stack: 1}
+	batItem := config.ItemSpec{Name: "电池", Kind: "BE", Effect: 10, Stack: 2}
+	_ = pcItem.Compile()
+	_ = batItem.Compile()
+	p.Inventory = []config.ItemSpec{pcItem, batItem}
+	w.UseBagSlot(pid, 2) // 0 power -> no consume
+	if p.Inventory[0].Effect != 0 || p.Inventory[0].Name != "移动PC" {
+		t.Fatalf("expected empty Mobile PC not to work without battery")
+	}
+	w.UseBagSlot(pid, 3) // battery charges Mobile PC to 10
+	if p.Inventory[0].Effect != 10 {
+		t.Fatalf("expected BE battery to charge Mobile PC to 10, got %d", p.Inventory[0].Effect)
+	}
+	for try := 0; try < 10 && !w.Match.Hacked; try++ {
+		if len(p.Inventory) == 0 || p.Inventory[0].Name != "移动PC" {
+			// In case 5% firewall burn or 3% death hit on unlucky seed, restore PC/alive for deterministic assertion
+			p.Alive = true
+			p.HP = p.MaxHP
+			p.Inventory = []config.ItemSpec{pcItem}
+			p.Inventory[0].Effect = 10
+		}
+		w.UseBagSlot(pid, 2)
+	}
+	if !w.Match.Hacked {
+		t.Fatalf("expected 移动PC hack (40%% chance) to unlock restricted zones within 10 tries")
+	}
+	p.Alive = true
+	p.HP = p.MaxHP
+	p.SP = p.MaxSP
+	w.StartTeleport(pid, 0)
+	if !p.TeleportActive || p.TeleportTargetID != 0 {
+		t.Fatalf("expected teleport into hacked Shop Map 0 (无月之影) to start cleanly, active=%v target=%d", p.TeleportActive, p.TeleportTargetID)
+	}
+	p.TeleportActive = false
+	p.TeleportLeft = 0
+	p.MapID = 0
+	p.Money = 5000
+	w.BuyShopItem(pid, 0)
+	if !p.Channel.Active || p.Channel.Kind != "buy_shop" {
+		t.Fatalf("expected shop purchase inside hacked Map 0 (无月之影) to be allowed, ch=%+v", p.Channel)
+	}
+	p.Channel = ChannelState{}
+
+	// 4. Song Soul (SS/MaxSS), HM/HT items, equipping ss card, and Singing ('Sing')
+	alice := config.ItemSpec{Name: "【Alicemagic】", Kind: "ss", Effect: 30, Stack: 1}
+	ht := config.ItemSpec{Name: "歌手之魂", Kind: "HT", Effect: 25, Stack: 1}
+	hm := config.ItemSpec{Name: "魂之结晶", Kind: "HM", Effect: 90, Stack: 1}
+	_ = alice.Compile()
+	_ = ht.Compile()
+	_ = hm.Compile()
+	p.Inventory = []config.ItemSpec{alice, ht, hm}
+	w.EquipFromBag(pid, 2) // equips ss lyric card into accessory
+	if p.Equipment["accessory"] == nil || p.Equipment["accessory"].Name != "【Alicemagic】" {
+		t.Fatalf("expected 【Alicemagic】 (ss) to equip in accessory slot, got %+v", p.Equipment["accessory"])
+	}
+	defBeforeSing := p.BaseDef
+	w.Sing(pid)
+	if p.SS != 70 || p.BaseDef != defBeforeSing+30 || p.SingCD <= 0 {
+		t.Fatalf("expected Sing Alicemagic to spend 30 SS (70), +30 BaseDef (%d->%d), and set SingCD, got SS=%d def=%d cd=%v",
+			defBeforeSing, p.BaseDef, p.SS, p.BaseDef, p.SingCD)
+	}
+	w.UseBagSlot(pid, 3) // HT 歌手之魂 +25 -> 95
+	if p.SS != 95 {
+		t.Fatalf("expected HT 歌手之魂 to restore SS to 95, got %d/%d", p.SS, p.MaxSS)
+	}
+	w.UseBagSlot(pid, 4) // HM 魂之结晶 +90 max & +90 cur -> 185/190
+	if p.MaxSS != 190 || p.SS != 185 {
+		t.Fatalf("expected HM 魂之结晶 to raise SS/MaxSS to 185/190, got %d/%d", p.SS, p.MaxSS)
+	}
+
+	snap, _, _ := w.BuildSnapshotFor(30, pid)
+	if !snap.Self.Hacked || snap.Self.SS != 185 || snap.Self.MaxSS != 190 || snap.Self.BaseDef != p.BaseDef || snap.Self.BaseAtt != p.BaseAtt {
+		t.Fatalf("expected snapshot Self to include hacked, SS/MaxSS, BaseAtt/BaseDef, got %+v", snap.Self)
+	}
+
+	// 5. Hack ONLY lasts until the next restriction stage, never extends match duration, and Stage 3 still kills everyone in restricted areas
+	restrictSecBefore := w.Match.RestrictSec
+	if restrictSecBefore <= 0 {
+		t.Fatalf("expected positive RestrictSec before next stage")
+	}
+	w.AdvanceRestrictionStage(pid) // 0禁 -> 1禁
+	if w.Match.Hacked || w.Match.HackLeftSec != 0 {
+		t.Fatalf("expected Mobile PC hack state to clear when next restriction stage starts, got Hacked=%v HackLeft=%v", w.Match.Hacked, w.Match.HackLeftSec)
+	}
+	if p.MapID == 0 {
+		t.Fatalf("expected player lingering in Map 0 when hack expired at Stage 1 to be evacuated to an open map, still in Map 0")
+	}
+	w.StartTeleport(pid, 0)
+	if p.TeleportActive {
+		t.Fatalf("expected restricted Shop Map 0 teleport to lock again after Stage 1 cleared hack")
+	}
+	// Re-hack in Stage 2, then verify Stage 3 still triggers forced end & kills all remaining alive actors (全部禁死)
+	w.AdvanceRestrictionStage(pid) // 1禁 -> 2禁
+	w.Match.Hacked = true
+	w.AdvanceRestrictionStage(pid) // 2禁 -> 3禁
+	if !w.Match.IsEnded() || w.Match.EndingType != "end1_all_restricted" || w.Match.Hacked {
+		t.Fatalf("expected Stage 3 to force end1_all_restricted even if hacked before Stage 3, phase=%s end=%s hacked=%v",
+			w.Match.Phase, w.Match.EndingType, w.Match.Hacked)
+	}
+	if p.Alive || p.HP != 0 {
+		t.Fatalf("expected Stage 3 all-restricted ending to kill surviving players (全部禁死), alive=%v hp=%d", p.Alive, p.HP)
+	}
+}
+
+func TestEventBGMResolutionPriority(t *testing.T) {
+	gd := loadInternalTestData(t)
+	w := NewSimWorldWithMode(gd, 54321, "quick")
+	pid := w.AddPlayer("bgmtester", "f_0.gif", 4)
+	p := w.actors[pid]
+	if p == nil || p.Player == nil {
+		t.Fatalf("expected player spawned")
+	}
+
+	// 1. Default open non-special map -> regularBgm ("besynthed")
+	// AddPlayer places player on an open non-0/33/34 map that exists in w.zones
+	snap, _, ok := w.BuildSnapshotFor(1, pid)
+	if !ok || len(snap.BgmBooks) != 1 || snap.BgmBooks[0] != "besynthed" {
+		t.Fatalf("expected regular map bgm [besynthed] on map %d (ok=%v), got %+v reason=%q", p.MapID, ok, snap.BgmBooks, snap.BgmReason)
+	}
+
+	// 2. Map 0 无月之影 out of boss sight -> plsBgm ("introduction")
+	p.MapID = 0
+	p.X, p.Y = 5, 5
+	for _, a := range w.actors {
+		if a.IsBot && a.MapID == 0 {
+			a.X, a.Y = 55, 55 // move far outside player's vision
+		}
+	}
+	snap, _, _ = w.BuildSnapshotFor(2, pid)
+	if len(snap.BgmBooks) != 1 || snap.BgmBooks[0] != "introduction" {
+		t.Fatalf("expected Map 0 plsBgm [introduction], got %+v reason=%q", snap.BgmBooks, snap.BgmReason)
+	}
+
+	// 3. Sighting / engaging RedMu in Map 0 -> "realcrimzure"
+	for _, a := range w.actors {
+		if a.IsBot && a.MapID == 0 && a.NpcType == 1 {
+			a.X, a.Y = p.X+3.0, p.Y
+			break
+		}
+	}
+	snap, _, _ = w.BuildSnapshotFor(3, pid)
+	if len(snap.BgmBooks) != 1 || snap.BgmBooks[0] != "realcrimzure" {
+		t.Fatalf("expected sighting 红暮 to switch bgm to [realcrimzure], got %+v reason=%q", snap.BgmBooks, snap.BgmReason)
+	}
+
+	// 4. Weather 18 (光玉雨) overrides Boss/Map BGM -> "wth18"
+	w.Match.WeatherID = 18
+	snap, _, _ = w.BuildSnapshotFor(4, pid)
+	if len(snap.BgmBooks) != 1 || snap.BgmBooks[0] != "wth18" {
+		t.Fatalf("expected weather 18 to override bgm to [wth18], got %+v reason=%q", snap.BgmBooks, snap.BgmReason)
+	}
+
+	// 5. Discrete triggered event (e.g. TOd notYMCA) overrides even weather 18 -> "notYMCA"
+	p.Player.BgmEventBook = []string{"notYMCA"}
+	p.Player.BgmEventReason = "异变事件 · 超级无敌我头四"
+	p.Player.BgmEventLeft = 28.0
+	snap, _, _ = w.BuildSnapshotFor(5, pid)
+	if len(snap.BgmBooks) != 1 || snap.BgmBooks[0] != "notYMCA" {
+		t.Fatalf("expected triggered event bgm [notYMCA] highest priority, got %+v reason=%q", snap.BgmBooks, snap.BgmReason)
+	}
+}

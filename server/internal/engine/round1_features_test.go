@@ -25,16 +25,30 @@ func TestQuickMode10MinIntervalLegacySpawnsNoRandomMap0(t *testing.T) {
 		t.Fatalf("expected quick mode initial spawn rules to seed Type 90/Map Boss NPCs (>=100), got %d", len(bots))
 	}
 	sawBossMap0 := false
+	seenStage0Heroines := 0
 	for _, b := range bots {
 		if b.NpcType == 92 {
 			t.Fatalf("expected Type 92 fireseed DLC NPCs to be deferred, but found %s", b.Name)
 		}
 		if b.NpcType == 1 {
 			sawBossMap0 = true
+			if b.Name != "红暮-自动托管" || b.MaxHP != 7500 {
+				t.Fatalf("expected Map 0 RedMu to be 红暮-自动托管 (7500 HP), got %s (%d HP)", b.Name, b.MaxHP)
+			}
+		}
+		if b.NpcType == 14 {
+			seenStage0Heroines++
+			bCopy, _ := w.GetActorCopy(b.ID)
+			if bCopy.MapID == 0 || bCopy.MapID == 33 {
+				t.Fatalf("expected Stage-0 random Data Fragment NOT to spawn in restricted Map 0/33, got map %d", bCopy.MapID)
+			}
 		}
 	}
 	if !sawBossMap0 {
-		t.Fatalf("expected Map 0 anchor PvE Boss (Type 1 红暮) spawned on 无月之影")
+		t.Fatalf("expected Map 0 anchor PvE Boss (Type 1 红暮-自动托管) spawned on 无月之影")
+	}
+	if seenStage0Heroines != 1 {
+		t.Fatalf("expected Stage 0 to spawn exactly 1 random Phase-1 Data Fragment, got %d", seenStage0Heroines)
 	}
 
 	// Add player via valid entry spec choosing an open non-0 map
@@ -69,6 +83,41 @@ func TestQuickMode10MinIntervalLegacySpawnsNoRandomMap0(t *testing.T) {
 	snap, _, okSnap := w.BuildSnapshotFor(1, pid)
 	if !okSnap || snap.RoomMode != "quick" {
 		t.Fatalf("expected quick RoomMode in snapshot, got %q", snap.RoomMode)
+	}
+
+	// Stage 1 (1禁): 全息幻象 (Type 2) + 真职人 (Type 11); Stage 0's 1 heroine remains 1
+	w.AdvanceRestrictionStage(pid)
+	var t2Cnt, t11Cnt, t14Stage1 int
+	for _, b := range w.AllBotsSummary() {
+		switch b.NpcType {
+		case 2:
+			t2Cnt++
+		case 11:
+			t11Cnt++
+		case 14:
+			t14Stage1++
+		}
+	}
+	if t2Cnt == 0 || t11Cnt == 0 || t14Stage1 != 1 {
+		t.Fatalf("expected 1禁 to spawn 全息幻象/真职人 while keeping 1 Stage-0 heroine, got t2=%d t11=%d t14=%d", t2Cnt, t11Cnt, t14Stage1)
+	}
+
+	// Stage 2 (2禁): 黑幕 (Type 6) + 杏仁豆腐 (Type 5) + remaining 2 distinct Phase-1 Data Fragments (total 3 unique)
+	w.AdvanceRestrictionStage(pid)
+	var t5Cnt, t6Cnt int
+	heroNames := map[string]int{}
+	for _, b := range w.AllBotsSummary() {
+		switch b.NpcType {
+		case 5:
+			t5Cnt++
+		case 6:
+			t6Cnt++
+		case 14:
+			heroNames[b.Name]++
+		}
+	}
+	if t5Cnt == 0 || t6Cnt == 0 || len(heroNames) != 3 {
+		t.Fatalf("expected 2禁 to spawn 杏仁豆腐/黑幕 and complete all 3 distinct heroines, got t5=%d t6=%d heroines=%+v", t5Cnt, t6Cnt, heroNames)
 	}
 }
 
@@ -115,7 +164,12 @@ func TestSpecialItemsAndBehaviorIDsRegistry(t *testing.T) {
 		{config.ItemSpec{Name: "广域生命探测器", Kind: "ER", Effect: 1, Stack: 1, Flags: []string{"2"}}, config.BehaviorUtilRadar, false, ""},
 		{config.ItemSpec{Name: "电池", Kind: "BE", Effect: 2, Stack: 1}, config.BehaviorUtilBattery, false, ""},
 		{config.ItemSpec{Name: "提示纸条A", Kind: "Y", Effect: 1, Stack: 1}, config.BehaviorUtilHintNote, false, ""},
-		{config.ItemSpec{Name: "移动PC", Kind: "EE", Effect: 1, Stack: 1}, config.BehaviorDeferredStory, false, ""},
+		{config.ItemSpec{Name: "移动PC", Kind: "EE", Effect: 1, Stack: 1}, config.BehaviorUtilMobilePC, false, ""},
+		{config.ItemSpec{Name: "武器师安雅的奖赏", Kind: "Y", Effect: 1, Stack: 1}, config.BehaviorModAnya, false, ""},
+		{config.ItemSpec{Name: "【Alicemagic】", Kind: "ss", Effect: 30, Stack: 1}, config.BehaviorEquip, false, ""},
+		{config.ItemSpec{Name: "魂之结晶", Kind: "HM", Effect: 90, Stack: 1}, config.BehaviorUtilSongMax, false, ""},
+		{config.ItemSpec{Name: "歌手之魂", Kind: "HT", Effect: 90, Stack: 1}, config.BehaviorUtilSongHeal, false, ""},
+		{config.ItemSpec{Name: "■DeathNote■", Kind: "Y", Effect: 1, Stack: 1}, config.BehaviorDeferredStory, false, ""},
 	}
 	for _, tc := range cases {
 		it := tc.item

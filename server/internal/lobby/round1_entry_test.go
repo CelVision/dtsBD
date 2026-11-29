@@ -136,4 +136,17 @@ func TestNormalQuickModeIsolationAndEntryPreRollFlow(t *testing.T) {
 		t.Fatalf("expected dev cheats ignored in normal quick room, got club=%d talent=%v inj=%q stage=%d",
 			snapAfter.Self.ClubID, snapAfter.Self.UnbrokenTalent, snapAfter.Self.Injuries, snapAfter.RestrictStage)
 	}
+
+	// 5. Audio catalog config endpoint exposes bgmlist/bgmbook/defaultVolume
+	audioRec := doJSONReq(t, srv.Routes(), http.MethodGet, "/api/config/audio", "", nil)
+	if audioRec.Code != http.StatusOK {
+		t.Fatalf("expected /api/config/audio 200, got %d", audioRec.Code)
+	}
+	var audioCfg config.AudioCatalog
+	if err := json.Unmarshal(audioRec.Body.Bytes(), &audioCfg); err != nil {
+		t.Fatalf("decode audio config failed: %v", err)
+	}
+	if audioCfg.DefaultVolume != 20 || len(audioCfg.BGMList) < 20 || len(audioCfg.BGMBook["besynthed"]) == 0 {
+		t.Fatalf("unexpected audio catalog: %+v", audioCfg)
+	}
 }

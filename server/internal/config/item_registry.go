@@ -42,9 +42,12 @@ const (
 	BehaviorModSilencer     = "mod_silencer"
 	BehaviorModGemBless     = "mod_gem_bless"
 	BehaviorModGemSoul      = "mod_gem_soul"
+	BehaviorModAnya         = "mod_anya"
+	BehaviorModSimian       = "mod_simian"
 	BehaviorModRenameEquip  = "mod_rename_equip"
 	BehaviorUtilPoison      = "util_poison"
 	BehaviorUtilRadar       = "util_radar"
+	BehaviorUtilMobilePC    = "util_mobile_pc"
 	BehaviorUtilBattery     = "util_battery"
 	BehaviorUtilWeather     = "util_weather"
 	BehaviorUtilMinesweeper = "util_minesweeper"
@@ -52,6 +55,13 @@ const (
 	BehaviorUtilCorpseSweep = "util_corpse_sweep"
 	BehaviorUtilTrapDeploy  = "util_trap_deploy"
 	BehaviorUtilHintNote    = "util_hint_note"
+	BehaviorUtilAnyaIce     = "util_anya_ice"
+	BehaviorUtilMirror      = "util_mirror"
+	BehaviorUtilWater       = "util_water"
+	BehaviorUtilKnife       = "util_knife"
+	BehaviorUtilSongMax     = "util_song_max"
+	BehaviorUtilSongHeal    = "util_song_heal"
+	BehaviorUtilSkillBookVS = "book_vs"
 	BehaviorDeferredStory   = "story_deferred"
 )
 
@@ -77,12 +87,19 @@ var exactSpecialNameMap = map[string]string{
 	"消音器":           BehaviorModSilencer,
 	"『祝福宝石』":        BehaviorModGemBless,
 	"『灵魂宝石』":        BehaviorModGemSoul,
+	"武器师安雅的奖赏":      BehaviorModAnya,
+	"天然呆四面的奖赏":      BehaviorModSimian,
+	"安雅人体冰雕":        BehaviorUtilAnyaIce,
 	"残响兵器":          BehaviorModRenameEquip,
 	"超臆想时空":         BehaviorModRenameEquip,
 	"毒药":            BehaviorUtilPoison,
 	"御神签":           BehaviorUtilDivine,
 	"凸眼鱼":           BehaviorUtilCorpseSweep,
-	"移动PC":          BehaviorDeferredStory,
+	"移动PC":          BehaviorUtilMobilePC,
+	"仪水镜":           BehaviorUtilMirror,
+	"人品探测器":         BehaviorUtilMirror,
+	"风祭河水":          BehaviorUtilWater,
+	"水果刀":           BehaviorUtilKnife,
 	"■DeathNote■":   BehaviorDeferredStory,
 	"✦NPC钥匙·一阶段":    BehaviorDeferredStory,
 	"✦✦NPC钥匙·二阶段":   BehaviorDeferredStory,
@@ -92,8 +109,6 @@ var exactSpecialNameMap = map[string]string{
 	"装有H173的注射器":    BehaviorDeferredStory,
 	"调制解调器":         BehaviorDeferredStory,
 	"奇怪的按钮":         BehaviorDeferredStory,
-	"水果刀":           BehaviorDeferredStory,
-	"风祭河水":          BehaviorDeferredStory,
 }
 
 func slugItemID(prefix, name, kind string) string {
@@ -113,10 +128,20 @@ func ResolveItemBehavior(it *ItemSpec) ItemBehaviorMeta {
 	kind := strings.TrimSpace(it.Kind)
 
 	// 1. Check deferred/story items by prefix/kind first
-	if strings.HasPrefix(kind, "EE") || strings.HasPrefix(kind, "ZA") || strings.HasPrefix(kind, "ZB") ||
-		strings.HasPrefix(kind, "🎆") || strings.HasPrefix(kind, "ss") ||
-		strings.HasPrefix(kind, "VS") {
+	if strings.HasPrefix(kind, "ZA") || strings.HasPrefix(kind, "ZB") || strings.HasPrefix(kind, "🎆") {
 		return ItemBehaviorMeta{BehaviorID: BehaviorDeferredStory, DefaultItemID: slugItemID("story", name, kind)}
+	}
+	if strings.HasPrefix(kind, "EE") {
+		return ItemBehaviorMeta{BehaviorID: BehaviorUtilMobilePC, DefaultItemID: slugItemID("pc", name, kind)}
+	}
+	if strings.HasPrefix(kind, "VS") {
+		return ItemBehaviorMeta{BehaviorID: BehaviorUtilSkillBookVS, DefaultItemID: slugItemID("vs", name, kind)}
+	}
+	if strings.HasPrefix(kind, "HM") {
+		return ItemBehaviorMeta{BehaviorID: BehaviorUtilSongMax, DefaultItemID: slugItemID("hm", name, kind)}
+	}
+	if strings.HasPrefix(kind, "HT") {
+		return ItemBehaviorMeta{BehaviorID: BehaviorUtilSongHeal, DefaultItemID: slugItemID("ht", name, kind)}
 	}
 	if strings.HasPrefix(name, "提示纸条") {
 		return ItemBehaviorMeta{BehaviorID: BehaviorUtilHintNote, DefaultItemID: slugItemID("note", name, kind)}
@@ -144,7 +169,7 @@ func ResolveItemBehavior(it *ItemSpec) ItemBehaviorMeta {
 	switch {
 	case strings.Contains(name, "绷带"):
 		return ItemBehaviorMeta{BehaviorID: BehaviorBandage, DefaultItemID: slugItemID("band", name, kind)}
-	case strings.HasPrefix(kind, "W") || strings.HasPrefix(kind, "D") || strings.HasPrefix(kind, "A"):
+	case strings.HasPrefix(kind, "W") || strings.HasPrefix(kind, "D") || strings.HasPrefix(kind, "A") || strings.HasPrefix(kind, "ss"):
 		return ItemBehaviorMeta{BehaviorID: BehaviorEquip, DefaultItemID: slugItemID("eq", name, kind)}
 	case strings.HasPrefix(kind, "G"):
 		return ItemBehaviorMeta{BehaviorID: BehaviorAmmo, DefaultItemID: slugItemID("ammo", name, kind)}

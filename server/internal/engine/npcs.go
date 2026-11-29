@@ -3,6 +3,7 @@ package engine
 import (
 	"fmt"
 	"math"
+	"sort"
 	"strings"
 
 	"dts2d/internal/config"
@@ -317,6 +318,24 @@ func (w *SimWorld) spawnNpcFromDef(mapID int, def *config.NpcDef, x, y float64) 
 	if npcMoney < 0 {
 		npcMoney = 0
 	}
+	npcSP := 350
+	if def.Stats.MaxSP > npcSP {
+		npcSP = def.Stats.MaxSP
+	}
+	skillLevels := map[string]int{}
+	skillChoices := map[string]string{}
+	for skID, raw := range def.ClubSkills {
+		m, ok := raw.(map[string]any)
+		if !ok {
+			continue
+		}
+		if lvl := npcSkillInt(m["lvl"]); lvl > 0 {
+			skillLevels[skID] = lvl
+		}
+		if act := npcSkillInt(m["active"]); act > 0 {
+			skillChoices["lock_"+skID] = "1"
+		}
+	}
 	magSize := w.magSizeForWeapon(wep.Kind)
 	a := &Actor{
 		ID:       id,
@@ -346,14 +365,15 @@ func (w *SimWorld) spawnNpcFromDef(mapID int, def *config.NpcDef, x, y float64) 
 		Y:              y,
 		HP:             hp,
 		MaxHP:          hp,
-		SP:             350,
-		MaxSP:          350,
+		SP:             npcSP,
+		MaxSP:          npcSP,
 		BaseAtt:        att,
 		BaseDef:        defStat,
 		Rage:           maxInt(15, def.Stats.Rage),
 		Money:          npcMoney,
 		Proficiencies:  buildNpcProficiencies(def),
-		SkillLevels:    map[string]int{},
+		SkillLevels:    skillLevels,
+		SkillChoices:   skillChoices,
 		Equipment:      eq,
 		Inventory:      inv,
 		MagAmmo:        magSize,
@@ -364,6 +384,24 @@ func (w *SimWorld) spawnNpcFromDef(mapID int, def *config.NpcDef, x, y float64) 
 	}
 	w.actors[id] = a
 	return a
+}
+
+func npcSkillInt(v any) int {
+	switch val := v.(type) {
+	case int:
+		return val
+	case int64:
+		return int(val)
+	case float64:
+		return int(val)
+	case bool:
+		if val {
+			return 1
+		}
+		return 0
+	default:
+		return 0
+	}
 }
 
 func isHiddingNpcType(typeID int) bool {
@@ -516,6 +554,11 @@ func (w *SimWorld) spawnInitialWaveLegacy() {
 				continue
 			}
 			defs := w.npcDefsByType(typeID)
+			if typeID == 1 {
+				if autoRed := w.findNpcDef(1, "红暮-自动托管"); autoRed != nil {
+					defs = []*config.NpcDef{autoRed}
+				}
+			}
 			if len(defs) == 0 {
 				continue
 			}
@@ -568,7 +611,7 @@ func (w *SimWorld) spawnInitialWaveLegacy() {
 				}
 				targetMid = cand
 			default:
-				m, ok := w.randNpcOpenMapLocked(avoidDeep, false)
+				m, ok := w.randNpcOpenMapLocked(avoidDeep, true)
 				if !ok {
 					continue
 				}
@@ -580,6 +623,22 @@ func (w *SimWorld) spawnInitialWaveLegacy() {
 			}
 			sx, sy := w.FindOpenActorSpawn(tz)
 			w.spawnNpcFromDef(targetMid, def, sx, sy)
+		}
+	}
+
+	// 3. Stage 0 (0禁): randomly deploy 1 of the 3 Phase-1 Data Fragment heroines onto an open map;
+	// the remaining 2 heroines deploy at Stage 2 (2禁).
+	openMaps := w.openMapIDsLocked()
+	if len(openMaps) > 0 {
+		heroineNames := []string{"风纪委员 静流", "讲解员 梦美", "喧哗少女 叶留佳"}
+		pickedName := heroineNames[w.rng.Intn(len(heroineNames))]
+		if hd := w.findNpcDef(14, pickedName); hd != nil {
+			targetMid := openMaps[w.rng.Intn(len(openMaps))]
+			if tz := w.zones[targetMid]; tz != nil {
+				sx, sy := w.FindOpenActorSpawn(tz)
+				w.spawnNpcFromDef(targetMid, hd, sx, sy)
+				w.Match.SetVar("stage0_heroine", pickedName)
+			}
 		}
 	}
 }
@@ -661,6 +720,9 @@ func (w *SimWorld) advanceAreasLocked() (closedNames []string, allClosed bool) {
 		if az == nil || !az.Meta.Restricted {
 			continue
 		}
+		if !a.IsBot && (w.Match.Hacked || w.Match.HackLeftSec > 0) {
+			continue
+		}
 		if a.IsBot && isSentinelNpcType(a.NpcType) {
 			continue
 		}
@@ -706,21 +768,42 @@ func (w *SimWorld) advanceRestrictionStageLocked(broadcast bool) {
 	if w.Match.IsEnded() {
 		return
 	}
+	wasHacked := w.Match.Hacked || w.Match.HackLeftSec > 0
+	// Mobile PC hack strictly lasts until the next restriction stage begins and never extends match time.
+	w.Match.Hacked = false
+	w.Match.HackLeftSec = 0
 	w.Match.RestrictStage++
 	w.Match.RestrictSec = w.Match.Rules.RestrictIntervalSec
 	if w.Match.WeatherID <= 9 {
 		w.Match.WeatherID = w.rng.Intn(10)
 	}
+	if wasHacked && broadcast {
+		w.broadcastGlobalLog("broadcast", "【禁区重锁】新一轮禁区推进开始，此前「移动PC」的禁区解除效果已失效！")
+	}
 
 	closedNames, allClosed := w.advanceAreasLocked()
 	closedStr := strings.Join(closedNames, "、")
 	if allClosed {
+		for _, a := range w.actors {
+			if !a.Alive {
+				continue
+			}
+			a.HP = 0
+			a.Alive = false
+			if a.Player != nil {
+				a.Player.Eliminated = true
+			}
+			if !a.IsBot {
+				w.pushLog(a.ID, "combat", "全图已沦为最终禁区，你未能逃离，已于禁区中死亡！")
+			}
+		}
+		w.recountPlayersLocked()
 		w.Match.Phase = MatchPhaseEnded
 		w.Match.RestrictSec = 0
 		w.Match.EndingType = "end1_all_restricted"
-		w.Match.EndingReason = fmt.Sprintf("第 %d 禁（%s）关闭后，全图 11 区已全部沦为禁区，本局强制结束！", w.Match.RestrictStage, closedStr)
+		w.Match.EndingReason = fmt.Sprintf("第 %d 禁（%s）关闭后，全图 11 区已全部沦为禁区，全员均在禁区中死亡（全部禁死），本局强制结束！", w.Match.RestrictStage, closedStr)
 		if broadcast {
-			w.broadcastGlobalLog("broadcast", "【终局 · 禁区全封强制结束】"+w.Match.EndingReason)
+			w.broadcastGlobalLog("broadcast", "【终局 · 禁区全部禁死】"+w.Match.EndingReason)
 		}
 		return
 	}
@@ -764,17 +847,29 @@ func (w *SimWorld) advanceRestrictionStageLocked(broadcast bool) {
 			w.spawnAcrossOpenMaps(xilin, openMaps, 0, false)
 			w.spawnAcrossOpenMaps(xilin, openMaps, 1, false)
 		}
+		stage0Heroine := ""
+		if w.Match.Vars != nil {
+			if s, ok := w.Match.Vars["stage0_heroine"].(string); ok {
+				stage0Heroine = s
+			}
+		}
 		heroinePhase1 := []string{"风纪委员 静流", "讲解员 梦美", "喧哗少女 叶留佳"}
-		for hi, hName := range heroinePhase1 {
+		spawnIdx := 0
+		for _, hName := range heroinePhase1 {
+			if hName == stage0Heroine {
+				continue
+			}
 			if hd := w.findNpcDef(14, hName); hd != nil {
-				if hi == 0 {
+				if hName == "风纪委员 静流" {
 					if z33 := w.zones[33]; z33 != nil && !z33.Meta.Restricted {
 						sx, sy := w.findSafeSpawn(z33)
 						w.spawnNpcFromDef(33, hd, sx, sy)
+						spawnIdx++
 						continue
 					}
 				}
-				w.spawnAcrossOpenMaps(hd, openMaps, hi, false)
+				w.spawnAcrossOpenMaps(hd, openMaps, spawnIdx, false)
+				spawnIdx++
 			}
 		}
 		if broadcast {
@@ -901,6 +996,9 @@ func (w *SimWorld) driveBot(b *Actor) {
 		if b.NpcType == 14 && !b.Evolved { // Neutral Phase-1 Data-Fragment heroine until approached/hit
 			passiveR = 5.5
 			aggroR = 14.0
+		} else if b.NpcType == 1 { // 无月之影 红暮 using standard NPC AI on sight/provocation
+			passiveR = 11.0
+			aggroR = 18.0
 		} else {
 			passiveR = 18.0
 			aggroR = 18.0
@@ -1080,5 +1178,6 @@ func (w *SimWorld) AllBotsSummary() []protocol.ActorView {
 			out = append(out, v)
 		}
 	}
+	sort.Slice(out, func(i, j int) bool { return out[i].ID < out[j].ID })
 	return out
 }

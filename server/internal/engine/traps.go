@@ -165,6 +165,11 @@ func (w *SimWorld) stepTrapsLocked(a *Actor, z *MapZone) {
 		dmg = a.HP
 	case "TOd":
 		dmg = a.HP
+		if a.Player != nil {
+			a.Player.BgmEventBook = []string{"notYMCA"}
+			a.Player.BgmEventReason = "异变事件 · 超级无敌我头四"
+			a.Player.BgmEventLeft = 28.0
+		}
 	case "TO8":
 		dmg = maxInt(1, a.HP/8)
 	case "TOe":

@@ -1037,6 +1037,7 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 	if target.Player != nil {
 		target.Player.DamageTaken += finalDmg
 	}
+	w.markCombatBossBGM(att, target)
 	if target.IsBot && target.NPC != nil && att != nil && !isActorPhasedOrGhost(att) {
 		target.NPC.AggroTargetID = att.ID
 		target.NPC.AggroTimer = 6.0

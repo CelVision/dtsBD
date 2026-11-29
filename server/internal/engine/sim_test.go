@@ -815,7 +815,9 @@ func TestM2NpcStageSpawningAndEvolution(t *testing.T) {
 		}
 	}
 	evolvedObserved := false
-	for step := 0; step < 1800; step++ {
+	lastSelfX, lastSelfY := 0.0, 0.0
+	stuckTicks := 0
+	for step := 0; step < 2400; step++ {
 		tickNum++
 		curSnap, _, _ := w.BuildSnapshotFor(tickNum, p)
 		var hCur *protocol.ActorView
@@ -839,8 +841,20 @@ func TestM2NpcStageSpawningAndEvolution(t *testing.T) {
 		dist := math.Hypot(dx, dy)
 		in := protocol.InputFrame{AimYaw: math.Atan2(dy, dx)}
 		if dist > 1.8 {
-			in.MoveX = dx / dist
-			in.MoveY = dy / dist
+			if math.Hypot(engine.WrapDelta(curSnap.Self.X-lastSelfX, engine.MapSize), engine.WrapDelta(curSnap.Self.Y-lastSelfY, engine.MapSize)) < 0.02 {
+				stuckTicks++
+			} else {
+				stuckTicks = 0
+			}
+			lastSelfX, lastSelfY = curSnap.Self.X, curSnap.Self.Y
+			if stuckTicks > 15 {
+				// Strafe perpendicular to bypass obstacle crate
+				in.MoveX = -dy / dist
+				in.MoveY = dx / dist
+			} else {
+				in.MoveX = dx / dist
+				in.MoveY = dy / dist
+			}
 		}
 		if dist > 5.5 && curSnap.Self.MobilityCD == 0 {
 			in.ActionBit |= protocol.ActionMobilityTap

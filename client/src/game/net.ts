@@ -1,4 +1,4 @@
-import type { ClubInfoSummary, LogEntry, WorldSnapshot } from './types';
+import type { AudioCatalog, ClubInfoSummary, LogEntry, WorldSnapshot } from './types';
 
 export const ACTION_ATTACK = 1 << 0;
 export const ACTION_ACTIVE = 1 << 1;
@@ -20,7 +20,14 @@ export interface NetCallbacks {
   onWelcome: (
     actorId: number,
     clubs: ClubInfoSummary[],
-    roomInfo?: { roomId: string; roomName: string; roomMode?: string; sessionToken?: string; resumed?: boolean },
+    roomInfo?: {
+      roomId: string;
+      roomName: string;
+      roomMode?: string;
+      sessionToken?: string;
+      resumed?: boolean;
+      audio?: AudioCatalog;
+    },
   ) => void;
   onSnapshot: (snap: WorldSnapshot) => void;
   onLog: (entry: LogEntry) => void;
@@ -143,6 +150,7 @@ export class GameNetClient {
             roomMode: msg.payload.roomMode || 'quick',
             sessionToken: msg.payload.sessionToken,
             resumed: Boolean(msg.payload.resumed),
+            audio: msg.payload.audio as AudioCatalog | undefined,
           });
         } else if (msg.type === 'snapshot' && msg.payload) {
           const snap = msg.payload as WorldSnapshot;

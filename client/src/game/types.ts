@@ -47,11 +47,18 @@ export interface ActorView {
   maxSp: number;
   att?: number;
   def?: number;
+  baseAtt?: number;
+  baseDef?: number;
+  ss?: number;
+  maxSs?: number;
+  singCd?: number;
+  rp?: number;
   exp?: number;
   expNext?: number;
   rage?: number;
   money?: number;
   skillPoints?: number;
+  hacked?: boolean;
   proficiencies?: Record<string, number>;
   equipment?: EquipSlotView[];
   skillLevels?: Record<string, number>;
@@ -292,6 +299,8 @@ export interface WorldSnapshot {
   nextRestrictSec: number;
   weatherId: number;
   weatherName: string;
+  bgmBooks?: string[];
+  bgmReason?: string;
   nextRestrictMapIds?: number[];
   endingType?: string;
   endingReason?: string;
@@ -476,4 +485,20 @@ export interface SessionStatusResponse {
   disconnected: boolean;
   awayInLobby: boolean;
   disconnectLeftSec: number;
+}
+
+export interface AudioTrack {
+  name: string;
+  url: string;
+  type: string;
+}
+
+export interface AudioCatalog {
+  version?: string;
+  defaultVolume: number;
+  eventBgm: Record<string, string[]>;
+  plsBgm: Record<string, string[]>;
+  regularBgm: string[];
+  bgmBook: Record<string, number[]>;
+  bgmList: AudioTrack[];
 }

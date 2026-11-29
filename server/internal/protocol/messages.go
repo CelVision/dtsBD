@@ -70,6 +70,8 @@ type WorldSnapshot struct {
 	NextRestrictSec    float64          `json:"nextRestrictSec"`
 	WeatherID          int              `json:"weatherId"`
 	WeatherName        string           `json:"weatherName"`
+	BgmBooks           []string         `json:"bgmBooks,omitempty"`
+	BgmReason          string           `json:"bgmReason,omitempty"`
 	NextRestrictMapIDs []int            `json:"nextRestrictMapIds,omitempty"`
 	EndingType         string           `json:"endingType,omitempty"`
 	EndingReason       string           `json:"endingReason,omitempty"`
@@ -152,11 +154,18 @@ type ActorView struct {
 	MaxSP          int             `json:"maxSp"`
 	Att            int             `json:"att,omitempty"`
 	Def            int             `json:"def,omitempty"`
+	BaseAtt        int             `json:"baseAtt,omitempty"`
+	BaseDef        int             `json:"baseDef,omitempty"`
+	SS             int             `json:"ss"`
+	MaxSS          int             `json:"maxSs"`
+	SingCD         float64         `json:"singCd,omitempty"`
+	RP             int             `json:"rp,omitempty"`
 	Exp            int             `json:"exp,omitempty"`
 	ExpNext        int             `json:"expNext,omitempty"`
 	Rage           int             `json:"rage,omitempty"`
 	Money          int             `json:"money,omitempty"`
 	SkillPoints    int             `json:"skillPoints,omitempty"`
+	Hacked         bool            `json:"hacked,omitempty"`
 	Proficiencies  map[string]int  `json:"proficiencies,omitempty"`
 	Equipment      []EquipSlotView `json:"equipment,omitempty"`
 	SkillLevels    map[string]int     `json:"skillLevels,omitempty"`

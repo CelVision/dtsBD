@@ -287,6 +287,10 @@ func (w *SimWorld) BuyShopItem(id uint64, itemIdx int) {
 		w.pushLog(id, "system", "当前所在区域没有开放商店（请前往「无月之影」或商店标签地图）。")
 		return
 	}
+	if w.Mode != "demo" && z.Meta.Restricted && !w.Match.Hacked && w.Match.HackLeftSec <= 0 {
+		w.pushLog(id, "system", "当前商店区域已被禁区封锁，请先使用「移动PC」解除禁区！")
+		return
+	}
 	if itemIdx < 0 || itemIdx >= len(w.gd.Shops.Items) {
 		return
 	}
@@ -578,7 +582,7 @@ func (w *SimWorld) finishChannel(a *Actor) {
 		}
 
 	case "buy_shop":
-		if z == nil || !z.Meta.IsShop {
+		if z == nil || !z.Meta.IsShop || (w.Mode != "demo" && z.Meta.Restricted && !w.Match.Hacked && w.Match.HackLeftSec <= 0) {
 			return
 		}
 		if ch.ItemIdx < 0 || ch.ItemIdx >= len(w.gd.Shops.Items) {
@@ -677,8 +681,8 @@ func (w *SimWorld) StartTeleport(id uint64, targetMapID int) {
 		w.pushLog(id, "system", "目标地图不在本局 11 图开放列表内。")
 		return
 	}
-	if tz.Meta.Restricted && w.Match.HackLeftSec <= 0 {
-		w.pushLog(id, "system", fmt.Sprintf("「%s」已是禁区，禁止传送进入。", tz.Meta.Name))
+	if tz.Meta.Restricted && !w.Match.Hacked && w.Match.HackLeftSec <= 0 {
+		w.pushLog(id, "system", fmt.Sprintf("「%s」已是禁区，禁止传送进入（可使用移动PC解除封锁）。", tz.Meta.Name))
 		return
 	}
 	if a.TeleportActive {
@@ -742,6 +746,145 @@ func (w *SimWorld) ManualReload(id uint64) {
 		return
 	}
 	w.startReloadLocked(a, -1)
+}
+
+// SwapWeaponMode transforms a 'j' (多重) flagged weapon in either equipped slot 1 (slot<=1)
+// or bag slots 2..7 according to w.gd.SpecialCraft.WepChange.
+func (w *SimWorld) SwapWeaponMode(id uint64, slot int) {
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	a, ok := w.actors[id]
+	if !ok || !a.Alive {
+		return
+	}
+	var wep *config.ItemSpec
+	isEquipped := slot <= 1
+	if isEquipped {
+		if a.Equipment != nil {
+			wep = a.Equipment["weapon"]
+		}
+	} else {
+		wep, _ = w.bagSlotPtrLocked(a, slot)
+	}
+	if wep == nil || wep.Name == "" || wep.Kind == "WN" || !strings.HasPrefix(wep.Kind, "W") {
+		w.pushLog(id, "loot", "未指定可切换形态的有效武器。")
+		return
+	}
+	_ = wep.Compile()
+	if !hasFlagToken(wep.Flags, "j") {
+		w.pushLog(id, "loot", fmt.Sprintf("「%s」不具备「多重(j)」词条，不能变换武器形态。", wep.Name))
+		return
+	}
+
+	var matched *config.WepChangeRecipe
+	for i := range w.gd.SpecialCraft.WepChange {
+		cand := &w.gd.SpecialCraft.WepChange[i]
+		if cand.From == wep.Name {
+			matched = cand
+			break
+		}
+	}
+	if matched == nil {
+		trimmed := strings.TrimSpace(wep.Name)
+		for i := range w.gd.SpecialCraft.WepChange {
+			cand := &w.gd.SpecialCraft.WepChange[i]
+			if strings.TrimSpace(cand.From) == trimmed {
+				matched = cand
+				break
+			}
+		}
+	}
+	if matched == nil {
+		w.pushLog(id, "loot", fmt.Sprintf("「%s」由于改造或其他原因，无法继续变换形态。", wep.Name))
+		return
+	}
+
+	oldName := wep.Name
+	res := matched.Result
+	res.Name = strings.TrimSpace(res.Name)
+	_ = res.Compile()
+	*wep = res
+	if isEquipped {
+		w.resetWeaponRuntimeLocked(a, w.equippedWeaponKey(a))
+	}
+	durText := "∞"
+	if wep.Stack >= 0 {
+		durText = fmt.Sprintf("%d", wep.Stack)
+	}
+	w.pushLog(id, "loot", fmt.Sprintf("多重变换：「%s」切换为「%s」（%s｜效 %d｜耐 %s）！", oldName, wep.Name, wep.Kind, wep.Effect, durText))
+}
+
+// Sing performs the currently equipped 'ss' lyric card song using SS (歌魂).
+func (w *SimWorld) Sing(id uint64) {
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	a, ok := w.actors[id]
+	if !ok || !a.Alive || w.Match.IsEnded() {
+		return
+	}
+	var acc *config.ItemSpec
+	if a.Equipment != nil {
+		acc = a.Equipment["accessory"]
+	}
+	if acc == nil || acc.Name == "" || !strings.HasPrefix(acc.Kind, "ss") {
+		w.pushLog(id, "system", "请先在饰物栏装备「歌词卡片 (ss)」后再进行歌唱！")
+		return
+	}
+	if a.SingCD > 0 {
+		w.pushLog(id, "system", fmt.Sprintf("歌喉休整中，还需要 %.1fs 才能再次歌唱。", a.SingCD))
+		return
+	}
+	cost := maxInt(1, acc.Effect)
+	if a.SS < cost {
+		w.pushLog(id, "system", fmt.Sprintf("需要 %d 点歌魂才能唱响「%s」（当前 %d/%d）！可使用歌魂恢复/上限道具补充。", cost, acc.Name, a.SS, a.MaxSS))
+		return
+	}
+	a.SS -= cost
+	a.SingCD = 12.0
+
+	z := w.zones[a.MapID]
+	mapName := "未知区域"
+	if z != nil {
+		mapName = z.Meta.Name
+		z.SoundPings = append(z.SoundPings, SoundPing{ID: w.allocID(), Kind: "song", X: a.X, Y: a.Y, TTL: 2.8})
+		z.Slashes = append(z.Slashes, SlashFX{ID: w.allocID(), OwnerID: a.ID, Kind: "song_ring", X: a.X, Y: a.Y, RadiusM: 7.5, ArcDeg: 360, TTL: 0.75})
+	}
+	songName := strings.Trim(strings.TrimSpace(acc.Name), "【】")
+	w.pushLog(id, "combat", fmt.Sprintf("消耗 %d 点歌魂，唱响了「%s」（剩余 %d/%d，已向周围传播声纹）！", cost, songName, a.SS, a.MaxSS))
+
+	switch {
+	case strings.Contains(songName, "Alicemagic"):
+		w.pushLog(id, "combat", "♪你说过在哭泣之后应该可以破涕而笑♪ 同图友军与自身基础防御 +30！")
+		for _, other := range w.actors {
+			if other.Alive && other.MapID == a.MapID && (!other.IsBot || areTeammates(a, other)) {
+				other.BaseDef += 30
+				if other.ID != a.ID && !other.IsBot {
+					w.pushLog(other.ID, "combat", fmt.Sprintf("听到了「%s」唱响的《Alicemagic》，基础防御 +30！", a.Name))
+				}
+			}
+		}
+	case strings.Contains(songName, "Crow Song"):
+		w.pushLog(id, "combat", "♪从这里找一条路，找到逃离的生路♪ 同图友军与自身基础攻击 +30！")
+		for _, other := range w.actors {
+			if other.Alive && other.MapID == a.MapID && (!other.IsBot || areTeammates(a, other)) {
+				other.BaseAtt += 30
+				if other.ID != a.ID && !other.IsBot {
+					w.pushLog(other.ID, "combat", fmt.Sprintf("听到了「%s」唱响的《Crow Song》，基础攻击 +30！", a.Name))
+				}
+			}
+		}
+	case strings.Contains(songName, "恋歌"):
+		a.MaxSS += 20
+		a.SS += 20
+		a.RP = maxInt(0, a.RP-50)
+		w.pushLog(id, "combat", fmt.Sprintf("♪la la la la♪ 歌魂上限与当前歌魂 +20（当前 %d/%d），RP -50（当前 %d）！", a.SS, a.MaxSS, a.RP))
+	default:
+		a.SP = minInt(a.MaxSP, a.SP+45)
+		a.BaseAtt += 10
+		a.BaseDef += 10
+		w.pushLog(id, "combat", fmt.Sprintf("♪熟悉的旋律♪ 体力恢复 +45，基础攻防各 +10！"))
+	}
+	w.broadcastGlobalLog("broadcast", fmt.Sprintf("【歌声回响】%s 的「%s」传来了「%s」的歌声——《%s》！", mapName, a.Name, songName, songName))
 }
 
 func maxInt(a, b int) int {

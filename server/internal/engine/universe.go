@@ -250,7 +250,8 @@ func IsEquipmentKind(kind string) bool {
 	}
 	return strings.HasPrefix(kind, "W") ||
 		strings.HasPrefix(kind, "D") ||
-		strings.HasPrefix(kind, "A")
+		strings.HasPrefix(kind, "A") ||
+		strings.HasPrefix(kind, "ss")
 }
 
 func EquipSlotForKind(kind string) string {
@@ -265,7 +266,7 @@ func EquipSlotForKind(kind string) string {
 		return "arm"
 	case strings.HasPrefix(kind, "DF"):
 		return "foot"
-	case strings.HasPrefix(kind, "A"):
+	case strings.HasPrefix(kind, "A") || strings.HasPrefix(kind, "ss"):
 		return "accessory"
 	default:
 		return ""

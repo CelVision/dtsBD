@@ -7,7 +7,7 @@
         <tbody>
           <tr>
             <td class="b1" colspan="2">
-              <span class="clan">{{ overview?.version || 'PHPDTS-2D v0.3' }}</span> ·
+              <span class="clan">{{ overview?.version || 'PHPDTS-2D v0.2.0-beta.2' }}</span> ·
               <span class="yellow">11区 2D 实时战术模式</span>
               <span v-if="primaryRoom" class="evergreen ml-1">[{{ primaryRoom.id }}]</span>
             </td>

@@ -110,6 +110,7 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 		"sessionToken": sub.SessionToken,
 		"resumed":      resumed,
 		"clubs":        s.GameData.Clubs,
+		"audio":        s.GameData.Audio,
 	})
 	if err := writeEnvelope(ctx, conn, protocol.EventEnvelope{
 		Type:    "welcome",
@@ -237,6 +238,14 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 			if err := json.Unmarshal(env.Payload, &p); err == nil {
 				room.Sim.UnequipSlot(sub.ActorID, p.Slot)
 			}
+		case "weapon_swap":
+			var p struct {
+				Slot int `json:"slot"`
+			}
+			_ = json.Unmarshal(env.Payload, &p)
+			room.Sim.SwapWeaponMode(sub.ActorID, p.Slot)
+		case "sing":
+			room.Sim.Sing(sub.ActorID)
 		case "heal_injury":
 			room.Sim.HealInjury(sub.ActorID)
 		case "heal_ailment":
