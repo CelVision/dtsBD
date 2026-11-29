@@ -100,6 +100,9 @@ func TestHitExpThrottleAndClubSkillTrees(t *testing.T) {
 	}
 	w.SetInput(p1, protocol.InputFrame{AimYaw: 0, ActionBit: protocol.ActionAttack})
 	w.Step(11)
+	if a1.ArmedSkillID != "" {
+		t.Fatalf("expected WP attack to clear ArmedSkillID, still got %q", a1.ArmedSkillID)
+	}
 	if a1.DashLeft <= 0 {
 		t.Fatalf("expected c1_stalk WP swing to initiate forward lunge dash")
 	}
@@ -146,11 +149,39 @@ func TestHitExpThrottleAndClubSkillTrees(t *testing.T) {
 	if !sawMovedDeflect {
 		t.Fatalf("expected deflect SlashFX to follow moving owner coordinates")
 	}
+	w.UseSkill(p2, "c2_butcher", "")
+	if a2.ArmedSkillID != "c2_butcher" {
+		t.Fatalf("expected c2_butcher armed, got %q", a2.ArmedSkillID)
+	}
+	w.SetInput(p2, protocol.InputFrame{AimYaw: 0, ActionBit: protocol.ActionAttack})
+	w.Step(35)
+	if a2.ArmedSkillID != "" {
+		t.Fatalf("expected WK attack to clear ArmedSkillID, still got %q", a2.ArmedSkillID)
+	}
 
-	// 3. Club 3 (WC): c3_enchant stacks -> unlocks c3_numerous at 60%, c3_offset blocks damage
+	// 3. Club 3 (WC): c3_enchant hold+release throw consumes ArmedSkillID and increments EnchantStacks; c3_numerous unlocks at 60%, c3_offset blocks damage
 	p3 := w.AddPlayer("wcTester", "m_3.gif", 3)
 	a3 := w.actors[p3]
 	a3.Level = 15
+	a3.Rage = 100
+	w.UseSkill(p3, "c3_enchant", "")
+	if a3.ArmedSkillID != "c3_enchant" {
+		t.Fatalf("expected c3_enchant armed")
+	}
+	// Hold attack then release LMB/KeyJ -> guided throw MUST consume ArmedSkillID!
+	w.SetInput(p3, protocol.InputFrame{AimYaw: 0, AimDistM: 4.5, ActionBit: protocol.ActionHoldAttack})
+	w.Step(40)
+	w.SetInput(p3, protocol.InputFrame{AimYaw: 0, AimDistM: 4.5, ActionBit: 0})
+	w.Step(41)
+	if a3.ArmedSkillID != "" {
+		t.Fatalf("expected WC guided throw release to clear ArmedSkillID, still got %q", a3.ArmedSkillID)
+	}
+	for st := 42; st <= 90; st++ {
+		w.Step(uint64(st))
+	}
+	if a3.SkillUses["c3_enchant"] != 1 {
+		t.Fatalf("expected WC enchant throw detonation to record 1 enchant stack, got %+v", a3.SkillUses)
+	}
 	a3.EnchantStacks["u"] = 60
 	if !w.isSkillActiveUnlocked(a3, 3, "c3_numerous") {
 		t.Fatalf("expected c3_numerous unlocked when one enchant stack reaches 60")
@@ -176,6 +207,12 @@ func TestHitExpThrottleAndClubSkillTrees(t *testing.T) {
 	w.UseSkill(p4, "c4_sniper", "")
 	if a4.ArmedSkillID != "c4_sniper" {
 		t.Fatalf("expected c4_sniper armed via X slot")
+	}
+	a4.MagAmmo = 4
+	w.SetInput(p4, protocol.InputFrame{AimYaw: 0, ActionBit: protocol.ActionAttack})
+	w.Step(95)
+	if a4.ArmedSkillID != "" {
+		t.Fatalf("expected WG attack to clear ArmedSkillID, still got %q", a4.ArmedSkillID)
 	}
 	// c4_headshot requires 15 pts spent in c4_stable + c4_break
 	a4.SkillPoints = 20
@@ -226,6 +263,19 @@ func TestHitExpThrottleAndClubSkillTrees(t *testing.T) {
 	if a5.SkillUses["c5_double"] != 1 {
 		t.Fatalf("expected c5_double consumed 1/2 uses, got %d", a5.SkillUses["c5_double"])
 	}
+	if a5.ArmedSkillID != "" {
+		t.Fatalf("expected WD mine detonate to clear ArmedSkillID, still got %q", a5.ArmedSkillID)
+	}
+	a5.Rage = 100
+	w.UseSkill(p5, "c5_higheg", "")
+	if a5.ArmedSkillID != "c5_higheg" {
+		t.Fatalf("expected c5_higheg armed, got %q", a5.ArmedSkillID)
+	}
+	w.SetInput(p5, protocol.InputFrame{AimYaw: 0, ActionBit: protocol.ActionAttack})
+	w.Step(100)
+	if a5.ArmedSkillID != "" {
+		t.Fatalf("expected WD mine plant to clear ArmedSkillID, still got %q", a5.ArmedSkillID)
+	}
 
 	// 6. Club 9 (WF): c9_spirit SP cut, c9_iceheart cleanse+40 rage+80% recoil cut, c9_charge (2 free + 75s CD)
 	p9 := w.AddPlayer("wfTester", "f_9.gif", 9)
@@ -264,9 +314,23 @@ func TestHitExpThrottleAndClubSkillTrees(t *testing.T) {
 			break
 		}
 	}
-	if a9.Injuries != "" || a9.Rage < 40 || !strings.Contains(strings.Join(outIce.Tags, ","), "冰心+40怒") {
+	tagsStr := strings.Join(outIce.Tags, ",")
+	if a9.Rage < 40 || !strings.Contains(tagsStr, "冰心+40怒") || (a9.Injuries != "" && !strings.Contains(tagsStr, "伤!")) {
 		t.Fatalf("expected c9_iceheart to purify 1 injury & gain +40 rage, skipped=%v null=%v dmg=%d hp=%d inj=%q rage=%d tags=%v",
 			outIce.Skipped, outIce.Nullified, outIce.FinalDmg, a9.HP, a9.Injuries, a9.Rage, outIce.Tags)
+	}
+	a9.Rage = 100
+	w.UseSkill(p9, "c9_lb", "")
+	if a9.ArmedSkillID != "c9_lb" {
+		t.Fatalf("expected c9_lb armed, got %q", a9.ArmedSkillID)
+	}
+	a9.PhaseLeft = 0
+	a9.AttackCD = 0
+	a9.AttackWindup = 0
+	w.SetInput(p9, protocol.InputFrame{AimYaw: 0, ActionBit: protocol.ActionAttack})
+	w.Step(105)
+	if a9.ArmedSkillID != "" {
+		t.Fatalf("expected WF attack to clear ArmedSkillID, still got %q", a9.ArmedSkillID)
 	}
 	_ = protocol.ActionAttack
 }

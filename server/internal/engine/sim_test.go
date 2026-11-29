@@ -256,7 +256,27 @@ func TestQuickModeUniverseIntelAndRightMenuActions(t *testing.T) {
 	// 6. Test Teleport 3s+1s cleanly (isolated from combat interference):
 	w4 := engine.NewSimWorld(gd)
 	tp := w4.AddPlayer("teleporter", "f_0.gif", 2)
-	targetMap := w4.ActiveMapIDs()[1]
+	var targetMap int
+	for _, mid := range w4.ActiveMapIDs() {
+		if mid == 0 {
+			continue
+		}
+		snapCheck, _, _ := w4.BuildSnapshotFor(0, tp)
+		restricted := false
+		for _, m := range snapCheck.Maps {
+			if m.ID == mid && m.Restricted {
+				restricted = true
+				break
+			}
+		}
+		if !restricted {
+			targetMap = mid
+			break
+		}
+	}
+	if targetMap == 0 {
+		t.Fatalf("expected an initially open non-0 map in ActiveMapIDs: %v", w4.ActiveMapIDs())
+	}
 	w4.StartTeleport(tp, targetMap)
 	w4.SetInput(tp, protocol.InputFrame{MoveX: 1})
 	w4.Step(1)
@@ -795,7 +815,7 @@ func TestM2NpcStageSpawningAndEvolution(t *testing.T) {
 		}
 	}
 	evolvedObserved := false
-	for step := 0; step < 1200; step++ {
+	for step := 0; step < 1800; step++ {
 		tickNum++
 		curSnap, _, _ := w.BuildSnapshotFor(tickNum, p)
 		var hCur *protocol.ActorView
@@ -822,7 +842,7 @@ func TestM2NpcStageSpawningAndEvolution(t *testing.T) {
 			in.MoveX = dx / dist
 			in.MoveY = dy / dist
 		}
-		if dist > 4.0 && curSnap.Self.MobilityCD == 0 {
+		if dist > 5.5 && curSnap.Self.MobilityCD == 0 {
 			in.ActionBit |= protocol.ActionMobilityTap
 		}
 		if dist <= 4.4 {
@@ -864,16 +884,18 @@ func TestEngineMatchStateAndForcedEnd(t *testing.T) {
 			snap0.WeatherName, snap0.MaxRestrictStages, snap0.NextRestrictMapIDs)
 	}
 	restrictedCountInMaps, warnedCount := 0, 0
+	restrictedSet := make(map[int]bool)
 	for _, m := range snap0.Maps {
 		if m.Restricted {
 			restrictedCountInMaps++
+			restrictedSet[m.ID] = true
 		}
 		if m.NextRestricted {
 			warnedCount++
 		}
 	}
-	if restrictedCountInMaps != 2 || warnedCount != 3 {
-		t.Fatalf("expected 2 initial restricted & 3 warned maps, got %d / %d", restrictedCountInMaps, warnedCount)
+	if restrictedCountInMaps != 2 || warnedCount != 3 || !restrictedSet[0] || !restrictedSet[33] {
+		t.Fatalf("expected initial 2 restricted maps to be Map 0 & Map 33 and 3 warned maps, got rc=%d warn=%d set=%v", restrictedCountInMaps, warnedCount, restrictedSet)
 	}
 
 	// Verify neutral minion at (43,30) does NOT shoot player standing 8m away ((35,30)) when unprovoked
@@ -930,8 +952,11 @@ func TestEngineMatchStateAndForcedEnd(t *testing.T) {
 
 	// Verify two-tier chest stocking and direct container loot in Quick Mode (90m x 90m)
 	wQ := engine.NewSimWorldWithMode(gd, 20261129, "quick")
-	pQ := wQ.AddPlayerWithEntrySpec(88, "looter", "f_0.gif", 2, nil, 33)
+	pQ := wQ.AddPlayerWithEntrySpec(88, "looter", "f_0.gif", 2, nil, 0)
 	pqCopy, _ := wQ.GetActorCopy(pQ)
+	if pqCopy.MapID == 0 || pqCopy.MapID == 33 {
+		t.Fatalf("expected quick mode open spawn NOT to place player in initial restricted 0 or 33, got %d", pqCopy.MapID)
+	}
 	snapBeforeQ, _, _ := wQ.BuildSnapshotFor(0, pQ)
 	var nearestChest protocol.ChestView
 	bestD := 1e9

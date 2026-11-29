@@ -779,8 +779,17 @@ func TestTeleportAntiCampAndPhaseAggroClear(t *testing.T) {
 		t.Fatalf("expected bot NOT to remember cleared aggro after phase fades, got target=%d", bot.NPC.AggroTargetID)
 	}
 
-	// 2. Pack targetMap center (45,45) with bots and verify Teleport lands far away + NPCs ignore landing ghost
-	targetMap := w.ActiveMapIDs()[1]
+	// 2. Pack an initially open targetMap center (45,45) with bots and verify Teleport lands far away + NPCs ignore landing ghost
+	var targetMap int
+	for _, mid := range w.ActiveMapIDs() {
+		if mid != 0 && w.zones[mid] != nil && !w.zones[mid].Meta.Restricted {
+			targetMap = mid
+			break
+		}
+	}
+	if targetMap == 0 {
+		t.Fatalf("expected an initially open non-0 map, got %v", w.ActiveMapIDs())
+	}
 	for _, a := range w.actors {
 		if a.IsBot && a.Alive && a.MapID == targetMap {
 			a.X, a.Y = MapCenter, MapCenter

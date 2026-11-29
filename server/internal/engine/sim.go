@@ -552,10 +552,10 @@ func (w *SimWorld) initMatchScheduleLocked() {
 	if hasMap0 {
 		order = append(order, 0)
 	}
-	order = append(order, others...)
 	if hasMap33 {
 		order = append(order, 33)
 	}
+	order = append(order, others...)
 
 	w.Match.Phase = MatchPhaseActive
 	w.Match.RestrictStage = 0
@@ -1283,8 +1283,15 @@ func (w *SimWorld) detonateMinesLocked(a *Actor) {
 		return
 	}
 	initActorSkillDefaults(a)
+	hasReadyMine := false
+	for _, m := range z.Mines {
+		if m.OwnerID == id && m.ArmLeft == 0 {
+			hasReadyMine = true
+			break
+		}
+	}
 	armedSkill := ""
-	if a.ArmedSkillID == "c5_higheg" || a.ArmedSkillID == "c5_double" {
+	if hasReadyMine && (a.ArmedSkillID == "c5_higheg" || a.ArmedSkillID == "c5_double") {
 		armedSkill = w.consumeArmedSkillLocked(a)
 	}
 	sneakBonus := 0.0
@@ -2865,7 +2872,7 @@ func (w *SimWorld) performMagicWave(z *MapZone, att *Actor, lengthM, widthM floa
 }
 
 func (w *SimWorld) releaseGuidedThrow(z *MapZone, a *Actor, distM float64) {
-	w.releaseGuidedThrowWithSkill(z, a, distM, "")
+	w.releaseGuidedThrowWithSkill(z, a, distM, w.consumeArmedSkillLocked(a))
 }
 
 func (w *SimWorld) releaseGuidedThrowWithSkill(z *MapZone, a *Actor, distM float64, armedSkill string) {
@@ -3051,6 +3058,9 @@ func (w *SimWorld) stepProjectiles(z *MapZone) {
 		p.Y = WrapCoord(p.Y+p.VY*Dt, MapSize)
 		p.DistLeft -= stepDist
 		if !p.PierceObstacles && pointInsideObstacle(z, p.X, p.Y) {
+			if p.Lobbed {
+				w.detonateLobImpact(z, p)
+			}
 			delete(z.Projectiles, pid)
 			continue
 		}
@@ -3100,6 +3110,11 @@ func (w *SimWorld) stepProjectiles(z *MapZone) {
 				tr = ActorRadius
 			}
 			if TorusDistSq(p.X, p.Y, target.X, target.Y, MapSize) <= (tr+0.2)*(tr+0.2) {
+				if p.Lobbed {
+					w.detonateLobImpact(z, p)
+					delete(z.Projectiles, pid)
+					break
+				}
 				wk := p.WeaponKey
 				if wk == "" {
 					wk = "WG"

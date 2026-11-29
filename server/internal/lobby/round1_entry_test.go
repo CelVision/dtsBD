@@ -55,18 +55,24 @@ func TestNormalQuickModeIsolationAndEntryPreRollFlow(t *testing.T) {
 
 	var openMapID int
 	foundRestrictedMap0 := false
+	foundRestrictedMap33 := false
 	for _, m := range preview.Maps {
 		if m.ID == 0 {
 			if !m.Restricted {
 				t.Fatalf("expected Map 0 (无月之影) to start restricted")
 			}
 			foundRestrictedMap0 = true
+		} else if m.ID == 33 {
+			if !m.Restricted {
+				t.Fatalf("expected Map 33 (雏菊之丘) to start restricted")
+			}
+			foundRestrictedMap33 = true
 		} else if !m.Restricted && openMapID == 0 {
 			openMapID = m.ID
 		}
 	}
-	if !foundRestrictedMap0 || openMapID == 0 {
-		t.Fatalf("expected restricted Map 0 and at least one open spawn map, got %+v", preview.Maps)
+	if !foundRestrictedMap0 || !foundRestrictedMap33 || openMapID == 0 {
+		t.Fatalf("expected restricted Map 0 & Map 33 and at least one open spawn map, got %+v", preview.Maps)
 	}
 
 	// 3. Connect via WS with chosen club + explicit open spawnMapId + entry ticketId
