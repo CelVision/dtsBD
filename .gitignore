@@ -75,10 +75,50 @@ backend/vendor/
 backend/.env
 backend/public/records/
 
-# PSD & Spreadsheet Material
+# IIS auto-created folder & PSD / Spreadsheet Material
+aspnet_client/
 *.psd
 *.xlsx
 *.bak
+
+# Legacy PHP + Yii3 + old SPA (archived under legacy/)
+legacy/backend/.env
+legacy/backend/config.inc.php
+legacy/backend/install.lock
+legacy/backend/config/.merge-plan.php
+legacy/backend/bot/bot_enable.bat
+legacy/backend/bot/lock/
+legacy/backend/gamedata/adminlog.php
+legacy/backend/gamedata/adminmsg.htm
+legacy/backend/gamedata/systemmsg.htm
+legacy/backend/gamedata/combatinfo.php
+legacy/backend/gamedata/newsinfo.php
+legacy/backend/gamedata/gameinfo.php
+legacy/backend/gamedata/system.php
+legacy/backend/gamedata/banlist.list
+legacy/backend/gamedata/banlist.php
+legacy/backend/gamedata/clearlog.php
+legacy/backend/gamedata/cache/queue_vnmixitem_1.php
+legacy/backend/gamedata/cache/vnmixitem_1.php
+legacy/backend/gamedata/cache/*.bak
+legacy/backend/gamedata/cache/gameresource_room_*.php
+legacy/backend/gamedata/bak/
+legacy/backend/gamedata/templates/
+legacy/backend/gamedata/process*.lock
+legacy/backend/gamedata/dberror.log
+legacy/backend/gamedata/ws_gateway.heartbeat.json
+legacy/backend/gamedata/ws_push_queue.jsonl
+legacy/backend/templates/default/lastgb.htm
+legacy/backend/templates/default/lastnews.htm
+legacy/backend/runtime/logs/
+legacy/backend/vendor/
+legacy/backend/public/app/
+legacy/backend/public/records/
+legacy/backend/public/web.config
+legacy/frontend/node_modules/
+legacy/frontend/dist/
+legacy/frontend/.vite/
+legacy/**/Thumbs.db
 
 # =========================
 # Operating System Files

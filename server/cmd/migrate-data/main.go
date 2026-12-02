@@ -21,7 +21,7 @@ var (
 )
 
 func main() {
-	src := flag.String("src", "../backend/gamedata/config", "legacy PHP/JSON config directory")
+	src := flag.String("src", "../legacy/backend/gamedata/config", "legacy PHP/JSON config directory")
 	dst := flag.String("dst", "./data", "target normalized Go JSON data directory")
 	forceOverwrite := flag.Bool("force-overwrite-catalog", false, "override protection and overwrite catalog-migrated server/data files")
 	flag.Parse()

@@ -20,7 +20,7 @@ func main() {
 	dataDir := flag.String("data", "./data", "path to normalized JSON game data directory")
 	dbPath := flag.String("db", "./dts2d.db", "path to SQLite database file")
 	addr := flag.String("addr", ":8080", "HTTP/WS listen address")
-	imgDir := flag.String("img-dir", "../backend/public/img", "path to reused legacy /img/ directory")
+	imgDir := flag.String("img-dir", "../client/public/img", "path to static /img/ directory")
 	webDir := flag.String("web-dir", "../client/dist", "path to built PixiJS/Vue client dist directory")
 	flag.Parse()
 
