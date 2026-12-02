@@ -1,243 +1,195 @@
 {
-    "id":  22,
-    "name":  "初始之树",
-    "tag":  "seed",
-    "branches":  [
-                     {
-                         "branchId":  0,
-                         "name":  "初始之树",
-                         "gridCoord":  "J-6",
-                         "description":  "在绿地上孤零零矗立的大树，像是一座纪念碑。\n这到底意味着什么呢？",
-                         "bg":  "22",
-                         "isIndoor":  true,
-                         "tag":  "seed",
-                         "itemSpawns":  [
-                                            {
-                                                "areaStage":  0,
-                                                "count":  5,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "红色的发圈",
-                                                             "kind":  "DH",
-                                                             "effect":  37,
-                                                             "stack":  17
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  5,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "带翅膀的书包",
-                                                             "kind":  "DA",
-                                                             "effect":  37,
-                                                             "stack":  17
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  5,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "桔黄色的大衣",
-                                                             "kind":  "DB",
-                                                             "effect":  37,
-                                                             "stack":  17,
-                                                             "flags":  [
-                                                                           "I"
-                                                                       ]
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  3,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "天使玩偶",
-                                                             "kind":  "X",
-                                                             "effect":  1,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  3,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "团子玩偶",
-                                                             "kind":  "X",
-                                                             "effect":  1,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  3,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "恐龙玩偶",
-                                                             "kind":  "X",
-                                                             "effect":  1,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  7,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "柠檬汁",
-                                                             "kind":  "HS",
-                                                             "effect":  75,
-                                                             "stack":  2
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  2,
-                                                "count":  5,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "柠檬汁",
-                                                             "kind":  "HS",
-                                                             "effect":  75,
-                                                             "stack":  2
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  37,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "杏仁豆腐",
-                                                             "kind":  "HB",
-                                                             "effect":  77,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  99,
-                                                "count":  7,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "杏仁豆腐",
-                                                             "kind":  "HB",
-                                                             "effect":  77,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  3,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "奇迹-白魔法",
-                                                             "kind":  "HB",
-                                                             "effect":  1232,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  1,
-                                                "count":  3,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "奇迹-幻想",
-                                                             "kind":  "HB",
-                                                             "effect":  2343,
-                                                             "stack":  2
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  2,
-                                                "count":  3,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "奇迹-永恒",
-                                                             "kind":  "HB",
-                                                             "effect":  3454,
-                                                             "stack":  3
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  3,
-                                                "count":  3,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "奇迹-希望",
-                                                             "kind":  "HB",
-                                                             "effect":  4565,
-                                                             "stack":  4
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  4,
-                                                "count":  3,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "奇迹-友情",
-                                                             "kind":  "HB",
-                                                             "effect":  5676,
-                                                             "stack":  5
-                                                         }
-                                            }
-                                        ],
-                         "npcSpawns":  {
-                                           "92":  1
-                                       },
-                         "spatial":  {
-                                         "width":  90,
-                                         "height":  90,
-                                         "landmarks":  [
-                                                           {
-                                                               "name":  "初始之树中心",
-                                                               "kind":  "zone_center",
-                                                               "x":  45,
-                                                               "y":  45
-                                                           }
-                                                       ],
-                                         "chestPoints":  [
-                                                             {
-                                                                 "x":  22,
-                                                                 "y":  22
-                                                             },
-                                                             {
-                                                                 "x":  68,
-                                                                 "y":  68
-                                                             }
-                                                         ]
-                                     }
-                     },
-                     {
-                         "branchId":  1,
-                         "name":  "",
-                         "bg":  "22",
-                         "isIndoor":  false,
-                         "tag":  "seed",
-                         "npcSpawns":  {
-                                           "92":  1
-                                       },
-                         "spatial":  {
-                                         "width":  90,
-                                         "height":  90,
-                                         "landmarks":  [
-                                                           {
-                                                               "name":  "初始之树中心",
-                                                               "kind":  "zone_center",
-                                                               "x":  45,
-                                                               "y":  45
-                                                           }
-                                                       ],
-                                         "chestPoints":  [
-                                                             {
-                                                                 "x":  22,
-                                                                 "y":  22
-                                                             },
-                                                             {
-                                                                 "x":  68,
-                                                                 "y":  68
-                                                             }
-                                                         ]
-                                     }
-                     }
-                 ]
+  "id": 22,
+  "name": "初始之树",
+  "tag": "seed",
+  "branches": [
+    {
+      "branchId": 0,
+      "name": "初始之树",
+      "gridCoord": "J-6",
+      "description": "在绿地上孤零零矗立的大树，像是一座纪念碑。\n这到底意味着什么呢？",
+      "bg": "22",
+      "isIndoor": true,
+      "tag": "seed",
+      "itemSpawns": [
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "arm_dh_641291a2"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "arm_da_e2ea61d3"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "arm_db_1cc454fc"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "itm_x_f69eb2ad"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "itm_x_0d65ff3b"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "itm_x_4d3e2a3a"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 7,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_hs_a5140466"
+          }
+        },
+        {
+          "areaStage": 2,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_hs_a5140466"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 37,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_hb_67673a46"
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 7,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_hb_67673a46"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_hb_aa896a5e"
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_hb_7d739e6d"
+          }
+        },
+        {
+          "areaStage": 2,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_hb_a0d33684"
+          }
+        },
+        {
+          "areaStage": 3,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_hb_6ed26789"
+          }
+        },
+        {
+          "areaStage": 4,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_hb_44a9e72b"
+          }
+        }
+      ],
+      "npcSpawns": {
+        "92": 1
+      },
+      "spatial": {
+        "width": 90,
+        "height": 90,
+        "landmarks": [
+          {
+            "name": "初始之树中心",
+            "kind": "zone_center",
+            "x": 45,
+            "y": 45
+          }
+        ],
+        "chestPoints": [
+          {
+            "x": 22,
+            "y": 22
+          },
+          {
+            "x": 68,
+            "y": 68
+          }
+        ]
+      }
+    },
+    {
+      "branchId": 1,
+      "name": "",
+      "bg": "22",
+      "isIndoor": false,
+      "tag": "seed",
+      "npcSpawns": {
+        "92": 1
+      },
+      "spatial": {
+        "width": 90,
+        "height": 90,
+        "landmarks": [
+          {
+            "name": "初始之树中心",
+            "kind": "zone_center",
+            "x": 45,
+            "y": 45
+          }
+        ],
+        "chestPoints": [
+          {
+            "x": 22,
+            "y": 22
+          },
+          {
+            "x": 68,
+            "y": 68
+          }
+        ]
+      }
+    }
+  ]
 }

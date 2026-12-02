@@ -1,7 +1,7 @@
 <template>
   <div class="relative w-full h-full overflow-hidden bg-[#05060a] text-[14px]">
     <!-- PixiJS 2D Torus Battlefield Canvas -->
-    <div ref="canvasHost" class="absolute inset-0"></div>
+    <div ref="canvasHost" class="absolute inset-0" :class="hideSystemCursorForReticle ? 'cursor-none' : ''"></div>
 
     <!-- M2.4 Recoil Screen-Edge Vignette VFX (Red Spikes w/o 'H', Faint Red Glow w/ 'H') -->
     <div
@@ -17,7 +17,8 @@
     <!-- Auto-Reconnect Banner -->
     <div
       v-if="reconnecting || (!connected && snap)"
-      class="dts-panel fixed top-16 left-1/2 -translate-x-1/2 px-5 py-2 rounded-sm z-40 border-amber-400 bg-amber-950/90 text-amber-200 text-sm font-bold"
+      class="dts-panel fixed left-1/2 -translate-x-1/2 px-5 py-2 rounded-sm z-40 border-amber-400 bg-amber-950/90 text-amber-200 text-sm font-bold"
+      :class="isNeoUi ? 'top-28' : 'top-16'"
     >
       {{ reconnecting
         ? `连接已断开，正在自动重连（第 ${reconnectAttempt} 次，角色保留 60 秒）...`
@@ -39,14 +40,6 @@
         </div>
         <div class="flex gap-2">
           <button
-            v-if="isDemoRoom"
-            class="dts-btn active flex-1 py-2 text-base font-bold"
-            @click="sendCmd($event, 'respawn_bots')"
-          >
-            重新开局 (回到 0禁)
-          </button>
-          <button
-            v-else
             class="dts-btn active flex-1 py-2 text-base font-bold"
             @click="onReEntry"
           >
@@ -59,9 +52,9 @@
       </div>
     </div>
 
-    <!-- Player Elimination Overlay (Normal Quick Mode) -->
+    <!-- Player Elimination Overlay -->
     <div
-      v-else-if="snap && !snap.self.alive && !isDemoRoom"
+      v-else-if="snap && !snap.self.alive"
       data-ui-panel="true"
       class="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4"
     >
@@ -84,6 +77,712 @@
       </div>
     </div>
 
+    <!-- ==================================================================
+         NEO MODE: Tokiwa Tactical Noir Battlefield HUD
+         ================================================================== -->
+    <template v-if="isNeoUi">
+      <!-- Top-Center: Zone / Weather / Restrict / Coords / Net Telemetry Strip -->
+      <div
+        v-if="snap"
+        data-ui-panel="true"
+        class="neo-hud-frame fixed top-3 left-1/2 -translate-x-1/2 z-20 px-3.5 py-1.5 items-center gap-3 text-xs pointer-events-auto whitespace-nowrap"
+        :class="menuOpen ? 'hidden 2xl:flex' : 'hidden md:flex'"
+      >
+        <div class="flex items-center gap-2">
+          <span class="px-1.5 py-0.5 text-[10px] font-mono rounded-xs bg-teal-950/80 border border-teal-400/40 text-teal-200">
+            {{ activeRoomName || roomId }}
+          </span>
+          <span class="font-bold text-slate-100 text-[13px]">{{ snap.mapName }}</span>
+        </div>
+
+        <span class="h-3.5 w-px bg-slate-700/80"></span>
+
+        <div class="flex items-center gap-2 font-mono neo-tabular">
+          <span class="text-amber-300 font-bold">{{ snap.restrictStage }}/{{ snap.maxRestrictStages }}禁</span>
+          <span class="text-cyan-200">{{ snap.weatherName }}</span>
+          <span
+            class="px-1.5 py-0.5 text-[11px] rounded-xs border"
+            :class="snap.matchPhase === 'ended' ? 'border-rose-500/50 bg-rose-950/60 text-rose-300' : (snap.nextRestrictSec <= 20 ? 'border-amber-400/60 bg-amber-950/60 text-amber-200 animate-pulse' : 'border-slate-600/70 bg-slate-900/70 text-slate-200')"
+          >
+            {{ snap.matchPhase === 'ended' ? '已结束' : `${Math.max(0, Math.ceil(snap.nextRestrictSec))}s` }}
+          </span>
+        </div>
+
+        <span class="h-3.5 w-px bg-slate-700/80 hidden xl:inline-block"></span>
+
+        <div class="hidden xl:flex items-center gap-1.5 font-mono neo-tabular text-slate-300">
+          <span>({{ snap.self.x.toFixed(1) }}, {{ snap.self.y.toFixed(1) }})</span>
+          <span class="text-teal-300">{{ snap.self.speedMps.toFixed(1) }} m/s</span>
+        </div>
+
+        <span class="h-3.5 w-px bg-slate-700/80"></span>
+
+        <div class="flex items-center gap-1.5 font-mono neo-tabular text-[11px]">
+          <span class="w-2 h-2 rounded-full" :class="connected ? 'bg-[#98fb98]' : 'bg-amber-400 animate-pulse'"></span>
+          <span :class="connected ? 'text-emerald-300' : 'text-amber-300'">{{ connected ? 'WS 在线' : '重连中' }}</span>
+          <span class="text-slate-400">RTT {{ rttMs > 0 ? `${rttMs}ms` : '--' }} · 回滚 {{ rollbackCount }}</span>
+        </div>
+      </div>
+
+      <!-- Center-Top: 3s+1s Teleport Progress OR Unified Supply/Loot/Shop Channel Bar -->
+      <div
+        v-if="snap?.self.teleportPhase"
+        data-ui-panel="true"
+        class="neo-hud-frame fixed top-14 left-1/2 -translate-x-1/2 px-6 py-2.5 z-30 border-emerald-400/70 text-center min-w-[300px]"
+      >
+        <div class="neo-eyebrow text-emerald-300 mb-0.5">SECTOR TRANSFER</div>
+        <div class="font-bold text-base text-[#98fb98]">
+          {{ teleportPhaseLabel(snap.self.teleportPhase) }} -> {{ snap.self.teleportTarget }}
+        </div>
+        <div class="text-xs text-slate-300 font-mono neo-tabular mt-1">
+          剩余 {{ (snap.self.teleportLeft ?? 0).toFixed(1) }}s {{ snap.self.teleportPhase === 'casting' ? '（移动或受击打断）' : '' }}
+        </div>
+      </div>
+
+      <div
+        v-else-if="snap?.self.channelKind"
+        data-ui-panel="true"
+        class="neo-hud-frame fixed top-14 left-1/2 -translate-x-1/2 px-6 py-2.5 z-30 border-emerald-400/70 text-center min-w-[320px]"
+      >
+        <div class="flex justify-between items-center gap-4 text-sm font-bold text-emerald-300">
+          <span>{{ snap.self.channelLabel }}</span>
+          <span class="font-mono neo-tabular">{{ (snap.self.channelLeft ?? 0).toFixed(1) }}s</span>
+        </div>
+        <div class="w-full h-2 bg-[#060911] border border-teal-400/35 rounded-xs mt-1.5 overflow-hidden">
+          <div
+            class="h-full bg-gradient-to-r from-emerald-500 to-teal-300 transition-all duration-75"
+            :style="{ width: `${Math.round((snap.self.channelPct ?? 0) * 100)}%` }"
+          ></div>
+        </div>
+        <div class="text-[11px] text-slate-400 mt-1">
+          {{ snap.self.channelCanMove ? '可边移动边读条｜攻击 / 受击 将打断（或按 Esc 取消）' : '移动 / 攻击 / 受击 将打断读条（或按 Esc 取消）' }}
+        </div>
+      </div>
+
+      <!-- Left-Edge Pointer-Safe Column: Pilot Core + Collapsible Demo Sandbox + Dynamic Nearby Loot -->
+      <div
+        v-if="snap"
+        class="fixed top-3 left-3 z-20 flex flex-col gap-2 w-[372px] max-w-[calc(100vw-24px)] pointer-events-none"
+      >
+        <!-- Card A: Compact Pilot & Vital Core -->
+        <div data-ui-panel="true" class="pointer-events-auto neo-hud-frame p-3 space-y-2">
+          <div class="flex gap-3 items-start">
+            <!-- Avatar Frame -->
+            <div
+              class="relative shrink-0 p-0.5 rounded-xs border border-teal-400/45 bg-[#060911] transition-all"
+              :class="ailmentBorderClass"
+            >
+              <img
+                :src="`/img/${snap.self.avatar}`"
+                alt="avatar"
+                class="w-[68px] h-[68px] object-cover block bg-[#0b0d12] rounded-xs"
+              />
+              <span class="absolute top-0 left-0 px-1.5 py-0.2 text-[10px] bg-black/85 text-sky-200 font-mono font-bold border-r border-b border-slate-700">
+                Lv.{{ snap.self.level }}
+              </span>
+              <span
+                class="absolute bottom-0 right-0 px-1.5 py-0.2 text-[10px] bg-black/90 border-t border-l font-bold font-mono"
+                :class="snap.self.weaponMatched ? 'text-[#98fb98] border-teal-400/40' : 'text-amber-300 border-amber-500/75'"
+              >
+                {{ weaponShortLabel(snap.self.weaponKey) }}
+              </span>
+            </div>
+
+            <!-- Identity & Vitals -->
+            <div class="flex-1 min-w-0 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="font-bold text-[14px] text-slate-100 truncate">{{ snap.self.name }}</span>
+                  <span class="text-[11px] text-teal-300/85 truncate shrink-0">· {{ snap.self.clubName }}</span>
+                  <span
+                    v-if="snap.self.teamId"
+                    class="px-1.5 py-0.2 text-[10px] bg-cyan-950/90 text-cyan-300 border border-cyan-400/50 rounded-xs shrink-0 font-bold"
+                  >队:{{ snap.self.teamId }}</span>
+                </div>
+                <div class="flex items-center gap-2 text-[11px] font-mono neo-tabular shrink-0">
+                  <span class="text-[#98fb98] font-bold">杀 {{ snap.self.kills }}</span>
+                  <span class="text-amber-300 font-bold">￥{{ snap.self.money ?? 0 }}</span>
+                </div>
+              </div>
+
+              <div
+                v-if="!snap.self.weaponMatched"
+                class="px-2 py-0.5 text-[11px] rounded-xs bg-rose-950/80 text-amber-300 border border-amber-500/55 font-bold truncate"
+              >
+                武器不匹配(需{{ weaponKeyLabel(snap.self.clubWeaponKey) }}) · 社团技禁用
+              </div>
+
+              <!-- HP Bar -->
+              <div class="space-y-0.5">
+                <div class="flex items-center justify-between text-[11px] neo-tabular">
+                  <span class="font-bold text-emerald-300 font-mono">HP {{ snap.self.hp }}/{{ snap.self.maxHp }}</span>
+                  <span class="text-[11px] text-slate-400 font-mono">怒 {{ snap.self.rage ?? 0 }} · EXP {{ snap.self.exp ?? 0 }}/{{ snap.self.expNext ?? 9 }}</span>
+                </div>
+                <div class="w-full h-2.5 bg-[#060911] border border-slate-700/80 rounded-xs overflow-hidden transition-all" :class="ailmentBorderClass">
+                  <div
+                    class="h-full bg-gradient-to-r from-emerald-500 to-teal-300 transition-all duration-75"
+                    :style="{ width: `${pct(snap.self.hp, snap.self.maxHp)}%` }"
+                  ></div>
+                </div>
+              </div>
+
+              <!-- SP Bar -->
+              <div class="space-y-0.5">
+                <div class="flex items-center justify-between text-[11px] neo-tabular">
+                  <span class="font-bold text-sky-300 font-mono">SP {{ snap.self.sp }}/{{ snap.self.maxSp }}</span>
+                  <span class="text-[11px] text-slate-400 font-mono md:hidden">
+                    ({{ snap.self.x.toFixed(0) }},{{ snap.self.y.toFixed(0) }})
+                  </span>
+                </div>
+                <div class="w-full h-2 bg-[#060911] border border-slate-700/80 rounded-xs overflow-hidden">
+                  <div
+                    class="h-full bg-gradient-to-r from-sky-500 to-cyan-300 transition-all duration-75"
+                    :style="{ width: `${pct(snap.self.sp, snap.self.maxSp)}%` }"
+                  ></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Weapon + Combat State Telemetry -->
+          <div class="px-2 py-1.5 rounded-xs bg-[#060a13]/90 border border-slate-700/60 space-y-1 text-xs">
+            <div class="flex items-center flex-wrap gap-1.5">
+              <span class="px-1.5 py-0.2 text-[10px] rounded-xs bg-teal-950/80 border border-teal-400/40 text-teal-200">{{ itemKindLabel(snap.self.weaponKey) }}</span>
+              <span class="font-bold text-slate-100 truncate max-w-[160px]">{{ snap.self.weaponName }}</span>
+              <span class="font-mono neo-tabular text-[#98fb98]">效{{ snap.self.weaponEffect ?? 0 }}</span>
+              <span class="font-mono neo-tabular text-amber-200">耐{{ formatDurability(snap.self.weaponStack ?? -1, snap.self.weaponKey) }}</span>
+              <span
+                v-for="fl in formatItemFlags(snap.self.weaponFlags)"
+                :key="'nwf-' + fl.code"
+                class="px-1 py-0.2 text-[10px] rounded-xs bg-slate-800/90 border border-slate-600/70 text-cyan-200"
+              >{{ fl.label }}</span>
+            </div>
+
+            <!-- Live Weapon/Buff/Movement State Row -->
+            <div
+              v-if="snap.self.weaponKey === 'WG' || snap.self.weaponKey === 'WJ' || snap.self.aimingThrow || snap.self.attackCharging || (snap.self.brickChaseLeft ?? 0) > 0 || snap.self.weaponKey === 'WD' || (snap.self.scopeFogRadiusM ?? 0) > 0.1 || snap.self.sprinting || snap.self.stealth || snap.self.superArmor"
+              class="flex flex-wrap items-center justify-between gap-1.5 text-[11px] pt-0.5 border-t border-slate-800/80"
+            >
+              <div v-if="snap.self.weaponKey === 'WG' || snap.self.weaponKey === 'WJ'" class="flex items-center gap-1.5">
+                <span class="font-bold font-mono neo-tabular" :class="snap.self.gunButtReady ? 'text-orange-300' : 'text-amber-300'">
+                  <template v-if="snap.self.reloadLeft > 0">换弹 {{ snap.self.reloadLeft.toFixed(1) }}s (-30%速)</template>
+                  <template v-else-if="snap.self.unreloadable">
+                    <template v-if="snap.self.magAmmo > 0">残弹 {{ snap.self.magAmmo }} 发 [一发·不可装填]</template>
+                    <template v-else>空仓 · 枪托近战 [不可装填]</template>
+                  </template>
+                  <template v-else-if="snap.self.gunButtReady">
+                    空仓 0/{{ snap.self.magMax }} · 枪托近战 [需{{ snap.self.requiredAmmoLabel || ammoKindLabel(snap.self.requiredAmmoKind) }}]
+                  </template>
+                  <template v-else-if="snap.self.magAmmo <= 0">
+                    空仓 0/{{ snap.self.magMax }} [可装填 {{ snap.self.requiredAmmoLabel || ammoKindLabel(snap.self.requiredAmmoKind) }}]
+                  </template>
+                  <template v-else-if="snap.self.magAmmo > snap.self.magMax">
+                    残弹 {{ snap.self.magAmmo }} (装填上限 {{ snap.self.magMax }} · {{ snap.self.requiredAmmoLabel || ammoKindLabel(snap.self.requiredAmmoKind) }})
+                  </template>
+                  <template v-else>弹药 {{ snap.self.magAmmo }}/{{ snap.self.magMax }} [{{ snap.self.requiredAmmoLabel || ammoKindLabel(snap.self.requiredAmmoKind) }}]</template>
+                </span>
+                <button
+                  v-if="snap.self.reloadLeft === 0 && !snap.self.unreloadable && snap.self.magAmmo < snap.self.magMax"
+                  class="dts-btn !py-0.2 !px-1.5 text-[11px]"
+                  @click="sendCmd($event, 'reload')"
+                >[R]装弹</button>
+              </div>
+              <span class="text-orange-300 font-bold" v-else-if="snap.self.aimingThrow">
+                🎯 {{ snap.self.weaponClass === 'wc_lob' ? `抛投 2:1 落点 ${Math.max(1.8, Math.min(12.0, (snap.self.aimDistM ?? 0) * 2)).toFixed(1)}m` : `平投引导 ${(snap.self.aimDistM ?? 0).toFixed(1)}m` }}（松手投掷）
+              </span>
+              <span class="text-amber-300 font-bold" v-else-if="snap.self.attackCharging">
+                ⚡ 蓄力 {{ Math.round((snap.self.attackChargePct ?? 0) * 100) }}%（松手出击）
+              </span>
+              <span class="text-yellow-300 font-bold" v-else-if="(snap.self.brickChaseLeft ?? 0) > 0">
+                🧱 追击 100% {{ (snap.self.brickChaseLeft ?? 0).toFixed(1) }}s
+              </span>
+              <span class="text-lime-300 font-bold" v-else-if="snap.self.weaponKey === 'WD'">
+                雷 {{ snap.self.armedMines + snap.self.pendingMines }}/{{ snap.self.maxMines }} ({{ snap.self.armedMines }}就绪 · 右键/E引爆)
+              </span>
+              <span class="text-sky-300 font-bold" v-else-if="(snap.self.scopeFogRadiusM ?? 0) > 0.1">
+                🔭 窥视镜 1.0m（移速-30%·受击+30%）
+              </span>
+              <span class="text-orange-300 font-bold" v-else-if="snap.self.sprinting">
+                ⚡ 疾跑加速中
+              </span>
+
+              <span class="text-lime-300 font-bold" v-if="snap.self.stealth">👁 潜行隐身中</span>
+              <span class="text-yellow-300 font-bold" v-else-if="snap.self.superArmor">🛡 霸体中</span>
+            </div>
+          </div>
+
+          <!-- Injuries, Ailments & Club Buff Pills -->
+          <div
+            v-if="snap.self.injuries || snap.self.ailments || (snap.self.buffTimers?.c2_annihil ?? 0) > 0 || (snap.self.buffTimers?.c4_steady ?? 0) > 0"
+            class="flex flex-wrap gap-1.5 text-[11px]"
+          >
+            <span
+              v-for="inj in (snap.self.injuries || '').split('')"
+              :key="'ni-' + inj"
+              class="px-1.5 py-0.2 rounded-xs bg-amber-950/90 border border-amber-500/70 text-amber-200 font-bold"
+            >{{ injuryTagLabel(inj) }}</span>
+            <span
+              v-for="ail in (snap.self.ailments || '').split('')"
+              :key="'na-' + ail"
+              class="px-1.5 py-0.2 rounded-xs bg-purple-950/90 border border-fuchsia-500/70 text-fuchsia-200 font-bold"
+            >{{ ailmentTagLabel(ail) }}</span>
+            <span
+              v-if="(snap.self.buffTimers?.c2_annihil ?? 0) > 0"
+              class="px-1.5 py-0.2 rounded-xs bg-rose-950/90 border border-rose-500 text-rose-200 font-mono"
+            >歼灭 {{ snap.self.buffTimers?.c2_annihil?.toFixed(0) }}s</span>
+            <span
+              v-if="(snap.self.buffTimers?.c4_steady ?? 0) > 0"
+              class="px-1.5 py-0.2 rounded-xs bg-emerald-950/90 border border-emerald-500 text-emerald-200 font-mono"
+            >静息 +{{ ((snap.self.buffTimers?.c4_steady ?? 0) * 100).toFixed(0) }}%</span>
+          </div>
+
+          <!-- Attached Quick Action Micro-Toolbar -->
+          <div class="flex flex-wrap items-center gap-1.5 pt-0.5 text-xs">
+            <button class="dts-btn !py-1 !px-2 text-xs" @click="sendCmd($event, 'stance_cycle')">
+              [Ctrl] <b class="text-[#98fb98]">{{ stanceLabel(snap.self.stance) }}</b>
+            </button>
+            <button class="dts-btn !py-1 !px-2 text-xs" :class="{ active: menuOpen }" @click="toggleMenu($event)">
+              [Tab] 战术背包
+            </button>
+            <button
+              v-if="(snap.self.skillPoints ?? 0) > 0"
+              class="dts-btn active !py-1 !px-2 text-xs text-[#98fb98]"
+              @click="openSkillsTab($event)"
+            >
+              ✦ 技能点 {{ snap.self.skillPoints }}
+            </button>
+            <button v-if="nearbyCount > 0" class="dts-btn active !py-1 !px-2 text-xs" @click="openNearbyTab($event)">
+              [F] 附近 ({{ nearbyCount }})
+            </button>
+            <button class="dts-btn !py-1 !px-2 text-xs text-slate-200 ml-auto" @click="openSystemMenu($event)">
+              ☰ 菜单 [Esc]
+            </button>
+          </div>
+        </div>
+
+        <!-- Card B: Dynamic Nearby Loot & Chest Drawer (Only visible when nearbyQuickCount > 0) -->
+        <div
+          v-if="nearbyQuickCount > 0"
+          data-ui-panel="true"
+          class="pointer-events-auto neo-hud-frame w-[296px] p-2.5 space-y-1.5 border-amber-400/50"
+        >
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="text-amber-300 font-bold">附近战利品 ({{ nearbyQuickCount }}) · 可拖入 2~7</span>
+            <button
+              class="text-teal-300 hover:text-teal-200 underline cursor-pointer"
+              @click="openNearbyTab($event)"
+            >附近全览</button>
+          </div>
+
+          <button
+            v-if="nearbyUnopenedChest"
+            class="w-full py-1 px-2 text-left text-xs rounded-xs border border-[#98fb98]/75 bg-emerald-950/60 hover:border-[#98fb98] text-[#98fb98] font-bold flex items-center justify-between cursor-pointer"
+            @click="onQuickOpenChest($event)"
+          >
+            <span>[F] 开启{{ (nearbyUnopenedChest.tier || 'large') === 'large' ? '稀有宝箱' : '小型补给箱' }}</span>
+            <span class="text-[11px] font-mono text-amber-200">
+              {{ (nearbyUnopenedChest.tier || 'large') === 'large' ? '-10体力' : `${nearbyUnopenedChest.itemCount ?? 0}格` }}
+            </span>
+          </button>
+
+          <div
+            v-for="ci in nearbyOpenedChestItems.slice(0, 4)"
+            :key="'nct-' + ci.chestId + '-' + ci.item.slot"
+            class="rounded-xs border border-cyan-400/75 bg-[#0c1a24]/95 hover:border-cyan-200 text-cyan-100 flex items-stretch gap-1 text-xs"
+          >
+            <div
+              class="w-5 flex items-center justify-center border-r border-cyan-500/40 bg-cyan-950/60 text-amber-300 hover:text-yellow-200 cursor-grab active:cursor-grabbing select-none shrink-0 text-[11px]"
+              title="按住拖到下方 [2~7] 槽位精准放入或替换"
+              @pointerdown="onChestHandlePointerDown($event, ci.chestId, ci.item)"
+            >⋮⋮</div>
+            <div
+              class="flex-1 min-w-0 px-2 py-1 flex justify-between items-center gap-1.5 cursor-pointer"
+              :title="bagHasEmptySlot ? '点击拿取放入空槽，或按住左侧 ⋮⋮ 拖入指定槽位' : '包裹已满：请按住左侧 ⋮⋮ 拖入 [2~7] 替换'"
+              @click="onChestTempClick($event, ci.chestId, ci.item)"
+            >
+              <span class="truncate"><b class="text-cyan-300">[箱]</b> {{ ci.item.name }}</span>
+              <span class="text-[11px] text-amber-200 font-mono neo-tabular shrink-0">
+                效{{ ci.item.effect }}/{{ formatDurability(ci.item.stack, ci.item.kind) }}
+              </span>
+            </div>
+          </div>
+
+          <div
+            v-for="ng in nearbyGroundItems.slice(0, Math.max(1, 5 - Math.min(4, nearbyOpenedChestItems.length)))"
+            :key="'ngt-' + ng.item.id"
+            class="rounded-xs border border-amber-400/80 bg-[#231908]/95 hover:border-yellow-300 text-amber-100 flex items-stretch gap-1 text-xs"
+          >
+            <div
+              class="w-5 flex items-center justify-center border-r border-amber-500/40 bg-amber-950/60 text-amber-300 hover:text-yellow-200 cursor-grab active:cursor-grabbing select-none shrink-0 text-[11px]"
+              title="按住拖到下方 [2~7] 槽位精准放入或替换"
+              @pointerdown="onGroundHandlePointerDown($event, ng.item)"
+            >⋮⋮</div>
+            <div
+              class="flex-1 min-w-0 px-2 py-1 flex justify-between items-center gap-1.5 cursor-pointer"
+              :title="bagHasEmptySlot ? '点击拾取放入空槽，或按住左侧 ⋮⋮ 拖入指定槽位' : '包裹已满：请按住左侧 ⋮⋮ 拖入 [2~7] 替换'"
+              @click="onGroundTempClick($event, ng.item)"
+            >
+              <span class="truncate"><b class="text-amber-300">[地]</b> {{ ng.item.name }}</span>
+              <span class="text-[11px] text-amber-200 font-mono neo-tabular shrink-0">
+                效{{ ng.item.effect }}/{{ formatDurability(ng.item.stack, ng.item.kind) }}
+              </span>
+            </div>
+          </div>
+
+          <button
+            v-if="nearbyOpenedChestItems.length + nearbyGroundItems.length > 5"
+            class="w-full py-1 text-[11px] text-amber-200 bg-amber-950/40 border border-amber-500/50 hover:border-amber-300 rounded-xs cursor-pointer"
+            @click="openNearbyTab($event)"
+          >
+            + 打开「附近」栏查看全部 ({{ nearbyOpenedChestItems.length + nearbyGroundItems.length }} 件)
+          </button>
+        </div>
+      </div>
+
+      <!-- Top-Right: Framed Tactical Radar & Zoom Controls -->
+      <div
+        v-if="snap"
+        data-ui-panel="true"
+        class="neo-hud-frame fixed top-3 z-20 p-2.5 w-[224px] space-y-2 transition-all duration-150"
+        :class="menuOpen ? 'right-[calc(min(48vw,600px)+12px)]' : 'right-3'"
+      >
+        <div class="flex items-center gap-2.5">
+          <img :src="`/img/location/${snap.mapId}.jpg`" alt="map" class="w-11 h-8 object-cover rounded-xs border border-teal-400/40 shrink-0" />
+          <div class="min-w-0 flex-1">
+            <div class="neo-eyebrow text-[9px]">RADAR // 60M</div>
+            <div class="text-slate-100 font-bold text-xs truncate">{{ snap.mapName }}</div>
+            <div class="text-[10px] font-mono neo-tabular text-amber-300">
+              {{ snap.restrictStage }}/{{ snap.maxRestrictStages }}禁 · {{ snap.matchPhase === 'ended' ? '结束' : `${Math.max(0, Math.ceil(snap.nextRestrictSec))}s` }}
+            </div>
+          </div>
+        </div>
+
+        <div class="relative w-full aspect-square bg-[#050810] border border-teal-400/30 rounded-xs overflow-hidden">
+          <div class="neo-radar-grid absolute inset-0 z-0"></div>
+          <div
+            v-for="ch in snap.chests"
+            :key="'nrc' + ch.id"
+            class="absolute -translate-x-1/2 -translate-y-1/2 z-10"
+            :class="(ch.tier || 'large') === 'large'
+              ? (ch.opened ? 'w-2 h-2 bg-slate-600' : 'w-2.5 h-2.5 bg-amber-400 shadow-[0_0_6px_rgba(251,191,36,0.75)]')
+              : (ch.opened && (ch.itemCount ?? 0) === 0 ? 'w-1.5 h-1.5 bg-slate-700' : 'w-1.5 h-1.5 bg-cyan-300/90')"
+            :style="{ left: `${(ch.x / MAP_SIZE) * 100}%`, top: `${(ch.y / MAP_SIZE) * 100}%` }"
+          ></div>
+          <div
+            v-for="sp in snap.soundPings"
+            :key="'nsp' + sp.id"
+            class="absolute w-4 h-4 -translate-x-1/2 -translate-y-1/2 rounded-full border border-rose-400 bg-rose-500/35 animate-ping z-10"
+            :style="{ left: `${(sp.x / MAP_SIZE) * 100}%`, top: `${(sp.y / MAP_SIZE) * 100}%` }"
+          ></div>
+          <div
+            v-for="tm in sameMapTeammates"
+            :key="'ntm' + tm.id"
+            class="absolute w-2.5 h-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-300 border border-black z-10"
+            :style="{ left: `${(tm.x / MAP_SIZE) * 100}%`, top: `${(tm.y / MAP_SIZE) * 100}%` }"
+          ></div>
+          <div
+            v-for="rm in currentMapRadarMarkers"
+            :key="'nrd' + rm.id"
+            class="absolute w-2.5 h-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-black animate-pulse z-10"
+            :class="rm.isBoss ? 'bg-rose-500' : rm.kind === 'player' ? 'bg-lime-300' : 'bg-amber-300'"
+            :title="`${rm.name} (${rm.isBoss ? '首领' : rm.kind === 'player' ? '参赛者' : 'NPC'})`"
+            :style="{ left: `${(rm.x / MAP_SIZE) * 100}%`, top: `${(rm.y / MAP_SIZE) * 100}%` }"
+          ></div>
+          <div
+            class="absolute w-3 h-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#98fb98] border border-black shadow-[0_0_8px_rgba(152,251,152,0.9)] z-20"
+            :style="{ left: `${(snap.self.x / MAP_SIZE) * 100}%`, top: `${(snap.self.y / MAP_SIZE) * 100}%` }"
+          ></div>
+        </div>
+
+        <div class="text-[11px] text-slate-300 flex justify-between items-center">
+          <span class="font-mono text-slate-400">镜头 [-/+]</span>
+          <div class="flex items-center gap-1">
+            <button class="dts-btn !py-0.2 !px-1.5 text-xs" @click="doZoom($event, -4)">-</button>
+            <button class="dts-btn !py-0.2 !px-1.5 text-[11px] font-mono neo-tabular" @click="doZoomReset($event)">{{ zoomPct }}%</button>
+            <button class="dts-btn !py-0.2 !px-1.5 text-xs" @click="doZoom($event, 4)">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom-Center Unified Dual-Tier Command Dock: Skills Row + Horizontal Loadout [1 & 2..7] -->
+      <div
+        v-if="snap"
+        class="fixed bottom-3 z-20 transition-all duration-150 flex flex-col items-center gap-1.5 pointer-events-none"
+        :class="menuOpen ? 'left-[calc((100vw-min(48vw,600px))/2)] -translate-x-1/2' : 'left-1/2 -translate-x-1/2'"
+      >
+        <!-- Tier 1: Club Skills & Special Action Strip -->
+        <div
+          v-if="activeClub"
+          data-ui-panel="true"
+          class="pointer-events-auto neo-hud-frame px-2 py-1.5 flex items-center gap-1.5"
+        >
+          <div
+            class="px-2 py-1 rounded-xs border text-center min-w-[66px]"
+            :class="!snap.self.weaponMatched ? 'border-slate-700 bg-[#0b0e14] opacity-55' : snap.self.mobilityCd > 0 ? 'border-slate-600 bg-[#0d111a]' : 'border-teal-500/45 bg-teal-950/35'"
+          >
+            <div class="text-[10px] font-mono text-slate-400">Shift</div>
+            <div class="text-xs font-bold text-slate-100 truncate max-w-[74px]">{{ activeClub.mobility.name }}</div>
+            <div class="text-[10px] font-mono neo-tabular" :class="snap.self.mobilityCd > 0 ? 'text-amber-300' : 'text-[#98fb98]'">
+              {{ snap.self.mobilityCd > 0 ? `${snap.self.mobilityCd.toFixed(1)}s` : '就绪' }}
+            </div>
+          </div>
+
+          <div
+            class="px-2 py-1 rounded-xs border text-center min-w-[66px]"
+            :class="!snap.self.weaponMatched ? 'border-slate-700 bg-[#0b0e14] opacity-55' : snap.self.activeCd > 0 ? 'border-slate-600 bg-[#0d111a]' : 'border-teal-500/45 bg-teal-950/35'"
+          >
+            <div class="text-[10px] font-mono text-slate-400">右键 / K</div>
+            <div class="text-xs font-bold text-slate-100 truncate max-w-[74px]">{{ activeClub.active.name }}</div>
+            <div class="text-[10px] font-mono neo-tabular" :class="snap.self.activeCd > 0 ? 'text-amber-300' : 'text-[#98fb98]'">
+              {{ snap.self.activeCd > 0 ? `${snap.self.activeCd.toFixed(1)}s` : '就绪' }}
+            </div>
+          </div>
+
+          <div class="h-8 w-px bg-teal-400/20 mx-0.5"></div>
+
+          <button
+            v-for="item in hotbarTreeSlots"
+            :key="'nh-' + item.key"
+            class="px-2 py-1 rounded-xs border text-center min-w-[74px] cursor-pointer transition-colors"
+            :class="skillBarSlotClass(item)"
+            @click="handleHotbarClick($event, item)"
+          >
+            <div class="text-[10px] font-mono flex justify-between gap-1 text-slate-300">
+              <span class="font-bold text-cyan-300">[{{ item.key }}]</span>
+              <span v-if="item.skill?.rageCost" :class="(snap.self.rage ?? 0) >= item.skill.rageCost ? 'text-rose-300' : 'text-slate-500'">{{ item.skill.rageCost }}怒</span>
+              <span v-else-if="item.skill?.maxUses" class="text-amber-300">{{ Math.max(0, item.skill.maxUses - (snap.self.skillUses?.[item.skill.id] ?? 0)) }}次</span>
+            </div>
+            <div class="text-xs font-bold truncate max-w-[82px]" :class="item.needsBranchChoice ? 'text-amber-300' : 'text-slate-100'">
+              {{ item.needsBranchChoice ? '抉择路线' : (item.skill?.name ?? '--') }}
+            </div>
+            <div class="text-[10px] font-mono neo-tabular" :class="hotbarSubTextClass(item)">
+              {{ hotbarSubText(item) }}
+            </div>
+          </button>
+
+          <button
+            v-if="quickSwitchSkill"
+            class="px-2 py-1 rounded-xs border border-cyan-500/60 bg-cyan-950/35 hover:border-cyan-300 text-center cursor-pointer"
+            @click="clickQuickSwitch($event, quickSwitchSkill.id)"
+          >
+            <div class="text-[10px] text-cyan-300 font-bold">{{ quickSwitchSkill.name }}</div>
+            <div class="text-[11px] font-mono text-amber-200">{{ quickSwitchLabel(quickSwitchSkill.id) }}</div>
+          </button>
+
+          <button
+            v-if="equippedSongCardHud"
+            class="px-2 py-1 rounded-xs border border-fuchsia-500/70 bg-fuchsia-950/35 hover:border-fuchsia-300 text-center cursor-pointer"
+            :disabled="(snap?.self.singCd ?? 0) > 0 || (snap?.self.ss ?? 0) < (equippedSongCardHud.effect || 1)"
+            @click="clickSingHud($event)"
+          >
+            <div class="text-[10px] text-fuchsia-300 font-bold truncate max-w-[84px]">♪ {{ equippedSongCardHud.name }}</div>
+            <div class="text-[11px] font-mono neo-tabular" :class="(snap?.self.singCd ?? 0) > 0 ? 'text-amber-300' : 'text-fuchsia-200'">
+              {{ (snap?.self.singCd ?? 0) > 0 ? `${(snap?.self.singCd ?? 0).toFixed(1)}s` : `歌唱 -${equippedSongCardHud.effect}` }}
+            </div>
+          </button>
+
+          <button
+            v-if="snap?.self.weaponFlags?.includes('j')"
+            class="px-2 py-1 rounded-xs border bg-[#0d1924] text-center cursor-pointer"
+            :class="equippedWepChangeHud && !equippedWepChangeHud.reversible ? 'border-amber-500/70 hover:border-amber-300' : 'border-cyan-500/70 hover:border-cyan-300'"
+            :title="equippedWepChangeHud ? (equippedWepChangeHud.reversible ? `切换为「${equippedWepChangeHud.result.name}」（可循环切换）` : `不可逆素材化：转为「${equippedWepChangeHud.result.name}」（不可逆转回原卡）`) : '切换当前多重武器形态'"
+            @click="clickWeaponSwapHud($event)"
+          >
+            <div class="text-[10px] font-bold" :class="equippedWepChangeHud && !equippedWepChangeHud.reversible ? 'text-amber-300' : 'text-cyan-300'">
+              {{ equippedWepChangeHud && !equippedWepChangeHud.reversible ? '不可逆素材化' : '多重形态' }}
+            </div>
+            <div class="text-[11px] font-mono text-amber-200">
+              {{ equippedWepChangeHud && !equippedWepChangeHud.reversible ? '转为素材' : '点击切换' }}
+            </div>
+          </button>
+
+          <button
+            v-if="snap?.self.weaponKey === 'WD' || ((snap?.self.armedMines ?? 0) + (snap?.self.pendingMines ?? 0)) > 0"
+            class="px-2 py-1 rounded-xs border border-orange-500/75 bg-orange-950/45 hover:border-orange-300 text-center cursor-pointer"
+            title="按 E 或点击引爆已部署爆炸物"
+            @click="sendCmd($event, 'detonate')"
+          >
+            <div class="text-[10px] text-orange-300 font-bold">[E] 引爆</div>
+            <div class="text-[11px] font-mono neo-tabular text-amber-200">{{ snap?.self.armedMines ?? 0 }} 枚就绪</div>
+          </button>
+        </div>
+
+        <!-- Tier 2: Horizontal 7-Slot Loadout Bar (Slot 1 Weapon + Slots 2..7 Bag) -->
+        <div
+          data-ui-panel="true"
+          class="pointer-events-auto neo-hud-frame px-2 py-1.5 flex items-stretch gap-1.5"
+        >
+          <!-- [1] Equipped Primary Weapon Drop-Zone -->
+          <div
+            data-drop-zone="weapon"
+            class="w-[86px] xl:w-[98px] rounded-xs border px-2 py-1 flex flex-col justify-between transition-colors"
+            :class="weaponSlotDropClass"
+          >
+            <div class="flex items-center justify-between text-[10px] font-mono">
+              <span class="px-1 bg-teal-950/90 text-[#98fb98] border border-teal-400/40 rounded-xs font-bold">1</span>
+              <span class="text-teal-300/80">{{ weaponShortLabel(snap.self.weaponKey) }}</span>
+            </div>
+            <div class="text-[12px] font-bold text-[#98fb98] truncate mt-0.5" :title="snap.self.weaponName">
+              {{ snap.self.weaponName }}
+            </div>
+            <div class="text-[10px] font-mono neo-tabular text-amber-200 truncate">
+              效{{ snap.self.weaponEffect ?? 0 }}/耐{{ formatDurability(snap.self.weaponStack ?? -1, snap.self.weaponKey) }}
+            </div>
+          </div>
+
+          <div class="w-px bg-teal-400/20 my-0.5"></div>
+
+          <!-- [2..7] Fixed 6-Slot Bag Grid -->
+          <div
+            v-for="slotNum in [2, 3, 4, 5, 6, 7]"
+            :key="'nb-' + slotNum"
+            data-drop-zone="bag"
+            :data-slot="slotNum"
+            @pointerdown="onHotbarSlotPointerDown($event, slotNum)"
+            class="w-[78px] xl:w-[92px] rounded-xs border flex flex-col justify-between transition-colors overflow-hidden"
+            :class="hotbarSlotClass(slotNum)"
+          >
+            <div class="flex items-center justify-between px-1.5 py-0.5 border-b border-slate-800/80 bg-[#060911]/80 text-[10px] font-mono">
+              <span class="font-bold" :class="bagItemAt(slotNum) ? 'text-sky-300' : 'text-slate-600'">[{{ slotNum }}]</span>
+              <span
+                v-if="bagItemAt(slotNum)"
+                class="px-1 text-slate-400 hover:text-[#98fb98] cursor-grab active:cursor-grabbing select-none"
+                title="按住拖动到其它槽位、地图(丢弃)或右侧背包"
+                @pointerdown="onHotbarHandlePointerDown($event, slotNum)"
+              >⋮⋮</span>
+              <span v-else class="text-slate-700">·</span>
+            </div>
+
+            <div class="px-1.5 py-1 flex-1 flex flex-col justify-between cursor-pointer min-w-0">
+              <template v-if="bagItemAt(slotNum)">
+                <div class="text-[11px] font-bold text-slate-100 truncate" :title="bagItemAt(slotNum)!.name">
+                  {{ bagItemAt(slotNum)!.name }}
+                </div>
+                <div
+                  v-if="bagItemAt(slotNum)!.isEquipment"
+                  class="text-[10px] text-amber-300 font-mono neo-tabular truncate"
+                >效{{ bagItemAt(slotNum)!.effect }}/耐{{ formatDurability(bagItemAt(slotNum)!.stack, bagItemAt(slotNum)!.kind) }}</div>
+                <div
+                  v-else-if="bagItemAt(slotNum)!.isAmmo"
+                  class="text-[10px] text-amber-300 font-mono neo-tabular truncate"
+                >{{ ammoKindLabel(bagItemAt(slotNum)!.kind) }} ×{{ formatDurability(bagItemAt(slotNum)!.stack) }}</div>
+                <div
+                  v-else
+                  class="text-[10px] text-emerald-300 font-mono neo-tabular truncate"
+                >效{{ bagItemAt(slotNum)!.effect }} ×{{ formatDurability(bagItemAt(slotNum)!.stack) }}</div>
+              </template>
+              <template v-else>
+                <div class="text-[11px] text-slate-600 my-auto text-center">空位</div>
+              </template>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom-Right: Tactical Comms & Log Console -->
+      <div
+        data-ui-panel="true"
+        class="neo-hud-frame fixed z-20 px-3 py-2 flex flex-col transition-all duration-150 w-[300px] xl:w-[375px] 2xl:w-[440px]"
+        :class="[
+          menuOpen ? 'right-[calc(min(48vw,600px)+12px)] bottom-[148px]' : 'right-3 bottom-3',
+          logMinimized ? '' : (menuOpen ? 'h-48 xl:h-56' : 'h-72'),
+        ]"
+      >
+        <div
+          class="flex items-center justify-between gap-1.5 text-xs"
+          :class="logMinimized ? '' : 'border-b border-teal-400/20 pb-2 mb-2'"
+        >
+          <div class="flex items-center gap-1 min-w-0 flex-1">
+            <button
+              class="dts-btn !py-0.5 !px-2 text-xs shrink-0"
+              :class="{ active: logTab === 'status' }"
+              @click="switchLogTab($event, 'status')"
+            >
+              战场状况
+              <span v-if="unreadStatus > 0" class="ml-1 px-1 bg-rose-600 text-white rounded-xs">{{ unreadStatus }}</span>
+            </button>
+            <button
+              class="dts-btn !py-0.5 !px-2 text-xs shrink-0"
+              :class="{ active: logTab === 'news' }"
+              @click="switchLogTab($event, 'news')"
+            >
+              战况播报
+              <span v-if="unreadNews > 0" class="ml-1 px-1 bg-amber-500 text-black font-bold rounded-xs">{{ unreadNews }}</span>
+            </button>
+            <button
+              class="dts-btn !py-0.5 !px-2 text-xs shrink-0"
+              :class="{ active: logTab === 'chat' }"
+              @click="switchLogTab($event, 'chat')"
+            >
+              聊天频道
+              <span v-if="unreadChat > 0" class="ml-1 px-1 bg-cyan-500 text-black font-bold rounded-xs">{{ unreadChat }}</span>
+            </button>
+            <span
+              v-if="logMinimized"
+              class="truncate text-xs ml-1"
+              :class="visibleLogs.length ? logClass(visibleLogs[visibleLogs.length - 1].channel) : 'text-slate-400'"
+            >
+              <template v-if="visibleLogs.length">
+                [{{ visibleLogs[visibleLogs.length - 1].ts }}] {{ formatLogText(visibleLogs[visibleLogs.length - 1]) }}
+              </template>
+              <template v-else>暂无消息</template>
+            </span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span class="text-slate-400 font-mono text-[11px] neo-tabular">T{{ snap?.tick ?? 0 }}</span>
+            <button class="dts-btn !py-0.5 !px-2 text-[11px]" @click="toggleLogCollapse($event)">
+              {{ logMinimized ? '展开' : '收起' }}
+            </button>
+          </div>
+        </div>
+
+        <div v-if="!logMinimized" ref="logListRef" class="flex-1 overflow-y-auto space-y-1.5 text-[13px] leading-snug pr-1">
+          <div v-for="(lg, idx) in visibleLogs" :key="'nlg-' + idx" :class="logClass(lg.channel)">
+            <span class="text-slate-500 mr-1.5 font-mono text-[11px]">[{{ lg.ts }}]</span>
+            <template v-if="lg.channel === 'chat_public'">
+              <span class="text-slate-400 mr-1">[公频]</span>
+              <b class="text-white mr-1">{{ lg.sender }}:</b>
+              <span>{{ lg.text }}</span>
+            </template>
+            <template v-else-if="lg.channel === 'chat_team'">
+              <span class="text-cyan-400 mr-1">[队内·{{ lg.teamId }}]</span>
+              <b class="text-cyan-200 mr-1">{{ lg.sender }}:</b>
+              <span>{{ lg.text }}</span>
+            </template>
+            <template v-else>
+              <span>{{ lg.text }}</span>
+            </template>
+          </div>
+          <div v-if="!visibleLogs.length" class="text-slate-500 text-xs py-2">
+            {{ emptyLogHint }}
+          </div>
+        </div>
+
+        <div v-if="!logMinimized && logTab === 'chat'" class="flex items-center gap-1.5 pt-2 mt-1.5 border-t border-teal-400/20">
+          <select
+            v-model="chatScope"
+            class="bg-[#060911] border border-slate-700 px-1.5 py-1 text-xs text-slate-200 rounded-xs outline-none focus:border-teal-400"
+          >
+            <option value="public">公频</option>
+            <option value="team" :disabled="!snap?.self.teamId">队内</option>
+          </select>
+          <input
+            v-model="chatInput"
+            type="text"
+            maxlength="120"
+            :placeholder="chatScope === 'team' ? '发送队内消息 (Enter)...' : '发送全服公频消息 (Enter)...'"
+            class="flex-1 min-w-0 bg-[#060911] border border-slate-700 px-2.5 py-1 text-xs text-slate-100 rounded-xs outline-none focus:border-teal-400"
+            @keydown.enter.prevent="submitChat"
+          />
+          <button class="dts-btn active !py-1 !px-2.5 text-xs shrink-0" @click="submitChat">发送</button>
+        </div>
+      </div>
+    </template>
+
+    <!-- ==================================================================
+         CLASSIC MODE: Preserved Original Battlefield HUD
+         ================================================================== -->
+    <template v-else>
     <!-- Center-Top: 3s+1s Teleport Progress OR Unified Supply/Loot/Shop Channel Bar -->
     <div
       v-if="snap?.self.teleportPhase"
@@ -130,7 +829,7 @@
           class="absolute bottom-0 right-0 px-2 py-0.5 text-xs bg-black/85 border-t border-l font-bold"
           :class="snap.self.weaponMatched ? 'text-[#98fb98] border-[#495264]' : 'text-amber-300 border-amber-500/80'"
         >
-          {{ snap.self.weaponKey }}
+          {{ weaponShortLabel(snap.self.weaponKey) }}
         </span>
         <span class="absolute top-0 left-0 px-1.5 py-0.5 text-[11px] bg-black/80 text-sky-200 font-mono font-bold">
           Lv.{{ snap.self.level }}
@@ -150,7 +849,7 @@
               v-if="!snap.self.weaponMatched"
               class="px-1.5 py-0.5 text-[11px] bg-rose-950/90 text-amber-300 border border-amber-500/60 shrink-0 font-bold"
             >
-              武器不匹配(需{{ snap.self.clubWeaponKey }})·社团技禁用
+              武器不匹配(需{{ weaponKeyLabel(snap.self.clubWeaponKey) }})·社团技禁用
             </span>
           </div>
           <span class="text-xs text-[#98fb98] shrink-0 font-bold">击杀 {{ snap.self.kills }} | ￥{{ snap.self.money ?? 0 }}</span>
@@ -166,7 +865,7 @@
           <span class="px-1.5 py-0.2 bg-[#14231b] border border-[#3b5244] text-[#98fb98]">{{ itemKindLabel(snap.self.weaponKey) }}</span>
           <span class="font-bold text-slate-100">{{ snap.self.weaponName }}</span>
           <span class="font-mono text-[#98fb98]">效 {{ snap.self.weaponEffect ?? 0 }}</span>
-          <span class="font-mono text-amber-200">耐 {{ formatDurability(snap.self.weaponStack ?? -1) }}</span>
+          <span class="font-mono text-amber-200">耐 {{ formatDurability(snap.self.weaponStack ?? -1, snap.self.weaponKey) }}</span>
           <span
             v-for="fl in formatItemFlags(snap.self.weaponFlags)"
             :key="'wf-' + fl.code"
@@ -181,16 +880,41 @@
           <div v-if="snap.self.weaponKey === 'WG' || snap.self.weaponKey === 'WJ'" class="flex items-center gap-1.5">
             <span class="font-bold" :class="snap.self.gunButtReady ? 'text-orange-300' : 'text-amber-300'">
               <template v-if="snap.self.reloadLeft > 0">换弹 {{ snap.self.reloadLeft.toFixed(1) }}s (-30%速)</template>
-              <template v-else-if="snap.self.gunButtReady">空仓(枪托近战 {{ snap.self.magAmmo }}/{{ snap.self.magMax }})</template>
-              <template v-else>弹匣 {{ snap.self.magAmmo }}/{{ snap.self.magMax }}</template>
+              <template v-else-if="snap.self.unreloadable">
+                <template v-if="snap.self.magAmmo > 0">残弹 {{ snap.self.magAmmo }} 发 [一发·不可装填]</template>
+                <template v-else>空仓 · 枪托近战 [不可装填]</template>
+              </template>
+              <template v-else-if="snap.self.gunButtReady">
+                空仓 0/{{ snap.self.magMax }} · 枪托近战 [需{{ snap.self.requiredAmmoLabel || ammoKindLabel(snap.self.requiredAmmoKind) }}]
+              </template>
+              <template v-else-if="snap.self.magAmmo <= 0">
+                空仓 0/{{ snap.self.magMax }} [可装填 {{ snap.self.requiredAmmoLabel || ammoKindLabel(snap.self.requiredAmmoKind) }}]
+              </template>
+              <template v-else-if="snap.self.magAmmo > snap.self.magMax">
+                残弹 {{ snap.self.magAmmo }} (装填上限 {{ snap.self.magMax }} · {{ snap.self.requiredAmmoLabel || ammoKindLabel(snap.self.requiredAmmoKind) }})
+              </template>
+              <template v-else>弹药 {{ snap.self.magAmmo }}/{{ snap.self.magMax }} [{{ snap.self.requiredAmmoLabel || ammoKindLabel(snap.self.requiredAmmoKind) }}]</template>
             </span>
-            <button v-if="snap.self.reloadLeft === 0 && snap.self.magAmmo < snap.self.magMax" class="dts-btn !py-0.5 !px-1.5 text-xs" @click="sendCmd($event, 'reload')">[R]换弹</button>
+            <button
+              v-if="snap.self.reloadLeft === 0 && !snap.self.unreloadable && snap.self.magAmmo < snap.self.magMax"
+              class="dts-btn !py-0.5 !px-1.5 text-xs"
+              @click="sendCmd($event, 'reload')"
+            >[R]装弹</button>
           </div>
           <span class="text-orange-300 font-bold" v-else-if="snap.self.aimingThrow">
-            🎯 落点 {{ (snap.self.aimDistM ?? 0).toFixed(1) }}m（松手投掷）
+            🎯 {{ snap.self.weaponClass === 'wc_lob' ? `抛投 2:1 落点 ${Math.max(1.8, Math.min(12.0, (snap.self.aimDistM ?? 0) * 2)).toFixed(1)}m` : `平投引导 ${(snap.self.aimDistM ?? 0).toFixed(1)}m` }}（松手投掷）
+          </span>
+          <span class="text-amber-300 font-bold" v-else-if="snap.self.attackCharging">
+            ⚡ 蓄力 {{ Math.round((snap.self.attackChargePct ?? 0) * 100) }}%（松手出击）
+          </span>
+          <span class="text-yellow-300 font-bold" v-else-if="(snap.self.brickChaseLeft ?? 0) > 0">
+            🧱 追击 100% {{ (snap.self.brickChaseLeft ?? 0).toFixed(1) }}s
           </span>
           <span class="text-lime-300 font-bold" v-else-if="snap.self.weaponKey === 'WD'">
-            雷 {{ snap.self.armedMines + snap.self.pendingMines }}/{{ snap.self.maxMines }} ({{ snap.self.armedMines }}就绪)
+            雷 {{ snap.self.armedMines + snap.self.pendingMines }}/{{ snap.self.maxMines }} ({{ snap.self.armedMines }}就绪 · 右键/E引爆)
+          </span>
+          <span class="text-sky-300 font-bold" v-else-if="(snap.self.scopeFogRadiusM ?? 0) > 0.1">
+            🔭 窥视镜 1.0m（移速-30%·受击+30%）
           </span>
           <span class="text-orange-300 font-bold" v-else-if="snap.self.sprinting">
             ⚡ 疾跑加速中
@@ -251,13 +975,11 @@
       <div
         data-drop-zone="weapon"
         class="px-2.5 py-2 border flex justify-between items-center gap-2 text-[13px] transition-colors"
-        :class="dragState.active && dragState.target.kind === 'weapon'
-          ? 'border-[#98fb98] bg-[#1a3525] ring-1 ring-[#98fb98]'
-          : 'border-[#98fb98]/75 bg-[#14231b]'"
+        :class="weaponSlotDropClass"
       >
         <span class="text-[#98fb98] font-bold truncate">[1] {{ snap.self.weaponName }}</span>
         <span class="text-xs font-mono shrink-0 text-amber-200">
-          效{{ snap.self.weaponEffect ?? 0 }}/耐{{ formatDurability(snap.self.weaponStack ?? -1) }}
+          效{{ snap.self.weaponEffect ?? 0 }}/耐{{ formatDurability(snap.self.weaponStack ?? -1, snap.self.weaponKey) }}
         </span>
       </div>
 
@@ -285,10 +1007,10 @@
           <template v-if="bagItemAt(slotNum)">
             <span class="truncate">[{{ slotNum }}] {{ bagItemAt(slotNum)!.name }}</span>
             <span v-if="bagItemAt(slotNum)!.isEquipment" class="text-xs text-amber-300 shrink-0 font-mono">
-              效{{ bagItemAt(slotNum)!.effect }}/耐{{ formatDurability(bagItemAt(slotNum)!.stack) }}
+              效{{ bagItemAt(slotNum)!.effect }}/耐{{ formatDurability(bagItemAt(slotNum)!.stack, bagItemAt(slotNum)!.kind) }}
             </span>
             <span v-else-if="bagItemAt(slotNum)!.isAmmo" class="text-xs text-amber-300 shrink-0 font-mono">
-              装弹 ×{{ formatDurability(bagItemAt(slotNum)!.stack) }}
+              {{ ammoKindLabel(bagItemAt(slotNum)!.kind) }} ×{{ formatDurability(bagItemAt(slotNum)!.stack) }}
             </span>
             <span v-else class="text-xs text-emerald-300 shrink-0 font-mono">
               效{{ bagItemAt(slotNum)!.effect }} ×{{ formatDurability(bagItemAt(slotNum)!.stack) }}
@@ -338,7 +1060,7 @@
           >
             <span class="truncate"><b class="text-cyan-300">[箱]</b> {{ ci.item.name }}</span>
             <span class="text-[11px] text-amber-200 font-mono shrink-0">
-              效{{ ci.item.effect }}/{{ formatDurability(ci.item.stack) }}
+              效{{ ci.item.effect }}/{{ formatDurability(ci.item.stack, ci.item.kind) }}
             </span>
           </div>
         </div>
@@ -360,7 +1082,7 @@
           >
             <span class="truncate"><b class="text-amber-300">[地]</b> {{ ng.item.name }}</span>
             <span class="text-[11px] text-amber-200 font-mono shrink-0">
-              效{{ ng.item.effect }}/{{ formatDurability(ng.item.stack) }}
+              效{{ ng.item.effect }}/{{ formatDurability(ng.item.stack, ng.item.kind) }}
             </span>
           </div>
         </div>
@@ -418,7 +1140,7 @@
           :key="'rd' + rm.id"
           class="absolute w-2.5 h-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-black animate-pulse"
           :class="rm.isBoss ? 'bg-rose-500' : rm.kind === 'player' ? 'bg-lime-300' : 'bg-amber-300'"
-          :title="`${rm.name} (${rm.kind})`"
+          :title="`${rm.name} (${rm.isBoss ? '首领' : rm.kind === 'player' ? '参赛者' : 'NPC'})`"
           :style="{ left: `${(rm.x / MAP_SIZE) * 100}%`, top: `${(rm.y / MAP_SIZE) * 100}%` }"
         ></div>
         <div
@@ -437,36 +1159,6 @@
       <div class="text-xs text-slate-400 flex justify-between gap-2">
         <span>RTT {{ rttMs > 0 ? `${rttMs}ms` : '--' }} · 回滚 {{ rollbackCount }}</span>
         <span :class="connected ? 'text-emerald-300' : 'text-amber-300'">{{ connected ? 'WS 在线' : '重连中' }}</span>
-      </div>
-    </div>
-
-    <!-- Bottom-Left: Dev Sandbox Bar (Demo Mode Only; Hints moved to Esc System Menu) -->
-    <div v-if="snap && isDemoRoom" data-ui-panel="true" class="dts-panel absolute bottom-3.5 left-3.5 p-2.5 rounded-sm space-y-1.5 max-w-[390px] xl:max-w-[440px]">
-      <div class="flex flex-wrap items-center gap-2 text-[14px]">
-        <span class="text-[#cceafa] font-bold mr-1">六系试验切换 (Demo):</span>
-        <button
-          v-for="c in clubs"
-          :key="c.id"
-          class="dts-btn !py-1 !px-3 text-[14px]"
-          :class="{ active: snap.self.clubId === c.id }"
-          @click="sendCmd($event, 'switch_club', { clubId: c.id })"
-        >
-          {{ c.primaryWeaponKey }}·{{ c.name }}
-        </button>
-      </div>
-      <div class="flex flex-wrap items-center gap-2 text-[13px]">
-        <button class="dts-btn !py-1 !px-2.5 text-[13px]" :class="{ active: snap.self.unbrokenTalent }" @click="sendCmd($event, 'toggle_talent')">
-          投系天赋[疾跑不断流]: {{ snap.self.unbrokenTalent ? 'ON' : 'OFF' }}
-        </button>
-        <button class="dts-btn !py-1 !px-2.5 text-[13px]" @click="sendCmd($event, 'demo_inflict')">测试: 挂伤/异常</button>
-        <button
-          class="dts-btn !py-1 !px-2.5 text-[13px] text-amber-300"
-          :disabled="snap.matchPhase === 'ended'"
-          @click="sendCmd($event, 'advance_restrict')"
-        >
-          [推进禁区 {{ snap.restrictStage }}→{{ snap.restrictStage + 1 }}禁]
-        </button>
-        <button class="dts-btn !py-1 !px-2.5 text-[13px]" @click="sendCmd($event, 'respawn_bots')">重置至 0禁</button>
       </div>
     </div>
 
@@ -547,12 +1239,17 @@
       </button>
       <button
         v-if="snap?.self.weaponFlags?.includes('j')"
-        class="px-2 py-1 border border-cyan-500/70 bg-[#0d1924] hover:border-cyan-300 text-center cursor-pointer"
-        title="切换当前多重(j)武器形态"
+        class="px-2 py-1 border bg-[#0d1924] text-center cursor-pointer"
+        :class="equippedWepChangeHud && !equippedWepChangeHud.reversible ? 'border-amber-500/70 hover:border-amber-300' : 'border-cyan-500/70 hover:border-cyan-300'"
+        :title="equippedWepChangeHud ? (equippedWepChangeHud.reversible ? `切换为「${equippedWepChangeHud.result.name}」（可循环切换）` : `不可逆素材化：转为「${equippedWepChangeHud.result.name}」（不可逆转回原卡）`) : '切换当前多重武器形态'"
         @click="clickWeaponSwapHud($event)"
       >
-        <div class="text-[10px] text-cyan-300 font-bold">多重形态</div>
-        <div class="text-[11px] font-mono text-amber-200">点击切换</div>
+        <div class="text-[10px] font-bold" :class="equippedWepChangeHud && !equippedWepChangeHud.reversible ? 'text-amber-300' : 'text-cyan-300'">
+          {{ equippedWepChangeHud && !equippedWepChangeHud.reversible ? '不可逆素材化' : '多重形态' }}
+        </div>
+        <div class="text-[11px] font-mono text-amber-200">
+          {{ equippedWepChangeHud && !equippedWepChangeHud.reversible ? '转为素材' : '点击切换' }}
+        </div>
       </button>
       <button
         v-if="snap?.self.weaponKey === 'WD' || ((snap?.self.armedMines ?? 0) + (snap?.self.pendingMines ?? 0)) > 0"
@@ -653,6 +1350,7 @@
         <button class="dts-btn active !py-1 !px-2.5 text-xs shrink-0" @click="submitChat">发送</button>
       </div>
     </div>
+    </template>
 
     <!-- Right-Side Slide-Out Half-Screen Menu -->
     <RightMenu
@@ -695,7 +1393,7 @@
 
         <div class="space-y-1.5 max-h-60 overflow-y-auto">
           <div v-if="!eligibleTargetBagItems.length" class="text-xs text-rose-300 py-3 text-center">
-            {{ pendingTargetItem.source.targetKind === 'gem_equip' ? '背包与已穿戴装备暂无带 [Z/菁英/可强化] 词条的装备。' : '背包 2~7 号位暂无符合条件的物品。' }}
+            {{ pendingTargetItem.source.targetKind === 'gem_equip' ? '背包与已穿戴装备暂无带「菁英/可强化」词条的装备。' : '背包 2~7 号位暂无符合条件的物品。' }}
           </div>
           <button
             v-for="cand in eligibleTargetBagItems"
@@ -706,10 +1404,10 @@
             <div>
               <span class="font-mono mr-1.5" :class="cand.slot < 0 ? 'text-cyan-300' : 'text-slate-400'">{{ cand.slotLabel || `[${cand.slot}]` }}</span>
               <span class="font-bold text-slate-100">{{ cand.name }}</span>
-              <span class="text-xs text-cyan-300 ml-1.5">({{ cand.kind }})</span>
+              <span class="text-xs text-cyan-300 ml-1.5">({{ itemKindLabel(cand.kind) }})</span>
             </div>
             <span class="text-xs font-mono text-amber-200">
-              效{{ cand.effect }} / 耐{{ formatDurability(cand.stack) }}
+              效{{ cand.effect }} / 耐{{ formatDurability(cand.stack, cand.kind) }}
             </span>
           </button>
         </div>
@@ -751,7 +1449,7 @@
         {{ dragState.source.item.name }}
       </div>
       <div class="text-[11px] font-mono text-amber-200 mt-0.5">
-        效{{ dragState.source.item.effect }} / 耐{{ formatDurability(dragState.source.item.stack) }}
+        效{{ dragState.source.item.effect }} / 耐{{ formatDurability(dragState.source.item.stack, dragState.source.item.kind) }}
       </div>
       <div class="text-[11px] font-bold mt-1" :class="dragGhostHintClass">
         {{ dragGhostHintText }}
@@ -766,10 +1464,13 @@ import EnemyIntelCard from './EnemyIntelCard.vue';
 import RightMenu, { type MenuTabId } from './RightMenu.vue';
 import SystemMenuModal from './SystemMenuModal.vue';
 import {
+  canMergeItemsPreview,
   dragState,
+  isDragOrRecent,
   startDragImmediate,
   startDragWithThreshold,
   torusDist,
+  type DragItemPreview,
   type DragSource,
   type DropTarget,
 } from '../game/dragDrop';
@@ -784,8 +1485,10 @@ import {
 import { ClientPredictor } from '../game/predictor';
 import { ArenaRenderer, MAP_SIZE } from '../game/renderer';
 import { GameAudioManager } from '../game/audio';
-import { formatDurability, formatItemFlags, itemKindLabel } from '../game/itemMeta';
-import type { ActorView, BagItemView, ChestView, ClubInfoSummary, ClubTreeSkill, GroundItemView, LogEntry, WorldSnapshot } from '../game/types';
+import { ammoKindLabel, formatDurability, formatItemFlags, itemKindLabel, weaponKeyLabel, weaponShortLabel } from '../game/itemMeta';
+import { getWepChangeInfo, loadSpecialCraftCatalog } from '../game/crafting';
+import { isNeoUi } from '../game/uiTheme';
+import type { ActorView, BagItemView, ChestView, ClubInfoSummary, ClubTreeSkill, GroundItemView, LogEntry, SpecialCraftCatalog, WorldSnapshot } from '../game/types';
 
 const props = defineProps<{
   roomId: string;
@@ -857,6 +1560,18 @@ const menuTab = ref<MenuTabId>('equip');
 const hoveredEnemy = ref<ActorView | null>(null);
 const mouseX = ref(0);
 const mouseY = ref(0);
+const canvasHovered = ref(false);
+const hideSystemCursorForReticle = computed(() => {
+  const wk = snap.value?.self.weaponKey;
+  return (
+    canvasHovered.value &&
+    snap.value?.self.alive !== false &&
+    (wk === 'WG' || wk === 'WJ') &&
+    !systemMenuOpen.value &&
+    !dragState.active &&
+    !pendingTargetItem.value
+  );
+});
 
 const visibleLogs = computed(() => {
   if (logTab.value === 'news') return newsLogs.value;
@@ -871,7 +1586,6 @@ const emptyLogHint = computed(() => {
 const sameMapTeammates = computed(() =>
   (snap.value?.teammates ?? []).filter((tm) => tm.mapId === snap.value?.mapId && tm.alive),
 );
-const isDemoRoom = computed(() => (snap.value?.roomMode || roomMode.value) === 'demo');
 const currentMapRadarMarkers = computed(() =>
   (snap.value?.radarMarkers ?? []).filter((m) => m.mapId === snap.value?.mapId),
 );
@@ -895,10 +1609,15 @@ const eligibleTargetBagItems = computed(() => {
     for (const eqm of EQUIP_SLOT_TARGET_MAP) {
       const eq = snap.value?.self.equipment?.find((e) => e.slot === eqm.eqKey);
       if (!eq || !eq.name || (eqm.eqKey === 'weapon' && eq.kind === 'WN')) continue;
-      if (kind === 'gem_equip' && (!eq.flags?.includes('Z') || eq.name.includes('宝石』'))) continue;
+      if (kind === 'gem_equip' && (!eq.flags?.includes('Z') || eq.behaviorId?.startsWith('mod_gem') || eq.name.includes('宝石』'))) continue;
       out.push({
         slot: eqm.targetSlot,
         slotLabel: eqm.label,
+        templateId: eq.templateId,
+        itemId: eq.itemId,
+        originName: eq.originName,
+        enhanceLv: eq.enhanceLv,
+        behaviorId: eq.behaviorId,
         name: eq.name,
         kind: eq.kind,
         effect: eq.effect,
@@ -914,7 +1633,7 @@ const eligibleTargetBagItems = computed(() => {
     if (it.slot === srcSlot) continue;
     if (kind === 'food' && (it.kind.startsWith('H') || it.kind.startsWith('P'))) {
       out.push(it);
-    } else if (kind === 'gem_equip' && Boolean(it.flags?.includes('Z')) && !it.name.includes('宝石』')) {
+    } else if (kind === 'gem_equip' && Boolean(it.flags?.includes('Z')) && !it.behaviorId?.startsWith('mod_gem') && !it.name.includes('宝石』')) {
       out.push(it);
     } else if (kind === 'rename_item' && it.isEquipment) {
       out.push(it);
@@ -1009,6 +1728,75 @@ const bagHasEmptySlot = computed(() => {
   return [2, 3, 4, 5, 6, 7].some((sl) => !occupied.has(sl));
 });
 
+const equippedWeaponView = computed<DragItemPreview | null>(() => {
+  const eq = snap.value?.self.equipment?.find((e) => e.slot === 'weapon');
+  if (eq && eq.name) {
+    return {
+      templateId: eq.templateId,
+      itemId: eq.itemId,
+      originName: eq.originName,
+      enhanceLv: eq.enhanceLv,
+      behaviorId: eq.behaviorId,
+      name: eq.name,
+      kind: eq.kind,
+      effect: eq.effect,
+      stack: eq.stack,
+      flags: eq.flags,
+      isEquipment: true,
+    };
+  }
+  const s = snap.value?.self;
+  if (!s?.weaponName) return null;
+  return {
+    name: s.weaponName,
+    kind: s.weaponKey || 'WN',
+    effect: s.weaponEffect ?? 0,
+    stack: s.weaponStack ?? -1,
+    flags: s.weaponFlags,
+    isEquipment: true,
+  };
+});
+
+function checkWeaponDropCapability(src: DragSource): { valid: boolean; hint: string; isWarn?: boolean } {
+  if (src.item.kind.startsWith('W')) {
+    const mergeInfo = canMergeItemsPreview(equippedWeaponView.value, src.item, false);
+    if (mergeInfo.canMerge) {
+      return { valid: true, hint: `松手合并至 [1] 主武器（数量 +${src.item.stack}）` };
+    }
+    return { valid: true, hint: '松手直接装备为 [1] 主武器' };
+  }
+  if (src.item.kind.startsWith('GB')) {
+    const s = snap.value?.self;
+    if (!s || (s.weaponKey !== 'WG' && s.weaponKey !== 'WJ')) {
+      return { valid: false, hint: '当前未装备射系或重枪武器，无法装弹' };
+    }
+    if (s.unreloadable) {
+      return { valid: false, hint: '当前武器带有【一发】属性，不可装弹' };
+    }
+    if (s.requiredAmmoKind && src.item.kind !== s.requiredAmmoKind) {
+      return { valid: false, hint: `弹药不匹配（需 ${s.requiredAmmoLabel || ammoKindLabel(s.requiredAmmoKind)}）` };
+    }
+    if ((s.magMax ?? 0) > 0 && (s.magAmmo ?? 0) >= (s.magMax ?? 0)) {
+      return { valid: false, hint: '当前弹匣已满，请放入 [2~7] 背包槽位' };
+    }
+    return {
+      valid: true,
+      hint: src.sourceKind === 'bag' ? '松手使用该弹药为 [1] 装弹' : '松手收入背包并为 [1] 装弹',
+    };
+  }
+  return { valid: false, hint: '非武器或弹药无法放入 [1] 槽位' };
+}
+
+const weaponSlotDropClass = computed(() => {
+  if (dragState.active && dragState.target.kind === 'weapon' && dragState.source) {
+    const cap = checkWeaponDropCapability(dragState.source);
+    return cap.valid
+      ? 'border-[#98fb98] bg-[#1a3525] ring-1 ring-[#98fb98]'
+      : 'border-rose-500 bg-[#2a1216] ring-1 ring-rose-500';
+  }
+  return 'border-[#98fb98]/75 bg-[#14231b]';
+});
+
 const dragGhostHint = computed<{ text: string; textClass: string; borderClass: string }>(() => {
   const src = dragState.source;
   const tgt = dragState.target;
@@ -1016,31 +1804,57 @@ const dragGhostHint = computed<{ text: string; textClass: string; borderClass: s
     return { text: '', textClass: 'text-slate-300', borderClass: 'border-slate-500 bg-[#10141c]/95' };
   }
   if (tgt.kind === 'weapon') {
-    const isWep = src.item.kind.startsWith('W');
-    return isWep
-      ? { text: '松手直接装备为 [1] 主武器', textClass: 'text-[#98fb98]', borderClass: 'border-[#98fb98] bg-[#12261a]/95' }
-      : { text: '非武器物品无法放入 [1] 槽位', textClass: 'text-rose-300', borderClass: 'border-rose-500 bg-[#251015]/95' };
+    const cap = checkWeaponDropCapability(src);
+    return cap.valid
+      ? { text: cap.hint, textClass: 'text-[#98fb98]', borderClass: 'border-[#98fb98] bg-[#12261a]/95' }
+      : { text: cap.hint, textClass: 'text-rose-300', borderClass: 'border-rose-500 bg-[#251015]/95' };
   }
   if (tgt.kind === 'bag' && tgt.slot) {
-    const targetOccupied = Boolean(bagItemAt(tgt.slot));
-    if (src.sourceKind === 'bag') {
-      if (src.fromSlot === tgt.slot) {
-        return { text: '原槽位（拖到其它槽位可互换，拖到地图丢弃）', textClass: 'text-slate-300', borderClass: 'border-slate-400 bg-[#10141c]/95' };
+    const dst = bagItemAt(tgt.slot);
+    if (src.sourceKind === 'bag' && src.fromSlot === tgt.slot) {
+      return { text: '原槽位（拖到其它槽位合并或互换，拖到地图丢弃）', textClass: 'text-slate-300', borderClass: 'border-slate-400 bg-[#10141c]/95' };
+    }
+    if (!dst) {
+      const prefix = src.sourceKind === 'corpse' ? '读条摸取并' : '松手';
+      return { text: `${prefix}放入空槽 [${tgt.slot}]`, textClass: 'text-[#98fb98]', borderClass: 'border-[#98fb98] bg-[#12261a]/95' };
+    }
+    const mergeInfo = canMergeItemsPreview(dst, src.item, true);
+    if (mergeInfo.canMerge) {
+      const prefix = src.sourceKind === 'corpse' ? '读条摸取并' : '松手';
+      if (mergeInfo.willTurnPoison) {
+        return {
+          text: `${prefix}合并到 [${tgt.slot}]（⚠️ 混入毒物，数量 +${src.item.stack}）`,
+          textClass: 'text-rose-200',
+          borderClass: 'border-rose-400 bg-[#2a1216]/95',
+        };
       }
-      return targetOccupied
-        ? { text: `松手与 [${tgt.slot}] 互换位置`, textClass: 'text-cyan-200', borderClass: 'border-cyan-400 bg-[#10212b]/95' }
-        : { text: `松手移入空槽 [${tgt.slot}]`, textClass: 'text-[#98fb98]', borderClass: 'border-[#98fb98] bg-[#12261a]/95' };
+      if (mergeInfo.anyPoison) {
+        return {
+          text: `${prefix}合并到 [${tgt.slot}]（毒食数量 +${src.item.stack}）`,
+          textClass: 'text-amber-200',
+          borderClass: 'border-amber-400 bg-[#261c0c]/95',
+        };
+      }
+      return {
+        text: `${prefix}合并到 [${tgt.slot}]（数量 +${src.item.stack}）`,
+        textClass: 'text-[#98fb98]',
+        borderClass: 'border-[#98fb98] bg-[#12261a]/95',
+      };
+    }
+    if (src.sourceKind === 'bag') {
+      return { text: `松手与 [${tgt.slot}] 互换位置`, textClass: 'text-cyan-200', borderClass: 'border-cyan-400 bg-[#10212b]/95' };
+    }
+    if (src.sourceKind === 'chest') {
+      return { text: `松手替换 [${tgt.slot}]（原物放回箱内）`, textClass: 'text-amber-300', borderClass: 'border-amber-400 bg-[#261c0c]/95' };
     }
     const prefix = src.sourceKind === 'corpse' ? '读条摸取并' : '松手';
-    return targetOccupied
-      ? { text: `${prefix}替换 [${tgt.slot}]（原物掉在脚边）`, textClass: 'text-amber-300', borderClass: 'border-amber-400 bg-[#261c0c]/95' }
-      : { text: `${prefix}放入空槽 [${tgt.slot}]`, textClass: 'text-[#98fb98]', borderClass: 'border-[#98fb98] bg-[#12261a]/95' };
+    return { text: `${prefix}替换 [${tgt.slot}]（原物掉在脚边）`, textClass: 'text-amber-300', borderClass: 'border-amber-400 bg-[#261c0c]/95' };
   }
   if (tgt.kind === 'map' && src.sourceKind === 'bag') {
     return { text: '松手丢弃至角色脚边地面', textClass: 'text-rose-300', borderClass: 'border-rose-400 bg-[#2b1015]/95' };
   }
   return {
-    text: src.sourceKind === 'bag' ? '拖到地图空白处丢弃，或拖至目标槽位' : '拖至左侧/右侧 [2~7] 背包槽位放入或替换',
+    text: src.sourceKind === 'bag' ? '拖到地图空白处丢弃，或拖至目标槽位合并/互换' : '拖至 [2~7] 背包槽位合并/放入，或拖至 [1] 装备/装弹',
     textClass: 'text-slate-300',
     borderClass: 'border-amber-400/75 bg-[#151310]/95',
   };
@@ -1058,6 +1872,7 @@ function clearHeldControls(): void {
   keys.clear();
   shiftHeld = false;
   lmbHeld = false;
+  reverseAimLockUntilSend = false;
   pendingAttack = false;
   pendingActive = false;
   pendingMobTap = false;
@@ -1118,12 +1933,19 @@ function quickSwitchLabel(skillId: string): string {
   const val = snap.value?.self.skillChoices?.[skillId];
   if (skillId === 'c3_offset') return val === 'off' ? '已关闭' : '已开启';
   if (skillId === 'c5_focus') return val === '1' ? '索敌+视野' : val === '2' ? '探物+寻宝' : '中立';
-  return `防:${val || 'WD'}`;
+  return `防:${weaponShortLabel(val || 'WD')}`;
 }
+
+const specialCraftHud = ref<SpecialCraftCatalog | null>(null);
 
 const equippedSongCardHud = computed(() =>
   (snap.value?.self.equipment ?? []).find((e) => e.slot === 'accessory' && e.name && e.kind?.startsWith('ss')) ?? null,
 );
+
+const equippedWepChangeHud = computed(() => {
+  const eq = (snap.value?.self.equipment ?? []).find((e) => e.slot === 'weapon' && e.name && e.kind !== 'WN');
+  return getWepChangeInfo(eq, specialCraftHud.value);
+});
 
 function clickSingHud(ev: Event): void {
   blurTarget(ev);
@@ -1235,8 +2057,43 @@ function onLeaveRoom(): void {
 const keys = new Set<string>();
 let shiftHeld = false;
 let lmbHeld = false;
+let holdSentTick = false;
+let reverseAimLockUntilSend = false;
 let aimYaw = 0;
 let aimDistM = 6.5;
+let lastMouseX = 0;
+let lastMouseY = 0;
+let hasLastMouse = false;
+const seenSoundPingIds = new Set<number>();
+
+const WP_CHARGE_CLASSES = new Set(['wp_club', 'wp_heavy_club', 'wp_gauntlet', 'wp_whip', 'wp_brick']);
+function isChargeAttackWeapon(self: ActorView | undefined): boolean {
+  return !!self?.weaponClass && WP_CHARGE_CLASSES.has(self.weaponClass);
+}
+function isReverseSlingshotWeapon(self: ActorView | undefined): boolean {
+  return self?.weaponKey === 'WC' && self?.weaponClass !== 'wb_default';
+}
+function normYaw(rad: number): number {
+  let a = rad;
+  while (a > Math.PI) a -= Math.PI * 2;
+  while (a < -Math.PI) a += Math.PI * 2;
+  return a;
+}
+function updateAimFromPointer(clientX: number, clientY: number): void {
+  lastMouseX = clientX;
+  lastMouseY = clientY;
+  hasLastMouse = true;
+  renderer.setCursorFromScreen(clientX, clientY);
+  const rawYaw = renderer.getAimYawFromScreen(clientX, clientY);
+  const rawDist = renderer.getAimDistMetersFromScreen(clientX, clientY);
+  const self = snap.value?.self;
+  if (isReverseSlingshotWeapon(self) && (lmbHeld || keys.has('KeyJ') || reverseAimLockUntilSend)) {
+    aimYaw = normYaw(rawYaw + Math.PI);
+  } else {
+    aimYaw = rawYaw;
+  }
+  aimDistM = rawDist;
+}
 let pendingAttack = false;
 let pendingActive = false;
 let pendingMobTap = false;
@@ -1294,9 +2151,18 @@ function bagItemAt(slotNum: number): BagItemView | undefined {
 
 function hotbarSlotClass(slotNum: number): string {
   if (dragState.active && dragState.target.kind === 'bag' && dragState.target.slot === slotNum) {
-    return bagItemAt(slotNum)
-      ? '!border-amber-400 !bg-[#2b2010] ring-1 ring-amber-400 text-amber-100'
-      : '!border-[#98fb98] !bg-[#163022] ring-1 ring-[#98fb98] text-[#98fb98]';
+    const dst = bagItemAt(slotNum);
+    if (!dst) {
+      return '!border-[#98fb98] !bg-[#163022] ring-1 ring-[#98fb98] text-[#98fb98]';
+    }
+    if (dragState.source && canMergeItemsPreview(dst, dragState.source.item, true).canMerge) {
+      const m = canMergeItemsPreview(dst, dragState.source.item, true);
+      if (m.willTurnPoison) {
+        return '!border-rose-400 !bg-[#2b1218] ring-1 ring-rose-400 text-rose-100';
+      }
+      return '!border-[#98fb98] !bg-[#153122] ring-1 ring-[#98fb98] text-[#98fb98]';
+    }
+    return '!border-amber-400 !bg-[#2b2010] ring-1 ring-amber-400 text-amber-100';
   }
   const it = bagItemAt(slotNum);
   if (it?.isEquipment) return 'border-[#334155] bg-[#14171f] text-slate-300 hover:border-amber-400';
@@ -1306,13 +2172,21 @@ function hotbarSlotClass(slotNum: number): string {
 
 function handleDragCommit(src: DragSource, target: DropTarget): void {
   if (target.kind === 'weapon') {
-    if (!src.item.kind.startsWith('W')) return;
-    if (src.sourceKind === 'ground' && src.itemId) {
+    const isWeapon = src.item.kind.startsWith('W');
+    const isAmmo = src.item.kind.startsWith('GB');
+    if (!isWeapon && !isAmmo) return;
+    if (src.sourceKind === 'bag' && src.fromSlot) {
+      if (isAmmo) {
+        net.sendCommand('use_slot', { slot: src.fromSlot });
+      } else {
+        net.sendCommand('equip_slot', { slot: src.fromSlot });
+      }
+    } else if (src.sourceKind === 'ground' && src.itemId) {
       net.sendCommand('pickup_item', { itemId: src.itemId, targetSlot: 1 });
     } else if (src.sourceKind === 'chest' && src.chestId != null && src.chestItemIdx != null) {
       net.sendCommand('loot_chest', { chestId: src.chestId, itemIdx: src.chestItemIdx, targetSlot: 1 });
-    } else if (src.sourceKind === 'bag' && src.fromSlot) {
-      net.sendCommand('equip_slot', { slot: src.fromSlot });
+    } else if (src.sourceKind === 'corpse' && src.corpseId != null && src.corpseItemIdx != null) {
+      net.sendCommand('loot_corpse', { corpseId: src.corpseId, itemIdx: src.corpseItemIdx, targetSlot: 1 });
     }
     return;
   }
@@ -1338,12 +2212,18 @@ function handleDragCommit(src: DragSource, target: DropTarget): void {
 function onHotbarHandlePointerDown(ev: PointerEvent, slotNum: number): void {
   const it = bagItemAt(slotNum);
   if (!it) return;
+  lmbHeld = false;
+  pendingAttack = false;
+  holdSentTick = false;
   startDragImmediate(ev, { sourceKind: 'bag', fromSlot: slotNum, item: { ...it } }, handleDragCommit);
 }
 
 function onHotbarSlotPointerDown(ev: PointerEvent, slotNum: number): void {
   const it = bagItemAt(slotNum);
   if (!it) return;
+  lmbHeld = false;
+  pendingAttack = false;
+  holdSentTick = false;
   startDragWithThreshold(
     ev,
     { sourceKind: 'bag', fromSlot: slotNum, item: { ...it } },
@@ -1353,18 +2233,27 @@ function onHotbarSlotPointerDown(ev: PointerEvent, slotNum: number): void {
 }
 
 function onGroundHandlePointerDown(ev: PointerEvent, gi: GroundItemView): void {
+  lmbHeld = false;
+  pendingAttack = false;
+  holdSentTick = false;
   startDragImmediate(
     ev,
     {
       sourceKind: 'ground',
       itemId: gi.id,
       item: {
+        templateId: gi.templateId,
+        itemId: gi.itemId,
+        originName: gi.originName,
+        enhanceLv: gi.enhanceLv,
+        behaviorId: gi.behaviorId,
         name: gi.name,
         kind: gi.kind,
         effect: gi.effect,
         stack: gi.stack,
         flags: gi.flags,
-        isEquipment: gi.kind.startsWith('W') || gi.kind.startsWith('D') || gi.kind === 'A',
+        isEquipment: gi.kind.startsWith('W') || gi.kind.startsWith('D') || gi.kind.startsWith('A') || gi.kind.startsWith('ss'),
+        isAmmo: gi.kind.startsWith('GB') || gi.kind === 'GA',
       },
     },
     handleDragCommit,
@@ -1484,6 +2373,7 @@ function triggerBagSlotUse(slotNum: number): void {
   const item = bagItemAt(slotNum);
   if (!item) return;
   if (item.needsTarget) {
+    clearHeldControls();
     targetTextArg.value = '';
     pendingTargetItem.value = { source: item };
     return;
@@ -1558,7 +2448,10 @@ function onKeyDown(e: KeyboardEvent): void {
     e.preventDefault();
   }
   if (!keys.has(code) && code === 'Escape') {
-    if (snap.value?.self.channelKind) {
+    if (pendingTargetItem.value) {
+      pendingTargetItem.value = null;
+      clearHeldControls();
+    } else if (snap.value?.self.channelKind) {
       net.sendCommand('cancel_channel');
     } else if (menuOpen.value) {
       menuOpen.value = false;
@@ -1569,7 +2462,7 @@ function onKeyDown(e: KeyboardEvent): void {
     keys.add(code);
     return;
   }
-  if (systemMenuOpen.value) {
+  if (systemMenuOpen.value || pendingTargetItem.value) {
     return;
   }
   if (code === 'Equal' || code === 'NumpadAdd') {
@@ -1587,7 +2480,13 @@ function onKeyDown(e: KeyboardEvent): void {
     if (code === 'Tab' || code === 'KeyM') { menuOpen.value = !menuOpen.value; }
     if (code === 'ShiftLeft' || code === 'ShiftRight' || code === 'Space') pendingMobTap = true;
     if (code === 'KeyJ') {
-      if (snap.value?.self.weaponKey !== 'WC') pendingAttack = true;
+      keys.add(code);
+      holdSentTick = false;
+      reverseAimLockUntilSend = false;
+      const self = snap.value?.self;
+      if (!isReverseSlingshotWeapon(self) && !isChargeAttackWeapon(self)) pendingAttack = true;
+      if (hasLastMouse) updateAimFromPointer(lastMouseX, lastMouseY);
+      return;
     }
     if (code === 'KeyK') pendingActive = true;
     if (code === 'KeyZ') triggerSkillSlot('Z');
@@ -1605,6 +2504,21 @@ function onKeyDown(e: KeyboardEvent): void {
 
 function onKeyUp(e: KeyboardEvent): void {
   shiftHeld = e.shiftKey;
+  const self = snap.value?.self;
+  if (e.code === 'KeyJ') {
+    if (isReverseSlingshotWeapon(self)) {
+      reverseAimLockUntilSend = true;
+      if (hasLastMouse) updateAimFromPointer(lastMouseX, lastMouseY);
+      if (!holdSentTick) pendingAttack = true;
+    } else if (isChargeAttackWeapon(self) && !holdSentTick) {
+      pendingAttack = true;
+    }
+    keys.delete(e.code);
+    if (!isReverseSlingshotWeapon(self) && hasLastMouse) {
+      updateAimFromPointer(lastMouseX, lastMouseY);
+    }
+    return;
+  }
   if ((e.code === 'ControlLeft' || e.code === 'ControlRight') && ctrlTapPending && !systemMenuOpen.value) {
     net.sendCommand('stance_cycle');
   }
@@ -1617,38 +2531,80 @@ function onKeyUp(e: KeyboardEvent): void {
 function onWindowBlur(): void {
   clearHeldControls();
   hoveredEnemy.value = null;
+  canvasHovered.value = false;
 }
 
 function onMouseMove(e: MouseEvent): void {
   shiftHeld = e.shiftKey;
   mouseX.value = e.clientX;
   mouseY.value = e.clientY;
-  aimYaw = renderer.getAimYawFromScreen(e.clientX, e.clientY);
-  aimDistM = renderer.getAimDistMetersFromScreen(e.clientX, e.clientY);
-  if (!systemMenuOpen.value && !dragState.active && (e.target as HTMLElement)?.tagName === 'CANVAS') {
+  canvasHovered.value = (e.target as HTMLElement)?.tagName === 'CANVAS';
+  updateAimFromPointer(e.clientX, e.clientY);
+  if (!systemMenuOpen.value && !dragState.active && canvasHovered.value) {
     hoveredEnemy.value = renderer.hitTestEnemyAtScreen(e.clientX, e.clientY);
   } else {
     hoveredEnemy.value = null;
   }
 }
 
+function isUiInteractionTarget(target: EventTarget | null): boolean {
+  const el = target as HTMLElement | null;
+  if (!el) return true;
+  if (el.tagName !== 'CANVAS') return true;
+  return Boolean(el.closest('[data-ui-panel="true"], [data-drop-zone], .dts-panel, .neo-hud-frame, button, input, select, textarea, a'));
+}
+
 function onMouseDown(e: MouseEvent): void {
-  if (systemMenuOpen.value || dragState.active) return;
-  if ((e.target as HTMLElement)?.tagName !== 'CANVAS') return;
-  aimYaw = renderer.getAimYawFromScreen(e.clientX, e.clientY);
-  aimDistM = renderer.getAimDistMetersFromScreen(e.clientX, e.clientY);
+  if (systemMenuOpen.value || pendingTargetItem.value || isDragOrRecent()) return;
+  if (isUiInteractionTarget(e.target)) return;
+  const self = snap.value?.self;
   if (e.button === 0) {
     lmbHeld = true;
-    if (snap.value?.self.weaponKey !== 'WC') {
+    holdSentTick = false;
+    reverseAimLockUntilSend = false;
+    updateAimFromPointer(e.clientX, e.clientY);
+    if (!isReverseSlingshotWeapon(self) && !isChargeAttackWeapon(self)) {
       pendingAttack = true;
     }
+  } else {
+    updateAimFromPointer(e.clientX, e.clientY);
   }
-  if (e.button === 2) pendingActive = true;
+  if (e.button === 2) {
+    if (self?.weaponKey === 'WD' && (self.armedMines + self.pendingMines) > 0) {
+      net.sendCommand('detonate');
+    } else {
+      pendingActive = true;
+    }
+  }
 }
 
 function onMouseUp(e: MouseEvent): void {
   if (e.button === 0) {
-    lmbHeld = false;
+    // Only a press that began cleanly on the battlefield canvas (lmbHeld) may trigger an attack on release
+    if (!lmbHeld) {
+      reverseAimLockUntilSend = false;
+      return;
+    }
+    if (systemMenuOpen.value || pendingTargetItem.value || isDragOrRecent()) {
+      lmbHeld = false;
+      reverseAimLockUntilSend = false;
+      return;
+    }
+    const self = snap.value?.self;
+    if (isReverseSlingshotWeapon(self)) {
+      reverseAimLockUntilSend = true;
+      updateAimFromPointer(e.clientX, e.clientY);
+      if (!holdSentTick) {
+        pendingAttack = true;
+      }
+      lmbHeld = false;
+    } else {
+      if (isChargeAttackWeapon(self) && !holdSentTick) {
+        pendingAttack = true;
+      }
+      lmbHeld = false;
+      updateAimFromPointer(e.clientX, e.clientY);
+    }
   }
 }
 
@@ -1659,6 +2615,9 @@ function onContextMenu(e: MouseEvent): void {
 onMounted(async () => {
   renderer.showDebugRings = showRings.value;
   audioMgr.init();
+  void loadSpecialCraftCatalog().then((sc) => {
+    specialCraftHud.value = sc;
+  });
   if (canvasHost.value) {
     await renderer.init(canvasHost.value);
   }
@@ -1721,6 +2680,18 @@ onMounted(async () => {
         predictor.reconcile(s);
         rollbackCount.value = predictor.rollbackCount;
         audioMgr.syncBooks(s.bgmBooks, s.bgmReason, s.mapId);
+        for (const sp of s.soundPings ?? []) {
+          if (!seenSoundPingIds.has(sp.id)) {
+            seenSoundPingIds.add(sp.id);
+            audioMgr.playSoundPing(sp.kind, torusDist(sp.x, sp.y, s.self.x, s.self.y));
+          }
+        }
+        if (seenSoundPingIds.size > 200) {
+          const active = new Set((s.soundPings ?? []).map((p) => p.id));
+          for (const id of seenSoundPingIds) {
+            if (!active.has(id)) seenSoundPingIds.delete(id);
+          }
+        }
       },
       onLog: (entry) => {
         let destTab: 'status' | 'news' | 'chat' = 'status';
@@ -1750,7 +2721,7 @@ onMounted(async () => {
   );
 
   inputTimer = window.setInterval(() => {
-    if (systemMenuOpen.value || dragState.active) {
+    if (systemMenuOpen.value || dragState.active || Boolean(pendingTargetItem.value)) {
       pendingAttack = false;
       pendingActive = false;
       pendingMobTap = false;
@@ -1775,9 +2746,14 @@ onMounted(async () => {
     }
     if (lmbHeld || keys.has('KeyJ')) {
       bits |= ACTION_HOLD_ATTACK;
+      holdSentTick = true;
     }
 
     const seq = net.sendInput(mx, my, aimYaw, bits, aimDistM);
+    if (reverseAimLockUntilSend && !(bits & ACTION_HOLD_ATTACK)) {
+      reverseAimLockUntilSend = false;
+      if (hasLastMouse) updateAimFromPointer(lastMouseX, lastMouseY);
+    }
     predictor.predictStep(seq, mx, my, snap.value);
   }, 33);
 
@@ -1787,7 +2763,7 @@ onMounted(async () => {
     lastFrameMs = now;
     if (snap.value) {
       const predPos = predictor.sampleVisualPos(dtSec);
-      renderer.render(snap.value, predPos);
+      renderer.render(snap.value, predPos, dtSec);
     }
     rafId = requestAnimationFrame(frame);
   };

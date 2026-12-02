@@ -1,0 +1,1269 @@
+{
+  "version": "dts2d-catalog-v1",
+  "category": "accessories",
+  "items": [
+    {
+      "templateId": "acc_a_02d9479f",
+      "name": "电暖宝",
+      "kind": "A",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "I"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:电暖宝"
+      ]
+    },
+    {
+      "templateId": "acc_a_0f8c0f9c",
+      "name": "虚拟体角色卡",
+      "kind": "A",
+      "effect": 75,
+      "stack": 100,
+      "flags": [
+        "c"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:虚拟体角色卡"
+      ]
+    },
+    {
+      "templateId": "acc_a_11796ea4",
+      "name": "平和之愿",
+      "kind": "A",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "H"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:平和之愿"
+      ]
+    },
+    {
+      "templateId": "acc_a_12dfa0a9",
+      "name": "全息幻象的自律回路",
+      "kind": "A",
+      "effect": 20,
+      "stack": 10,
+      "flags": [
+        "c"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:全息幻象的自律回路"
+      ]
+    },
+    {
+      "templateId": "acc_a_184bf44c",
+      "name": "◆焰火",
+      "kind": "A",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "equip",
+      "tags": [
+        "name:◆焰火"
+      ]
+    },
+    {
+      "templateId": "acc_a_1af6a3bc",
+      "name": "随身听",
+      "kind": "A",
+      "effect": 1,
+      "stack": 2,
+      "flags": [
+        "W"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:随身听"
+      ]
+    },
+    {
+      "templateId": "acc_a_257e5d66",
+      "name": "天神的荣光",
+      "kind": "A",
+      "effect": 200,
+      "stack": 300,
+      "flags": [
+        "H",
+        "c"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:天神的荣光"
+      ]
+    },
+    {
+      "templateId": "acc_a_28d89eff",
+      "name": "脸",
+      "kind": "A",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "equip",
+      "tags": [
+        "name:脸"
+      ]
+    },
+    {
+      "templateId": "acc_a_312141dd",
+      "name": "✦烈焰火",
+      "kind": "A",
+      "effect": 50,
+      "stack": 50,
+      "flags": [
+        "H"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:✦烈焰火"
+      ]
+    },
+    {
+      "templateId": "acc_a_31b590d6",
+      "name": "龙虎徽标",
+      "kind": "A",
+      "effect": 200,
+      "stack": 300,
+      "flags": [
+        "H",
+        "c"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:龙虎徽标"
+      ]
+    },
+    {
+      "templateId": "acc_a_355ee9ec",
+      "name": "电磁护盾",
+      "kind": "A",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "E"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:电磁护盾"
+      ]
+    },
+    {
+      "templateId": "acc_a_36b850cb",
+      "name": "神之荣耀",
+      "kind": "A",
+      "effect": 888,
+      "stack": 888,
+      "flags": [
+        "c"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:神之荣耀"
+      ]
+    },
+    {
+      "templateId": "acc_a_472c74a0",
+      "name": "龙虎旗帜",
+      "kind": "A",
+      "effect": 1000,
+      "stack": 1000,
+      "flags": [
+        "H"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:龙虎旗帜"
+      ]
+    },
+    {
+      "templateId": "acc_a_4b73b196",
+      "name": "契约书",
+      "kind": "A",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "H"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:契约书"
+      ]
+    },
+    {
+      "templateId": "acc_a_4b8073a6",
+      "name": "[数据删除]",
+      "kind": "A",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "x",
+        "H",
+        "h"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:[数据删除]"
+      ]
+    },
+    {
+      "templateId": "acc_a_4e2c1833",
+      "name": "制冰机",
+      "kind": "A",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "U"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:制冰机"
+      ]
+    },
+    {
+      "templateId": "acc_a_54ea7740",
+      "name": "☼焰火☼",
+      "kind": "A",
+      "effect": 3000,
+      "stack": 3000,
+      "flags": [
+        "H",
+        "Z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:☼焰火☼"
+      ]
+    },
+    {
+      "templateId": "acc_a_5960ddea",
+      "name": "☾真焰火☽",
+      "kind": "A",
+      "effect": 500,
+      "stack": 500,
+      "flags": [
+        "x",
+        "Z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:☾真焰火☽"
+      ]
+    },
+    {
+      "templateId": "acc_a_59b9f93c",
+      "name": "节操",
+      "kind": "A",
+      "effect": 120,
+      "stack": 5,
+      "behaviorId": "equip",
+      "tags": [
+        "name:节操"
+      ]
+    },
+    {
+      "templateId": "acc_a_5ddd463d",
+      "name": "友情之愿",
+      "kind": "A",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "H"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:友情之愿"
+      ]
+    },
+    {
+      "templateId": "acc_a_6825287a",
+      "name": "寂寞",
+      "kind": "A",
+      "effect": 76,
+      "stack": 5,
+      "behaviorId": "equip",
+      "tags": [
+        "name:寂寞"
+      ]
+    },
+    {
+      "templateId": "acc_a_695b5434",
+      "name": "蔚蓝色的项链",
+      "kind": "A",
+      "effect": 240,
+      "stack": 180,
+      "flags": [
+        "H",
+        "c"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:蔚蓝色的项链"
+      ]
+    },
+    {
+      "templateId": "acc_a_6a0ec99a",
+      "name": "电磁屏障",
+      "kind": "A",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "E"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:电磁屏障"
+      ]
+    },
+    {
+      "templateId": "acc_a_6aa58ac3",
+      "name": "洁白羽翼",
+      "kind": "A",
+      "effect": 200,
+      "stack": 300,
+      "flags": [
+        "c"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:洁白羽翼"
+      ]
+    },
+    {
+      "templateId": "acc_a_6b67cb12",
+      "name": "毒物说明书",
+      "kind": "A",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "equip",
+      "tags": [
+        "name:毒物说明书"
+      ]
+    },
+    {
+      "templateId": "acc_a_6d6427f4",
+      "name": "【厄运蹄铁】",
+      "kind": "A",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "-"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:【厄运蹄铁】"
+      ]
+    },
+    {
+      "templateId": "acc_a_6e4d71fc",
+      "name": "英雄之力",
+      "kind": "A",
+      "effect": 9,
+      "stack": 9,
+      "flags": [
+        "c"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:英雄之力"
+      ]
+    },
+    {
+      "templateId": "acc_a_6f31c0eb",
+      "name": "电掣组织制御装置",
+      "kind": "A",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "H"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:电掣组织制御装置"
+      ]
+    },
+    {
+      "templateId": "acc_a_73da0d8e",
+      "name": "◆焰火",
+      "kind": "A",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "x"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:◆焰火"
+      ]
+    },
+    {
+      "templateId": "acc_a_774be92b",
+      "name": "妖精的羽翼",
+      "kind": "A",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "q"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:妖精的羽翼"
+      ]
+    },
+    {
+      "templateId": "acc_a_77d897b7",
+      "name": "温度隔绝力场",
+      "kind": "A",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "U",
+        "I"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:温度隔绝力场"
+      ]
+    },
+    {
+      "templateId": "acc_a_796e8ea0",
+      "name": "星空之愿",
+      "kind": "A",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "H"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:星空之愿"
+      ]
+    },
+    {
+      "templateId": "acc_a_82a2c595",
+      "name": "快！说！小！仓！唯！唱！歌！贼！好！听！",
+      "kind": "A",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "H"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:快！说！小！仓！唯！唱！歌！贼！好！听！"
+      ]
+    },
+    {
+      "templateId": "acc_a_85793ba3",
+      "name": "渡黄党都去死啊智黄才是王道！",
+      "kind": "A",
+      "effect": 5000,
+      "stack": 1,
+      "flags": [
+        "A",
+        "a"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:渡黄党都去死啊智黄才是王道！"
+      ]
+    },
+    {
+      "templateId": "acc_a_870789ae",
+      "name": "☼焰火☼",
+      "kind": "A",
+      "effect": 3000,
+      "stack": 3000,
+      "flags": [
+        "x",
+        "Z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:☼焰火☼"
+      ]
+    },
+    {
+      "templateId": "acc_a_8cee1002",
+      "name": "一个能打的都没有",
+      "kind": "A",
+      "effect": 50,
+      "stack": 20,
+      "flags": [
+        "H"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:一个能打的都没有"
+      ]
+    },
+    {
+      "templateId": "acc_a_9637ad39",
+      "name": "阿婆主的点击量",
+      "kind": "A",
+      "effect": 888,
+      "stack": 888,
+      "flags": [
+        "c"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:阿婆主的点击量"
+      ]
+    },
+    {
+      "templateId": "acc_a_98f8a26d",
+      "name": "新华里的增员",
+      "kind": "A",
+      "effect": 120,
+      "stack": 80,
+      "flags": [
+        "c"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:新华里的增员"
+      ]
+    },
+    {
+      "templateId": "acc_a_9be7a463",
+      "name": "☾真焰火☽",
+      "kind": "A",
+      "effect": 500,
+      "stack": 100,
+      "flags": [
+        "H",
+        "Z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:☾真焰火☽"
+      ]
+    },
+    {
+      "templateId": "acc_a_9ed9f0e9",
+      "name": "冻气防御场",
+      "kind": "A",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "I"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:冻气防御场"
+      ]
+    },
+    {
+      "templateId": "acc_a_a13f4c94",
+      "name": "★华焰火★",
+      "kind": "A",
+      "effect": 200,
+      "stack": 100,
+      "flags": [
+        "H",
+        "Z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:★华焰火★"
+      ]
+    },
+    {
+      "templateId": "acc_a_a_b481f678",
+      "name": "实验饰品A",
+      "kind": "A",
+      "effect": 60,
+      "stack": 1,
+      "behaviorId": "equip",
+      "tags": [
+        "name:实验饰品A"
+      ]
+    },
+    {
+      "templateId": "acc_a_ac14cf66",
+      "name": "空气护盾",
+      "kind": "A",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "W"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:空气护盾"
+      ]
+    },
+    {
+      "templateId": "acc_a_acfun_f5c8a579",
+      "name": "ACFUN的账号",
+      "kind": "A",
+      "effect": 20,
+      "stack": 10,
+      "behaviorId": "equip",
+      "tags": [
+        "name:ACFUN的账号"
+      ]
+    },
+    {
+      "templateId": "acc_a_af6bc708",
+      "name": "【诅咒之角】",
+      "kind": "A",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "+"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:【诅咒之角】"
+      ]
+    },
+    {
+      "templateId": "acc_a_b53acdcc",
+      "name": "✦烈焰火",
+      "kind": "A",
+      "effect": 50,
+      "stack": 50,
+      "flags": [
+        "x"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:✦烈焰火"
+      ]
+    },
+    {
+      "templateId": "acc_a_b93e421c",
+      "name": "火焰防御场",
+      "kind": "A",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "U"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:火焰防御场"
+      ]
+    },
+    {
+      "templateId": "acc_a_bba3e97f",
+      "name": "预言挂坠",
+      "kind": "A",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "M"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:预言挂坠"
+      ]
+    },
+    {
+      "templateId": "acc_a_c6999745",
+      "name": "探雷器",
+      "kind": "A",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "M"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:探雷器"
+      ]
+    },
+    {
+      "templateId": "acc_a_cc4df110",
+      "name": "英雄之力模样的杏仁豆腐",
+      "kind": "A",
+      "effect": 9,
+      "stack": 9,
+      "flags": [
+        "c"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:英雄之力模样的杏仁豆腐"
+      ]
+    },
+    {
+      "templateId": "acc_a_d3c81277",
+      "name": "音波屏障",
+      "kind": "A",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "W"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:音波屏障"
+      ]
+    },
+    {
+      "templateId": "acc_a_d66ad80d",
+      "name": "耳塞",
+      "kind": "A",
+      "effect": 1,
+      "stack": 2,
+      "flags": [
+        "W"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:耳塞"
+      ]
+    },
+    {
+      "templateId": "acc_a_d7849e1f",
+      "name": "快递单",
+      "kind": "A",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:快递单"
+      ]
+    },
+    {
+      "templateId": "acc_a_d7e06be1",
+      "name": "冻气防御力场",
+      "kind": "A",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "I"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:冻气防御力场"
+      ]
+    },
+    {
+      "templateId": "acc_a_d99caeac",
+      "name": "职人的荣耀",
+      "kind": "A",
+      "effect": 888,
+      "stack": 888,
+      "flags": [
+        "c"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:职人的荣耀"
+      ]
+    },
+    {
+      "templateId": "acc_a_dbde901d",
+      "name": "深红色的项链",
+      "kind": "A",
+      "effect": 240,
+      "stack": 180,
+      "flags": [
+        "a",
+        "M"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:深红色的项链"
+      ]
+    },
+    {
+      "templateId": "acc_a_dee736c7",
+      "name": "法拉第笼",
+      "kind": "A",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "E"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:法拉第笼"
+      ]
+    },
+    {
+      "templateId": "acc_a_df0f474b",
+      "name": "红色按钮",
+      "kind": "A",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "Z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:红色按钮"
+      ]
+    },
+    {
+      "templateId": "acc_a_e0a7c8fa",
+      "name": "努力的富人气光环",
+      "kind": "A",
+      "effect": 888,
+      "stack": 888,
+      "flags": [
+        "c"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:努力的富人气光环"
+      ]
+    },
+    {
+      "templateId": "acc_a_e112e5f0",
+      "name": "★闪光迎击神话★",
+      "kind": "A",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "m"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:★闪光迎击神话★"
+      ]
+    },
+    {
+      "templateId": "acc_a_e2e3b5ad",
+      "name": "姬露瑞希的爱心便当",
+      "kind": "A",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "B",
+        "b"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:姬露瑞希的爱心便当"
+      ]
+    },
+    {
+      "templateId": "acc_a_e39ba662",
+      "name": "耶律哥的喇叭",
+      "kind": "A",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "Z",
+        "c",
+        "h"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:耶律哥的喇叭"
+      ]
+    },
+    {
+      "templateId": "acc_a_ec27c4f6",
+      "name": "曾经的荣光-四面",
+      "kind": "A",
+      "effect": 5000,
+      "stack": 1,
+      "flags": [
+        "A",
+        "a"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:曾经的荣光-四面"
+      ]
+    },
+    {
+      "templateId": "acc_a_ed626e70",
+      "name": "便携空调",
+      "kind": "A",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "U",
+        "I"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:便携空调"
+      ]
+    },
+    {
+      "templateId": "acc_a_f1dfc036",
+      "name": "【衰弱羽翼】",
+      "kind": "A",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "*"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:【衰弱羽翼】"
+      ]
+    },
+    {
+      "templateId": "acc_a_f2a25934",
+      "name": "某种电子零件",
+      "kind": "A",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "equip",
+      "tags": [
+        "name:某种电子零件"
+      ]
+    },
+    {
+      "templateId": "acc_a_f385baa1",
+      "name": "热源防御力场",
+      "kind": "A",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "U"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:热源防御力场"
+      ]
+    },
+    {
+      "templateId": "acc_a_f44796a4",
+      "name": "龙虎标记",
+      "kind": "A",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "Z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:龙虎标记"
+      ]
+    },
+    {
+      "templateId": "acc_a_f83127b6",
+      "name": "★华焰火★",
+      "kind": "A",
+      "effect": 200,
+      "stack": 100,
+      "flags": [
+        "x",
+        "Z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:★华焰火★"
+      ]
+    },
+    {
+      "templateId": "acc_a_fdd26ffa",
+      "name": "武神之魂",
+      "kind": "A",
+      "effect": 9,
+      "stack": 9,
+      "flags": [
+        "c",
+        "h"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:武神之魂"
+      ]
+    },
+    {
+      "templateId": "acc_a_hp_2a4904db",
+      "name": "【HP制御系统】",
+      "kind": "A",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "H"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:【HP制御系统】"
+      ]
+    },
+    {
+      "templateId": "acc_a_hp_e64b0042",
+      "name": "杏仁豆腐模样的HP制御系统",
+      "kind": "A",
+      "effect": 333,
+      "stack": 333,
+      "flags": [
+        "H"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:杏仁豆腐模样的HP制御系统"
+      ]
+    },
+    {
+      "templateId": "acc_a_t_6f0eb3b4",
+      "name": "黑曲装备T-改",
+      "kind": "A",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "B",
+        "b"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:黑曲装备T-改"
+      ]
+    },
+    {
+      "templateId": "acc_a_untainted_glory_722dc5c8",
+      "name": "Untainted Glory",
+      "kind": "A",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "Z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:Untainted Glory"
+      ]
+    },
+    {
+      "templateId": "acc_a_untainted_glory_b466a7e6",
+      "name": "Untainted Glory",
+      "kind": "A",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "h"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:Untainted Glory"
+      ]
+    },
+    {
+      "templateId": "acc_aa_0a22d4cf",
+      "name": "世灭之愿",
+      "kind": "AA",
+      "effect": 1,
+      "stack": 50,
+      "flags": [
+        "H"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:世灭之愿"
+      ]
+    },
+    {
+      "templateId": "acc_aa_1861652e",
+      "name": "■胶冻的吊坠■",
+      "kind": "AA",
+      "effect": 1,
+      "stack": 33,
+      "flags": [
+        "c"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:■胶冻的吊坠■"
+      ]
+    },
+    {
+      "templateId": "acc_aa_465d979f",
+      "name": "■遗留的武器库■",
+      "kind": "AA",
+      "effect": 1,
+      "stack": 33,
+      "flags": [
+        "c"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:■遗留的武器库■"
+      ]
+    },
+    {
+      "templateId": "acc_aa_a225ed94",
+      "name": "【布艺猫咪挂件】",
+      "kind": "AA",
+      "effect": 1,
+      "stack": 33,
+      "flags": [
+        "c"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:【布艺猫咪挂件】"
+      ]
+    },
+    {
+      "templateId": "acc_aa_cave_cd_a8f52c36",
+      "name": "CAVE社特典CD『胎慟』",
+      "kind": "AA",
+      "effect": 1,
+      "stack": 50,
+      "flags": [
+        "H"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:CAVE社特典CD『胎慟』"
+      ]
+    },
+    {
+      "templateId": "acc_aa_cc54bafc",
+      "name": "强袭之愿",
+      "kind": "AA",
+      "effect": 1,
+      "stack": 50,
+      "flags": [
+        "H"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:强袭之愿"
+      ]
+    },
+    {
+      "templateId": "acc_ag_024aee1e",
+      "name": "好人证书",
+      "kind": "Ag",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "equip",
+      "tags": [
+        "name:好人证书"
+      ]
+    },
+    {
+      "templateId": "acc_ag_11_gv_5c878884",
+      "name": "11区GV大全",
+      "kind": "Ag",
+      "effect": 15,
+      "stack": 1,
+      "behaviorId": "equip",
+      "tags": [
+        "name:11区GV大全"
+      ]
+    },
+    {
+      "templateId": "acc_ag_acfun_23bf68f3",
+      "name": "【ACFUN的荣耀】",
+      "kind": "Ag",
+      "effect": 5000,
+      "stack": 500,
+      "flags": [
+        "H"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:【ACFUN的荣耀】"
+      ]
+    },
+    {
+      "templateId": "acc_ah_dead_sea_scrolls_187414a5",
+      "name": "《Dead Sea Scrolls》",
+      "kind": "Ah",
+      "effect": 3000,
+      "stack": 233,
+      "flags": [
+        "c",
+        "x"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:《Dead Sea Scrolls》"
+      ]
+    },
+    {
+      "templateId": "acc_ah_t_75e2a845",
+      "name": "黑曲装备T",
+      "kind": "Ah",
+      "effect": 233,
+      "stack": 233,
+      "flags": [
+        "z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:黑曲装备T"
+      ]
+    },
+    {
+      "templateId": "acc_al_5807a3ee",
+      "name": "去死去死团员证",
+      "kind": "Al",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "equip",
+      "tags": [
+        "name:去死去死团员证"
+      ]
+    },
+    {
+      "templateId": "acc_al_769636ac",
+      "name": "亲热天堂",
+      "kind": "Al",
+      "effect": 15,
+      "stack": 1,
+      "behaviorId": "equip",
+      "tags": [
+        "name:亲热天堂"
+      ]
+    },
+    {
+      "templateId": "acc_ss_alicemagic_798ed0eb",
+      "name": "【Alicemagic】",
+      "kind": "ss",
+      "effect": 30,
+      "stack": 1,
+      "behaviorId": "equip",
+      "params": {
+        "songKey": "alicemagic"
+      },
+      "tags": [
+        "name:【Alicemagic】"
+      ]
+    },
+    {
+      "templateId": "acc_ss_crow_song_1a629511",
+      "name": "【Crow Song】",
+      "kind": "ss",
+      "effect": 90,
+      "stack": 1,
+      "behaviorId": "equip",
+      "params": {
+        "songKey": "crow_song"
+      },
+      "tags": [
+        "name:【Crow Song】"
+      ]
+    },
+    {
+      "templateId": "acc_ss_eced1a5c",
+      "name": "【恋歌】",
+      "kind": "ss",
+      "effect": 98,
+      "stack": 98,
+      "flags": [
+        "Z"
+      ],
+      "behaviorId": "equip",
+      "params": {
+        "songKey": "koika"
+      },
+      "tags": [
+        "name:【恋歌】"
+      ]
+    }
+  ]
+}

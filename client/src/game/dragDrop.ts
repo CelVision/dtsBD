@@ -3,6 +3,11 @@ import { reactive } from 'vue';
 export type DragSourceKind = 'bag' | 'ground' | 'corpse' | 'chest';
 
 export interface DragItemPreview {
+  templateId?: string;
+  itemId?: string;
+  originName?: string;
+  enhanceLv?: number;
+  behaviorId?: string;
   name: string;
   kind: string;
   effect: number;
@@ -10,6 +15,112 @@ export interface DragItemPreview {
   flags?: string[];
   isEquipment?: boolean;
   isAmmo?: boolean;
+}
+
+export interface MergePreviewResult {
+  canMerge: boolean;
+  willTurnPoison: boolean;
+  anyPoison: boolean;
+}
+
+export function isFoodSupplyKind(kind: string): boolean {
+  return (
+    kind.startsWith('HH') ||
+    kind.startsWith('HS') ||
+    kind.startsWith('HB') ||
+    kind.startsWith('HR')
+  );
+}
+
+export function isPoisonFoodKind(kind: string): boolean {
+  return (
+    kind === 'P' ||
+    kind.startsWith('PH') ||
+    kind.startsWith('PS') ||
+    kind.startsWith('PB') ||
+    kind.startsWith('PR') ||
+    kind.startsWith('PM')
+  );
+}
+
+export function isAutoWeaponMergeKind(kind: string): boolean {
+  return kind.startsWith('WC') || kind.startsWith('WD') || kind.startsWith('WF');
+}
+
+function mergeFamilyForKind(it?: Pick<DragItemPreview, 'name' | 'kind' | 'stack' | 'behaviorId'> | null): 'food' | 'normal' | '' {
+  if (!it || !it.name?.trim() || !(it.stack > 0)) {
+    return '';
+  }
+  if (it.behaviorId === 'story_deferred') {
+    return '';
+  }
+  const k = it.kind || '';
+  if (isFoodSupplyKind(k) || isPoisonFoodKind(k)) {
+    return 'food';
+  }
+  if (
+    k.startsWith('HM') ||
+    k.startsWith('HT') ||
+    isAutoWeaponMergeKind(k) ||
+    k.startsWith('GA') ||
+    k.startsWith('GB') ||
+    k.startsWith('TN')
+  ) {
+    return 'normal';
+  }
+  const first = k[0];
+  if (first === 'C' || first === 'M' || first === 'V' || first === 'B' || first === 'Y') {
+    return 'normal';
+  }
+  return '';
+}
+
+function flagsEqualUnordered(a?: string[], b?: string[]): boolean {
+  const arrA = a ?? [];
+  const arrB = b ?? [];
+  if (arrA.length !== arrB.length) return false;
+  if (arrA.length === 0) return true;
+  const counts = new Map<string, number>();
+  for (const tok of arrA) {
+    counts.set(tok, (counts.get(tok) ?? 0) + 1);
+  }
+  for (const tok of arrB) {
+    const n = counts.get(tok) ?? 0;
+    if (n <= 0) return false;
+    if (n === 1) counts.delete(tok);
+    else counts.set(tok, n - 1);
+  }
+  return counts.size === 0;
+}
+
+export function canMergeItemsPreview(
+  dst?: DragItemPreview | null,
+  src?: DragItemPreview | null,
+  allowPoisonMix = true,
+): MergePreviewResult {
+  const none: MergePreviewResult = { canMerge: false, willTurnPoison: false, anyPoison: false };
+  if (!dst || !src) return none;
+  const f1 = mergeFamilyForKind(dst);
+  const f2 = mergeFamilyForKind(src);
+  if (!f1 || f1 !== f2) return none;
+  if (dst.templateId && src.templateId && dst.templateId !== src.templateId) return none;
+  if (dst.name !== src.name) return none;
+  if ((dst.originName || dst.name) !== (src.originName || src.name)) return none;
+  if (dst.effect !== src.effect || (dst.enhanceLv ?? 0) !== (src.enhanceLv ?? 0)) return none;
+  if (!flagsEqualUnordered(dst.flags, src.flags)) return none;
+
+  if (f1 === 'food') {
+    const pDst = isPoisonFoodKind(dst.kind);
+    const pSrc = isPoisonFoodKind(src.kind);
+    if (!pDst && !pSrc) {
+      return { canMerge: dst.kind === src.kind, willTurnPoison: false, anyPoison: false };
+    }
+    if (!allowPoisonMix) {
+      return { canMerge: pDst && pSrc && dst.kind === src.kind, willTurnPoison: false, anyPoison: pDst && pSrc };
+    }
+    return { canMerge: true, willTurnPoison: !pDst && pSrc, anyPoison: true };
+  }
+  return { canMerge: dst.kind === src.kind, willTurnPoison: false, anyPoison: false };
 }
 
 export interface DragSource {
@@ -41,6 +152,16 @@ export const dragState = reactive<{
   y: 0,
   target: { kind: 'none' },
 });
+
+let lastDragEndMs = 0;
+
+/**
+ * Returns true while dragging or within `windowMs` after a UI drag/slot interaction ended
+ * so trailing mouseup/click events cannot leak into battlefield attacks.
+ */
+export function isDragOrRecent(windowMs = 150): boolean {
+  return dragState.active || (lastDragEndMs > 0 && performance.now() - lastDragEndMs < windowMs);
+}
 
 export type DragCommitHandler = (source: DragSource, target: DropTarget) => void;
 
@@ -99,6 +220,7 @@ function beginActiveDrag(startX: number, startY: number, src: DragSource, onComm
     window.removeEventListener('pointerup', onUp);
     window.removeEventListener('pointercancel', onCancel);
     window.removeEventListener('blur', onCancel);
+    lastDragEndMs = performance.now();
     dragState.active = false;
     dragState.source = null;
     dragState.target = { kind: 'none' };
@@ -167,6 +289,7 @@ export function startDragWithThreshold(
 
   const onPreUp = () => {
     cleanupPre();
+    lastDragEndMs = performance.now();
     if (!promoted) {
       onClick?.();
     }

@@ -1,415 +1,271 @@
 {
-    "id":  33,
-    "name":  "雏菊之丘",
-    "tag":  "equip",
-    "branches":  [
-                     {
-                         "branchId":  0,
-                         "name":  "雏菊之丘",
-                         "gridCoord":  "F-4",
-                         "description":  "风祭森林的最深处。\n被盛开的雏菊花覆盖着的山丘。\n山丘上貌似有个身影坐着，\n还是离她远一点为妙。",
-                         "bg":  "33",
-                         "events":  [
-                                        "kagari_hill"
-                                    ],
-                         "isIndoor":  true,
-                         "flags":  [
-                                       "deepzone",
-                                       "lockbranch"
-                                   ],
-                         "tag":  "equip",
-                         "itemSpawns":  [
-                                            {
-                                                "areaStage":  0,
-                                                "count":  7,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "对魔物用卵石",
-                                                             "kind":  "WC",
-                                                             "effect":  120,
-                                                             "stack":  5,
-                                                             "flags":  [
-                                                                           "i"
-                                                                       ]
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  7,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "二重战斗匕首",
-                                                             "kind":  "WK",
-                                                             "effect":  120,
-                                                             "stack":  5,
-                                                             "flags":  [
-                                                                           "i"
-                                                                       ]
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  7,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "巨大太刀",
-                                                             "kind":  "WK",
-                                                             "effect":  120,
-                                                             "stack":  5,
-                                                             "flags":  [
-                                                                           "i"
-                                                                       ]
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  7,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "巨大路灯柱",
-                                                             "kind":  "WP",
-                                                             "effect":  120,
-                                                             "stack":  5,
-                                                             "flags":  [
-                                                                           "i"
-                                                                       ]
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  10,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "节操炸弹",
-                                                             "kind":  "WD",
-                                                             "effect":  120,
-                                                             "stack":  5,
-                                                             "flags":  [
-                                                                           "i",
-                                                                           "d"
-                                                                       ]
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  7,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "『9mm鲁格枪』",
-                                                             "kind":  "WG",
-                                                             "effect":  120,
-                                                             "stack":  5,
-                                                             "flags":  [
-                                                                           "i"
-                                                                       ]
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  7,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "黑魔法-权利",
-                                                             "kind":  "WF",
-                                                             "effect":  120,
-                                                             "stack":  5,
-                                                             "flags":  [
-                                                                           "i"
-                                                                       ]
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  10,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "风祭学院校服",
-                                                             "kind":  "DB",
-                                                             "effect":  76,
-                                                             "stack":  5
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  5,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "寂寞",
-                                                             "kind":  "DH",
-                                                             "effect":  76,
-                                                             "stack":  5
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  5,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "寂寞",
-                                                             "kind":  "DA",
-                                                             "effect":  76,
-                                                             "stack":  5
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  5,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "寂寞",
-                                                             "kind":  "DF",
-                                                             "effect":  76,
-                                                             "stack":  5
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  5,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "寂寞",
-                                                             "kind":  "A",
-                                                             "effect":  76,
-                                                             "stack":  5
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  5,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "节操",
-                                                             "kind":  "HB",
-                                                             "effect":  120,
-                                                             "stack":  5
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  5,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "节操",
-                                                             "kind":  "PB",
-                                                             "effect":  120,
-                                                             "stack":  5
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  20,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "黑色雏菊",
-                                                             "kind":  "HS",
-                                                             "effect":  120,
-                                                             "stack":  1,
-                                                             "flags":  [
-                                                                           "z"
-                                                                       ]
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  20,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "白色雏菊",
-                                                             "kind":  "HB",
-                                                             "effect":  120,
-                                                             "stack":  1,
-                                                             "flags":  [
-                                                                           "z"
-                                                                       ]
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  7,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "黄色雏菊",
-                                                             "kind":  "HM",
-                                                             "effect":  120,
-                                                             "stack":  1,
-                                                             "flags":  [
-                                                                           "z"
-                                                                       ]
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  7,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "粉红雏菊",
-                                                             "kind":  "HT",
-                                                             "effect":  120,
-                                                             "stack":  1,
-                                                             "flags":  [
-                                                                           "z"
-                                                                       ]
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  1,
-                                                "count":  3,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "对魔物用巨大卵石",
-                                                             "kind":  "WC",
-                                                             "effect":  240,
-                                                             "stack":  5,
-                                                             "flags":  [
-                                                                           "i"
-                                                                       ]
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  1,
-                                                "count":  3,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "断钢太刀",
-                                                             "kind":  "WK",
-                                                             "effect":  240,
-                                                             "stack":  5,
-                                                             "flags":  [
-                                                                           "i"
-                                                                       ]
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  1,
-                                                "count":  3,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "ｃ－飞拳",
-                                                             "kind":  "WP",
-                                                             "effect":  240,
-                                                             "stack":  5,
-                                                             "flags":  [
-                                                                           "i"
-                                                                       ]
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  1,
-                                                "count":  3,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "ｃ－火焰",
-                                                             "kind":  "WD",
-                                                             "effect":  240,
-                                                             "stack":  5,
-                                                             "flags":  [
-                                                                           "i",
-                                                                           "d"
-                                                                       ]
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  1,
-                                                "count":  3,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "ｃ－光线",
-                                                             "kind":  "WG",
-                                                             "effect":  240,
-                                                             "stack":  5,
-                                                             "flags":  [
-                                                                           "i"
-                                                                       ]
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  1,
-                                                "count":  3,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "黑魔法-奇技",
-                                                             "kind":  "WF",
-                                                             "effect":  240,
-                                                             "stack":  5,
-                                                             "flags":  [
-                                                                           "i"
-                                                                       ]
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  1,
-                                                "count":  5,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "对魔物用陷阱群",
-                                                             "kind":  "TN",
-                                                             "effect":  240,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  1,
-                                                "count":  5,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "对魔物用陷阱群",
-                                                             "kind":  "TO",
-                                                             "effect":  240,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  1,
-                                                "count":  1,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "超级篝酱加农炮",
-                                                             "kind":  "WG",
-                                                             "effect":  2400,
-                                                             "stack":  200,
-                                                             "flags":  [
-                                                                           "i"
-                                                                       ]
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  2,
-                                                "count":  1,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "究级篝酱加农炮",
-                                                             "kind":  "WG",
-                                                             "effect":  4800,
-                                                             "stack":  200,
-                                                             "flags":  [
-                                                                           "i",
-                                                                           "r"
-                                                                       ]
-                                                         }
-                                            }
-                                        ],
-                         "spatial":  {
-                                         "width":  90,
-                                         "height":  90,
-                                         "landmarks":  [
-                                                           {
-                                                               "name":  "雏菊之丘中心",
-                                                               "kind":  "zone_center",
-                                                               "x":  45,
-                                                               "y":  45
-                                                           }
-                                                       ],
-                                         "chestPoints":  [
-                                                             {
-                                                                 "x":  22,
-                                                                 "y":  22
-                                                             },
-                                                             {
-                                                                 "x":  68,
-                                                                 "y":  68
-                                                             }
-                                                         ]
-                                     }
-                     }
-                 ]
+  "id": 33,
+  "name": "雏菊之丘",
+  "tag": "equip",
+  "branches": [
+    {
+      "branchId": 0,
+      "name": "雏菊之丘",
+      "gridCoord": "F-4",
+      "description": "风祭森林的最深处。\n被盛开的雏菊花覆盖着的山丘。\n山丘上貌似有个身影坐着，\n还是离她远一点为妙。",
+      "bg": "33",
+      "events": [
+        "kagari_hill"
+      ],
+      "isIndoor": true,
+      "flags": [
+        "deepzone",
+        "lockbranch"
+      ],
+      "tag": "equip",
+      "itemSpawns": [
+        {
+          "areaStage": 0,
+          "count": 7,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "wep_wc_db22d327"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 7,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "wep_wk_43dbb421"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 7,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "wep_wk_e6083aa6"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 7,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "wep_wp_49051d20"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "wep_wd_5424e9f5"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 7,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "wep_wg_9mm_97123cb5"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 7,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "wep_wf_83a840fc"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "arm_db_d1274e0e"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "arm_dh_93280774"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "arm_da_da8c0eb0"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "arm_df_32cd7e0b"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "acc_a_6825287a"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_hb_d2fa6015"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_pb_bef0e4b5"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 20,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_hs_aefdb2a7"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 20,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_hb_77256d9e"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 7,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_hm_6a062396"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 7,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_ht_e342e89d"
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "wep_wc_c100b10f"
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "wep_wk_2e800243"
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "wep_wp_3d47b464"
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "wep_wd_cb365c1b"
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "wep_wg_727622ae"
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "wep_wf_01a7400f"
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "trp_tn_2a0fedc0"
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "trp_to_0f9a55db"
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "wep_wg_378ac278"
+          }
+        },
+        {
+          "areaStage": 2,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "wep_wg_c295ce85"
+          }
+        }
+      ],
+      "spatial": {
+        "width": 90,
+        "height": 90,
+        "landmarks": [
+          {
+            "name": "雏菊之丘中心",
+            "kind": "zone_center",
+            "x": 45,
+            "y": 45
+          }
+        ],
+        "chestPoints": [
+          {
+            "x": 22,
+            "y": 22
+          },
+          {
+            "x": 68,
+            "y": 68
+          }
+        ]
+      }
+    }
+  ]
 }

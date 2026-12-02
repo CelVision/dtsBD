@@ -187,7 +187,7 @@
         {
           "id": "c1_veteran",
           "name": "百战",
-          "description": "选择 1 种专精防御武器系（WP/WK/WC/WG/WD/WF），受到该系武器伤害降低 30%",
+          "description": "选择 1 种专精防御武器系（殴/斩/投/射/爆/灵），受到该系武器伤害降低 30%",
           "kind": "switch",
           "unlockLevel": 18,
           "switchChoices": ["WP", "WK", "WC", "WG", "WD", "WF"]

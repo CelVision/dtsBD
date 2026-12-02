@@ -81,7 +81,7 @@
               <td class="b2">武器匹配说明</td>
             </tr>
             <tr>
-              <td class="b3 yellow b">WP / WK / WC / WG / WD / WF</td>
+              <td class="b3 yellow b">殴 / 斩 / 投 / 射 / 爆 / 灵</td>
               <td class="b3">拳 / 剑 / 投 / 射 / 爆 / 灵 六大社团</td>
               <td class="b3">冲刺 / 突进 / 疾跑 / 翻滚 / 潜行 / 相位</td>
               <td class="b3">震晕 / 偏折 / 三连抛 / 狙击 / 烟幕 / 灵波</td>
@@ -115,7 +115,7 @@
         <table class="dts-table w-full">
           <thead>
             <tr>
-              <td class="b1" colspan="4">合 成 公 式 清 单（后续接入 /api/config/recipes）</td>
+              <td class="b1" colspan="4">合 成 公 式 清 单</td>
             </tr>
             <tr>
               <td class="b2">合成产物</td>
@@ -186,7 +186,7 @@
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
           <div class="p-3 bg-[#101318] border border-[#333] flex gap-3 items-start">
-            <div class="icon flex items-center justify-center grey text-xs">头像预留 (.icon)</div>
+            <div class="icon flex items-center justify-center grey text-xs">头像预留</div>
             <div class="flex-1 text-xs space-y-1">
               <div class="yellow b">当前筛选：{{ npcStage }}</div>
               <div class="evergreen">属性 / 武器 / 刷新阶段 / 击杀掉落</div>
@@ -212,7 +212,7 @@
         <table class="dts-table w-full">
           <thead>
             <tr>
-              <td class="b1" colspan="5">{{ itemCat }} 目录框架（后续接入 /api/config/shops 与掉落池）</td>
+              <td class="b1" colspan="5">{{ itemCat }} 目录清单</td>
             </tr>
             <tr>
               <td class="b2">名称</td>
@@ -242,8 +242,8 @@
               <td class="b2">武器系别</td>
               <td class="b3">
                 <select disabled>
-                  <option>WK 斩系</option>
-                  <option>WP 殴系</option>
+                  <option>斩系（锐器）</option>
+                  <option>殴系（钝器）</option>
                   <option>WC 投系</option>
                   <option>WG 射系</option>
                   <option>WD 爆系</option>

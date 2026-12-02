@@ -35,6 +35,7 @@ type CombatOpts struct {
 	StealthBlastBonus float64 // Additional damage multiplier from stealth first-strike (c5_sneak)
 	HighExplosive     bool    // Bypasses mitigation/shields (c5_higheg)
 	EnchantBonusEx    string  // Chosen c3_enchant element ("u"|"i"|"p"|"e"|"w"|"d")
+	SkipMiniBlastVFX  bool    // True when caller (wd_mine / wg_cannon) spawns its own AOE explosion VFX/SFX
 }
 
 // CombatOutcome summarizes the resolved 8-stage PHPDTS-2D combat exchange for callers and tests.
@@ -59,9 +60,10 @@ type CombatOutcome struct {
 	InflictedAilments []string
 	InflictedInjury   string
 	ArmorDamagedSlot  string
-	ArmorBrokenName   string
-	WeaponBroken      bool
-	Tags              []string
+	ArmorBrokenName    string
+	WeaponBroken       bool
+	MiniBlastTriggered bool
+	Tags               []string
 	SummaryLog        string
 }
 
@@ -765,7 +767,7 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 		physF += wjBonus
 	}
 	if w.equippedWeaponKey(target) == "WJ" {
-		physF *= 1.5
+		physF *= 1.30
 	}
 	if wepKey == "WF" {
 		spFactor := opts.WfSpFactor
@@ -920,6 +922,9 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 		logParts = append(logParts, fmt.Sprintf("歼灭斩伤 %d", annihilElem))
 	}
 	out.ElemDmg = elemSum
+	if !opts.SkipMiniBlastVFX && !out.SoulDrained && elemSum > 0 && hasFlagToken(activeEx, "d") {
+		out.MiniBlastTriggered = true
+	}
 
 	// Stage 5: Final Damage, Skill Multipliers, Damage Control ('h'), c3_offset & c4_headshot
 	finalF := float64(physDmg+elemSum) * finalMult
@@ -1147,9 +1152,9 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 				if wep.Stack == 0 {
 					brokenName := wep.Name
 					out.WeaponBroken = true
-					att.Equipment["weapon"] = &config.ItemSpec{Name: "空手", Kind: "WN", Effect: 0, Stack: -1}
+					att.Equipment["weapon"] = w.gd.NewUnarmedWeapon()
 					if !att.IsBot {
-						w.pushLog(att.ID, "combat", fmt.Sprintf("你的武器「%s」耐久耗尽损毁，已切换为空手 (WN)！", brokenName))
+						w.pushLog(att.ID, "combat", fmt.Sprintf("你的武器「%s」耐久耗尽损毁，已切换为空手状态！", brokenName))
 					}
 				}
 			}
@@ -1215,6 +1220,20 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 			Tags:  append([]string(nil), out.Tags...),
 			TTL:   1.0,
 		})
+		if out.MiniBlastTriggered {
+			var ownerID uint64
+			if att != nil {
+				ownerID = att.ID
+			}
+			z.Slashes = append(z.Slashes, SlashFX{
+				ID: w.allocID(), OwnerID: ownerID, Kind: "mini_explosion",
+				Elem: "d", Color: "#f97316",
+				X: target.X, Y: target.Y, RadiusM: 0.85, ArcDeg: 360, TTL: 0.28,
+			})
+			z.SoundPings = append(z.SoundPings, SoundPing{
+				ID: w.allocID(), Kind: "explosion", X: target.X, Y: target.Y, TTL: 1.5,
+			})
+		}
 		if out.RecoilDmg > 0 && att != nil && att.MapID == z.Meta.ID {
 			z.Floats = append(z.Floats, CombatFloat{
 				ID:    w.allocID(),
@@ -1323,66 +1342,289 @@ func (w *SimWorld) spawnCorpseLocked(target *Actor) {
 	}
 }
 
+// GunAmmoRule captures the legacy PHPDTS firearm ammo classification & reload cap rules (item.func.php:386-458).
+type GunAmmoRule struct {
+	IsGun        bool
+	CanReload    bool
+	AllowedKind  string // "GB" | "GBr" | "GBi" | "GBe" | "GBh"
+	AllowedLabel string
+	ReloadCap    int
+}
+
 func isAmmoKind(kind string) bool {
 	return strings.HasPrefix(kind, "GB")
 }
 
-func isAmmoCompatible(ammoKind, wepKey string) bool {
-	if !isAmmoKind(ammoKind) {
-		return false
+func ammoKindLabel(kind string) string {
+	switch kind {
+	case "GBr":
+		return "机枪弹药 (GBr)"
+	case "GBi":
+		return "气体弹药 (GBi)"
+	case "GBe":
+		return "能源弹药 (GBe)"
+	case "GBh":
+		return "重型弹药 (GBh)"
+	case "GB":
+		return "手枪弹药 (GB)"
+	default:
+		return kind
 	}
-	return wepKey == "WG" || wepKey == "WJ"
 }
 
-func (w *SimWorld) findCompatibleAmmoSlot(a *Actor, wepKey string) int {
+func gunAmmoRuleForItem(wep *config.ItemSpec) GunAmmoRule {
+	if wep == nil || wep.Kind == "" {
+		return GunAmmoRule{}
+	}
+	isWJ := strings.HasPrefix(wep.Kind, "WJ")
+	isWG := strings.HasPrefix(wep.Kind, "WG")
+	if !isWJ && !isWG {
+		return GunAmmoRule{}
+	}
+	_ = wep.Compile()
+	if hasFlagToken(wep.Flags, "o") {
+		return GunAmmoRule{
+			IsGun:        true,
+			CanReload:    false,
+			AllowedLabel: "不可装填(一发)",
+		}
+	}
+	if isWJ {
+		return GunAmmoRule{
+			IsGun:        true,
+			CanReload:    true,
+			AllowedKind:  "GBh",
+			AllowedLabel: ammoKindLabel("GBh"),
+			ReloadCap:    3,
+		}
+	}
+	switch {
+	case hasFlagToken(wep.Flags, "e") || hasFlagToken(wep.Flags, "w"):
+		return GunAmmoRule{
+			IsGun:        true,
+			CanReload:    true,
+			AllowedKind:  "GBe",
+			AllowedLabel: ammoKindLabel("GBe"),
+			ReloadCap:    18,
+		}
+	case hasFlagToken(wep.Flags, "i") || hasFlagToken(wep.Flags, "u"):
+		return GunAmmoRule{
+			IsGun:        true,
+			CanReload:    true,
+			AllowedKind:  "GBi",
+			AllowedLabel: ammoKindLabel("GBi"),
+			ReloadCap:    18,
+		}
+	case hasFlagToken(wep.Flags, "r"):
+		return GunAmmoRule{
+			IsGun:        true,
+			CanReload:    true,
+			AllowedKind:  "GBr",
+			AllowedLabel: ammoKindLabel("GBr"),
+			ReloadCap:    24,
+		}
+	default:
+		return GunAmmoRule{
+			IsGun:        true,
+			CanReload:    true,
+			AllowedKind:  "GB",
+			AllowedLabel: ammoKindLabel("GB"),
+			ReloadCap:    12,
+		}
+	}
+}
+
+// weaponAmmoCount returns live remaining shots in a firearm (Stack == -1/$nosta means 0 / empty chamber).
+func weaponAmmoCount(wep *config.ItemSpec) int {
+	if wep == nil {
+		return 0
+	}
+	if !strings.HasPrefix(wep.Kind, "WG") && !strings.HasPrefix(wep.Kind, "WJ") {
+		return 0
+	}
+	if wep.Stack <= 0 {
+		return 0
+	}
+	return wep.Stack
+}
+
+func (w *SimWorld) syncActorGunStateLocked(a *Actor) {
+	if a == nil {
+		return
+	}
+	var wep *config.ItemSpec
+	if a.Equipment != nil {
+		wep = a.Equipment["weapon"]
+	}
+	rule := gunAmmoRuleForItem(wep)
+	if !rule.IsGun {
+		a.MagAmmo = 0
+		a.MagMax = 0
+		return
+	}
+	if a.IsBot {
+		capVal := rule.ReloadCap
+		if capVal <= 0 {
+			capVal = maxInt(12, weaponAmmoCount(wep))
+		}
+		a.MagMax = capVal
+		if a.MagAmmo <= 0 && a.ReloadLeft == 0 {
+			if cur := weaponAmmoCount(wep); cur > 0 {
+				a.MagAmmo = cur
+			} else {
+				a.MagAmmo = capVal
+			}
+		}
+		return
+	}
+	cur := weaponAmmoCount(wep)
+	a.MagAmmo = cur
+	if rule.CanReload {
+		a.MagMax = rule.ReloadCap
+	} else {
+		a.MagMax = cur
+	}
+}
+
+func (w *SimWorld) consumeGunAmmoLocked(a *Actor, shots int) {
+	if a == nil || shots <= 0 {
+		return
+	}
+	if a.IsBot {
+		a.MagAmmo = maxInt(0, a.MagAmmo-shots)
+		return
+	}
+	wep := a.Equipment["weapon"]
+	rule := gunAmmoRuleForItem(wep)
+	if !rule.IsGun {
+		return
+	}
+	cur := weaponAmmoCount(wep)
+	next := cur - shots
+	if next <= 0 {
+		wep.Stack = -1 // legacy $weps = $nosta when ammo runs dry
+		a.MagAmmo = 0
+		a.PendingBurstHits = 0
+		w.pushLog(a.ID, "combat", fmt.Sprintf("「%s」弹药用光了！", wep.Name))
+		return
+	}
+	wep.Stack = next
+	a.MagAmmo = next
+}
+
+func (w *SimWorld) gunButtWearLocked(a *Actor) {
+	if a == nil || a.IsBot || a.Equipment == nil {
+		return
+	}
+	wep := a.Equipment["weapon"]
+	if wep == nil || wep.Kind == "WN" || wep.Effect <= 0 {
+		return
+	}
+	// Legacy revattr.func.php:532 + itemmain.func.php:1805: gun-butt strikes wear down weapon effect over repeated use.
+	if w.rng.Intn(4) == 0 {
+		wep.Effect = maxInt(0, wep.Effect-1)
+		if wep.Effect <= 0 {
+			oldName := wep.Name
+			a.Equipment["weapon"] = w.gd.NewUnarmedWeapon()
+			w.resetWeaponRuntimeLocked(a, "WN")
+			w.pushLog(a.ID, "combat", fmt.Sprintf("「%s」用枪托过度砸击已损毁，切换为空手状态！", oldName))
+		} else {
+			w.pushLog(a.ID, "combat", fmt.Sprintf("使用「%s」枪托近战，武器效果下降 1（当前效 %d）。", wep.Name, wep.Effect))
+		}
+	}
+}
+
+func (w *SimWorld) findCompatibleAmmoSlot(a *Actor, wep *config.ItemSpec) int {
 	if a == nil {
 		return -1
 	}
-	fallback := -1
+	rule := gunAmmoRuleForItem(wep)
+	if !rule.IsGun || !rule.CanReload || rule.AllowedKind == "" {
+		return -1
+	}
 	for i, it := range a.Inventory {
-		if it.Name == "" || !isAmmoCompatible(it.Kind, wepKey) || it.Stack == 0 {
-			continue
-		}
-		if wepKey == "WJ" && it.Kind == "GBh" {
+		if it.Name != "" && it.Kind == rule.AllowedKind && it.Stack != 0 {
 			return i
-		}
-		if wepKey == "WG" && (it.Kind == "GB" || it.Kind == "GBr") {
-			return i
-		}
-		if fallback < 0 {
-			fallback = i
 		}
 	}
-	return fallback
+	return -1
+}
+
+func (w *SimWorld) hasAnyAmmoInBag(a *Actor) bool {
+	if a == nil {
+		return false
+	}
+	for _, it := range a.Inventory {
+		if it.Name != "" && isAmmoKind(it.Kind) && it.Stack != 0 {
+			return true
+		}
+	}
+	return false
 }
 
 func (w *SimWorld) startReloadLocked(a *Actor, bagIdx int) bool {
 	if a == nil || !a.Alive {
 		return false
 	}
-	wepKey := w.equippedWeaponKey(a)
-	if wepKey != "WG" && wepKey != "WJ" {
+	var wep *config.ItemSpec
+	if a.Equipment != nil {
+		wep = a.Equipment["weapon"]
+	}
+	rule := gunAmmoRuleForItem(wep)
+	if !rule.IsGun {
 		return false
 	}
-	if a.ReloadLeft > 0 || a.MagAmmo >= a.MagMax {
+	w.syncActorGunStateLocked(a)
+	if !rule.CanReload {
+		if !a.IsBot {
+			w.pushLog(a.ID, "combat", fmt.Sprintf("「%s」带有【一发】属性，不能装填弹药。", wep.Name))
+		}
+		return false
+	}
+	if a.ReloadLeft > 0 {
+		return false
+	}
+	if a.MagAmmo >= rule.ReloadCap {
+		if !a.IsBot {
+			w.pushLog(a.ID, "combat", fmt.Sprintf("「%s」当前弹药已满 (%d/%d)，不能再装弹。", wep.Name, a.MagAmmo, rule.ReloadCap))
+		}
 		return false
 	}
 	chosen := bagIdx
 	if chosen >= 0 {
-		if chosen >= len(a.Inventory) || a.Inventory[chosen].Name == "" || !isAmmoCompatible(a.Inventory[chosen].Kind, wepKey) {
+		if chosen >= len(a.Inventory) || a.Inventory[chosen].Name == "" {
+			return false
+		}
+		picked := a.Inventory[chosen]
+		if !isAmmoKind(picked.Kind) {
+			return false
+		}
+		if picked.Kind != rule.AllowedKind {
+			if !a.IsBot {
+				w.pushLog(a.ID, "combat", fmt.Sprintf("枪械类型和弹药类型不匹配：「%s」需要 %s，不能装填「%s」(%s)。", wep.Name, rule.AllowedLabel, picked.Name, picked.Kind))
+			}
 			return false
 		}
 	} else if !a.IsBot {
-		chosen = w.findCompatibleAmmoSlot(a, wepKey)
+		chosen = w.findCompatibleAmmoSlot(a, wep)
 		if chosen < 0 {
-			w.pushLog(a.ID, "combat", "背包内没有可用弹药（弹匣空时左键攻击将挥动枪托近战）！")
+			if w.hasAnyAmmoInBag(a) {
+				w.pushLog(a.ID, "combat", fmt.Sprintf("背包内已有弹药与「%s」不匹配（需要 %s；空仓时左键将挥动枪托近战）！", wep.Name, rule.AllowedLabel))
+			} else {
+				w.pushLog(a.ID, "combat", fmt.Sprintf("背包内没有可用的 %s（空仓时左键将挥动枪托近战）！", rule.AllowedLabel))
+			}
 			return false
 		}
 	}
+	wepKey := w.equippedWeaponKey(a)
 	prof := w.gd.Weapons.Profiles[wepKey]
 	reloadSec := prof.ReloadSec
 	if reloadSec <= 0 {
-		reloadSec = 1.8
+		if wepKey == "WJ" {
+			reloadSec = 2.2
+		} else {
+			reloadSec = 1.8
+		}
 	}
 	if a.ClubID == 4 {
 		if lv := clampInt(a.SkillLevels["c4_stable"], 0, 6); lv > 0 {
@@ -1392,7 +1634,7 @@ func (w *SimWorld) startReloadLocked(a *Actor, bagIdx int) bool {
 	a.ReloadAmmoSlot = chosen
 	a.ReloadLeft = reloadSec
 	if !a.IsBot {
-		w.pushLog(a.ID, "combat", fmt.Sprintf("装填弹药中 (%.1fs｜移速 -30%%)...", reloadSec))
+		w.pushLog(a.ID, "combat", fmt.Sprintf("为「%s」装填 %s 中 (%.1fs｜移速 -30%%)...", wep.Name, rule.AllowedLabel, reloadSec))
 	}
 	return true
 }
@@ -1401,36 +1643,49 @@ func (w *SimWorld) completeReloadLocked(a *Actor) {
 	if a == nil {
 		return
 	}
-	wepKey := w.equippedWeaponKey(a)
-	if a.IsBot {
-		a.MagAmmo = a.MagMax
+	var wep *config.ItemSpec
+	if a.Equipment != nil {
+		wep = a.Equipment["weapon"]
+	}
+	rule := gunAmmoRuleForItem(wep)
+	if !rule.IsGun || !rule.CanReload {
 		a.ReloadAmmoSlot = -1
 		return
 	}
-	need := a.MagMax - a.MagAmmo
+	if a.IsBot {
+		capVal := rule.ReloadCap
+		if capVal <= 0 {
+			capVal = 12
+		}
+		a.MagMax = capVal
+		a.MagAmmo = capVal
+		a.ReloadAmmoSlot = -1
+		return
+	}
+	cur := weaponAmmoCount(wep)
+	need := rule.ReloadCap - cur
 	if need <= 0 {
 		a.ReloadAmmoSlot = -1
+		w.syncActorGunStateLocked(a)
 		return
 	}
 	loaded := 0
-	// Try preferred slot first, then fall back to any compatible ammo slot in bag
+	// Try preferred slot first, then fall back to any matching ammo slot of exact AllowedKind
 	trySlot := func(idx int) {
 		if need <= 0 || idx < 0 || idx >= len(a.Inventory) {
 			return
 		}
 		it := &a.Inventory[idx]
-		if it.Name == "" || !isAmmoCompatible(it.Kind, wepKey) {
+		if it.Name == "" || it.Kind != rule.AllowedKind {
 			return
 		}
 		if it.Stack < 0 {
 			loaded += need
-			a.MagAmmo += need
 			need = 0
 			return
 		}
 		take := minInt(need, it.Stack)
 		loaded += take
-		a.MagAmmo += take
 		need -= take
 		it.Stack -= take
 		if it.Stack <= 0 {
@@ -1441,7 +1696,7 @@ func (w *SimWorld) completeReloadLocked(a *Actor) {
 		trySlot(a.ReloadAmmoSlot)
 	}
 	for need > 0 {
-		nextIdx := w.findCompatibleAmmoSlot(a, wepKey)
+		nextIdx := w.findCompatibleAmmoSlot(a, wep)
 		if nextIdx < 0 {
 			break
 		}
@@ -1449,9 +1704,12 @@ func (w *SimWorld) completeReloadLocked(a *Actor) {
 	}
 	a.ReloadAmmoSlot = -1
 	if loaded > 0 {
-		w.pushLog(a.ID, "combat", fmt.Sprintf("换弹完成：装入 %d 发弹药（%d/%d）。", loaded, a.MagAmmo, a.MagMax))
+		wep.Stack = cur + loaded
+		w.syncActorGunStateLocked(a)
+		w.pushLog(a.ID, "combat", fmt.Sprintf("为「%s」装填完成：装入 %d 发 %s，当前残弹 %d/%d。", wep.Name, loaded, rule.AllowedLabel, wep.Stack, rule.ReloadCap))
 	} else {
-		w.pushLog(a.ID, "combat", "换弹结束，但背包内弹药不足。")
+		w.syncActorGunStateLocked(a)
+		w.pushLog(a.ID, "combat", fmt.Sprintf("换弹结束，但背包内缺少可用的 %s。", rule.AllowedLabel))
 	}
 }
 
@@ -1466,8 +1724,8 @@ func (w *SimWorld) consumeWeaponStackOnAttackLocked(a *Actor) {
 	wep.Stack--
 	if wep.Stack <= 0 {
 		oldName := wep.Name
-		a.Equipment["weapon"] = &config.ItemSpec{Name: "空手", Kind: "WN", Effect: 0, Stack: -1}
-		w.pushLog(a.ID, "combat", fmt.Sprintf("武器「%s」消耗殆尽，已切换为空手 (WN)！", oldName))
+		a.Equipment["weapon"] = w.gd.NewUnarmedWeapon()
+		w.pushLog(a.ID, "combat", fmt.Sprintf("武器「%s」消耗殆尽，已切换为空手状态！", oldName))
 	}
 }
 

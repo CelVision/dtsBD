@@ -316,7 +316,7 @@ func (w *SimWorld) UseSkill(id uint64, skillID, choice string) {
 		a.SkillChoices[sk.ID] = next
 		switch sk.ID {
 		case "c1_veteran":
-			w.pushLog(id, "system", fmt.Sprintf("切换「百战」专精防御武器系为：【%s】（受到该系武器伤害 -30%%）。", next))
+			w.pushLog(id, "system", fmt.Sprintf("切换「百战」专精防御武器系为：【%s】（受到该系武器伤害 -30%%）。", WeaponKeyLabel(next)))
 		case "c3_offset":
 			stateLabel := "开启"
 			if next == "off" {
@@ -347,7 +347,7 @@ func (w *SimWorld) UseSkill(id uint64, skillID, choice string) {
 		switch sk.ID {
 		case "c2_annihil":
 			if !w.isClubWeaponMatched(a) {
-				w.pushLog(id, "system", "请手持斩系武器(WK)后再发动「歼灭」！")
+				w.pushLog(id, "system", "请手持斩系（锐器）武器后再发动「歼灭」！")
 				return
 			}
 			a.BuffTimers["c2_annihil"] = 25.0
@@ -382,7 +382,13 @@ func (w *SimWorld) UseSkill(id uint64, skillID, choice string) {
 		}
 		if a.ClubID == 4 {
 			wk := w.equippedWeaponKey(a)
-			if (wk != "WG" && wk != "WJ") || (a.MagAmmo <= 0 && w.findCompatibleAmmoSlot(a, wk) < 0) {
+			var wep *config.ItemSpec
+			if a.Equipment != nil {
+				wep = a.Equipment["weapon"]
+			}
+			w.syncActorGunStateLocked(a)
+			rule := gunAmmoRuleForItem(wep)
+			if (wk != "WG" && wk != "WJ") || (a.MagAmmo <= 0 && (!rule.CanReload || w.findCompatibleAmmoSlot(a, wep) < 0)) {
 				w.pushLog(id, "system", fmt.Sprintf("发动「%s」需要持有射系/重枪武器且有可用弹药！", sk.Name))
 				return
 			}
@@ -394,7 +400,7 @@ func (w *SimWorld) UseSkill(id uint64, skillID, choice string) {
 				cname = club.Name
 				pkey = club.PrimaryWeaponKey
 			}
-			w.pushLog(id, "system", fmt.Sprintf("需持「%s」匹配武器（%s）才可预备「%s」！", cname, pkey, sk.Name))
+			w.pushLog(id, "system", fmt.Sprintf("需持「%s」匹配武器（%s）才可预备「%s」！", cname, WeaponKeyLabel(pkey), sk.Name))
 			return
 		}
 		if a.ArmedSkillID == sk.ID {

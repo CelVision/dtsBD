@@ -347,3 +347,216 @@ func TestLobbyDetachSessionStatusAndForfeit(t *testing.T) {
 		t.Fatalf("expected actor %d removed after /api/session/leave", actor1)
 	}
 }
+
+func TestAdminCatalogEndpointsRBACValidateReloadAndGrant(t *testing.T) {
+	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
+	defer cancel()
+
+	gd, err := config.LoadAll(filepath.Join("..", "..", "data"))
+	if err != nil {
+		t.Fatalf("LoadAll failed: %v", err)
+	}
+	repo, err := store.OpenSQLite(ctx, filepath.Join(t.TempDir(), "admin_catalog.db"))
+	if err != nil {
+		t.Fatalf("OpenSQLite failed: %v", err)
+	}
+	defer repo.Close()
+
+	rooms := engine.NewRoomManager(ctx, gd, repo)
+	srv := lobby.NewServer(gd, repo, rooms, "", "")
+	srv.Auth = lobby.NewAuthService(repo, []byte("test-secret-catalog-admin"))
+	h := srv.Routes()
+
+	// Register admin (#1) and regular player (#2)
+	rec1 := doJSONReq(t, h, http.MethodPost, "/api/auth/register", "", map[string]any{
+		"username": "cat_admin", "password": "pass1234",
+	})
+	var auth1 struct {
+		Token string `json:"token"`
+	}
+	_ = json.Unmarshal(rec1.Body.Bytes(), &auth1)
+
+	rec2 := doJSONReq(t, h, http.MethodPost, "/api/auth/register", "", map[string]any{
+		"username": "cat_player", "password": "pass5678",
+	})
+	var auth2 struct {
+		Token string `json:"token"`
+	}
+	_ = json.Unmarshal(rec2.Body.Bytes(), &auth2)
+
+	// Non-admin must be rejected cleanly on all /api/admin/catalog/* endpoints
+	if r := doJSONReq(t, h, http.MethodGet, "/api/admin/catalog/health", "", nil); r.Code != http.StatusUnauthorized {
+		t.Fatalf("unauth health expected 401, got %d", r.Code)
+	}
+	if r := doJSONReq(t, h, http.MethodGet, "/api/admin/catalog/items?q=磨刀石", auth2.Token, nil); r.Code != http.StatusForbidden {
+		t.Fatalf("player catalog search expected 403, got %d", r.Code)
+	}
+	if r := doJSONReq(t, h, http.MethodPost, "/api/admin/catalog/reload", auth2.Token, nil); r.Code != http.StatusForbidden {
+		t.Fatalf("player catalog reload expected 403, got %d", r.Code)
+	}
+
+	// Admin health + validate + search + reload
+	rHealth := doJSONReq(t, h, http.MethodGet, "/api/admin/catalog/health", auth1.Token, nil)
+	if rHealth.Code != http.StatusOK {
+		t.Fatalf("admin health expected 200, got %d: %s", rHealth.Code, rHealth.Body.String())
+	}
+	var healthResp struct {
+		Health config.CatalogHealthReport `json:"health"`
+	}
+	_ = json.Unmarshal(rHealth.Body.Bytes(), &healthResp)
+	if healthResp.Health.TemplateCount < 2400 || len(healthResp.Health.UnresolvedRefs) > 0 {
+		t.Fatalf("unexpected health report: %+v", healthResp.Health)
+	}
+
+	rItems := doJSONReq(t, h, http.MethodGet, "/api/admin/catalog/items?q=磨刀石&limit=20", auth1.Token, nil)
+	if rItems.Code != http.StatusOK {
+		t.Fatalf("admin catalog items expected 200, got %d", rItems.Code)
+	}
+	var itemsResp struct {
+		Total int `json:"total"`
+		Items []struct {
+			Template       config.ItemTemplate `json:"template"`
+			WhereUsedCount int                 `json:"whereUsedCount"`
+		} `json:"items"`
+	}
+	_ = json.Unmarshal(rItems.Body.Bytes(), &itemsResp)
+	if itemsResp.Total < 10 || len(itemsResp.Items) == 0 {
+		t.Fatalf("expected >=10 磨刀石 catalog variants, got total=%d", itemsResp.Total)
+	}
+	targetTID := itemsResp.Items[0].Template.TemplateID
+
+	rVal := doJSONReq(t, h, http.MethodPost, "/api/admin/catalog/validate", auth1.Token, nil)
+	if rVal.Code != http.StatusOK || !strings.Contains(rVal.Body.String(), `"ok":true`) {
+		t.Fatalf("admin validate failed: %d %s", rVal.Code, rVal.Body.String())
+	}
+	rReload := doJSONReq(t, h, http.MethodPost, "/api/admin/catalog/reload", auth1.Token, nil)
+	if rReload.Code != http.StatusOK || !strings.Contains(rReload.Body.String(), `"reloaded":true`) {
+		t.Fatalf("admin reload failed: %d %s", rReload.Code, rReload.Body.String())
+	}
+
+	// Create a sandbox demo room and grant an item to an online player in it
+	rDemo := doJSONReq(t, h, http.MethodPost, "/api/rooms", auth1.Token, map[string]any{
+		"name": "图鉴调试沙盒", "mode": "demo",
+	})
+	if rDemo.Code != http.StatusCreated {
+		t.Fatalf("create demo room failed: %d", rDemo.Code)
+	}
+	var demoPayload struct {
+		Room engine.RoomSummary `json:"room"`
+	}
+	_ = json.Unmarshal(rDemo.Body.Bytes(), &demoPayload)
+	demoRoom, _ := rooms.GetRoom(demoPayload.Room.ID)
+	actorID := demoRoom.Sim.AddPlayer("调试角色", "f_0.gif", 2)
+
+	// Quick room guard requires allowQuick=true
+	rQuickGuard := doJSONReq(t, h, http.MethodPost, "/api/admin/rooms/room-1/grant-item", auth1.Token, map[string]any{
+		"templateId": targetTID,
+	})
+	if rQuickGuard.Code != http.StatusBadRequest {
+		t.Fatalf("expected quick room grant without allowQuick=true to be blocked (400), got %d", rQuickGuard.Code)
+	}
+
+	rActors := doJSONReq(t, h, http.MethodGet, "/api/admin/rooms/"+demoPayload.Room.ID+"/actors", auth1.Token, nil)
+	if rActors.Code != http.StatusOK || !strings.Contains(rActors.Body.String(), `"调试角色"`) {
+		t.Fatalf("expected room actors list to include 调试角色, got %d %s", rActors.Code, rActors.Body.String())
+	}
+
+	rGrant := doJSONReq(t, h, http.MethodPost, "/api/admin/rooms/"+demoPayload.Room.ID+"/grant-item", auth1.Token, map[string]any{
+		"actorId":    actorID,
+		"templateId": targetTID,
+		"stack":      7,
+	})
+	if rGrant.Code != http.StatusOK || !strings.Contains(rGrant.Body.String(), `"delivery":"bag:`) {
+		t.Fatalf("expected demo room grant-item to succeed into bag, got %d %s", rGrant.Code, rGrant.Body.String())
+	}
+
+	// Verify /api/config/special-craft exposes synchro, overlay, and reversible vs one-way YGO metadata
+	rSC := doJSONReq(t, h, http.MethodGet, "/api/config/special-craft", "", nil)
+	if rSC.Code != http.StatusOK {
+		t.Fatalf("/api/config/special-craft expected 200, got %d", rSC.Code)
+	}
+	var scResp config.SpecialCraftCatalog
+	if err := json.Unmarshal(rSC.Body.Bytes(), &scResp); err != nil {
+		t.Fatalf("decode special-craft failed: %v", err)
+	}
+	if len(scResp.Synchro) != 10 || len(scResp.Overlay) != 10 || len(scResp.WepChange) != 50 {
+		t.Fatalf("unexpected special-craft counts: synchro=%d overlay=%d wepchange=%d", len(scResp.Synchro), len(scResp.Overlay), len(scResp.WepChange))
+	}
+	checkedCyDra, checkedScar := false, false
+	for _, wc := range scResp.WepChange {
+		if wc.From == "「电子龙」 ★5" {
+			checkedCyDra = true
+			if wc.Reversible || wc.Result.Name != "游戏王五星素材" {
+				t.Fatalf("expected Cyber Dragon swap to be irreversible one-way to 游戏王五星素材, got %+v", wc)
+			}
+		}
+		if wc.From == "SCAR-H" {
+			checkedScar = true
+			if !wc.Reversible {
+				t.Fatalf("expected SCAR-H swap to report Reversible=true, got %+v", wc)
+			}
+		}
+	}
+	if !checkedCyDra || !checkedScar {
+		t.Fatalf("missing Cyber Dragon (%v) or SCAR-H (%v) in /api/config/special-craft", checkedCyDra, checkedScar)
+	}
+
+	// Verify WS admin_spawn_item & admin_inspect_item work in demo mode (and are ignored for non-admin in quick mode)
+	ts := httptest.NewServer(h)
+	defer ts.Close()
+	wsDemoURL := "ws" + strings.TrimPrefix(ts.URL, "http") + "/ws?roomId=" + demoPayload.Room.ID + "&name=wsAdminDemo&club=2"
+	cDemo, _, err := websocket.Dial(ctx, wsDemoURL, nil)
+	if err != nil {
+		t.Fatalf("ws dial demo failed: %v", err)
+	}
+	defer cDemo.Close(websocket.StatusNormalClosure, "done")
+	demoWSActor, _, _ := readWelcomeMsg(ctx, t, cDemo)
+	spawnMsg, _ := json.Marshal(map[string]any{
+		"type":    "admin_spawn_item",
+		"payload": map[string]any{"templateId": targetTID, "stack": 3},
+	})
+	if err := cDemo.Write(ctx, websocket.MessageText, spawnMsg); err != nil {
+		t.Fatalf("ws admin_spawn_item failed: %v", err)
+	}
+	inspectMsg, _ := json.Marshal(map[string]any{
+		"type":    "admin_inspect_item",
+		"payload": map[string]any{"slot": 2},
+	})
+	if err := cDemo.Write(ctx, websocket.MessageText, inspectMsg); err != nil {
+		t.Fatalf("ws admin_inspect_item failed: %v", err)
+	}
+	time.Sleep(120 * time.Millisecond)
+	foundSpawned := false
+	if cp, ok := demoRoom.Sim.GetActorCopy(demoWSActor); ok {
+		for _, it := range cp.Inventory {
+			if it.TemplateID == targetTID && it.Stack == 3 {
+				foundSpawned = true
+				break
+			}
+		}
+		if !foundSpawned {
+			t.Fatalf("expected WS admin_spawn_item to grant %s stack=3 in demo room, got %+v", targetTID, cp.Inventory)
+		}
+	} else {
+		t.Fatalf("expected demo WS actor %d to exist", demoWSActor)
+	}
+
+	// Non-admin in quick room must be blocked from admin_spawn_item
+	wsQuickURL := "ws" + strings.TrimPrefix(ts.URL, "http") + "/ws?roomId=room-1&name=wsPlayerQuick&club=2&token=" + auth2.Token
+	cQuick, _, err := websocket.Dial(ctx, wsQuickURL, nil)
+	if err != nil {
+		t.Fatalf("ws dial quick failed: %v", err)
+	}
+	defer cQuick.Close(websocket.StatusNormalClosure, "done")
+	quickActor, _, _ := readWelcomeMsg(ctx, t, cQuick)
+	_ = cQuick.Write(ctx, websocket.MessageText, spawnMsg)
+	time.Sleep(100 * time.Millisecond)
+	qRoom, _ := rooms.GetRoom("room-1")
+	if qcp, ok := qRoom.Sim.GetActorCopy(quickActor); ok {
+		for _, it := range qcp.Inventory {
+			if it.TemplateID == targetTID {
+				t.Fatalf("non-admin player in quick room must NOT be able to execute ws admin_spawn_item!")
+			}
+		}
+	}
+}

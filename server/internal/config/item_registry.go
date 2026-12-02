@@ -3,6 +3,7 @@ package config
 import (
 	"fmt"
 	"hash/fnv"
+	"strconv"
 	"strings"
 )
 
@@ -239,4 +240,66 @@ func hasStringToken(arr []string, target string) bool {
 		}
 	}
 	return false
+}
+
+// DeriveItemParams extracts structured behavior metadata from legacy Name/Kind/Meta/Flags fields.
+func DeriveItemParams(name, kind, meta string, flags []string, behMeta ItemBehaviorMeta) *ItemParams {
+	name = strings.TrimSpace(name)
+	kind = strings.TrimSpace(kind)
+	meta = strings.TrimSpace(meta)
+
+	p := &ItemParams{
+		NeedsTarget: behMeta.NeedsTarget,
+		TargetKind:  behMeta.TargetKind,
+	}
+	hasData := p.NeedsTarget || p.TargetKind != ""
+
+	if strings.HasPrefix(kind, "EW") && meta != "" {
+		if wid, err := strconv.Atoi(meta); err == nil {
+			p.WeatherID = &wid
+			hasData = true
+		}
+	}
+	if strings.HasPrefix(kind, "ER") && (meta == "2" || hasStringToken(flags, "2") || strings.Contains(name, "广域")) {
+		p.ScanWide = true
+		hasData = true
+	}
+	if strings.HasPrefix(kind, "VS") && strings.HasPrefix(meta, "tl_") {
+		p.LearnSkillID = meta
+		hasData = true
+	}
+	if meta == "🍎" {
+		p.IsFruit = true
+		hasData = true
+	}
+	if strings.HasPrefix(kind, "ss") {
+		songName := strings.Trim(name, "【】")
+		switch {
+		case strings.Contains(songName, "Alicemagic"):
+			p.SongKey = "alicemagic"
+		case strings.Contains(songName, "Crow Song"):
+			p.SongKey = "crow_song"
+		case strings.Contains(songName, "恋歌"):
+			p.SongKey = "koika"
+		}
+		if p.SongKey != "" {
+			hasData = true
+		}
+	}
+	if strings.HasPrefix(kind, "PB") && meta != "" && !strings.HasPrefix(meta, "poisoner:") {
+		p.PresetPoisonID = meta
+		hasData = true
+	}
+	if strings.HasPrefix(kind, "TO") && meta != "" {
+		p.TrapLevel = meta
+		hasData = true
+	}
+	if !hasData && meta != "" && !strings.HasPrefix(meta, "poisoner:") {
+		p.LegacyMeta = meta
+		hasData = true
+	}
+	if !hasData {
+		return nil
+	}
+	return p
 }

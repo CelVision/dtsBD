@@ -85,10 +85,7 @@
       "price": 300,
       "area": 0,
       "item": {
-        "name": "食堂的盒饭",
-        "kind": "HR",
-        "effect": 50,
-        "stack": 1
+        "templateId": "con_hr_c4e1587f"
       }
     },
     {
@@ -97,10 +94,7 @@
       "price": 13,
       "area": 0,
       "item": {
-        "name": "矿泉水",
-        "kind": "HS",
-        "effect": 120,
-        "stack": 1
+        "templateId": "con_hs_620a03f9"
       }
     },
     {
@@ -109,10 +103,7 @@
       "price": 17,
       "area": 0,
       "item": {
-        "name": "体力回复药",
-        "kind": "HS",
-        "effect": 240,
-        "stack": 1
+        "templateId": "con_hs_fc319f8f"
       }
     },
     {
@@ -121,10 +112,7 @@
       "price": 26,
       "area": 1,
       "item": {
-        "name": "圆形罐头",
-        "kind": "HS",
-        "effect": 600,
-        "stack": 1
+        "templateId": "con_hs_3300db8d"
       }
     },
     {
@@ -133,10 +121,7 @@
       "price": 12,
       "area": 0,
       "item": {
-        "name": "面包",
-        "kind": "HH",
-        "effect": 120,
-        "stack": 1
+        "templateId": "con_hh_7673b6c4"
       }
     },
     {
@@ -145,10 +130,7 @@
       "price": 22,
       "area": 0,
       "item": {
-        "name": "治疗针",
-        "kind": "HH",
-        "effect": 220,
-        "stack": 1
+        "templateId": "con_hh_640ad838"
       }
     },
     {
@@ -157,10 +139,7 @@
       "price": 55,
       "area": 1,
       "item": {
-        "name": "超级治疗针",
-        "kind": "HH",
-        "effect": 640,
-        "stack": 1
+        "templateId": "con_hh_cdd5fc6f"
       }
     },
     {
@@ -169,10 +148,7 @@
       "price": 43,
       "area": 0,
       "item": {
-        "name": "美味水",
-        "kind": "HB",
-        "effect": 75,
-        "stack": 2
+        "templateId": "con_hb_d381457a"
       }
     },
     {
@@ -181,10 +157,7 @@
       "price": 98,
       "area": 1,
       "item": {
-        "name": "非常食",
-        "kind": "HB",
-        "effect": 788,
-        "stack": 2
+        "templateId": "con_hb_9181bcdd"
       }
     },
     {
@@ -193,10 +166,7 @@
       "price": 113,
       "area": 2,
       "item": {
-        "name": "龙料理",
-        "kind": "HB",
-        "effect": 1500,
-        "stack": 2
+        "templateId": "con_hb_0ac1be8f"
       }
     },
     {
@@ -205,10 +175,7 @@
       "price": 1,
       "area": 0,
       "item": {
-        "name": "装有H173的注射器",
-        "kind": "Y",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_y_h173_1766490a"
       }
     },
     {
@@ -217,10 +184,7 @@
       "price": 20,
       "area": 0,
       "item": {
-        "name": "溶剂SCP-294_PT_Poini_Kune",
-        "kind": "Y",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_y_scp_294_pt_poini_k_c23275ab"
       }
     },
     {
@@ -229,10 +193,7 @@
       "price": 20,
       "area": 0,
       "item": {
-        "name": "溶剂SCP-294_PT_Arnval",
-        "kind": "Y",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_y_scp_294_pt_arnval_0d204604"
       }
     },
     {
@@ -241,10 +202,7 @@
       "price": 20,
       "area": 0,
       "item": {
-        "name": "溶剂SCP-294_PT_Strarf",
-        "kind": "Y",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_y_scp_294_pt_strarf_6ee7e98f"
       }
     },
     {
@@ -253,10 +211,7 @@
       "price": 20,
       "area": 1,
       "item": {
-        "name": "溶剂SCP-294_PT_ErulTron",
-        "kind": "Y",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_y_scp_294_pt_erultro_1462d729"
       }
     },
     {
@@ -265,10 +220,7 @@
       "price": 5,
       "area": 0,
       "item": {
-        "name": "毒药",
-        "kind": "Y",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_y_d9649d4f"
       }
     },
     {
@@ -277,10 +229,7 @@
       "price": 10,
       "area": 0,
       "item": {
-        "name": "解毒剂",
-        "kind": "Cp",
-        "effect": 1,
-        "stack": 1
+        "templateId": "con_cp_c9e72855"
       }
     },
     {
@@ -289,10 +238,7 @@
       "price": 20,
       "area": 0,
       "item": {
-        "name": "烧伤药剂",
-        "kind": "Cu",
-        "effect": 1,
-        "stack": 1
+        "templateId": "con_cu_eb43c4e7"
       }
     },
     {
@@ -301,10 +247,7 @@
       "price": 20,
       "area": 0,
       "item": {
-        "name": "解冻药水",
-        "kind": "Ci",
-        "effect": 1,
-        "stack": 1
+        "templateId": "con_ci_668ff0c6"
       }
     },
     {
@@ -313,10 +256,7 @@
       "price": 20,
       "area": 0,
       "item": {
-        "name": "麻痹药剂",
-        "kind": "Ce",
-        "effect": 1,
-        "stack": 1
+        "templateId": "con_ce_68b43316"
       }
     },
     {
@@ -325,10 +265,7 @@
       "price": 20,
       "area": 0,
       "item": {
-        "name": "清醒药剂",
-        "kind": "Cw",
-        "effect": 1,
-        "stack": 1
+        "templateId": "con_cw_c2d594e7"
       }
     },
     {
@@ -337,9 +274,7 @@
       "price": 60,
       "area": 1,
       "item": {
-        "name": "全恢复药剂",
-        "kind": "Ca",
-        "effect": 1,
+        "templateId": "con_ca_4a05a074",
         "stack": 1
       }
     },
@@ -349,10 +284,7 @@
       "price": 10,
       "area": 0,
       "item": {
-        "name": "桌球拍",
-        "kind": "WP",
-        "effect": 20,
-        "stack": 15
+        "templateId": "wep_wp_2e151360"
       }
     },
     {
@@ -361,10 +293,7 @@
       "price": 300,
       "area": 0,
       "item": {
-        "name": "超级重锤",
-        "kind": "WP",
-        "effect": 80,
-        "stack": 15
+        "templateId": "wep_wp_115cd433"
       }
     },
     {
@@ -373,10 +302,7 @@
       "price": 800,
       "area": 0,
       "item": {
-        "name": "『伊吹 风子的木制海星』",
-        "kind": "WP",
-        "effect": 160,
-        "stack": 40
+        "templateId": "wep_wp_44439007"
       }
     },
     {
@@ -385,10 +311,7 @@
       "price": 2100,
       "area": 0,
       "item": {
-        "name": "『延展御柱』",
-        "kind": "WP",
-        "effect": 400,
-        "stack": 30
+        "templateId": "wep_wp_324293a1"
       }
     },
     {
@@ -397,15 +320,7 @@
       "price": 2500,
       "area": 0,
       "item": {
-        "name": "海胆链球",
-        "kind": "WP",
-        "effect": 250,
-        "stack": 120,
-        "flags": [
-          "Z",
-          "n",
-          "p"
-        ]
+        "templateId": "wep_wp_c9c80d0b"
       }
     },
     {
@@ -414,13 +329,7 @@
       "price": 6400,
       "area": 1,
       "item": {
-        "name": "■石破LOVELOVE天惊拳■",
-        "kind": "WP",
-        "effect": 800,
-        "stack": 25,
-        "flags": [
-          "d"
-        ]
+        "templateId": "wep_wp_lovelove_898a1665"
       }
     },
     {
@@ -429,10 +338,7 @@
       "price": 15,
       "area": 0,
       "item": {
-        "name": "美工刀",
-        "kind": "WK",
-        "effect": 32,
-        "stack": 10
+        "templateId": "wep_wk_d17b4e96"
       }
     },
     {
@@ -441,10 +347,7 @@
       "price": 300,
       "area": 0,
       "item": {
-        "name": "光束刀",
-        "kind": "WK",
-        "effect": 80,
-        "stack": 20
+        "templateId": "wep_wk_0d1cf259"
       }
     },
     {
@@ -453,10 +356,7 @@
       "price": 800,
       "area": 0,
       "item": {
-        "name": "『Keyblade』",
-        "kind": "WK",
-        "effect": 160,
-        "stack": 40
+        "templateId": "wep_wk_keyblade_ad0923be"
       }
     },
     {
@@ -465,13 +365,7 @@
       "price": 2400,
       "area": 1,
       "item": {
-        "name": "『斩舰刀』",
-        "kind": "WK",
-        "effect": 400,
-        "stack": 30,
-        "flags": [
-          "c"
-        ]
+        "templateId": "wep_wk_fb8e1797"
       }
     },
     {
@@ -480,13 +374,7 @@
       "price": 5400,
       "area": 2,
       "item": {
-        "name": "■高周波粒子刀■",
-        "kind": "WK",
-        "effect": 800,
-        "stack": 30,
-        "flags": [
-          "e"
-        ]
+        "templateId": "wep_wk_bb6f7ab7"
       }
     },
     {
@@ -495,15 +383,8 @@
       "price": 12000,
       "area": 0,
       "item": {
-        "name": "『巴雷特M82A1』",
-        "kind": "WJ",
-        "effect": 600,
-        "stack": 1,
-        "flags": [
-          "N",
-          "n",
-          "j"
-        ]
+        "templateId": "wep_wj_m82a1_42b40dda",
+        "stack": 1
       }
     },
     {
@@ -512,10 +393,7 @@
       "price": 16,
       "area": 0,
       "item": {
-        "name": "玩具手枪",
-        "kind": "WG",
-        "effect": 24,
-        "stack": 24
+        "templateId": "wep_wg_256b80d2"
       }
     },
     {
@@ -524,10 +402,7 @@
       "price": 900,
       "area": 0,
       "item": {
-        "name": "消音器",
-        "kind": "Y",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_y_41a7f64e"
       }
     },
     {
@@ -536,13 +411,7 @@
       "price": 3200,
       "area": 0,
       "item": {
-        "name": "冷冻光束枪",
-        "kind": "WG",
-        "effect": 233,
-        "stack": 20,
-        "flags": [
-          "i"
-        ]
+        "templateId": "wep_wg_57e0ecc4"
       }
     },
     {
@@ -551,13 +420,7 @@
       "price": 420,
       "area": 0,
       "item": {
-        "name": "『精神震荡弹』",
-        "kind": "WG",
-        "effect": 64,
-        "stack": 48,
-        "flags": [
-          "e"
-        ]
+        "templateId": "wep_wg_56e72a78"
       }
     },
     {
@@ -566,14 +429,7 @@
       "price": 420,
       "area": 0,
       "item": {
-        "name": "『连射激光』",
-        "kind": "WG",
-        "effect": 64,
-        "stack": 80,
-        "flags": [
-          "r",
-          "o"
-        ]
+        "templateId": "wep_wg_f5615541"
       }
     },
     {
@@ -582,10 +438,7 @@
       "price": 800,
       "area": 0,
       "item": {
-        "name": "『特尔斯的龙旋风型』",
-        "kind": "WG",
-        "effect": 160,
-        "stack": 40
+        "templateId": "wep_wg_f904abb6"
       }
     },
     {
@@ -594,13 +447,7 @@
       "price": 3800,
       "area": 0,
       "item": {
-        "name": "『AK-47』",
-        "kind": "WG",
-        "effect": 140,
-        "stack": 20,
-        "flags": [
-          "r"
-        ]
+        "templateId": "wep_wg_ak_47_232f256a"
       }
     },
     {
@@ -609,13 +456,7 @@
       "price": 3500,
       "area": 0,
       "item": {
-        "name": "『军用火焰放射器』",
-        "kind": "WG",
-        "effect": 400,
-        "stack": 40,
-        "flags": [
-          "u"
-        ]
+        "templateId": "wep_wg_5f43c244"
       }
     },
     {
@@ -624,13 +465,7 @@
       "price": 7200,
       "area": 1,
       "item": {
-        "name": "■金属风暴■",
-        "kind": "WG",
-        "effect": 420,
-        "stack": 20,
-        "flags": [
-          "r"
-        ]
+        "templateId": "wep_wg_0e1c110e"
       }
     },
     {
@@ -639,10 +474,7 @@
       "price": 10,
       "area": 0,
       "item": {
-        "name": "风景明信片",
-        "kind": "WC",
-        "effect": 20,
-        "stack": 40
+        "templateId": "wep_wc_07e4c06f"
       }
     },
     {
@@ -651,13 +483,7 @@
       "price": 300,
       "area": 0,
       "item": {
-        "name": "☆杀人扑克牌☆",
-        "kind": "WC",
-        "effect": 60,
-        "stack": 52,
-        "flags": [
-          "r"
-        ]
+        "templateId": "wep_wc_a25021d7"
       }
     },
     {
@@ -666,10 +492,7 @@
       "price": 800,
       "area": 0,
       "item": {
-        "name": "『藤林杏的广辞苑』",
-        "kind": "WC",
-        "effect": 240,
-        "stack": 40
+        "templateId": "wep_wc_1fc8f6dd"
       }
     },
     {
@@ -678,14 +501,7 @@
       "price": 3000,
       "area": 0,
       "item": {
-        "name": "复合弓",
-        "kind": "WB",
-        "effect": 360,
-        "stack": 1,
-        "flags": [
-          "N",
-          "c"
-        ]
+        "templateId": "wep_wb_55126ee6"
       }
     },
     {
@@ -694,14 +510,7 @@
       "price": 8800,
       "area": 0,
       "item": {
-        "name": "■落月弓■",
-        "kind": "WB",
-        "effect": 720,
-        "stack": 1,
-        "flags": [
-          "i",
-          "c"
-        ]
+        "templateId": "wep_wb_6affc77b"
       }
     },
     {
@@ -710,10 +519,7 @@
       "price": 2400,
       "area": 0,
       "item": {
-        "name": "★库洛牌★",
-        "kind": "WC",
-        "effect": 500,
-        "stack": 53
+        "templateId": "wep_wc_ef683df2"
       }
     },
     {
@@ -722,13 +528,7 @@
       "price": 5400,
       "area": 0,
       "item": {
-        "name": "■木之本樱小樱牌■",
-        "kind": "WC",
-        "effect": 600,
-        "stack": 53,
-        "flags": [
-          "d"
-        ]
+        "templateId": "wep_wc_c3f6a59a"
       }
     },
     {
@@ -737,10 +537,7 @@
       "price": 165,
       "area": 0,
       "item": {
-        "name": "游戏王卡包",
-        "kind": "ygo",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_ygo_5ae01fe4"
       }
     },
     {
@@ -749,10 +546,7 @@
       "price": 6000,
       "area": 0,
       "item": {
-        "name": "☆爆裂模式☆",
-        "kind": "X",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_x_a01e22ef"
       }
     },
     {
@@ -761,10 +555,7 @@
       "price": 600,
       "area": 0,
       "item": {
-        "name": "☆四星认证☆",
-        "kind": "X",
-        "effect": 4,
-        "stack": 1
+        "templateId": "itm_x_8f2d2f2b"
       }
     },
     {
@@ -773,10 +564,7 @@
       "price": 1200,
       "area": 0,
       "item": {
-        "name": "☆五星认证☆",
-        "kind": "X",
-        "effect": 5,
-        "stack": 1
+        "templateId": "itm_x_be25573b"
       }
     },
     {
@@ -785,10 +573,7 @@
       "price": 1200,
       "area": 0,
       "item": {
-        "name": "☆六星认证☆",
-        "kind": "X",
-        "effect": 6,
-        "stack": 1
+        "templateId": "itm_x_d2110509"
       }
     },
     {
@@ -797,10 +582,7 @@
       "price": 4000,
       "area": 0,
       "item": {
-        "name": "☆八星认证☆",
-        "kind": "X",
-        "effect": 8,
-        "stack": 1
+        "templateId": "itm_x_0d3f52b2"
       }
     },
     {
@@ -809,10 +591,7 @@
       "price": 5000,
       "area": 0,
       "item": {
-        "name": "☆十星认证☆",
-        "kind": "X",
-        "effect": 10,
-        "stack": 1
+        "templateId": "itm_x_839ebefd"
       }
     },
     {
@@ -821,10 +600,7 @@
       "price": 18000,
       "area": 0,
       "item": {
-        "name": "★神卡认证★",
-        "kind": "X",
-        "effect": 12,
-        "stack": 1
+        "templateId": "itm_x_2cc1fdd2"
       }
     },
     {
@@ -833,10 +609,7 @@
       "price": 12000,
       "area": 1,
       "item": {
-        "name": "★神卡认证★",
-        "kind": "X",
-        "effect": 12,
-        "stack": 1
+        "templateId": "itm_x_2cc1fdd2"
       }
     },
     {
@@ -845,10 +618,7 @@
       "price": 8,
       "area": 0,
       "item": {
-        "name": "假炸弹",
-        "kind": "WD",
-        "effect": 15,
-        "stack": 20
+        "templateId": "wep_wd_1821db97"
       }
     },
     {
@@ -857,13 +627,7 @@
       "price": 300,
       "area": 0,
       "item": {
-        "name": "简易爆炸装置",
-        "kind": "WD",
-        "effect": 50,
-        "stack": 30,
-        "flags": [
-          "d"
-        ]
+        "templateId": "wep_wd_cedc7639"
       }
     },
     {
@@ -872,13 +636,7 @@
       "price": 800,
       "area": 0,
       "item": {
-        "name": "『破坏之杖』",
-        "kind": "WD",
-        "effect": 140,
-        "stack": 40,
-        "flags": [
-          "d"
-        ]
+        "templateId": "wep_wd_03e4f102"
       }
     },
     {
@@ -887,10 +645,7 @@
       "price": 3000,
       "area": 0,
       "item": {
-        "name": "密封的酒瓶",
-        "kind": "X",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_x_487a5f5c"
       }
     },
     {
@@ -899,13 +654,7 @@
       "price": 2400,
       "area": 1,
       "item": {
-        "name": "『真空内爆弹』",
-        "kind": "WD",
-        "effect": 280,
-        "stack": 30,
-        "flags": [
-          "d"
-        ]
+        "templateId": "wep_wd_78551382"
       }
     },
     {
@@ -914,14 +663,7 @@
       "price": 5200,
       "area": 2,
       "item": {
-        "name": "■液态泰伯伦炸弹■",
-        "kind": "WD",
-        "effect": 500,
-        "stack": 30,
-        "flags": [
-          "d",
-          "p"
-        ]
+        "templateId": "wep_wd_cf823184"
       }
     },
     {
@@ -930,16 +672,7 @@
       "price": 65500,
       "area": 0,
       "item": {
-        "name": "最终战术『心火』",
-        "kind": "WD",
-        "effect": 65500,
-        "stack": 1,
-        "flags": [
-          "Z",
-          "r",
-          "c",
-          "d"
-        ]
+        "templateId": "wep_wd_c885fd06"
       }
     },
     {
@@ -948,10 +681,7 @@
       "price": 5,
       "area": 0,
       "item": {
-        "name": "空白符卡",
-        "kind": "X",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_x_3c1eca1f"
       }
     },
     {
@@ -960,10 +690,7 @@
       "price": 20,
       "area": 0,
       "item": {
-        "name": "夜雀歌谱",
-        "kind": "X",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_x_c6f9e70b"
       }
     },
     {
@@ -972,10 +699,7 @@
       "price": 20,
       "area": 0,
       "item": {
-        "name": "雏人形",
-        "kind": "X",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_x_6dfb67ac"
       }
     },
     {
@@ -984,10 +708,7 @@
       "price": 20,
       "area": 0,
       "item": {
-        "name": "被遗忘的伞",
-        "kind": "X",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_x_8c3cbbf1"
       }
     },
     {
@@ -996,10 +717,7 @@
       "price": 300,
       "area": 0,
       "item": {
-        "name": "☆博丽护符☆",
-        "kind": "X",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_x_253fe14a"
       }
     },
     {
@@ -1008,10 +726,7 @@
       "price": 300,
       "area": 0,
       "item": {
-        "name": "☆山蘑菇粉☆",
-        "kind": "X",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_x_d1304f0b"
       }
     },
     {
@@ -1020,10 +735,7 @@
       "price": 300,
       "area": 0,
       "item": {
-        "name": "☆守矢神签☆",
-        "kind": "X",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_x_a07014fa"
       }
     },
     {
@@ -1032,10 +744,7 @@
       "price": 800,
       "area": 0,
       "item": {
-        "name": "★时停怀表★",
-        "kind": "X",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_x_4a742e25"
       }
     },
     {
@@ -1044,10 +753,7 @@
       "price": 800,
       "area": 0,
       "item": {
-        "name": "★瓶装幽灵★",
-        "kind": "X",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_x_82c2094f"
       }
     },
     {
@@ -1056,10 +762,7 @@
       "price": 3000,
       "area": 0,
       "item": {
-        "name": "《文文。新闻》",
-        "kind": "X",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_x_d1a35839"
       }
     },
     {
@@ -1068,10 +771,7 @@
       "price": 9100,
       "area": 0,
       "item": {
-        "name": "★制御棒★",
-        "kind": "X",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_x_737db14c"
       }
     },
     {
@@ -1080,10 +780,7 @@
       "price": 300,
       "area": 0,
       "item": {
-        "name": "☆残页的魔导书☆",
-        "kind": "X",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_x_7df29dac"
       }
     },
     {
@@ -1092,10 +789,7 @@
       "price": 5500,
       "area": 0,
       "item": {
-        "name": "《魔女的魔导书》",
-        "kind": "X",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_x_cd7d0528"
       }
     },
     {
@@ -1104,10 +798,7 @@
       "price": 20,
       "area": 0,
       "item": {
-        "name": "男生校服",
-        "kind": "DB",
-        "effect": 20,
-        "stack": 10
+        "templateId": "arm_db_f12aa20b"
       }
     },
     {
@@ -1116,10 +807,7 @@
       "price": 20,
       "area": 0,
       "item": {
-        "name": "女生校服",
-        "kind": "DB",
-        "effect": 20,
-        "stack": 10
+        "templateId": "arm_db_27698bc0"
       }
     },
     {
@@ -1128,13 +816,7 @@
       "price": 14,
       "area": 0,
       "item": {
-        "name": "死库水",
-        "kind": "DB",
-        "effect": 1,
-        "stack": 75,
-        "flags": [
-          "z"
-        ]
+        "templateId": "arm_db_2e99e06e"
       }
     },
     {
@@ -1143,10 +825,7 @@
       "price": 5,
       "area": 0,
       "item": {
-        "name": "『Poini Kune的死库水』",
-        "kind": "DB",
-        "effect": 5,
-        "stack": 75
+        "templateId": "arm_db_poini_kune_fb5cc589"
       }
     },
     {
@@ -1155,10 +834,7 @@
       "price": 5,
       "area": 0,
       "item": {
-        "name": "『Erul Tron的泳装』",
-        "kind": "DB",
-        "effect": 10,
-        "stack": 75
+        "templateId": "arm_db_erul_tron_b5d0997e"
       }
     },
     {
@@ -1167,13 +843,7 @@
       "price": 32768,
       "area": 0,
       "item": {
-        "name": "数据……碎片",
-        "kind": "DB",
-        "effect": 3756,
-        "stack": 7,
-        "flags": [
-          "Z"
-        ]
+        "templateId": "arm_db_2cf166c2"
       }
     },
     {
@@ -1182,14 +852,7 @@
       "price": 1500,
       "area": 1,
       "item": {
-        "name": "☆能量装甲☆",
-        "kind": "DB",
-        "effect": 350,
-        "stack": 300,
-        "flags": [
-          "G",
-          "C"
-        ]
+        "templateId": "arm_db_0b79d05b"
       }
     },
     {
@@ -1198,13 +861,7 @@
       "price": 3200,
       "area": 2,
       "item": {
-        "name": "☆光学迷彩改进型☆",
-        "kind": "DB",
-        "effect": 2900,
-        "stack": 200,
-        "flags": [
-          "a"
-        ]
+        "templateId": "arm_db_d3e1dfdf"
       }
     },
     {
@@ -1213,13 +870,7 @@
       "price": 220,
       "area": 0,
       "item": {
-        "name": "防毒面具",
-        "kind": "DH",
-        "effect": 15,
-        "stack": 12,
-        "flags": [
-          "q"
-        ]
+        "templateId": "arm_dh_3a02f13b"
       }
     },
     {
@@ -1228,13 +879,7 @@
       "price": 220,
       "area": 0,
       "item": {
-        "name": "☆防弹背心☆",
-        "kind": "DB",
-        "effect": 75,
-        "stack": 15,
-        "flags": [
-          "G"
-        ]
+        "templateId": "arm_db_6a3197b1"
       }
     },
     {
@@ -1243,13 +888,7 @@
       "price": 220,
       "area": 0,
       "item": {
-        "name": "☆军用头盔☆",
-        "kind": "DH",
-        "effect": 75,
-        "stack": 15,
-        "flags": [
-          "C"
-        ]
+        "templateId": "arm_dh_2dba670d"
       }
     },
     {
@@ -1258,14 +897,7 @@
       "price": 220,
       "area": 0,
       "item": {
-        "name": "☆军用盾牌☆",
-        "kind": "DA",
-        "effect": 75,
-        "stack": 15,
-        "flags": [
-          "K",
-          "P"
-        ]
+        "templateId": "arm_da_aba119be"
       }
     },
     {
@@ -1274,13 +906,7 @@
       "price": 220,
       "area": 0,
       "item": {
-        "name": "☆军靴☆",
-        "kind": "DF",
-        "effect": 75,
-        "stack": 15,
-        "flags": [
-          "D"
-        ]
+        "templateId": "arm_df_f9748c89"
       }
     },
     {
@@ -1289,13 +915,7 @@
       "price": 800,
       "area": 0,
       "item": {
-        "name": "『小毬的草帽挂件』",
-        "kind": "DH",
-        "effect": 80,
-        "stack": 80,
-        "flags": [
-          "z"
-        ]
+        "templateId": "arm_dh_154abb21"
       }
     },
     {
@@ -1304,14 +924,7 @@
       "price": 1500,
       "area": 0,
       "item": {
-        "name": "★诅咒铠甲★",
-        "kind": "DB",
-        "effect": 120,
-        "stack": 40,
-        "flags": [
-          "R",
-          "c"
-        ]
+        "templateId": "arm_db_2cb333b7"
       }
     },
     {
@@ -1320,14 +933,7 @@
       "price": 1500,
       "area": 0,
       "item": {
-        "name": "★荆棘王冠★",
-        "kind": "DH",
-        "effect": 120,
-        "stack": 40,
-        "flags": [
-          "R",
-          "c"
-        ]
+        "templateId": "arm_dh_df09c836"
       }
     },
     {
@@ -1336,14 +942,7 @@
       "price": 1500,
       "area": 0,
       "item": {
-        "name": "★至尊魔戒★",
-        "kind": "DA",
-        "effect": 120,
-        "stack": 40,
-        "flags": [
-          "R",
-          "c"
-        ]
+        "templateId": "arm_da_16ce926d"
       }
     },
     {
@@ -1352,14 +951,7 @@
       "price": 1500,
       "area": 0,
       "item": {
-        "name": "★Strike Unit★",
-        "kind": "DF",
-        "effect": 120,
-        "stack": 40,
-        "flags": [
-          "R",
-          "c"
-        ]
+        "templateId": "arm_df_strike_unit_c59cd33d"
       }
     },
     {
@@ -1368,13 +960,7 @@
       "price": 400,
       "area": 0,
       "item": {
-        "name": "火焰防御场",
-        "kind": "A",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "U"
-        ]
+        "templateId": "acc_a_b93e421c"
       }
     },
     {
@@ -1383,13 +969,7 @@
       "price": 400,
       "area": 0,
       "item": {
-        "name": "冻气防御场",
-        "kind": "A",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "I"
-        ]
+        "templateId": "acc_a_9ed9f0e9"
       }
     },
     {
@@ -1398,13 +978,7 @@
       "price": 400,
       "area": 0,
       "item": {
-        "name": "电磁护盾",
-        "kind": "A",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "E"
-        ]
+        "templateId": "acc_a_355ee9ec"
       }
     },
     {
@@ -1413,13 +987,7 @@
       "price": 400,
       "area": 0,
       "item": {
-        "name": "空气护盾",
-        "kind": "A",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "W"
-        ]
+        "templateId": "acc_a_ac14cf66"
       }
     },
     {
@@ -1428,13 +996,7 @@
       "price": 600,
       "area": 0,
       "item": {
-        "name": "妖精的羽翼",
-        "kind": "A",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "q"
-        ]
+        "templateId": "acc_a_774be92b"
       }
     },
     {
@@ -1443,10 +1005,7 @@
       "price": 300,
       "area": 0,
       "item": {
-        "name": "《殴系指南》",
-        "kind": "VP",
-        "effect": 30,
-        "stack": 1
+        "templateId": "itm_vp_12ef606d"
       }
     },
     {
@@ -1455,10 +1014,7 @@
       "price": 300,
       "area": 0,
       "item": {
-        "name": "《斩系指南》",
-        "kind": "VK",
-        "effect": 30,
-        "stack": 1
+        "templateId": "itm_vk_6c41f276"
       }
     },
     {
@@ -1467,10 +1023,7 @@
       "price": 300,
       "area": 0,
       "item": {
-        "name": "《射系指南》",
-        "kind": "VG",
-        "effect": 30,
-        "stack": 1
+        "templateId": "itm_vg_8383ffaf"
       }
     },
     {
@@ -1479,10 +1032,7 @@
       "price": 300,
       "area": 0,
       "item": {
-        "name": "《投系指南》",
-        "kind": "VC",
-        "effect": 30,
-        "stack": 1
+        "templateId": "itm_vc_26af220e"
       }
     },
     {
@@ -1491,10 +1041,7 @@
       "price": 300,
       "area": 0,
       "item": {
-        "name": "《爆系指南》",
-        "kind": "VD",
-        "effect": 30,
-        "stack": 1
+        "templateId": "itm_vd_a10d47eb"
       }
     },
     {
@@ -1503,10 +1050,7 @@
       "price": 300,
       "area": 0,
       "item": {
-        "name": "《灵系指南》",
-        "kind": "VF",
-        "effect": 30,
-        "stack": 1
+        "templateId": "itm_vf_06a6e26f"
       }
     },
     {
@@ -1515,11 +1059,7 @@
       "price": 1444,
       "area": 0,
       "item": {
-        "name": "《黑暗兵法·素材复用之卷》",
-        "kind": "VS",
-        "effect": 1,
-        "stack": 1,
-        "meta": "tl_cstick"
+        "templateId": "itm_vs_89a0c934"
       }
     },
     {
@@ -1528,11 +1068,7 @@
       "price": 777,
       "area": 0,
       "item": {
-        "name": "《COC7规则书·偷天换日之卷》",
-        "kind": "VS",
-        "effect": 1,
-        "stack": 1,
-        "meta": "tl_pickpocket"
+        "templateId": "itm_vs_coc7_8c429fee"
       }
     },
     {
@@ -1541,10 +1077,7 @@
       "price": 3800,
       "area": 0,
       "item": {
-        "name": "《小黄的收服特训》",
-        "kind": "X",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_x_f0f8f10e"
       }
     },
     {
@@ -1553,10 +1086,7 @@
       "price": 7000,
       "area": 0,
       "item": {
-        "name": "《寻星流奥义书》",
-        "kind": "VK",
-        "effect": 300,
-        "stack": 1
+        "templateId": "itm_vk_51e2fb84"
       }
     },
     {
@@ -1565,10 +1095,7 @@
       "price": 5500,
       "area": 0,
       "item": {
-        "name": "《小黄的常磐之力》",
-        "kind": "VC",
-        "effect": 300,
-        "stack": 1
+        "templateId": "itm_vc_42a7156b"
       }
     },
     {
@@ -1577,10 +1104,7 @@
       "price": 6300,
       "area": 0,
       "item": {
-        "name": "《蘑菇种植指南》",
-        "kind": "VD",
-        "effect": 300,
-        "stack": 1
+        "templateId": "itm_vd_3b51a5a3"
       }
     },
     {
@@ -1589,10 +1113,7 @@
       "price": 20,
       "area": 0,
       "item": {
-        "name": "电池",
-        "kind": "BE",
-        "effect": 2,
-        "stack": 1
+        "templateId": "itm_be_129d8df9"
       }
     },
     {
@@ -1601,10 +1122,7 @@
       "price": 40,
       "area": 0,
       "item": {
-        "name": "手机",
-        "kind": "X",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_x_bb7b2b1a"
       }
     },
     {
@@ -1613,10 +1131,7 @@
       "price": 40,
       "area": 0,
       "item": {
-        "name": "笔记本电脑",
-        "kind": "X",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_x_78e34f26"
       }
     },
     {
@@ -1625,11 +1140,7 @@
       "price": 400,
       "area": 0,
       "item": {
-        "name": "广域生命探测器",
-        "kind": "ER",
-        "effect": 1,
-        "stack": 1,
-        "meta": "2"
+        "templateId": "itm_er_f091d091"
       }
     },
     {
@@ -1638,10 +1149,7 @@
       "price": 20,
       "area": 0,
       "item": {
-        "name": "探测器电池",
-        "kind": "BR",
-        "effect": 2,
-        "stack": 1
+        "templateId": "itm_br_2760067e"
       }
     },
     {
@@ -1650,13 +1158,7 @@
       "price": 1750,
       "area": 1,
       "item": {
-        "name": "探雷器",
-        "kind": "A",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "M"
-        ]
+        "templateId": "acc_a_c6999745"
       }
     },
     {
@@ -1665,13 +1167,7 @@
       "price": 10,
       "area": 0,
       "item": {
-        "name": "蓄能箭",
-        "kind": "GA",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "c"
-        ]
+        "templateId": "amm_ga_23144428"
       }
     },
     {
@@ -1680,13 +1176,7 @@
       "price": 20,
       "area": 0,
       "item": {
-        "name": "火焰箭",
-        "kind": "GA",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "u"
-        ]
+        "templateId": "amm_ga_1cf8efca"
       }
     },
     {
@@ -1695,13 +1185,7 @@
       "price": 30,
       "area": 0,
       "item": {
-        "name": "毒箭",
-        "kind": "GA",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "p"
-        ]
+        "templateId": "amm_ga_7b6b746a"
       }
     },
     {
@@ -1710,13 +1194,7 @@
       "price": 50,
       "area": 0,
       "item": {
-        "name": "爆裂箭",
-        "kind": "GA",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "d"
-        ]
+        "templateId": "amm_ga_cc58671f"
       }
     },
     {
@@ -1725,10 +1203,7 @@
       "price": 6,
       "area": 0,
       "item": {
-        "name": "手枪子弹",
-        "kind": "GB",
-        "effect": 1,
-        "stack": 12
+        "templateId": "amm_gb_827ba73e"
       }
     },
     {
@@ -1737,10 +1212,7 @@
       "price": 12,
       "area": 0,
       "item": {
-        "name": "机枪子弹",
-        "kind": "GBr",
-        "effect": 1,
-        "stack": 20
+        "templateId": "amm_gbr_36eadc73"
       }
     },
     {
@@ -1749,9 +1221,7 @@
       "price": 220,
       "area": 0,
       "item": {
-        "name": "重装子弹",
-        "kind": "GBh",
-        "effect": 1,
+        "templateId": "amm_gbh_b48c3f8f",
         "stack": 1
       }
     },
@@ -1761,10 +1231,7 @@
       "price": 15,
       "area": 0,
       "item": {
-        "name": "压缩气罐",
-        "kind": "GBi",
-        "effect": 1,
-        "stack": 10
+        "templateId": "amm_gbi_61f25f92"
       }
     },
     {
@@ -1773,10 +1240,7 @@
       "price": 15,
       "area": 0,
       "item": {
-        "name": "枪械电池",
-        "kind": "GBe",
-        "effect": 1,
-        "stack": 10
+        "templateId": "amm_gbe_552b3a42"
       }
     },
     {
@@ -1785,10 +1249,7 @@
       "price": 150,
       "area": 0,
       "item": {
-        "name": "水果刀",
-        "kind": "Z",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_z_3d98af84"
       }
     },
     {
@@ -1797,10 +1258,7 @@
       "price": 60,
       "area": 0,
       "item": {
-        "name": "钉",
-        "kind": "Y",
-        "effect": 3,
-        "stack": 4
+        "templateId": "itm_y_f8c78f03"
       }
     },
     {
@@ -1809,10 +1267,7 @@
       "price": 120,
       "area": 1,
       "item": {
-        "name": "钢钉",
-        "kind": "Y",
-        "effect": 60,
-        "stack": 1
+        "templateId": "itm_y_582fe2d2"
       }
     },
     {
@@ -1821,9 +1276,7 @@
       "price": 250,
       "area": 0,
       "item": {
-        "name": "磨刀石",
-        "kind": "Y",
-        "effect": 5,
+        "templateId": "itm_y_964da1b1",
         "stack": 5
       }
     },
@@ -1833,10 +1286,7 @@
       "price": 600,
       "area": 1,
       "item": {
-        "name": "贤者之磨刀石",
-        "kind": "Y",
-        "effect": 60,
-        "stack": 1
+        "templateId": "itm_y_cbb41e4c"
       }
     },
     {
@@ -1845,9 +1295,7 @@
       "price": 120,
       "area": 0,
       "item": {
-        "name": "针线包",
-        "kind": "Y",
-        "effect": 10,
+        "templateId": "itm_y_b43e31f1",
         "stack": 2
       }
     },
@@ -1857,10 +1305,7 @@
       "price": 777,
       "area": 0,
       "item": {
-        "name": "礼品盒",
-        "kind": "p",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_p_fcac2970"
       }
     },
     {
@@ -1869,10 +1314,7 @@
       "price": 600,
       "area": 0,
       "item": {
-        "name": "凸眼鱼",
-        "kind": "Y",
-        "effect": 1,
-        "stack": 4
+        "templateId": "itm_y_87c0b9ff"
       }
     },
     {
@@ -1881,11 +1323,7 @@
       "price": 100,
       "area": 1,
       "item": {
-        "name": "驱云弹",
-        "kind": "EW",
-        "effect": 1,
-        "stack": 1,
-        "meta": "1"
+        "templateId": "itm_ew_0c3493f7"
       }
     },
     {
@@ -1894,11 +1332,7 @@
       "price": 300,
       "area": 2,
       "item": {
-        "name": "天候棒",
-        "kind": "EW",
-        "effect": 1,
-        "stack": 1,
-        "meta": "98"
+        "templateId": "itm_ew_6f8398c6"
       }
     },
     {
@@ -1907,13 +1341,7 @@
       "price": 1500,
       "area": 0,
       "item": {
-        "name": "『祝福宝石』",
-        "kind": "Y",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "Z"
-        ]
+        "templateId": "itm_y_863c598b"
       }
     },
     {
@@ -1922,13 +1350,7 @@
       "price": 2500,
       "area": 1,
       "item": {
-        "name": "『灵魂宝石』",
-        "kind": "Y",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "Z"
-        ]
+        "templateId": "itm_y_6aaf5f76"
       }
     },
     {
@@ -1937,10 +1359,7 @@
       "price": 5000,
       "area": 1,
       "item": {
-        "name": "安雅人体冰雕",
-        "kind": "X",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_x_07f549ef"
       }
     },
     {
@@ -1949,10 +1368,7 @@
       "price": 1500,
       "area": 0,
       "item": {
-        "name": "★阔剑地雷★",
-        "kind": "TN",
-        "effect": 800,
-        "stack": 1
+        "templateId": "trp_tn_1c9c1ca9"
       }
     },
     {
@@ -1961,10 +1377,7 @@
       "price": 2500,
       "area": 0,
       "item": {
-        "name": "☆★☆大打击☆★☆",
-        "kind": "TN",
-        "effect": 1470,
-        "stack": 1
+        "templateId": "trp_tn_a21ebb05"
       }
     },
     {
@@ -1973,10 +1386,7 @@
       "price": 3000,
       "area": 1,
       "item": {
-        "name": "★荆棘式电子地雷★",
-        "kind": "TN",
-        "effect": 2000,
-        "stack": 1
+        "templateId": "trp_tn_2fe465ae"
       }
     },
     {
@@ -1985,10 +1395,7 @@
       "price": 10000,
       "area": 0,
       "item": {
-        "name": "☆混沌人肉探雷车★",
-        "kind": "U",
-        "effect": 750,
-        "stack": 1
+        "templateId": "itm_u_bffbd1aa"
       }
     },
     {
@@ -1997,14 +1404,7 @@
       "price": 20,
       "area": 0,
       "item": {
-        "name": "埃克法-巨环",
-        "kind": "WP",
-        "effect": 25,
-        "stack": 25,
-        "flags": [
-          "c",
-          "Z"
-        ]
+        "templateId": "wep_wp_0d14d5cf"
       }
     },
     {
@@ -2013,14 +1413,7 @@
       "price": 20,
       "area": 0,
       "item": {
-        "name": "埃克法-玄铁",
-        "kind": "WK",
-        "effect": 25,
-        "stack": 25,
-        "flags": [
-          "c",
-          "Z"
-        ]
+        "templateId": "wep_wk_435a5b94"
       }
     },
     {
@@ -2029,14 +1422,7 @@
       "price": 20,
       "area": 0,
       "item": {
-        "name": "埃克法-斧枪",
-        "kind": "WG",
-        "effect": 25,
-        "stack": 25,
-        "flags": [
-          "c",
-          "Z"
-        ]
+        "templateId": "wep_wg_bb7007ce"
       }
     },
     {
@@ -2045,14 +1431,7 @@
       "price": 20,
       "area": 0,
       "item": {
-        "name": "埃克法-八面",
-        "kind": "WC",
-        "effect": 25,
-        "stack": 25,
-        "flags": [
-          "c",
-          "Z"
-        ]
+        "templateId": "wep_wc_d5097ab5"
       }
     },
     {
@@ -2061,15 +1440,7 @@
       "price": 20,
       "area": 0,
       "item": {
-        "name": "埃克法-开海",
-        "kind": "WD",
-        "effect": 25,
-        "stack": 25,
-        "flags": [
-          "c",
-          "Z",
-          "d"
-        ]
+        "templateId": "wep_wd_1d60c38b"
       }
     },
     {
@@ -2078,14 +1449,7 @@
       "price": 20,
       "area": 0,
       "item": {
-        "name": "埃克法-破云",
-        "kind": "WF",
-        "effect": 25,
-        "stack": 25,
-        "flags": [
-          "c",
-          "Z"
-        ]
+        "templateId": "wep_wf_90aaf73d"
       }
     },
     {
@@ -2094,14 +1458,7 @@
       "price": 20,
       "area": 0,
       "item": {
-        "name": "埃克法-孤魂",
-        "kind": "TN",
-        "effect": 25,
-        "stack": 1,
-        "flags": [
-          "c",
-          "Z"
-        ]
+        "templateId": "trp_tn_fe5b7f75"
       }
     },
     {
@@ -2110,14 +1467,7 @@
       "price": 5,
       "area": 0,
       "item": {
-        "name": "埃克法-幻影",
-        "kind": "DB",
-        "effect": 5,
-        "stack": 25,
-        "flags": [
-          "H",
-          "Z"
-        ]
+        "templateId": "arm_db_1ef791ea"
       }
     },
     {
@@ -2126,14 +1476,7 @@
       "price": 500,
       "area": 0,
       "item": {
-        "name": "埃克法-救赎",
-        "kind": "DB",
-        "effect": 20,
-        "stack": 5,
-        "flags": [
-          "F",
-          "Z"
-        ]
+        "templateId": "arm_db_6c8f32aa"
       }
     },
     {
@@ -2142,13 +1485,7 @@
       "price": 20,
       "area": 1,
       "item": {
-        "name": "埃克法-魔嗜",
-        "kind": "PB",
-        "effect": 25,
-        "stack": 1,
-        "flags": [
-          "Z"
-        ]
+        "templateId": "con_pb_b449154a"
       }
     },
     {
@@ -2157,13 +1494,7 @@
       "price": 20,
       "area": 1,
       "item": {
-        "name": "埃克法-融炼-磨刀石",
-        "kind": "Y",
-        "effect": 5,
-        "stack": 1,
-        "flags": [
-          "Z"
-        ]
+        "templateId": "itm_y_37e7d292"
       }
     },
     {
@@ -2172,13 +1503,7 @@
       "price": 20,
       "area": 1,
       "item": {
-        "name": "埃克法-冰凌-钉",
-        "kind": "Y",
-        "effect": 5,
-        "stack": 1,
-        "flags": [
-          "Z"
-        ]
+        "templateId": "itm_y_2379a631"
       }
     },
     {
@@ -2187,10 +1512,7 @@
       "price": 1,
       "area": 0,
       "item": {
-        "name": "提示纸条A",
-        "kind": "Y",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_y_a_83358ab1"
       }
     },
     {
@@ -2199,10 +1521,7 @@
       "price": 1,
       "area": 0,
       "item": {
-        "name": "提示纸条B",
-        "kind": "Y",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_y_b_c74df2db"
       }
     },
     {
@@ -2211,10 +1530,7 @@
       "price": 1,
       "area": 0,
       "item": {
-        "name": "提示纸条C",
-        "kind": "Y",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_y_c_1d30b50d"
       }
     },
     {
@@ -2223,10 +1539,7 @@
       "price": 1,
       "area": 0,
       "item": {
-        "name": "提示纸条D",
-        "kind": "Y",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_y_d_1bdaf1eb"
       }
     },
     {
@@ -2235,14 +1548,7 @@
       "price": 30,
       "area": 0,
       "item": {
-        "name": "银白盒子",
-        "kind": "p",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "p",
-          "s"
-        ]
+        "templateId": "itm_p_55a261f8"
       }
     },
     {
@@ -2251,10 +1557,7 @@
       "price": 20,
       "area": 0,
       "item": {
-        "name": "残响兵器",
-        "kind": "Y",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_y_5db1554b"
       }
     },
     {
@@ -2263,10 +1566,7 @@
       "price": 100,
       "area": 0,
       "item": {
-        "name": "→【单兵撤退按钮】←",
-        "kind": "ZA",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_za_fda0ca5c"
       }
     },
     {
@@ -2275,10 +1575,7 @@
       "price": 20,
       "area": 0,
       "item": {
-        "name": "鲷鱼烧",
-        "kind": "WC",
-        "effect": 15,
-        "stack": 200
+        "templateId": "wep_wc_8e804663"
       }
     },
     {
@@ -2287,10 +1584,7 @@
       "price": 20,
       "area": 0,
       "item": {
-        "name": "绘图志",
-        "kind": "WP",
-        "effect": 15,
-        "stack": 200
+        "templateId": "wep_wp_d27de26c"
       }
     },
     {
@@ -2299,10 +1593,7 @@
       "price": 20,
       "area": 0,
       "item": {
-        "name": "团子",
-        "kind": "WC",
-        "effect": 15,
-        "stack": 200
+        "templateId": "wep_wc_e04c3cd9"
       }
     },
     {
@@ -2311,10 +1602,7 @@
       "price": 9999999,
       "area": 0,
       "item": {
-        "name": "小毬血",
-        "kind": "X",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_x_c70e6797"
       }
     },
     {
@@ -2323,14 +1611,7 @@
       "price": 2777,
       "area": 0,
       "item": {
-        "name": "真-红色的发圈",
-        "kind": "DH",
-        "effect": 500,
-        "stack": 150,
-        "flags": [
-          "K",
-          "G"
-        ]
+        "templateId": "arm_dh_5f3667bc"
       }
     },
     {
@@ -2339,14 +1620,7 @@
       "price": 2777,
       "area": 0,
       "item": {
-        "name": "小空",
-        "kind": "DA",
-        "effect": 500,
-        "stack": 150,
-        "flags": [
-          "C",
-          "D"
-        ]
+        "templateId": "arm_da_1b659179"
       }
     },
     {
@@ -2355,14 +1629,7 @@
       "price": 2777,
       "area": 0,
       "item": {
-        "name": "真 - 幻想戏服",
-        "kind": "DB",
-        "effect": 500,
-        "stack": 150,
-        "flags": [
-          "P",
-          "F"
-        ]
+        "templateId": "arm_db_41da720a"
       }
     },
     {
@@ -2371,10 +1638,7 @@
       "price": 3777,
       "area": 1,
       "item": {
-        "name": "亲手制作的鲷鱼烧",
-        "kind": "HB",
-        "effect": 500,
-        "stack": 150
+        "templateId": "con_hb_0fe42530"
       }
     },
     {
@@ -2383,10 +1647,7 @@
       "price": 3777,
       "area": 1,
       "item": {
-        "name": "培根蛋+？",
-        "kind": "HB",
-        "effect": 500,
-        "stack": 150
+        "templateId": "con_hb_e7ee7fb1"
       }
     },
     {
@@ -2395,10 +1656,7 @@
       "price": 3777,
       "area": 1,
       "item": {
-        "name": "秋生大叔的面包",
-        "kind": "HB",
-        "effect": 500,
-        "stack": 150
+        "templateId": "con_hb_abb88ab9"
       }
     },
     {
@@ -2407,14 +1665,7 @@
       "price": 3777,
       "area": 1,
       "item": {
-        "name": "天使之剑",
-        "kind": "WK",
-        "effect": 600,
-        "stack": 150,
-        "flags": [
-          "c",
-          "d"
-        ]
+        "templateId": "wep_wk_5d26facb"
       }
     },
     {
@@ -2423,15 +1674,7 @@
       "price": 3777,
       "area": 1,
       "item": {
-        "name": "恐龙扑克牌",
-        "kind": "WC",
-        "effect": 600,
-        "stack": 150,
-        "flags": [
-          "r",
-          "d",
-          "c"
-        ]
+        "templateId": "wep_wc_1d3a8d7c"
       }
     },
     {
@@ -2440,14 +1683,7 @@
       "price": 3777,
       "area": 1,
       "item": {
-        "name": "秋生大叔的球棒",
-        "kind": "WP",
-        "effect": 600,
-        "stack": 150,
-        "flags": [
-          "c",
-          "d"
-        ]
+        "templateId": "wep_wp_a7ce6844"
       }
     },
     {
@@ -2456,10 +1692,7 @@
       "price": 200,
       "area": 0,
       "item": {
-        "name": "✦种火钥匙",
-        "kind": "Y",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_y_a9d5510f"
       }
     },
     {
@@ -2468,10 +1701,7 @@
       "price": 1000,
       "area": 0,
       "item": {
-        "name": "✦钥匙碎片",
-        "kind": "Y",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_y_5adc0ecf"
       }
     },
     {
@@ -2480,10 +1710,7 @@
       "price": 2000,
       "area": 0,
       "item": {
-        "name": "✦NPC钥匙·一阶段",
-        "kind": "Y",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_y_npc_0fff1748"
       }
     },
     {
@@ -2492,10 +1719,7 @@
       "price": 2000,
       "area": 1,
       "item": {
-        "name": "✦NPC钥匙·一阶段",
-        "kind": "Y",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_y_npc_0fff1748"
       }
     },
     {
@@ -2504,10 +1728,7 @@
       "price": 6000,
       "area": 1,
       "item": {
-        "name": "✦✦NPC钥匙·二阶段",
-        "kind": "Y",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_y_npc_151e173d"
       }
     },
     {
@@ -2516,10 +1737,7 @@
       "price": 6000,
       "area": 2,
       "item": {
-        "name": "✦✦NPC钥匙·二阶段",
-        "kind": "Y",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_y_npc_151e173d"
       }
     },
     {
@@ -2528,10 +1746,7 @@
       "price": 5321,
       "area": 1,
       "item": {
-        "name": "✦种火定点移位装置✦",
-        "kind": "Y",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_y_133ad8f9"
       }
     },
     {
@@ -2540,10 +1755,7 @@
       "price": 200,
       "area": 0,
       "item": {
-        "name": "SPECIAL TECH 「特选科技」",
-        "kind": "p0O1",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_p0o1_special_tech_cce0af3d"
       }
     },
     {
@@ -2552,10 +1764,7 @@
       "price": 200,
       "area": 0,
       "item": {
-        "name": "FUTURE BASH 「打出未来」",
-        "kind": "p0P",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_p0p_future_bash_20da4e96"
       }
     },
     {
@@ -2564,10 +1773,7 @@
       "price": 200,
       "area": 0,
       "item": {
-        "name": "PAVE THE WAY 「斩开前路」",
-        "kind": "p0K",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_p0k_pave_the_way_6b923730"
       }
     },
     {
@@ -2576,10 +1782,7 @@
       "price": 200,
       "area": 0,
       "item": {
-        "name": "SHOOT THE CORE 「射击核心」",
-        "kind": "p0G",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_p0g_shoot_the_core_a1fdc8dc"
       }
     },
     {
@@ -2588,10 +1791,7 @@
       "price": 200,
       "area": 0,
       "item": {
-        "name": "CATCH THEM ALL 「全部收集」",
-        "kind": "p0C",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_p0c_catch_them_all_93f640a3"
       }
     },
     {
@@ -2600,10 +1800,7 @@
       "price": 200,
       "area": 0,
       "item": {
-        "name": "SUDDEN BREAKER 「突然爆裂」",
-        "kind": "p0D",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_p0d_sudden_breaker_119af38a"
       }
     },
     {
@@ -2612,10 +1809,7 @@
       "price": 200,
       "area": 0,
       "item": {
-        "name": "BORN FROM WISH 「幻想啼音」",
-        "kind": "p0F",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_p0f_born_from_wish_c1bd1407"
       }
     },
     {
@@ -2624,10 +1818,7 @@
       "price": 20,
       "area": 0,
       "item": {
-        "name": "「元素大师」称号卡",
-        "kind": "ZB",
-        "effect": 20,
-        "stack": 1
+        "templateId": "itm_zb_8d247c2f"
       }
     },
     {
@@ -2636,10 +1827,7 @@
       "price": 20,
       "area": 0,
       "item": {
-        "name": "神秘的「🥚」",
-        "kind": "ZB",
-        "effect": 21,
-        "stack": 1
+        "templateId": "itm_zb_20e0589b"
       }
     }
   ]

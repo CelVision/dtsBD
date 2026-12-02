@@ -1,0 +1,1002 @@
+{
+  "version": "dts2d-catalog-v1",
+  "category": "ammo_traps",
+  "items": [
+    {
+      "templateId": "amm_ga_1cf8efca",
+      "name": "火焰箭",
+      "kind": "GA",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "u"
+      ],
+      "behaviorId": "ammo",
+      "tags": [
+        "name:火焰箭"
+      ]
+    },
+    {
+      "templateId": "amm_ga_23144428",
+      "name": "蓄能箭",
+      "kind": "GA",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "c"
+      ],
+      "behaviorId": "ammo",
+      "tags": [
+        "name:蓄能箭"
+      ]
+    },
+    {
+      "templateId": "amm_ga_7b6b746a",
+      "name": "毒箭",
+      "kind": "GA",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "p"
+      ],
+      "behaviorId": "ammo",
+      "tags": [
+        "name:毒箭"
+      ]
+    },
+    {
+      "templateId": "amm_ga_cc58671f",
+      "name": "爆裂箭",
+      "kind": "GA",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "d"
+      ],
+      "behaviorId": "ammo",
+      "tags": [
+        "name:爆裂箭"
+      ]
+    },
+    {
+      "templateId": "amm_gb_827ba73e",
+      "name": "手枪子弹",
+      "kind": "GB",
+      "effect": 1,
+      "stack": 12,
+      "behaviorId": "ammo",
+      "tags": [
+        "name:手枪子弹"
+      ]
+    },
+    {
+      "templateId": "amm_gbe_355773ed",
+      "name": "硬币",
+      "kind": "GBe",
+      "effect": 1,
+      "stack": 10,
+      "behaviorId": "ammo",
+      "tags": [
+        "name:硬币"
+      ]
+    },
+    {
+      "templateId": "amm_gbe_552b3a42",
+      "name": "枪械电池",
+      "kind": "GBe",
+      "effect": 1,
+      "stack": 10,
+      "behaviorId": "ammo",
+      "tags": [
+        "name:枪械电池"
+      ]
+    },
+    {
+      "templateId": "amm_gbh_b48c3f8f",
+      "name": "重装子弹",
+      "kind": "GBh",
+      "effect": 1,
+      "stack": 5,
+      "behaviorId": "ammo",
+      "tags": [
+        "name:重装子弹"
+      ]
+    },
+    {
+      "templateId": "amm_gbi_10333063",
+      "name": "煤气罐",
+      "kind": "GBi",
+      "effect": 1,
+      "stack": 10,
+      "behaviorId": "ammo",
+      "tags": [
+        "name:煤气罐"
+      ]
+    },
+    {
+      "templateId": "amm_gbi_61f25f92",
+      "name": "压缩气罐",
+      "kind": "GBi",
+      "effect": 1,
+      "stack": 10,
+      "behaviorId": "ammo",
+      "tags": [
+        "name:压缩气罐"
+      ]
+    },
+    {
+      "templateId": "amm_gbr_36eadc73",
+      "name": "机枪子弹",
+      "kind": "GBr",
+      "effect": 1,
+      "stack": 20,
+      "behaviorId": "ammo",
+      "tags": [
+        "name:机枪子弹"
+      ]
+    },
+    {
+      "templateId": "trp_t_36ca60e8",
+      "name": "❀矢车菊的回忆❀",
+      "kind": "T",
+      "effect": 10001,
+      "stack": 9999,
+      "flags": [
+        "r",
+        "k",
+        "n",
+        "v"
+      ],
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:❀矢车菊的回忆❀"
+      ]
+    },
+    {
+      "templateId": "trp_t_c4215dd8",
+      "name": "♪臻蓝之愿♪",
+      "kind": "T",
+      "effect": 1001,
+      "stack": 9999,
+      "flags": [
+        "r",
+        "k",
+        "n",
+        "v"
+      ],
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:♪臻蓝之愿♪"
+      ]
+    },
+    {
+      "templateId": "trp_t_de2f3ff9",
+      "name": "♫钴蓝之灵♫",
+      "kind": "T",
+      "effect": 1001,
+      "stack": 9999,
+      "flags": [
+        "r",
+        "k",
+        "n",
+        "v"
+      ],
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:♫钴蓝之灵♫"
+      ]
+    },
+    {
+      "templateId": "trp_tn8_6da6d8f4",
+      "name": "随机数之神的恶戏",
+      "kind": "TN8",
+      "effect": 8,
+      "stack": 88888,
+      "flags": [
+        "Z"
+      ],
+      "behaviorId": "util_trap_deploy",
+      "tags": [
+        "name:随机数之神的恶戏"
+      ]
+    },
+    {
+      "templateId": "trp_tn_03e3db1a",
+      "name": "爆裂装甲",
+      "kind": "TN",
+      "effect": 500,
+      "stack": 1,
+      "behaviorId": "util_trap_deploy",
+      "tags": [
+        "name:爆裂装甲"
+      ]
+    },
+    {
+      "templateId": "trp_tn_1c9c1ca9",
+      "name": "★阔剑地雷★",
+      "kind": "TN",
+      "effect": 800,
+      "stack": 1,
+      "behaviorId": "util_trap_deploy",
+      "tags": [
+        "name:★阔剑地雷★"
+      ]
+    },
+    {
+      "templateId": "trp_tn_1f967461",
+      "name": "脉冲防线",
+      "kind": "TN",
+      "effect": 200,
+      "stack": 1,
+      "behaviorId": "util_trap_deploy",
+      "tags": [
+        "name:脉冲防线"
+      ]
+    },
+    {
+      "templateId": "trp_tn_222c8537",
+      "name": "【怨灵之瓶】",
+      "kind": "TN",
+      "effect": 2022,
+      "stack": 3,
+      "behaviorId": "util_trap_deploy",
+      "tags": [
+        "name:【怨灵之瓶】"
+      ]
+    },
+    {
+      "templateId": "trp_tn_23e50183",
+      "name": "捕兽器",
+      "kind": "TN",
+      "effect": 240,
+      "stack": 1,
+      "behaviorId": "util_trap_deploy",
+      "tags": [
+        "name:捕兽器"
+      ]
+    },
+    {
+      "templateId": "trp_tn_2a0fedc0",
+      "name": "对魔物用陷阱群",
+      "kind": "TN",
+      "effect": 240,
+      "stack": 1,
+      "behaviorId": "util_trap_deploy",
+      "tags": [
+        "name:对魔物用陷阱群"
+      ]
+    },
+    {
+      "templateId": "trp_tn_2fe465ae",
+      "name": "★荆棘式电子地雷★",
+      "kind": "TN",
+      "effect": 2000,
+      "stack": 1,
+      "behaviorId": "util_trap_deploy",
+      "tags": [
+        "name:★荆棘式电子地雷★"
+      ]
+    },
+    {
+      "templateId": "trp_tn_3b92c23d",
+      "name": "氢气地雷",
+      "kind": "TN",
+      "effect": 600,
+      "stack": 1,
+      "behaviorId": "util_trap_deploy",
+      "tags": [
+        "name:氢气地雷"
+      ]
+    },
+    {
+      "templateId": "trp_tn_3ee3841a",
+      "name": "★防御结界★",
+      "kind": "TN",
+      "effect": 500,
+      "stack": 1,
+      "behaviorId": "util_trap_deploy",
+      "tags": [
+        "name:★防御结界★"
+      ]
+    },
+    {
+      "templateId": "trp_tn_4d7bbd78",
+      "name": "★中子地雷★",
+      "kind": "TN",
+      "effect": 800,
+      "stack": 1,
+      "behaviorId": "util_trap_deploy",
+      "tags": [
+        "name:★中子地雷★"
+      ]
+    },
+    {
+      "templateId": "trp_tn_4fb5c2f5",
+      "name": "曾经的荣光-阔剑",
+      "kind": "TN",
+      "effect": 800,
+      "stack": 4,
+      "behaviorId": "util_trap_deploy",
+      "tags": [
+        "name:曾经的荣光-阔剑"
+      ]
+    },
+    {
+      "templateId": "trp_tn_5146ec5a",
+      "name": "★荆棘式电子地雷★",
+      "kind": "TN",
+      "effect": 1800,
+      "stack": 1,
+      "behaviorId": "util_trap_deploy",
+      "tags": [
+        "name:★荆棘式电子地雷★"
+      ]
+    },
+    {
+      "templateId": "trp_tn_532df9b3",
+      "name": "★阔剑地雷★",
+      "kind": "TN",
+      "effect": 450,
+      "stack": 1,
+      "behaviorId": "util_trap_deploy",
+      "tags": [
+        "name:★阔剑地雷★"
+      ]
+    },
+    {
+      "templateId": "trp_tn_54a85702",
+      "name": "钢琴线",
+      "kind": "TN",
+      "effect": 120,
+      "stack": 1,
+      "behaviorId": "util_trap_deploy",
+      "tags": [
+        "name:钢琴线"
+      ]
+    },
+    {
+      "templateId": "trp_tn_5b8d5a24",
+      "name": "摧泪喷雾剂",
+      "kind": "TN",
+      "effect": 200,
+      "stack": 1,
+      "behaviorId": "util_trap_deploy",
+      "tags": [
+        "name:摧泪喷雾剂"
+      ]
+    },
+    {
+      "templateId": "trp_tn_5c989718",
+      "name": "钢琴线",
+      "kind": "TN",
+      "effect": 140,
+      "stack": 1,
+      "behaviorId": "util_trap_deploy",
+      "tags": [
+        "name:钢琴线"
+      ]
+    },
+    {
+      "templateId": "trp_tn_652684c5",
+      "name": "连环地雷",
+      "kind": "TN",
+      "effect": 150,
+      "stack": 10,
+      "behaviorId": "util_trap_deploy",
+      "tags": [
+        "name:连环地雷"
+      ]
+    },
+    {
+      "templateId": "trp_tn_6a850005",
+      "name": "【奈落的落穴】",
+      "kind": "TN",
+      "effect": 700,
+      "stack": 1,
+      "behaviorId": "util_trap_deploy",
+      "tags": [
+        "name:【奈落的落穴】"
+      ]
+    },
+    {
+      "templateId": "trp_tn_85ca29fc",
+      "name": "破阵地雷",
+      "kind": "TN",
+      "effect": 300,
+      "stack": 5,
+      "behaviorId": "util_trap_deploy",
+      "tags": [
+        "name:破阵地雷"
+      ]
+    },
+    {
+      "templateId": "trp_tn_90d41519",
+      "name": "落穴",
+      "kind": "TN",
+      "effect": 300,
+      "stack": 1,
+      "behaviorId": "util_trap_deploy",
+      "tags": [
+        "name:落穴"
+      ]
+    },
+    {
+      "templateId": "trp_tn_a21ebb05",
+      "name": "☆★☆大打击☆★☆",
+      "kind": "TN",
+      "effect": 1470,
+      "stack": 1,
+      "behaviorId": "util_trap_deploy",
+      "tags": [
+        "name:☆★☆大打击☆★☆"
+      ]
+    },
+    {
+      "templateId": "trp_tn_a67f4ff3",
+      "name": "地雷",
+      "kind": "TN",
+      "effect": 300,
+      "stack": 1,
+      "behaviorId": "util_trap_deploy",
+      "tags": [
+        "name:地雷"
+      ]
+    },
+    {
+      "templateId": "trp_tn_ad6fb827",
+      "name": "★灭亡之歌★",
+      "kind": "TN",
+      "effect": 960,
+      "stack": 2,
+      "flags": [
+        "z"
+      ],
+      "behaviorId": "util_trap_deploy",
+      "tags": [
+        "name:★灭亡之歌★"
+      ]
+    },
+    {
+      "templateId": "trp_tn_ae42c12f",
+      "name": "【汉诺的崇高力量】",
+      "kind": "TN",
+      "effect": 3333,
+      "stack": 3,
+      "flags": [
+        "Z"
+      ],
+      "behaviorId": "util_trap_deploy",
+      "tags": [
+        "name:【汉诺的崇高力量】"
+      ]
+    },
+    {
+      "templateId": "trp_tn_b34ba312",
+      "name": "「菁英宅之怒」",
+      "kind": "TN",
+      "effect": 1333337,
+      "stack": 1,
+      "flags": [
+        "Z"
+      ],
+      "behaviorId": "util_trap_deploy",
+      "tags": [
+        "name:「菁英宅之怒」"
+      ]
+    },
+    {
+      "templateId": "trp_tn_b906870b",
+      "name": "「人生重来箱」",
+      "kind": "TN",
+      "effect": 9997,
+      "stack": 8,
+      "flags": [
+        "Z"
+      ],
+      "behaviorId": "util_trap_deploy",
+      "tags": [
+        "name:「人生重来箱」"
+      ]
+    },
+    {
+      "templateId": "trp_tn_be2e6c3a",
+      "name": "★阔剑地雷★",
+      "kind": "TN",
+      "effect": 500,
+      "stack": 1,
+      "behaviorId": "util_trap_deploy",
+      "tags": [
+        "name:★阔剑地雷★"
+      ]
+    },
+    {
+      "templateId": "trp_tn_c4af7301",
+      "name": "【单人用娱乐火箭】",
+      "kind": "TN",
+      "effect": 2503,
+      "stack": 2,
+      "behaviorId": "util_trap_deploy",
+      "tags": [
+        "name:【单人用娱乐火箭】"
+      ]
+    },
+    {
+      "templateId": "trp_tn_e8667ca0",
+      "name": "绳索",
+      "kind": "TN",
+      "effect": 120,
+      "stack": 1,
+      "behaviorId": "util_trap_deploy",
+      "tags": [
+        "name:绳索"
+      ]
+    },
+    {
+      "templateId": "trp_tn_f9c47b2f",
+      "name": "圣石之种",
+      "kind": "TN",
+      "effect": 240,
+      "stack": 1,
+      "behaviorId": "util_trap_deploy",
+      "tags": [
+        "name:圣石之种"
+      ]
+    },
+    {
+      "templateId": "trp_tn_fe5b7f75",
+      "name": "埃克法-孤魂",
+      "kind": "TN",
+      "effect": 25,
+      "stack": 1,
+      "flags": [
+        "c",
+        "Z"
+      ],
+      "behaviorId": "util_trap_deploy",
+      "tags": [
+        "name:埃克法-孤魂"
+      ]
+    },
+    {
+      "templateId": "trp_tnc_f88f430f",
+      "name": "★一发逆转神话★",
+      "kind": "TNc",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "x"
+      ],
+      "behaviorId": "util_trap_deploy",
+      "tags": [
+        "name:★一发逆转神话★"
+      ]
+    },
+    {
+      "templateId": "trp_tnd_09ffc32d",
+      "name": "破则战术「我头四」",
+      "kind": "TNd",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "x",
+        "X"
+      ],
+      "behaviorId": "util_trap_deploy",
+      "tags": [
+        "name:破则战术「我头四」"
+      ]
+    },
+    {
+      "templateId": "trp_tne_ac9559ca",
+      "name": "「我头四」",
+      "kind": "TNe",
+      "effect": 300,
+      "stack": 1,
+      "flags": [
+        "e",
+        "i",
+        "p",
+        "u",
+        "z"
+      ],
+      "behaviorId": "util_trap_deploy",
+      "tags": [
+        "name:「我头四」"
+      ]
+    },
+    {
+      "templateId": "trp_to_05891304",
+      "name": "【最终火炮防线】",
+      "kind": "TO",
+      "effect": 500,
+      "stack": 1,
+      "meta": "1",
+      "behaviorId": "passive_misc",
+      "params": {
+        "trapLevel": "1"
+      },
+      "tags": [
+        "name:【最终火炮防线】"
+      ]
+    },
+    {
+      "templateId": "trp_to_089b3b18",
+      "name": "【最终结界防线】",
+      "kind": "TO",
+      "effect": 600,
+      "stack": 1,
+      "meta": "1",
+      "behaviorId": "passive_misc",
+      "params": {
+        "trapLevel": "1"
+      },
+      "tags": [
+        "name:【最终结界防线】"
+      ]
+    },
+    {
+      "templateId": "trp_to_09bcf6c9",
+      "name": "摧泪喷雾剂",
+      "kind": "TO",
+      "effect": 150,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:摧泪喷雾剂"
+      ]
+    },
+    {
+      "templateId": "trp_to_0f9a55db",
+      "name": "对魔物用陷阱群",
+      "kind": "TO",
+      "effect": 240,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:对魔物用陷阱群"
+      ]
+    },
+    {
+      "templateId": "trp_to_132b5c5b",
+      "name": "绳索",
+      "kind": "TO",
+      "effect": 120,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:绳索"
+      ]
+    },
+    {
+      "templateId": "trp_to_1a128ac8",
+      "name": "爆裂装甲",
+      "kind": "TO",
+      "effect": 500,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:爆裂装甲"
+      ]
+    },
+    {
+      "templateId": "trp_to_2799f576",
+      "name": "指挥中心防御装置",
+      "kind": "TO",
+      "effect": 400,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:指挥中心防御装置"
+      ]
+    },
+    {
+      "templateId": "trp_to_355ab658",
+      "name": "学院都市防御装置",
+      "kind": "TO",
+      "effect": 500,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:学院都市防御装置"
+      ]
+    },
+    {
+      "templateId": "trp_to_388b6a24",
+      "name": "学院都市防御装置",
+      "kind": "TO",
+      "effect": 400,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:学院都市防御装置"
+      ]
+    },
+    {
+      "templateId": "trp_to_39bddc13",
+      "name": "机枪防线",
+      "kind": "TO",
+      "effect": 400,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:机枪防线"
+      ]
+    },
+    {
+      "templateId": "trp_to_39cb9477",
+      "name": "钢琴线",
+      "kind": "TO",
+      "effect": 140,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:钢琴线"
+      ]
+    },
+    {
+      "templateId": "trp_to_4fd593f3",
+      "name": "火炮防线",
+      "kind": "TO",
+      "effect": 500,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:火炮防线"
+      ]
+    },
+    {
+      "templateId": "trp_to_504e343d",
+      "name": "【最终能量防线】",
+      "kind": "TO",
+      "effect": 800,
+      "stack": 1,
+      "meta": "1",
+      "behaviorId": "passive_misc",
+      "params": {
+        "trapLevel": "1"
+      },
+      "tags": [
+        "name:【最终能量防线】"
+      ]
+    },
+    {
+      "templateId": "trp_to_529bafb9",
+      "name": "★全地图唯一的野生高伤阔剑地雷★",
+      "kind": "TO",
+      "effect": 800,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:★全地图唯一的野生高伤阔剑地雷★"
+      ]
+    },
+    {
+      "templateId": "trp_to_56785ab5",
+      "name": "梦幻馆防御装置",
+      "kind": "TO",
+      "effect": 600,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:梦幻馆防御装置"
+      ]
+    },
+    {
+      "templateId": "trp_to_65b851dd",
+      "name": "指挥中心防御装置",
+      "kind": "TO",
+      "effect": 600,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:指挥中心防御装置"
+      ]
+    },
+    {
+      "templateId": "trp_to_78ff3ffd",
+      "name": "落穴",
+      "kind": "TO",
+      "effect": 300,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:落穴"
+      ]
+    },
+    {
+      "templateId": "trp_to_7bcceeec",
+      "name": "地雷",
+      "kind": "TO",
+      "effect": 300,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:地雷"
+      ]
+    },
+    {
+      "templateId": "trp_to_901772d2",
+      "name": "学院都市防御装置",
+      "kind": "TO",
+      "effect": 600,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:学院都市防御装置"
+      ]
+    },
+    {
+      "templateId": "trp_to_928a2962",
+      "name": "★防御结界★",
+      "kind": "TO",
+      "effect": 400,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:★防御结界★"
+      ]
+    },
+    {
+      "templateId": "trp_to_96f9be13",
+      "name": "捕兽器",
+      "kind": "TO",
+      "effect": 240,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:捕兽器"
+      ]
+    },
+    {
+      "templateId": "trp_to_9f57f1f7",
+      "name": "【奈落的落穴】",
+      "kind": "TO",
+      "effect": 700,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:【奈落的落穴】"
+      ]
+    },
+    {
+      "templateId": "trp_to_b5a9ea74",
+      "name": "★阔剑地雷★",
+      "kind": "TO",
+      "effect": 450,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:★阔剑地雷★"
+      ]
+    },
+    {
+      "templateId": "trp_to_b5abdd76",
+      "name": "脉冲防线",
+      "kind": "TO",
+      "effect": 200,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:脉冲防线"
+      ]
+    },
+    {
+      "templateId": "trp_to_b933e189",
+      "name": "【最终数据防线】",
+      "kind": "TO",
+      "effect": 1000,
+      "stack": 1,
+      "meta": "1",
+      "behaviorId": "passive_misc",
+      "params": {
+        "trapLevel": "1"
+      },
+      "tags": [
+        "name:【最终数据防线】"
+      ]
+    },
+    {
+      "templateId": "trp_to_bc6ea66e",
+      "name": "圣石之种",
+      "kind": "TO",
+      "effect": 240,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:圣石之种"
+      ]
+    },
+    {
+      "templateId": "trp_to_c192c204",
+      "name": "梦幻馆防御装置",
+      "kind": "TO",
+      "effect": 400,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:梦幻馆防御装置"
+      ]
+    },
+    {
+      "templateId": "trp_to_c4ca7220",
+      "name": "指挥中心防御装置",
+      "kind": "TO",
+      "effect": 500,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:指挥中心防御装置"
+      ]
+    },
+    {
+      "templateId": "trp_to_c9c79592",
+      "name": "梦幻馆防御装置",
+      "kind": "TO",
+      "effect": 500,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:梦幻馆防御装置"
+      ]
+    },
+    {
+      "templateId": "trp_to_d270b896",
+      "name": "【最终机枪防线】",
+      "kind": "TO",
+      "effect": 400,
+      "stack": 1,
+      "meta": "1",
+      "behaviorId": "passive_misc",
+      "params": {
+        "trapLevel": "1"
+      },
+      "tags": [
+        "name:【最终机枪防线】"
+      ]
+    },
+    {
+      "templateId": "trp_to_e390f46d",
+      "name": "钢琴线",
+      "kind": "TO",
+      "effect": 120,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:钢琴线"
+      ]
+    },
+    {
+      "templateId": "trp_to_e9dd5846",
+      "name": "★中子地雷★",
+      "kind": "TO",
+      "effect": 800,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:★中子地雷★"
+      ]
+    },
+    {
+      "templateId": "trp_to_f74203a9",
+      "name": "电脑防线",
+      "kind": "TO",
+      "effect": 600,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:电脑防线"
+      ]
+    },
+    {
+      "templateId": "trp_to_f86567ff",
+      "name": "杀人激光束",
+      "kind": "TO",
+      "effect": 600,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:杀人激光束"
+      ]
+    }
+  ]
+}

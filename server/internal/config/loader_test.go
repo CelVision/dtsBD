@@ -95,4 +95,24 @@ func TestLoadMigratedGameData(t *testing.T) {
 	if wdMob.SpeedMps != 0.8 || wdMob.DetectRadiusM != 2.5 {
 		t.Fatalf("WD stealth spec mismatch: %+v", wdMob)
 	}
+
+	// Verify central item catalog strict integrity, unique TemplateIDs, and deep-clone isolation.
+	if !gd.CatalogLoaded || len(gd.Templates) < 2400 {
+		t.Fatalf("expected loaded central catalog with >=2400 templates, loaded=%v count=%d", gd.CatalogLoaded, len(gd.Templates))
+	}
+	if err := gd.ValidateCatalogStrict(); err != nil {
+		t.Fatalf("ValidateCatalogStrict failed: %v", err)
+	}
+	// Verify Clone() isolates Flags slice mutations from catalog templates.
+	for _, tmpl := range gd.Templates {
+		if len(tmpl.Flags) > 0 {
+			inst := tmpl.NewInstance()
+			inst2 := inst.Clone()
+			inst2.Flags[0] = "MUTATED"
+			if inst.Flags[0] == "MUTATED" || tmpl.Flags[0] == "MUTATED" {
+				t.Fatalf("Flags slice mutation leaked through Clone()/NewInstance() on %s", tmpl.TemplateID)
+			}
+			break
+		}
+	}
 }

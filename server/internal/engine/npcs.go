@@ -107,13 +107,10 @@ func cloneValidItem(it *config.ItemSpec) *config.ItemSpec {
 	if name == "" || kind == "" || kind == "N" {
 		return nil
 	}
-	cp := *it
+	cp := it.Clone()
 	cp.Name = name
 	cp.Kind = kind
-	if len(it.Flags) > 0 {
-		cp.Flags = append([]string(nil), it.Flags...)
-		_ = cp.Compile()
-	}
+	_ = cp.Compile()
 	return &cp
 }
 
@@ -128,7 +125,7 @@ func (w *SimWorld) pickNpcWeapon(def *config.NpcDef) (config.ItemSpec, int) {
 			return *wep, 2
 		}
 	}
-	return config.ItemSpec{Name: "制式长刀", Kind: "WK", Effect: 85, Stack: -1}, 2
+	return w.gd.NewItemBySpec(config.ItemSpec{Name: "制式长刀", Kind: "WK", Effect: 85, Stack: -1}), 2
 }
 
 func (w *SimWorld) buildNpcEquipmentAndInventory(def *config.NpcDef) (map[string]*config.ItemSpec, []config.ItemSpec, int) {
@@ -194,7 +191,6 @@ func buildNpcProficiencies(def *config.NpcDef) map[string]int {
 func (w *SimWorld) spawnNpcFromDef(mapID int, def *config.NpcDef, x, y float64) *Actor {
 	id := w.allocID()
 	eq, inv, clubID := w.buildNpcEquipmentAndInventory(def)
-	wep := eq["weapon"]
 	avatar := fmt.Sprintf("n_%d.gif", def.Avatar)
 	if def.Avatar < 0 {
 		avatar = "n_0.gif"
@@ -336,7 +332,15 @@ func (w *SimWorld) spawnNpcFromDef(mapID int, def *config.NpcDef, x, y float64) 
 			skillChoices["lock_"+skID] = "1"
 		}
 	}
-	magSize := w.magSizeForWeapon(wep.Kind)
+	// Stagger initial patrol phases/timers deterministically by NPC ID so mobs never walk in lockstep
+	initAngle := float64((id*137)%360) * (math.Pi / 180.0)
+	initStrafeDir := 1.0
+	if id%2 == 1 {
+		initStrafeDir = -1.0
+	}
+	initStrafeTimer := 0.75 + float64(id%7)*0.22
+	initThinkTimer := float64(id%5) * 0.25
+
 	a := &Actor{
 		ID:       id,
 		MapID:    mapID,
@@ -376,12 +380,13 @@ func (w *SimWorld) spawnNpcFromDef(mapID int, def *config.NpcDef, x, y float64) 
 		SkillChoices:   skillChoices,
 		Equipment:      eq,
 		Inventory:      inv,
-		MagAmmo:        magSize,
-		MagMax:         magSize,
 		Alive:          true,
-		BotStrafeDir:   1,
-		BotStrafeTimer: 1.1,
+		BotPatrolAngle: initAngle,
+		BotThinkTimer:  initThinkTimer,
+		BotStrafeDir:   initStrafeDir,
+		BotStrafeTimer: initStrafeTimer,
 	}
+	w.syncActorGunStateLocked(a)
 	w.actors[id] = a
 	return a
 }
@@ -471,7 +476,7 @@ func (w *SimWorld) spawnInitialWave() {
 			continue
 		}
 		if mid == 0 && len(type90) > 0 {
-			spawnSpots := [][2]float64{{58, 45}, {31, 45}, {45, 29}}
+			spawnSpots := [][2]float64{{58, 52}, {31, 38}, {45, 28}}
 			for idx, pt := range spawnSpots {
 				def := type90[idx%len(type90)]
 				w.spawnNpcFromDef(mid, def, pt[0], pt[1])
@@ -896,7 +901,6 @@ func (w *SimWorld) tryEvolveHeroine(target *Actor) bool {
 	}
 	oldName := target.Name
 	eq, inv, clubID := w.buildNpcEquipmentAndInventory(evoDef)
-	wep := eq["weapon"]
 	target.Name = evoDef.Name
 	if evoDef.Avatar >= 0 {
 		target.Avatar = fmt.Sprintf("n_%d.gif", evoDef.Avatar)
@@ -921,9 +925,10 @@ func (w *SimWorld) tryEvolveHeroine(target *Actor) bool {
 	target.Equipment = eq
 	target.Inventory = inv
 	target.Proficiencies = buildNpcProficiencies(evoDef)
-	target.MagMax = w.magSizeForWeapon(wep.Kind)
-	target.MagAmmo = target.MagMax
 	target.ReloadLeft = 0
+	target.FireSlowLeft = 0
+	target.MagAmmo = 0
+	w.syncActorGunStateLocked(target)
 	target.Injuries = ""
 	target.Ailments = ""
 	target.StunLeft = 0
@@ -936,9 +941,127 @@ func (w *SimWorld) tryEvolveHeroine(target *Actor) bool {
 	return true
 }
 
+// npcAttackSpeedMult returns the tier-based attack rate ratio relative to player baseline (1.0).
+// Small minions: 20%, Hologram/Artisan/Cycle/Porter: 33%, Tofu/Acg_Xilin: 40%, Heroines/Bosses: 50%.
+func npcAttackSpeedMult(a *Actor) float64 {
+	if a == nil || !a.IsBot {
+		return 1.0
+	}
+	switch a.NpcType {
+	case 14: // 数据碎片·三女主
+		return 0.50
+	case 5, 6: // 杏仁豆腐, 黑幕 Acg_Xilin
+		return 0.40
+	case 2, 11, 13, 99: // 全息幻象, 真职人, 循环使者, 搬运工
+		return 0.33
+	case 90, 91, 92: // 各路党派, 数据残影, 种火
+		return 0.20
+	}
+	switch a.Tier {
+	case "boss":
+		return 0.50
+	case "artisan", "hologram":
+		return 0.33
+	default:
+		return 0.20
+	}
+}
+
+// npcAIArchetype maps an NPC to one of 4 lightweight shared stateless AI archetypes
+// ("guard", "patrol", "skirmisher", "hunter") without extra per-NPC allocations.
+func npcAIArchetype(b *Actor) string {
+	if b == nil {
+		return "patrol"
+	}
+	if b.NpcType == 92 || (b.NpcType == 11 && b.Name == "便当盒") {
+		return "guard"
+	}
+	switch b.NpcType {
+	case 5, 6, 14, 1, 88:
+		return "hunter"
+	case 2, 11, 13, 99:
+		return "skirmisher"
+	}
+	switch b.Tier {
+	case "boss":
+		return "hunter"
+	case "hologram", "artisan":
+		return "skirmisher"
+	default:
+		return "patrol"
+	}
+}
+
+func computeNpcIdleMove(b *Actor, arch string) (mx, my, yaw float64) {
+	homeX, homeY := b.X, b.Y
+	if b.NPC != nil {
+		homeX, homeY = b.NPC.HomeX, b.NPC.HomeY
+	}
+	phase := b.BotPatrolAngle
+	hDx := WrapDelta(homeX-b.X, MapSize)
+	hDy := WrapDelta(homeY-b.Y, MapSize)
+	hDist := math.Hypot(hDx, hDy)
+
+	switch arch {
+	case "guard":
+		// Hold near anchor; slow watch sway and brief periodic patrol step within 1.4m
+		if hDist > 1.8 {
+			return hDx / hDist, hDy / hDist, math.Atan2(hDy, hDx)
+		}
+		scan := math.Mod(phase+float64(b.ID%7)*0.7, math.Pi*2)
+		if scan > math.Pi*1.15 {
+			return 0, 0, math.Atan2(math.Sin(phase*0.5), math.Cos(phase*0.5))
+		}
+		mx, my = math.Cos(phase)*0.55, math.Sin(phase)*0.55
+		return mx, my, math.Atan2(my, mx)
+
+	case "skirmisher":
+		// Elliptical / figure-8 tactical patrol tilted uniquely per NPC ID within 3.4m anchor
+		tilt := float64(b.ID%12) * (math.Pi / 6.0)
+		tx := homeX + math.Cos(phase)*3.2*math.Cos(tilt) - math.Sin(phase*2)*1.6*math.Sin(tilt)
+		ty := homeY + math.Cos(phase)*3.2*math.Sin(tilt) + math.Sin(phase*2)*1.6*math.Cos(tilt)
+		dx := WrapDelta(tx-b.X, MapSize)
+		dy := WrapDelta(ty-b.Y, MapSize)
+		d := math.Hypot(dx, dy)
+		if d < 0.25 {
+			return math.Cos(phase), math.Sin(phase), phase
+		}
+		return dx / d, dy / d, math.Atan2(dy, dx)
+
+	case "hunter":
+		// Wide cross-quadrant roaming track (up to ~8.5m around anchor)
+		tilt := float64(b.ID%8) * (math.Pi / 4.0)
+		rx := math.Cos(phase*0.75)*7.5*math.Cos(tilt) - math.Sin(phase*1.25)*5.5*math.Sin(tilt)
+		ry := math.Cos(phase*0.75)*7.5*math.Sin(tilt) + math.Sin(phase*1.25)*5.5*math.Cos(tilt)
+		tx := clampFloat(homeX+rx, 8, MapSize-8)
+		ty := clampFloat(homeY+ry, 8, MapSize-8)
+		dx := WrapDelta(tx-b.X, MapSize)
+		dy := WrapDelta(ty-b.Y, MapSize)
+		d := math.Hypot(dx, dy)
+		if d < 0.3 {
+			return math.Cos(phase), math.Sin(phase), phase
+		}
+		return dx / d, dy / d, math.Atan2(dy, dx)
+
+	default: // "patrol"
+		// Meander inside 2.3m tether with periodic observational pauses
+		if hDist > 2.3 {
+			return hDx / hDist, hDy / hDist, math.Atan2(hDy, hDx)
+		}
+		cycle := math.Mod(phase, math.Pi*2)
+		if cycle > math.Pi*1.45 {
+			return 0, 0, phase * 0.6
+		}
+		ang := phase + float64(b.ID%11)*0.55 + math.Sin(phase*1.7)*0.65
+		mx, my = math.Cos(ang), math.Sin(ang)
+		return mx, my, math.Atan2(my, mx)
+	}
+}
+
 func (w *SimWorld) fireBossDanmaku(z *MapZone, b *Actor) {
 	prof := w.gd.Weapons.Profiles["WG"]
-	b.AttackCD = 1.25
+	rate := npcAttackSpeedMult(b)
+	b.AttackCD = 1.25 / rate
 	for _, off := range []float64{-0.32, -0.16, 0, 0.16, 0.32} {
 		w.spawnProjectile(z, b, "bullet", b.AimYaw+off, prof.ProjectileMps*0.55, 16.0, "WG", 0.65, 0, 0, "", 0)
 	}
@@ -946,11 +1069,27 @@ func (w *SimWorld) fireBossDanmaku(z *MapZone, b *Actor) {
 }
 
 func (w *SimWorld) driveBot(b *Actor) {
-	b.BotPatrolAngle += Dt * 0.45
+	arch := npcAIArchetype(b)
+	angStep := 0.42
+	switch arch {
+	case "guard":
+		angStep = 0.28
+	case "skirmisher":
+		angStep = 0.56
+	case "hunter":
+		angStep = 0.36
+	}
+	b.BotPatrolAngle += Dt * angStep
 	b.BotThinkTimer -= Dt
 	b.BotStrafeTimer -= Dt
 	if b.BotStrafeTimer <= 0 {
-		b.BotStrafeTimer = 1.1
+		baseStrafe := 1.15
+		if arch == "skirmisher" {
+			baseStrafe = 0.85
+		} else if arch == "hunter" {
+			baseStrafe = 1.0 + float64(b.ID%3)*0.25
+		}
+		b.BotStrafeTimer = baseStrafe
 		if b.BotStrafeDir >= 0 {
 			b.BotStrafeDir = -1
 		} else {
@@ -962,7 +1101,8 @@ func (w *SimWorld) driveBot(b *Actor) {
 	if b.NPC != nil {
 		if b.NPC.AggroTargetID != 0 {
 			tgt := w.actors[b.NPC.AggroTargetID]
-			if tgt == nil || !tgt.Alive || tgt.MapID != b.MapID || isActorPhasedOrGhost(tgt) {
+			if tgt == nil || !tgt.Alive || tgt.MapID != b.MapID || isActorPhasedOrGhost(tgt) ||
+				w.isHiddenFrom(tgt, b, TorusDistSq(b.X, b.Y, tgt.X, tgt.Y, MapSize)) {
 				b.NPC.AggroTargetID = 0
 				b.NPC.AggroTimer = 0
 			}
@@ -1059,10 +1199,9 @@ func (w *SimWorld) driveBot(b *Actor) {
 		}
 	}
 
-	in := protocol.InputFrame{MoveX: math.Cos(b.BotPatrolAngle), MoveY: math.Sin(b.BotPatrolAngle)}
 	if nearest == nil {
-		in.AimYaw = b.BotPatrolAngle
-		b.LastInput = in
+		mx, my, yaw := computeNpcIdleMove(b, arch)
+		b.LastInput = protocol.InputFrame{MoveX: mx, MoveY: my, AimYaw: yaw}
 		return
 	}
 
@@ -1074,7 +1213,7 @@ func (w *SimWorld) driveBot(b *Actor) {
 	}
 	fx, fy := dx/dist, dy/dist
 	sx, sy := -fy*b.BotStrafeDir, fx*b.BotStrafeDir
-	in.AimYaw = math.Atan2(dy, dx)
+	in := protocol.InputFrame{AimYaw: math.Atan2(dy, dx)}
 
 	wepKey := w.equippedWeaponKey(b)
 	isCloseMelee := wepKey == "WK" || wepKey == "WP" || wepKey == "WN"
@@ -1092,8 +1231,16 @@ func (w *SimWorld) driveBot(b *Actor) {
 		idealMin, idealMax = 2.2, 4.0
 	}
 
-	switch b.Tier {
-	case "minion":
+	switch arch {
+	case "guard":
+		if dist > atkRange*0.95 {
+			in.MoveX, in.MoveY = fx*0.65, fy*0.65
+		} else if dist < idealMin*0.65 {
+			in.MoveX, in.MoveY = -fx*0.6, -fy*0.6
+		} else {
+			in.MoveX, in.MoveY = 0, 0
+		}
+	case "patrol":
 		if dist > idealMax {
 			in.MoveX, in.MoveY = fx, fy
 		} else if dist < idealMin*0.75 {
@@ -1101,15 +1248,15 @@ func (w *SimWorld) driveBot(b *Actor) {
 		} else {
 			in.MoveX, in.MoveY = 0, 0
 		}
-	case "hologram":
+	case "skirmisher":
 		if dist > idealMax {
-			in.MoveX, in.MoveY = fx*0.85+sx*0.4, fy*0.85+sy*0.4
+			in.MoveX, in.MoveY = fx*0.85+sx*0.42, fy*0.85+sy*0.42
 		} else if dist < idealMin {
-			in.MoveX, in.MoveY = -fx*0.8+sx*0.5, -fy*0.8+sy*0.5
+			in.MoveX, in.MoveY = -fx*0.82+sx*0.52, -fy*0.82+sy*0.52
 		} else {
-			in.MoveX, in.MoveY = sx*0.8, sy*0.8
+			in.MoveX, in.MoveY = sx*0.85, sy*0.85
 		}
-	default: // artisan & boss: full-speed aggressive weaving + mobility + skills
+	default: // "hunter": full-speed aggressive weaving + mobility + skills
 		if dist > idealMax {
 			in.MoveX, in.MoveY = fx*0.85+sx*0.5, fy*0.85+sy*0.5
 		} else if dist < idealMin {
@@ -1134,12 +1281,13 @@ func (w *SimWorld) driveBot(b *Actor) {
 	case "boss":
 		cadence = 0.62
 	}
+	rate := npcAttackSpeedMult(b)
 
 	if b.BotThinkTimer <= 0 && b.AttackCD == 0 && dist <= atkRange {
 		if b.NpcType == 6 && b.Name == "Acg_Xilin" {
 			if z := w.zones[b.MapID]; z != nil {
 				w.fireBossDanmaku(z, b)
-				b.BotThinkTimer = 1.3
+				b.BotThinkTimer = 1.3 / rate
 				b.LastInput = in
 				return
 			}
@@ -1149,7 +1297,7 @@ func (w *SimWorld) driveBot(b *Actor) {
 		} else {
 			in.ActionBit |= protocol.ActionAttack
 		}
-		b.BotThinkTimer = cadence
+		b.BotThinkTimer = cadence / rate
 	}
 
 	// WD bots detonate armed mines when target comes within blast radius

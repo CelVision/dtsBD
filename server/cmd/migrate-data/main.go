@@ -23,7 +23,14 @@ var (
 func main() {
 	src := flag.String("src", "../backend/gamedata/config", "legacy PHP/JSON config directory")
 	dst := flag.String("dst", "./data", "target normalized Go JSON data directory")
+	forceOverwrite := flag.Bool("force-overwrite-catalog", false, "override protection and overwrite catalog-migrated server/data files")
 	flag.Parse()
+
+	if !*forceOverwrite {
+		if info, err := os.Stat(filepath.Join(*dst, "items")); err == nil && info.IsDir() {
+			log.Fatalf("refusing to run legacy migrate-data: %s/items catalog is already the source of truth (use catalog-ctl, or pass -force-overwrite-catalog if intentional)", *dst)
+		}
+	}
 
 	if err := run(*src, *dst); err != nil {
 		log.Fatalf("migration failed: %v", err)

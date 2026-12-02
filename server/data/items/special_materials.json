@@ -1,0 +1,4020 @@
+{
+  "version": "dts2d-catalog-v1",
+  "category": "special_materials",
+  "items": [
+    {
+      "templateId": "itm_be_129d8df9",
+      "name": "电池",
+      "kind": "BE",
+      "effect": 2,
+      "stack": 1,
+      "behaviorId": "util_battery",
+      "tags": [
+        "name:电池"
+      ]
+    },
+    {
+      "templateId": "itm_be_b066eafd",
+      "name": "电池",
+      "kind": "BE",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "util_battery",
+      "tags": [
+        "name:电池"
+      ]
+    },
+    {
+      "templateId": "itm_br_2760067e",
+      "name": "探测器电池",
+      "kind": "BR",
+      "effect": 2,
+      "stack": 1,
+      "behaviorId": "util_battery",
+      "tags": [
+        "name:探测器电池"
+      ]
+    },
+    {
+      "templateId": "itm_ee_pc_11b6d53a",
+      "name": "移动PC",
+      "kind": "EE",
+      "effect": 5,
+      "stack": 1,
+      "behaviorId": "util_mobile_pc",
+      "tags": [
+        "name:移动PC"
+      ]
+    },
+    {
+      "templateId": "itm_ee_pc_176bc1a8",
+      "name": "移动PC",
+      "kind": "EE",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "util_mobile_pc",
+      "tags": [
+        "name:移动PC"
+      ]
+    },
+    {
+      "templateId": "itm_ee_pc_53afa12d",
+      "name": "移动PC",
+      "kind": "EE",
+      "effect": 2,
+      "stack": 1,
+      "behaviorId": "util_mobile_pc",
+      "tags": [
+        "name:移动PC"
+      ]
+    },
+    {
+      "templateId": "itm_ee_pc_ba02e92c",
+      "name": "移动PC",
+      "kind": "EE",
+      "effect": 3,
+      "stack": 1,
+      "behaviorId": "util_mobile_pc",
+      "tags": [
+        "name:移动PC"
+      ]
+    },
+    {
+      "templateId": "itm_er_143e5903",
+      "name": "生命探测器",
+      "kind": "ER",
+      "effect": 7,
+      "stack": 1,
+      "behaviorId": "util_radar",
+      "tags": [
+        "name:生命探测器"
+      ]
+    },
+    {
+      "templateId": "itm_er_22c58783",
+      "name": "广域生命探测器",
+      "kind": "ER",
+      "effect": 5,
+      "stack": 1,
+      "meta": "2",
+      "behaviorId": "util_radar",
+      "params": {
+        "scanWide": true
+      },
+      "tags": [
+        "name:广域生命探测器"
+      ]
+    },
+    {
+      "templateId": "itm_er_4092b236",
+      "name": "生命探测器",
+      "kind": "ER",
+      "effect": 5,
+      "stack": 1,
+      "behaviorId": "util_radar",
+      "tags": [
+        "name:生命探测器"
+      ]
+    },
+    {
+      "templateId": "itm_er_432079db",
+      "name": "生命探测器",
+      "kind": "ER",
+      "effect": 3,
+      "stack": 1,
+      "behaviorId": "util_radar",
+      "tags": [
+        "name:生命探测器"
+      ]
+    },
+    {
+      "templateId": "itm_er_b46e76b7",
+      "name": "生命探测器",
+      "kind": "ER",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "util_radar",
+      "tags": [
+        "name:生命探测器"
+      ]
+    },
+    {
+      "templateId": "itm_er_f091d091",
+      "name": "广域生命探测器",
+      "kind": "ER",
+      "effect": 1,
+      "stack": 1,
+      "meta": "2",
+      "behaviorId": "util_radar",
+      "params": {
+        "scanWide": true
+      },
+      "tags": [
+        "name:广域生命探测器"
+      ]
+    },
+    {
+      "templateId": "itm_ew_034abfec",
+      "name": "瘴气发生器",
+      "kind": "EW",
+      "effect": 1,
+      "stack": 1,
+      "meta": "10",
+      "behaviorId": "util_weather",
+      "params": {
+        "weatherId": 10
+      },
+      "tags": [
+        "name:瘴气发生器"
+      ]
+    },
+    {
+      "templateId": "itm_ew_0c3493f7",
+      "name": "驱云弹",
+      "kind": "EW",
+      "effect": 1,
+      "stack": 1,
+      "meta": "1",
+      "behaviorId": "util_weather",
+      "params": {
+        "weatherId": 1
+      },
+      "tags": [
+        "name:驱云弹"
+      ]
+    },
+    {
+      "templateId": "itm_ew_3eebdc3a",
+      "name": "龙卷风发生器",
+      "kind": "EW",
+      "effect": 1,
+      "stack": 1,
+      "meta": "11",
+      "behaviorId": "util_weather",
+      "params": {
+        "weatherId": 11
+      },
+      "tags": [
+        "name:龙卷风发生器"
+      ]
+    },
+    {
+      "templateId": "itm_ew_455e3b54",
+      "name": "曾经的荣光（笑）-瘴气",
+      "kind": "EW",
+      "effect": 1,
+      "stack": 1,
+      "meta": "10",
+      "behaviorId": "util_weather",
+      "params": {
+        "weatherId": 10
+      },
+      "tags": [
+        "name:曾经的荣光（笑）-瘴气"
+      ]
+    },
+    {
+      "templateId": "itm_ew_6f8398c6",
+      "name": "天候棒",
+      "kind": "EW",
+      "effect": 1,
+      "stack": 1,
+      "meta": "98",
+      "behaviorId": "util_weather",
+      "params": {
+        "weatherId": 98
+      },
+      "tags": [
+        "name:天候棒"
+      ]
+    },
+    {
+      "templateId": "itm_ew_ad8f6268",
+      "name": "驱云弹（？）",
+      "kind": "EW",
+      "effect": 1,
+      "stack": 1,
+      "meta": "0",
+      "behaviorId": "util_weather",
+      "params": {
+        "weatherId": 0
+      },
+      "tags": [
+        "name:驱云弹（？）"
+      ]
+    },
+    {
+      "templateId": "itm_ew_af754459",
+      "name": "天气控制器",
+      "kind": "EW",
+      "effect": 1,
+      "stack": 1,
+      "meta": "97",
+      "behaviorId": "util_weather",
+      "params": {
+        "weatherId": 97
+      },
+      "tags": [
+        "name:天气控制器"
+      ]
+    },
+    {
+      "templateId": "itm_ew_bf2f7f93",
+      "name": "【风神的神德】",
+      "kind": "EW",
+      "effect": 1,
+      "stack": 1,
+      "meta": "6",
+      "behaviorId": "util_weather",
+      "params": {
+        "weatherId": 6
+      },
+      "tags": [
+        "name:【风神的神德】"
+      ]
+    },
+    {
+      "templateId": "itm_ew_ccb6c570",
+      "name": "造雾设备",
+      "kind": "EW",
+      "effect": 1,
+      "stack": 1,
+      "meta": "96",
+      "behaviorId": "util_weather",
+      "params": {
+        "weatherId": 96
+      },
+      "tags": [
+        "name:造雾设备"
+      ]
+    },
+    {
+      "templateId": "itm_ew_d3e893be",
+      "name": "暴风雪发生器",
+      "kind": "EW",
+      "effect": 1,
+      "stack": 1,
+      "meta": "12",
+      "behaviorId": "util_weather",
+      "params": {
+        "weatherId": 12
+      },
+      "tags": [
+        "name:暴风雪发生器"
+      ]
+    },
+    {
+      "templateId": "itm_ew_d8aba44d",
+      "name": "曾经的荣光-煤气",
+      "kind": "EW",
+      "effect": 1,
+      "stack": 1,
+      "meta": "10",
+      "behaviorId": "util_weather",
+      "params": {
+        "weatherId": 10
+      },
+      "tags": [
+        "name:曾经的荣光-煤气"
+      ]
+    },
+    {
+      "templateId": "itm_ew_e1c3bd32",
+      "name": "天气控制器",
+      "kind": "EW",
+      "effect": 1,
+      "stack": 1,
+      "meta": "99",
+      "behaviorId": "util_weather",
+      "params": {
+        "weatherId": 99
+      },
+      "tags": [
+        "name:天气控制器"
+      ]
+    },
+    {
+      "templateId": "itm_ew_e7c176e9",
+      "name": "冰雹发生器",
+      "kind": "EW",
+      "effect": 1,
+      "stack": 1,
+      "meta": "13",
+      "behaviorId": "util_weather",
+      "params": {
+        "weatherId": 13
+      },
+      "tags": [
+        "name:冰雹发生器"
+      ]
+    },
+    {
+      "templateId": "itm_fwb_b0d82c2e",
+      "name": "✦ЦВЙΨХЩΗЖФ✦",
+      "kind": "🎆B",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "story_deferred",
+      "tags": [
+        "name:✦ЦВЙΨХЩΗЖФ✦"
+      ]
+    },
+    {
+      "templateId": "itm_fwd_1a809194",
+      "name": "◆残火",
+      "kind": "🎆D",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "story_deferred",
+      "tags": [
+        "name:◆残火"
+      ]
+    },
+    {
+      "templateId": "itm_fwd_4f906e25",
+      "name": "☾意念数据☽",
+      "kind": "🎆D",
+      "effect": 2000,
+      "stack": 1,
+      "behaviorId": "story_deferred",
+      "tags": [
+        "name:☾意念数据☽"
+      ]
+    },
+    {
+      "templateId": "itm_fwd_7f6bbe72",
+      "name": "◆◆◆意念数据",
+      "kind": "🎆D",
+      "effect": 250,
+      "stack": 1,
+      "behaviorId": "story_deferred",
+      "tags": [
+        "name:◆◆◆意念数据"
+      ]
+    },
+    {
+      "templateId": "itm_fwd_a230c387",
+      "name": "◆意念数据",
+      "kind": "🎆D",
+      "effect": 10,
+      "stack": 1,
+      "behaviorId": "story_deferred",
+      "tags": [
+        "name:◆意念数据"
+      ]
+    },
+    {
+      "templateId": "itm_fwd_b6c17df9",
+      "name": "✦意念数据",
+      "kind": "🎆D",
+      "effect": 500,
+      "stack": 1,
+      "behaviorId": "story_deferred",
+      "tags": [
+        "name:✦意念数据"
+      ]
+    },
+    {
+      "templateId": "itm_fwd_c03faf5f",
+      "name": "★意念数据★",
+      "kind": "🎆D",
+      "effect": 1000,
+      "stack": 1,
+      "behaviorId": "story_deferred",
+      "tags": [
+        "name:★意念数据★"
+      ]
+    },
+    {
+      "templateId": "itm_fwd_cb39b07c",
+      "name": "☼残火·无畏的观念",
+      "kind": "🎆D",
+      "effect": 1000,
+      "stack": -1,
+      "behaviorId": "story_deferred",
+      "tags": [
+        "name:☼残火·无畏的观念"
+      ]
+    },
+    {
+      "templateId": "itm_fwh_1dbe8646",
+      "name": "★愈合数据★",
+      "kind": "🎆H",
+      "effect": 350,
+      "stack": -1,
+      "behaviorId": "story_deferred",
+      "tags": [
+        "name:★愈合数据★"
+      ]
+    },
+    {
+      "templateId": "itm_fwh_39f907a5",
+      "name": "◆愈合数据",
+      "kind": "🎆H",
+      "effect": 5,
+      "stack": -1,
+      "behaviorId": "story_deferred",
+      "tags": [
+        "name:◆愈合数据"
+      ]
+    },
+    {
+      "templateId": "itm_fwh_426e4649",
+      "name": "✦愈合数据",
+      "kind": "🎆H",
+      "effect": 120,
+      "stack": -1,
+      "behaviorId": "story_deferred",
+      "tags": [
+        "name:✦愈合数据"
+      ]
+    },
+    {
+      "templateId": "itm_fwh_6de8a1b6",
+      "name": "◆篝火",
+      "kind": "🎆H",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "story_deferred",
+      "tags": [
+        "name:◆篝火"
+      ]
+    },
+    {
+      "templateId": "itm_fwh_a41bc090",
+      "name": "◆◆◆愈合数据",
+      "kind": "🎆H",
+      "effect": 60,
+      "stack": -1,
+      "behaviorId": "story_deferred",
+      "tags": [
+        "name:◆◆◆愈合数据"
+      ]
+    },
+    {
+      "templateId": "itm_fwh_e12a8f7a",
+      "name": "☼篝火·永昼的加护",
+      "kind": "🎆H",
+      "effect": 1500,
+      "stack": -1,
+      "behaviorId": "story_deferred",
+      "tags": [
+        "name:☼篝火·永昼的加护"
+      ]
+    },
+    {
+      "templateId": "itm_fwh_eaa6bef3",
+      "name": "☾愈合数据☽",
+      "kind": "🎆H",
+      "effect": 500,
+      "stack": -1,
+      "behaviorId": "story_deferred",
+      "tags": [
+        "name:☾愈合数据☽"
+      ]
+    },
+    {
+      "templateId": "itm_fwo_64dc3c29",
+      "name": "◆永火",
+      "kind": "🎆O",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "story_deferred",
+      "tags": [
+        "name:◆永火"
+      ]
+    },
+    {
+      "templateId": "itm_fwo_65c67c98",
+      "name": "☼永火·不灭的意志",
+      "kind": "🎆O",
+      "effect": 1000,
+      "stack": -1,
+      "behaviorId": "story_deferred",
+      "tags": [
+        "name:☼永火·不灭的意志"
+      ]
+    },
+    {
+      "templateId": "itm_fwo_85a6019d",
+      "name": "✦生命数据",
+      "kind": "🎆O",
+      "effect": 100,
+      "stack": 1,
+      "behaviorId": "story_deferred",
+      "tags": [
+        "name:✦生命数据"
+      ]
+    },
+    {
+      "templateId": "itm_fwo_896a90f0",
+      "name": "◆生命数据",
+      "kind": "🎆O",
+      "effect": 3,
+      "stack": 1,
+      "behaviorId": "story_deferred",
+      "tags": [
+        "name:◆生命数据"
+      ]
+    },
+    {
+      "templateId": "itm_fwo_9a7d777a",
+      "name": "◆◆◆生命数据",
+      "kind": "🎆O",
+      "effect": 50,
+      "stack": 1,
+      "behaviorId": "story_deferred",
+      "tags": [
+        "name:◆◆◆生命数据"
+      ]
+    },
+    {
+      "templateId": "itm_fwo_9ac100ff",
+      "name": "★生命数据★",
+      "kind": "🎆O",
+      "effect": 250,
+      "stack": 1,
+      "behaviorId": "story_deferred",
+      "tags": [
+        "name:★生命数据★"
+      ]
+    },
+    {
+      "templateId": "itm_fwo_a5e05d7e",
+      "name": "☾生命数据☽",
+      "kind": "🎆O",
+      "effect": 500,
+      "stack": 1,
+      "behaviorId": "story_deferred",
+      "tags": [
+        "name:☾生命数据☽"
+      ]
+    },
+    {
+      "templateId": "itm_fwv_15c16acf",
+      "name": "✦熟练数据",
+      "kind": "🎆V",
+      "effect": 75,
+      "stack": 1,
+      "behaviorId": "story_deferred",
+      "tags": [
+        "name:✦熟练数据"
+      ]
+    },
+    {
+      "templateId": "itm_fwv_2fafb9ec",
+      "name": "★熟练数据★",
+      "kind": "🎆V",
+      "effect": 400,
+      "stack": 1,
+      "behaviorId": "story_deferred",
+      "tags": [
+        "name:★熟练数据★"
+      ]
+    },
+    {
+      "templateId": "itm_fwv_39440e9a",
+      "name": "◆◆◆熟练数据",
+      "kind": "🎆V",
+      "effect": 100,
+      "stack": 1,
+      "behaviorId": "story_deferred",
+      "tags": [
+        "name:◆◆◆熟练数据"
+      ]
+    },
+    {
+      "templateId": "itm_fwv_580961e1",
+      "name": "◆熟练数据",
+      "kind": "🎆V",
+      "effect": 5,
+      "stack": 1,
+      "behaviorId": "story_deferred",
+      "tags": [
+        "name:◆熟练数据"
+      ]
+    },
+    {
+      "templateId": "itm_fwv_716bf5eb",
+      "name": "☼埋火·无尽的知识",
+      "kind": "🎆V",
+      "effect": 1000,
+      "stack": -1,
+      "behaviorId": "story_deferred",
+      "tags": [
+        "name:☼埋火·无尽的知识"
+      ]
+    },
+    {
+      "templateId": "itm_fwv_b11121f1",
+      "name": "☾熟练数据☽",
+      "kind": "🎆V",
+      "effect": 1000,
+      "stack": 1,
+      "behaviorId": "story_deferred",
+      "tags": [
+        "name:☾熟练数据☽"
+      ]
+    },
+    {
+      "templateId": "itm_fwv_da7991a8",
+      "name": "◆埋火",
+      "kind": "🎆V",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "story_deferred",
+      "tags": [
+        "name:◆埋火"
+      ]
+    },
+    {
+      "templateId": "itm_fy_02b82330",
+      "name": "浮☆云",
+      "kind": "fy",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "pack_fy",
+      "tags": [
+        "name:浮☆云"
+      ]
+    },
+    {
+      "templateId": "itm_p000_grand_opening_db01fdc7",
+      "name": "GRAND OPENING 「开门大吉」",
+      "kind": "p000",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "pack_vol1",
+      "tags": [
+        "name:GRAND OPENING 「开门大吉」"
+      ]
+    },
+    {
+      "templateId": "itm_p0c_catch_them_all_93f640a3",
+      "name": "CATCH THEM ALL 「全部收集」",
+      "kind": "p0C",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "pack_vol1",
+      "tags": [
+        "name:CATCH THEM ALL 「全部收集」"
+      ]
+    },
+    {
+      "templateId": "itm_p0d_sudden_breaker_119af38a",
+      "name": "SUDDEN BREAKER 「突然爆裂」",
+      "kind": "p0D",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "pack_vol1",
+      "tags": [
+        "name:SUDDEN BREAKER 「突然爆裂」"
+      ]
+    },
+    {
+      "templateId": "itm_p0f_born_from_wish_c1bd1407",
+      "name": "BORN FROM WISH 「幻想啼音」",
+      "kind": "p0F",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "pack_vol1",
+      "tags": [
+        "name:BORN FROM WISH 「幻想啼音」"
+      ]
+    },
+    {
+      "templateId": "itm_p0g_shoot_the_core_a1fdc8dc",
+      "name": "SHOOT THE CORE 「射击核心」",
+      "kind": "p0G",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "pack_vol1",
+      "tags": [
+        "name:SHOOT THE CORE 「射击核心」"
+      ]
+    },
+    {
+      "templateId": "itm_p0k_pave_the_way_6b923730",
+      "name": "PAVE THE WAY 「斩开前路」",
+      "kind": "p0K",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "pack_vol1",
+      "tags": [
+        "name:PAVE THE WAY 「斩开前路」"
+      ]
+    },
+    {
+      "templateId": "itm_p0o1_special_tech_cce0af3d",
+      "name": "SPECIAL TECH 「特选科技」",
+      "kind": "p0O1",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "pack_vol1",
+      "tags": [
+        "name:SPECIAL TECH 「特选科技」"
+      ]
+    },
+    {
+      "templateId": "itm_p0p_future_bash_20da4e96",
+      "name": "FUTURE BASH 「打出未来」",
+      "kind": "p0P",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "pack_vol1",
+      "tags": [
+        "name:FUTURE BASH 「打出未来」"
+      ]
+    },
+    {
+      "templateId": "itm_p1e_76dd86aa",
+      "name": "防具补给包",
+      "kind": "p1E",
+      "effect": 1,
+      "stack": 3,
+      "behaviorId": "pack_init_equip",
+      "params": {
+        "starterOnly": true
+      },
+      "tags": [
+        "name:防具补给包",
+        "origin:starter"
+      ]
+    },
+    {
+      "templateId": "itm_p1i_fdf414de",
+      "name": "道具补给包",
+      "kind": "p1I",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "pack_init_item",
+      "params": {
+        "starterOnly": true
+      },
+      "tags": [
+        "name:道具补给包",
+        "origin:starter"
+      ]
+    },
+    {
+      "templateId": "itm_p1w_1fada662",
+      "name": "武器补给包",
+      "kind": "p1W",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "pack_init_wep",
+      "params": {
+        "starterOnly": true
+      },
+      "tags": [
+        "name:武器补给包",
+        "origin:starter"
+      ]
+    },
+    {
+      "templateId": "itm_p_55a261f8",
+      "name": "银白盒子",
+      "kind": "p",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "p",
+        "s"
+      ],
+      "behaviorId": "pack_box",
+      "tags": [
+        "name:银白盒子"
+      ]
+    },
+    {
+      "templateId": "itm_p_9903525a",
+      "name": "残存的礼品盒",
+      "kind": "p",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "pack_present",
+      "tags": [
+        "name:残存的礼品盒"
+      ]
+    },
+    {
+      "templateId": "itm_p_fcac2970",
+      "name": "礼品盒",
+      "kind": "p",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "pack_present",
+      "tags": [
+        "name:礼品盒"
+      ]
+    },
+    {
+      "templateId": "itm_pm2_9e08bb12",
+      "name": "■饱含篝酱怨念的音波搅拌特制篝酱■",
+      "kind": "PM2",
+      "effect": 120,
+      "stack": 5,
+      "flags": [
+        "V"
+      ],
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:■饱含篝酱怨念的音波搅拌特制篝酱■"
+      ]
+    },
+    {
+      "templateId": "itm_ps_55d07228",
+      "name": "银白盒子",
+      "kind": "ps",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "pack_box",
+      "tags": [
+        "name:银白盒子"
+      ]
+    },
+    {
+      "templateId": "itm_u_bffbd1aa",
+      "name": "☆混沌人肉探雷车★",
+      "kind": "U",
+      "effect": 750,
+      "stack": 1,
+      "behaviorId": "util_minesweeper",
+      "tags": [
+        "name:☆混沌人肉探雷车★"
+      ]
+    },
+    {
+      "templateId": "itm_vc_06cdbe67",
+      "name": "投系速成书",
+      "kind": "VC",
+      "effect": 254,
+      "stack": 2,
+      "behaviorId": "book_prof",
+      "tags": [
+        "name:投系速成书"
+      ]
+    },
+    {
+      "templateId": "itm_vc_26af220e",
+      "name": "《投系指南》",
+      "kind": "VC",
+      "effect": 30,
+      "stack": 1,
+      "behaviorId": "book_prof",
+      "tags": [
+        "name:《投系指南》"
+      ]
+    },
+    {
+      "templateId": "itm_vc_42a7156b",
+      "name": "《小黄的常磐之力》",
+      "kind": "VC",
+      "effect": 300,
+      "stack": 1,
+      "behaviorId": "book_prof",
+      "tags": [
+        "name:《小黄的常磐之力》"
+      ]
+    },
+    {
+      "templateId": "itm_vc_71eeab98",
+      "name": "《投系指南》",
+      "kind": "VC",
+      "effect": 25,
+      "stack": 1,
+      "behaviorId": "book_prof",
+      "tags": [
+        "name:《投系指南》"
+      ]
+    },
+    {
+      "templateId": "itm_vc_9d633927",
+      "name": "《飞镖投掷法》",
+      "kind": "VC",
+      "effect": 20,
+      "stack": 2,
+      "behaviorId": "book_prof",
+      "tags": [
+        "name:《飞镖投掷法》"
+      ]
+    },
+    {
+      "templateId": "itm_vc_e807d1b1",
+      "name": "《网球王子》",
+      "kind": "VC",
+      "effect": 20,
+      "stack": 4,
+      "behaviorId": "book_prof",
+      "tags": [
+        "name:《网球王子》"
+      ]
+    },
+    {
+      "templateId": "itm_vd_25170639",
+      "name": "《化学课本》",
+      "kind": "VD",
+      "effect": 20,
+      "stack": 2,
+      "behaviorId": "book_prof",
+      "tags": [
+        "name:《化学课本》"
+      ]
+    },
+    {
+      "templateId": "itm_vd_3b51a5a3",
+      "name": "《蘑菇种植指南》",
+      "kind": "VD",
+      "effect": 300,
+      "stack": 1,
+      "behaviorId": "book_prof",
+      "tags": [
+        "name:《蘑菇种植指南》"
+      ]
+    },
+    {
+      "templateId": "itm_vd_5061f292",
+      "name": "《爆系指南》",
+      "kind": "VD",
+      "effect": 25,
+      "stack": 1,
+      "behaviorId": "book_prof",
+      "tags": [
+        "name:《爆系指南》"
+      ]
+    },
+    {
+      "templateId": "itm_vd_6b87a5e6",
+      "name": "爆系速成书",
+      "kind": "VD",
+      "effect": 255,
+      "stack": 2,
+      "behaviorId": "book_prof",
+      "tags": [
+        "name:爆系速成书"
+      ]
+    },
+    {
+      "templateId": "itm_vd_a10d47eb",
+      "name": "《爆系指南》",
+      "kind": "VD",
+      "effect": 30,
+      "stack": 1,
+      "behaviorId": "book_prof",
+      "tags": [
+        "name:《爆系指南》"
+      ]
+    },
+    {
+      "templateId": "itm_vd_w_b6511876",
+      "name": "《新机动战记高达W》",
+      "kind": "VD",
+      "effect": 20,
+      "stack": 4,
+      "behaviorId": "book_prof",
+      "tags": [
+        "name:《新机动战记高达W》"
+      ]
+    },
+    {
+      "templateId": "itm_vf_06a6e26f",
+      "name": "《灵系指南》",
+      "kind": "VF",
+      "effect": 30,
+      "stack": 1,
+      "behaviorId": "book_prof",
+      "tags": [
+        "name:《灵系指南》"
+      ]
+    },
+    {
+      "templateId": "itm_vf_086da4e0",
+      "name": "《灵系指南》",
+      "kind": "VF",
+      "effect": 25,
+      "stack": 1,
+      "behaviorId": "book_prof",
+      "tags": [
+        "name:《灵系指南》"
+      ]
+    },
+    {
+      "templateId": "itm_vf_426b9cd3",
+      "name": "《魔导师速成攻略》",
+      "kind": "VF",
+      "effect": 233,
+      "stack": 1,
+      "behaviorId": "book_prof",
+      "tags": [
+        "name:《魔导师速成攻略》"
+      ]
+    },
+    {
+      "templateId": "itm_vf_4d28f8a9",
+      "name": "《东方幻想乡》",
+      "kind": "VF",
+      "effect": 120,
+      "stack": 1,
+      "behaviorId": "book_prof",
+      "tags": [
+        "name:《东方幻想乡》"
+      ]
+    },
+    {
+      "templateId": "itm_vf_5ad54adc",
+      "name": "《东方永夜抄》",
+      "kind": "VF",
+      "effect": 20,
+      "stack": 4,
+      "behaviorId": "book_prof",
+      "tags": [
+        "name:《东方永夜抄》"
+      ]
+    },
+    {
+      "templateId": "itm_vf_7b24471e",
+      "name": "《太极拳指南》",
+      "kind": "VF",
+      "effect": 20,
+      "stack": 2,
+      "behaviorId": "book_prof",
+      "tags": [
+        "name:《太极拳指南》"
+      ]
+    },
+    {
+      "templateId": "itm_vf_d6297e96",
+      "name": "灵系速成书",
+      "kind": "VF",
+      "effect": 256,
+      "stack": 2,
+      "behaviorId": "book_prof",
+      "tags": [
+        "name:灵系速成书"
+      ]
+    },
+    {
+      "templateId": "itm_vg_7d22fad9",
+      "name": "《魔法少女奈叶》",
+      "kind": "VG",
+      "effect": 20,
+      "stack": 4,
+      "behaviorId": "book_prof",
+      "tags": [
+        "name:《魔法少女奈叶》"
+      ]
+    },
+    {
+      "templateId": "itm_vg_8383ffaf",
+      "name": "《射系指南》",
+      "kind": "VG",
+      "effect": 30,
+      "stack": 1,
+      "behaviorId": "book_prof",
+      "tags": [
+        "name:《射系指南》"
+      ]
+    },
+    {
+      "templateId": "itm_vg_9402f28d",
+      "name": "《枪械杂志》",
+      "kind": "VG",
+      "effect": 20,
+      "stack": 2,
+      "behaviorId": "book_prof",
+      "tags": [
+        "name:《枪械杂志》"
+      ]
+    },
+    {
+      "templateId": "itm_vg_9535fe35",
+      "name": "射系速成书",
+      "kind": "VG",
+      "effect": 253,
+      "stack": 2,
+      "behaviorId": "book_prof",
+      "tags": [
+        "name:射系速成书"
+      ]
+    },
+    {
+      "templateId": "itm_vg_a27a1d98",
+      "name": "《射系指南》",
+      "kind": "VG",
+      "effect": 25,
+      "stack": 1,
+      "behaviorId": "book_prof",
+      "tags": [
+        "name:《射系指南》"
+      ]
+    },
+    {
+      "templateId": "itm_vk_408ed290",
+      "name": "《斩系指南》",
+      "kind": "VK",
+      "effect": 25,
+      "stack": 1,
+      "behaviorId": "book_prof",
+      "tags": [
+        "name:《斩系指南》"
+      ]
+    },
+    {
+      "templateId": "itm_vk_51e2fb84",
+      "name": "《寻星流奥义书》",
+      "kind": "VK",
+      "effect": 300,
+      "stack": 1,
+      "behaviorId": "book_prof",
+      "tags": [
+        "name:《寻星流奥义书》"
+      ]
+    },
+    {
+      "templateId": "itm_vk_5b2c8f9e",
+      "name": "《剑道社教材》",
+      "kind": "VK",
+      "effect": 20,
+      "stack": 2,
+      "behaviorId": "book_prof",
+      "tags": [
+        "name:《剑道社教材》"
+      ]
+    },
+    {
+      "templateId": "itm_vk_6c41f276",
+      "name": "《斩系指南》",
+      "kind": "VK",
+      "effect": 30,
+      "stack": 1,
+      "behaviorId": "book_prof",
+      "tags": [
+        "name:《斩系指南》"
+      ]
+    },
+    {
+      "templateId": "itm_vk_877148b7",
+      "name": "斩系速成书",
+      "kind": "VK",
+      "effect": 252,
+      "stack": 2,
+      "behaviorId": "book_prof",
+      "tags": [
+        "name:斩系速成书"
+      ]
+    },
+    {
+      "templateId": "itm_vk_d64ae797",
+      "name": "《寒蝉鸣泣之时》",
+      "kind": "VK",
+      "effect": 20,
+      "stack": 4,
+      "behaviorId": "book_prof",
+      "tags": [
+        "name:《寒蝉鸣泣之时》"
+      ]
+    },
+    {
+      "templateId": "itm_vp_0ea7d9fb",
+      "name": "《北斗神拳》",
+      "kind": "VP",
+      "effect": 20,
+      "stack": 4,
+      "behaviorId": "book_prof",
+      "tags": [
+        "name:《北斗神拳》"
+      ]
+    },
+    {
+      "templateId": "itm_vp_12ef606d",
+      "name": "《殴系指南》",
+      "kind": "VP",
+      "effect": 30,
+      "stack": 1,
+      "behaviorId": "book_prof",
+      "tags": [
+        "name:《殴系指南》"
+      ]
+    },
+    {
+      "templateId": "itm_vp_1f2a8d42",
+      "name": "《哲♂学》",
+      "kind": "VP",
+      "effect": 30,
+      "stack": 2,
+      "behaviorId": "book_prof",
+      "tags": [
+        "name:《哲♂学》"
+      ]
+    },
+    {
+      "templateId": "itm_vp_bc73cd93",
+      "name": "《殴系指南》",
+      "kind": "VP",
+      "effect": 25,
+      "stack": 1,
+      "behaviorId": "book_prof",
+      "tags": [
+        "name:《殴系指南》"
+      ]
+    },
+    {
+      "templateId": "itm_vp_e3375726",
+      "name": "殴系速成书",
+      "kind": "VP",
+      "effect": 251,
+      "stack": 2,
+      "behaviorId": "book_prof",
+      "tags": [
+        "name:殴系速成书"
+      ]
+    },
+    {
+      "templateId": "itm_vp_fabd4260",
+      "name": "《防身术图解》",
+      "kind": "VP",
+      "effect": 20,
+      "stack": 2,
+      "behaviorId": "book_prof",
+      "tags": [
+        "name:《防身术图解》"
+      ]
+    },
+    {
+      "templateId": "itm_vs_89a0c934",
+      "name": "《黑暗兵法·素材复用之卷》",
+      "kind": "VS",
+      "effect": 1,
+      "stack": 1,
+      "meta": "tl_cstick",
+      "behaviorId": "book_vs",
+      "params": {
+        "learnSkillId": "tl_cstick"
+      },
+      "tags": [
+        "name:《黑暗兵法·素材复用之卷》"
+      ]
+    },
+    {
+      "templateId": "itm_vs_coc7_8c429fee",
+      "name": "《COC7规则书·偷天换日之卷》",
+      "kind": "VS",
+      "effect": 1,
+      "stack": 1,
+      "meta": "tl_pickpocket",
+      "behaviorId": "book_vs",
+      "params": {
+        "learnSkillId": "tl_pickpocket"
+      },
+      "tags": [
+        "name:《COC7规则书·偷天换日之卷》"
+      ]
+    },
+    {
+      "templateId": "itm_vv_6a8dc5e0",
+      "name": "奇特数据",
+      "kind": "VV",
+      "effect": 101,
+      "stack": 1,
+      "behaviorId": "book_prof",
+      "tags": [
+        "name:奇特数据"
+      ]
+    },
+    {
+      "templateId": "itm_vv_acfun_54f8ecab",
+      "name": "《ACFUN大逃杀攻略》",
+      "kind": "VV",
+      "effect": 20,
+      "stack": 4,
+      "behaviorId": "book_prof",
+      "tags": [
+        "name:《ACFUN大逃杀攻略》"
+      ]
+    },
+    {
+      "templateId": "itm_vv_br_8cd7fae4",
+      "name": "《BR大逃杀》",
+      "kind": "VV",
+      "effect": 20,
+      "stack": 2,
+      "behaviorId": "book_prof",
+      "tags": [
+        "name:《BR大逃杀》"
+      ]
+    },
+    {
+      "templateId": "itm_vv_c187362f",
+      "name": "《董子语录》",
+      "kind": "VV",
+      "effect": 153,
+      "stack": 1,
+      "flags": [
+        "Z"
+      ],
+      "behaviorId": "book_prof",
+      "tags": [
+        "name:《董子语录》"
+      ]
+    },
+    {
+      "templateId": "itm_vv_c67e9cfe",
+      "name": "蝙蝠侠速成书",
+      "kind": "VV",
+      "effect": 1234,
+      "stack": 1,
+      "behaviorId": "book_prof",
+      "tags": [
+        "name:蝙蝠侠速成书"
+      ]
+    },
+    {
+      "templateId": "itm_vv_scp_006_45284819",
+      "name": "SCP-006",
+      "kind": "VV",
+      "effect": 60,
+      "stack": 1,
+      "behaviorId": "book_prof",
+      "tags": [
+        "name:SCP-006"
+      ]
+    },
+    {
+      "templateId": "itm_x_0189ad0e",
+      "name": "腿",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "x"
+      ],
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:腿"
+      ]
+    },
+    {
+      "templateId": "itm_x_019b9916",
+      "name": "纳西妲真是太对我叉批辣，我好想和小草神■■■🥵🥵🥵",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:纳西妲真是太对我叉批辣，我好想和小草神■■■🥵🥵🥵"
+      ]
+    },
+    {
+      "templateId": "itm_x_02246efb",
+      "name": "水晶方块",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:水晶方块"
+      ]
+    },
+    {
+      "templateId": "itm_x_04264280",
+      "name": "金色方块",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:金色方块"
+      ]
+    },
+    {
+      "templateId": "itm_x_07f549ef",
+      "name": "安雅人体冰雕",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "util_anya_ice",
+      "tags": [
+        "name:安雅人体冰雕"
+      ]
+    },
+    {
+      "templateId": "itm_x_088d019a",
+      "name": "脸",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:脸"
+      ]
+    },
+    {
+      "templateId": "itm_x_0c52c115",
+      "name": "黄色方块",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:黄色方块"
+      ]
+    },
+    {
+      "templateId": "itm_x_0d3f52b2",
+      "name": "☆八星认证☆",
+      "kind": "X",
+      "effect": 8,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:☆八星认证☆"
+      ]
+    },
+    {
+      "templateId": "itm_x_0d65ff3b",
+      "name": "团子玩偶",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:团子玩偶"
+      ]
+    },
+    {
+      "templateId": "itm_x_1213d9f8",
+      "name": "增幅设备",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:增幅设备"
+      ]
+    },
+    {
+      "templateId": "itm_x_253fe14a",
+      "name": "☆博丽护符☆",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:☆博丽护符☆"
+      ]
+    },
+    {
+      "templateId": "itm_x_29f2c0a5",
+      "name": "「电子龙」-仮",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:「电子龙」-仮"
+      ]
+    },
+    {
+      "templateId": "itm_x_2cc1fdd2",
+      "name": "★神卡认证★",
+      "kind": "X",
+      "effect": 12,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:★神卡认证★"
+      ]
+    },
+    {
+      "templateId": "itm_x_32011da4",
+      "name": "蓝宝石方块",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:蓝宝石方块"
+      ]
+    },
+    {
+      "templateId": "itm_x_359040ec",
+      "name": "「破龙剑士」-仮",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:「破龙剑士」-仮"
+      ]
+    },
+    {
+      "templateId": "itm_x_36b80c46",
+      "name": "白色方块",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:白色方块"
+      ]
+    },
+    {
+      "templateId": "itm_x_3c1eca1f",
+      "name": "空白符卡",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:空白符卡"
+      ]
+    },
+    {
+      "templateId": "itm_x_443a0e7d",
+      "name": "悲叹之种",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "params": {
+        "dynamicOnly": true
+      },
+      "tags": [
+        "name:悲叹之种",
+        "origin:dynamic"
+      ]
+    },
+    {
+      "templateId": "itm_x_45ffd2a9",
+      "name": "蓝色方块",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:蓝色方块"
+      ]
+    },
+    {
+      "templateId": "itm_x_47a34f53",
+      "name": "绿色方块",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:绿色方块"
+      ]
+    },
+    {
+      "templateId": "itm_x_487a5f5c",
+      "name": "密封的酒瓶",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:密封的酒瓶"
+      ]
+    },
+    {
+      "templateId": "itm_x_4a742e25",
+      "name": "★时停怀表★",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:★时停怀表★"
+      ]
+    },
+    {
+      "templateId": "itm_x_4d3e2a3a",
+      "name": "恐龙玩偶",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:恐龙玩偶"
+      ]
+    },
+    {
+      "templateId": "itm_x_5497ab57",
+      "name": "「绝对防御将军」-仮",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:「绝对防御将军」-仮"
+      ]
+    },
+    {
+      "templateId": "itm_x_55c79c47",
+      "name": "黑色方块",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:黑色方块"
+      ]
+    },
+    {
+      "templateId": "itm_x_59eaf2a2",
+      "name": "非法枪械部件",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:非法枪械部件"
+      ]
+    },
+    {
+      "templateId": "itm_x_5ed2001e",
+      "name": "幻之使魔",
+      "kind": "X",
+      "effect": 70,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:幻之使魔"
+      ]
+    },
+    {
+      "templateId": "itm_x_61789bba",
+      "name": "信管",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:信管"
+      ]
+    },
+    {
+      "templateId": "itm_x_65b76b4a",
+      "name": "「恶魔召唤」-仮",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:「恶魔召唤」-仮"
+      ]
+    },
+    {
+      "templateId": "itm_x_6c5788e1",
+      "name": "永恒之桶",
+      "kind": "X",
+      "effect": 110,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:永恒之桶"
+      ]
+    },
+    {
+      "templateId": "itm_x_6dfb67ac",
+      "name": "雏人形",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:雏人形"
+      ]
+    },
+    {
+      "templateId": "itm_x_7058b251",
+      "name": "「黑魔术师」-仮",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:「黑魔术师」-仮"
+      ]
+    },
+    {
+      "templateId": "itm_x_737db14c",
+      "name": "★制御棒★",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:★制御棒★"
+      ]
+    },
+    {
+      "templateId": "itm_x_78e34f26",
+      "name": "笔记本电脑",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:笔记本电脑"
+      ]
+    },
+    {
+      "templateId": "itm_x_7bbece74",
+      "name": "银色方块",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:银色方块"
+      ]
+    },
+    {
+      "templateId": "itm_x_7df29dac",
+      "name": "☆残页的魔导书☆",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:☆残页的魔导书☆"
+      ]
+    },
+    {
+      "templateId": "itm_x_82c2094f",
+      "name": "★瓶装幽灵★",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:★瓶装幽灵★"
+      ]
+    },
+    {
+      "templateId": "itm_x_839ebefd",
+      "name": "☆十星认证☆",
+      "kind": "X",
+      "effect": 10,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:☆十星认证☆"
+      ]
+    },
+    {
+      "templateId": "itm_x_88621d61",
+      "name": "『红石电路』",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:『红石电路』"
+      ]
+    },
+    {
+      "templateId": "itm_x_8c3cbbf1",
+      "name": "被遗忘的伞",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:被遗忘的伞"
+      ]
+    },
+    {
+      "templateId": "itm_x_8f2d2f2b",
+      "name": "☆四星认证☆",
+      "kind": "X",
+      "effect": 4,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:☆四星认证☆"
+      ]
+    },
+    {
+      "templateId": "itm_x_92b53fce",
+      "name": "但是，现在的我觉得小草神更色",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:但是，现在的我觉得小草神更色"
+      ]
+    },
+    {
+      "templateId": "itm_x_9428577d",
+      "name": "火药",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:火药"
+      ]
+    },
+    {
+      "templateId": "itm_x_9480653b",
+      "name": "红宝石方块",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:红宝石方块"
+      ]
+    },
+    {
+      "templateId": "itm_x_9553f164",
+      "name": "我的下议会用了五秒的时间回想，蕾薇希雅确实色",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:我的下议会用了五秒的时间回想，蕾薇希雅确实色"
+      ]
+    },
+    {
+      "templateId": "itm_x_9c265950",
+      "name": "导火线",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:导火线"
+      ]
+    },
+    {
+      "templateId": "itm_x_a01e22ef",
+      "name": "☆爆裂模式☆",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:☆爆裂模式☆"
+      ]
+    },
+    {
+      "templateId": "itm_x_a07014fa",
+      "name": "☆守矢神签☆",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:☆守矢神签☆"
+      ]
+    },
+    {
+      "templateId": "itm_x_ae7f2d9a",
+      "name": "红色方块",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:红色方块"
+      ]
+    },
+    {
+      "templateId": "itm_x_b0b186b6",
+      "name": "乌黑的脸",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "params": {
+        "dynamicOnly": true
+      },
+      "tags": [
+        "name:乌黑的脸",
+        "origin:dynamic"
+      ]
+    },
+    {
+      "templateId": "itm_x_b737c006",
+      "name": "「左轮手枪龙」-仮",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:「左轮手枪龙」-仮"
+      ]
+    },
+    {
+      "templateId": "itm_x_b9d754cf",
+      "name": "「人造人-念力震慑者」-仮",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:「人造人-念力震慑者」-仮"
+      ]
+    },
+    {
+      "templateId": "itm_x_bb2a35c6",
+      "name": "我在翻录像的时候发现以前的我在说蕾薇希雅很色",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:我在翻录像的时候发现以前的我在说蕾薇希雅很色"
+      ]
+    },
+    {
+      "templateId": "itm_x_bb7b2b1a",
+      "name": "手机",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:手机"
+      ]
+    },
+    {
+      "templateId": "itm_x_be25573b",
+      "name": "☆五星认证☆",
+      "kind": "X",
+      "effect": 5,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:☆五星认证☆"
+      ]
+    },
+    {
+      "templateId": "itm_x_c4f8e5f0",
+      "name": "「吸血鬼领主」-仮",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:「吸血鬼领主」-仮"
+      ]
+    },
+    {
+      "templateId": "itm_x_c6f9e70b",
+      "name": "夜雀歌谱",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:夜雀歌谱"
+      ]
+    },
+    {
+      "templateId": "itm_x_c70e6797",
+      "name": "小毬血",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:小毬血"
+      ]
+    },
+    {
+      "templateId": "itm_x_c82b73b1",
+      "name": "冰炎钥匙·冰",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:冰炎钥匙·冰"
+      ]
+    },
+    {
+      "templateId": "itm_x_cd7d0528",
+      "name": "《魔女的魔导书》",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:《魔女的魔导书》"
+      ]
+    },
+    {
+      "templateId": "itm_x_d081c2a8",
+      "name": "但是那个小草支线写的什么勾八，写的人赶紧去死吧",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:但是那个小草支线写的什么勾八，写的人赶紧去死吧"
+      ]
+    },
+    {
+      "templateId": "itm_x_d1304f0b",
+      "name": "☆山蘑菇粉☆",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:☆山蘑菇粉☆"
+      ]
+    },
+    {
+      "templateId": "itm_x_d1a35839",
+      "name": "《文文。新闻》",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:《文文。新闻》"
+      ]
+    },
+    {
+      "templateId": "itm_x_d2110509",
+      "name": "☆六星认证☆",
+      "kind": "X",
+      "effect": 6,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:☆六星认证☆"
+      ]
+    },
+    {
+      "templateId": "itm_x_d2395fe7",
+      "name": "「真紅眼黑龍」-仮",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:「真紅眼黑龍」-仮"
+      ]
+    },
+    {
+      "templateId": "itm_x_d66f3211",
+      "name": "「青眼白龙」-仮",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:「青眼白龙」-仮"
+      ]
+    },
+    {
+      "templateId": "itm_x_de47e189",
+      "name": "黑色发卡",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:黑色发卡"
+      ]
+    },
+    {
+      "templateId": "itm_x_e18301a6",
+      "name": "绿宝石方块",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:绿宝石方块"
+      ]
+    },
+    {
+      "templateId": "itm_x_ea229c62",
+      "name": "电磁发射装置",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:电磁发射装置"
+      ]
+    },
+    {
+      "templateId": "itm_x_f0f8f10e",
+      "name": "《小黄的收服特训》",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:《小黄的收服特训》"
+      ]
+    },
+    {
+      "templateId": "itm_x_f69eb2ad",
+      "name": "天使玩偶",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:天使玩偶"
+      ]
+    },
+    {
+      "templateId": "itm_x_fb7abc9e",
+      "name": "冰炎钥匙·炎",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:冰炎钥匙·炎"
+      ]
+    },
+    {
+      "templateId": "itm_x_fc2530d4",
+      "name": "「隼骑士」-仮",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:「隼骑士」-仮"
+      ]
+    },
+    {
+      "templateId": "itm_x_ff6a6efb",
+      "name": "琉璃血",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:琉璃血"
+      ]
+    },
+    {
+      "templateId": "itm_x_msm_04_e76772bf",
+      "name": "限定型-MSM-04 アッガイ",
+      "kind": "X",
+      "effect": 9999,
+      "stack": 1,
+      "flags": [
+        "Z"
+      ],
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:限定型-MSM-04 アッガイ"
+      ]
+    },
+    {
+      "templateId": "itm_x_v_e518f1ed",
+      "name": "「V-喷气虎」-仮",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:「V-喷气虎」-仮"
+      ]
+    },
+    {
+      "templateId": "itm_x_w_5b6c2ad0",
+      "name": "「W-弹射飞翼」-仮",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:「W-弹射飞翼」-仮"
+      ]
+    },
+    {
+      "templateId": "itm_x_x_5ef8e69e",
+      "name": "「X-首领加农」-仮",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:「X-首领加农」-仮"
+      ]
+    },
+    {
+      "templateId": "itm_x_y_7066d550",
+      "name": "「Y-龙头」-仮",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:「Y-龙头」-仮"
+      ]
+    },
+    {
+      "templateId": "itm_x_z_b8a344b4",
+      "name": "「Z-金属履带」-仮",
+      "kind": "X",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:「Z-金属履带」-仮"
+      ]
+    },
+    {
+      "templateId": "itm_y_0120e796",
+      "name": "磨刀石",
+      "kind": "Y",
+      "effect": 15,
+      "stack": 1,
+      "behaviorId": "mod_whetstone",
+      "tags": [
+        "name:磨刀石"
+      ]
+    },
+    {
+      "templateId": "itm_y_0326c884",
+      "name": "十字发卡",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:十字发卡"
+      ]
+    },
+    {
+      "templateId": "itm_y_035bdcd6",
+      "name": "黑磨刀石",
+      "kind": "Y",
+      "effect": 45,
+      "stack": 1,
+      "behaviorId": "mod_whetstone_dark",
+      "tags": [
+        "name:黑磨刀石"
+      ]
+    },
+    {
+      "templateId": "itm_y_037ddada",
+      "name": "针线包",
+      "kind": "Y",
+      "effect": 20,
+      "stack": 1,
+      "behaviorId": "mod_needle",
+      "tags": [
+        "name:针线包"
+      ]
+    },
+    {
+      "templateId": "itm_y_04c480d4",
+      "name": "磨刀石",
+      "kind": "Y",
+      "effect": 7,
+      "stack": 1,
+      "behaviorId": "mod_whetstone",
+      "tags": [
+        "name:磨刀石"
+      ]
+    },
+    {
+      "templateId": "itm_y_05b71f14",
+      "name": "磨刀石",
+      "kind": "Y",
+      "effect": 10,
+      "stack": 1,
+      "behaviorId": "mod_whetstone",
+      "tags": [
+        "name:磨刀石"
+      ]
+    },
+    {
+      "templateId": "itm_y_05d0fe01",
+      "name": "人才钉钉",
+      "kind": "Y",
+      "effect": 36,
+      "stack": 1,
+      "behaviorId": "mod_nail",
+      "tags": [
+        "name:人才钉钉"
+      ]
+    },
+    {
+      "templateId": "itm_y_121ee8c3",
+      "name": "磨刀石",
+      "kind": "Y",
+      "effect": 8,
+      "stack": 1,
+      "behaviorId": "mod_whetstone",
+      "tags": [
+        "name:磨刀石"
+      ]
+    },
+    {
+      "templateId": "itm_y_133ad8f9",
+      "name": "✦种火定点移位装置✦",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "story_deferred",
+      "tags": [
+        "name:✦种火定点移位装置✦"
+      ]
+    },
+    {
+      "templateId": "itm_y_1e713587",
+      "name": "武器师安雅的奖赏",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "mod_anya",
+      "tags": [
+        "name:武器师安雅的奖赏"
+      ]
+    },
+    {
+      "templateId": "itm_y_21a07a53",
+      "name": "钉钉",
+      "kind": "Y",
+      "effect": 30,
+      "stack": 1,
+      "behaviorId": "mod_nail",
+      "tags": [
+        "name:钉钉"
+      ]
+    },
+    {
+      "templateId": "itm_y_2379a631",
+      "name": "埃克法-冰凌-钉",
+      "kind": "Y",
+      "effect": 5,
+      "stack": 1,
+      "flags": [
+        "Z"
+      ],
+      "behaviorId": "mod_nail",
+      "tags": [
+        "name:埃克法-冰凌-钉"
+      ]
+    },
+    {
+      "templateId": "itm_y_277d6f34",
+      "name": "空瓶",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:空瓶"
+      ]
+    },
+    {
+      "templateId": "itm_y_27ff5072",
+      "name": "歌词卡片【大地】",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:歌词卡片【大地】"
+      ]
+    },
+    {
+      "templateId": "itm_y_29d8eb18",
+      "name": "导火线",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:导火线"
+      ]
+    },
+    {
+      "templateId": "itm_y_2c390b5e",
+      "name": "人才钉钉",
+      "kind": "Y",
+      "effect": 48,
+      "stack": 1,
+      "behaviorId": "mod_nail",
+      "tags": [
+        "name:人才钉钉"
+      ]
+    },
+    {
+      "templateId": "itm_y_2c8760eb",
+      "name": "磨刀石",
+      "kind": "Y",
+      "effect": 100,
+      "stack": 1,
+      "behaviorId": "mod_whetstone",
+      "tags": [
+        "name:磨刀石"
+      ]
+    },
+    {
+      "templateId": "itm_y_2d581aa5",
+      "name": "钉",
+      "kind": "Y",
+      "effect": 24,
+      "stack": 1,
+      "behaviorId": "mod_nail",
+      "tags": [
+        "name:钉"
+      ]
+    },
+    {
+      "templateId": "itm_y_37e7d292",
+      "name": "埃克法-融炼-磨刀石",
+      "kind": "Y",
+      "effect": 5,
+      "stack": 1,
+      "flags": [
+        "Z"
+      ],
+      "behaviorId": "mod_whetstone",
+      "tags": [
+        "name:埃克法-融炼-磨刀石"
+      ]
+    },
+    {
+      "templateId": "itm_y_38f02994",
+      "name": "黑磨刀石",
+      "kind": "Y",
+      "effect": 60,
+      "stack": 1,
+      "behaviorId": "mod_whetstone_dark",
+      "tags": [
+        "name:黑磨刀石"
+      ]
+    },
+    {
+      "templateId": "itm_y_3dfda324",
+      "name": "赛路尔之磨刀石",
+      "kind": "Y",
+      "effect": 45,
+      "stack": 8,
+      "behaviorId": "mod_whetstone",
+      "tags": [
+        "name:赛路尔之磨刀石"
+      ]
+    },
+    {
+      "templateId": "itm_y_3f82cfe4",
+      "name": "歌词卡片【海洋】",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:歌词卡片【海洋】"
+      ]
+    },
+    {
+      "templateId": "itm_y_41a7f64e",
+      "name": "消音器",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "mod_silencer",
+      "tags": [
+        "name:消音器"
+      ]
+    },
+    {
+      "templateId": "itm_y_4a3f57f1",
+      "name": "黑磨刀石",
+      "kind": "Y",
+      "effect": 25,
+      "stack": 1,
+      "behaviorId": "mod_whetstone_dark",
+      "tags": [
+        "name:黑磨刀石"
+      ]
+    },
+    {
+      "templateId": "itm_y_4a9ab916",
+      "name": "破灭之诗",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "meta": "95",
+      "behaviorId": "passive_misc",
+      "params": {
+        "legacyMeta": "95"
+      },
+      "tags": [
+        "name:破灭之诗"
+      ]
+    },
+    {
+      "templateId": "itm_y_4f6822ad",
+      "name": "针线包",
+      "kind": "Y",
+      "effect": 200,
+      "stack": 1,
+      "behaviorId": "mod_needle",
+      "tags": [
+        "name:针线包"
+      ]
+    },
+    {
+      "templateId": "itm_y_5180f759",
+      "name": "打火机",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:打火机"
+      ]
+    },
+    {
+      "templateId": "itm_y_51e906f6",
+      "name": "信管",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:信管"
+      ]
+    },
+    {
+      "templateId": "itm_y_5619a623",
+      "name": "磨刀石",
+      "kind": "Y",
+      "effect": 12,
+      "stack": 1,
+      "behaviorId": "mod_whetstone",
+      "tags": [
+        "name:磨刀石"
+      ]
+    },
+    {
+      "templateId": "itm_y_582fe2d2",
+      "name": "钢钉",
+      "kind": "Y",
+      "effect": 60,
+      "stack": 1,
+      "behaviorId": "mod_nail",
+      "tags": [
+        "name:钢钉"
+      ]
+    },
+    {
+      "templateId": "itm_y_5adc0ecf",
+      "name": "✦钥匙碎片",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "story_deferred",
+      "tags": [
+        "name:✦钥匙碎片"
+      ]
+    },
+    {
+      "templateId": "itm_y_5db1554b",
+      "name": "残响兵器",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "mod_rename_equip",
+      "params": {
+        "needsTarget": true,
+        "targetKind": "rename_item"
+      },
+      "tags": [
+        "name:残响兵器"
+      ]
+    },
+    {
+      "templateId": "itm_y_60037d4d",
+      "name": "游戏解除钥匙",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "x"
+      ],
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:游戏解除钥匙"
+      ]
+    },
+    {
+      "templateId": "itm_y_6aaf5f76",
+      "name": "『灵魂宝石』",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "Z"
+      ],
+      "behaviorId": "mod_gem_soul",
+      "params": {
+        "needsTarget": true,
+        "targetKind": "gem_equip"
+      },
+      "tags": [
+        "name:『灵魂宝石』"
+      ]
+    },
+    {
+      "templateId": "itm_y_6d5e3738",
+      "name": "歌词卡片【星空】",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:歌词卡片【星空】"
+      ]
+    },
+    {
+      "templateId": "itm_y_7319e77d",
+      "name": "仪水镜",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "util_mirror",
+      "tags": [
+        "name:仪水镜"
+      ]
+    },
+    {
+      "templateId": "itm_y_74a994a8",
+      "name": "大往生什么的『黄流』什么的才没看到呢！",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:大往生什么的『黄流』什么的才没看到呢！"
+      ]
+    },
+    {
+      "templateId": "itm_y_7673a170",
+      "name": "针线包",
+      "kind": "Y",
+      "effect": 6,
+      "stack": 1,
+      "behaviorId": "mod_needle",
+      "tags": [
+        "name:针线包"
+      ]
+    },
+    {
+      "templateId": "itm_y_778ffa26",
+      "name": "针线包",
+      "kind": "Y",
+      "effect": 150,
+      "stack": 1,
+      "behaviorId": "mod_needle",
+      "tags": [
+        "name:针线包"
+      ]
+    },
+    {
+      "templateId": "itm_y_781d16e1",
+      "name": "磨刀石",
+      "kind": "Y",
+      "effect": 6,
+      "stack": 1,
+      "behaviorId": "mod_whetstone",
+      "tags": [
+        "name:磨刀石"
+      ]
+    },
+    {
+      "templateId": "itm_y_790f84c5",
+      "name": "钉钉",
+      "kind": "Y",
+      "effect": 36,
+      "stack": 1,
+      "behaviorId": "mod_nail",
+      "tags": [
+        "name:钉钉"
+      ]
+    },
+    {
+      "templateId": "itm_y_81fdbc8f",
+      "name": "镣铐的碎片",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:镣铐的碎片"
+      ]
+    },
+    {
+      "templateId": "itm_y_82e83509",
+      "name": "磨刀石",
+      "kind": "Y",
+      "effect": 2,
+      "stack": 1,
+      "behaviorId": "mod_whetstone",
+      "tags": [
+        "name:磨刀石"
+      ]
+    },
+    {
+      "templateId": "itm_y_863c598b",
+      "name": "『祝福宝石』",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "Z"
+      ],
+      "behaviorId": "mod_gem_bless",
+      "params": {
+        "needsTarget": true,
+        "targetKind": "gem_equip"
+      },
+      "tags": [
+        "name:『祝福宝石』"
+      ]
+    },
+    {
+      "templateId": "itm_y_87c0b9ff",
+      "name": "凸眼鱼",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 4,
+      "behaviorId": "util_corpse_sweep",
+      "tags": [
+        "name:凸眼鱼"
+      ]
+    },
+    {
+      "templateId": "itm_y_89c43f62",
+      "name": "黑磨刀石",
+      "kind": "Y",
+      "effect": 30,
+      "stack": 1,
+      "behaviorId": "mod_whetstone_dark",
+      "tags": [
+        "name:黑磨刀石"
+      ]
+    },
+    {
+      "templateId": "itm_y_8a65e26d",
+      "name": "针线包",
+      "kind": "Y",
+      "effect": 30,
+      "stack": 1,
+      "behaviorId": "mod_needle",
+      "tags": [
+        "name:针线包"
+      ]
+    },
+    {
+      "templateId": "itm_y_8b3e1aab",
+      "name": "磨刀石",
+      "kind": "Y",
+      "effect": 150,
+      "stack": 1,
+      "behaviorId": "mod_whetstone",
+      "tags": [
+        "name:磨刀石"
+      ]
+    },
+    {
+      "templateId": "itm_y_9028a20c",
+      "name": "钉",
+      "kind": "Y",
+      "effect": 15,
+      "stack": 1,
+      "behaviorId": "mod_nail",
+      "tags": [
+        "name:钉"
+      ]
+    },
+    {
+      "templateId": "itm_y_964bd357",
+      "name": "磨刀石",
+      "kind": "Y",
+      "effect": 4,
+      "stack": 1,
+      "behaviorId": "mod_whetstone",
+      "tags": [
+        "name:磨刀石"
+      ]
+    },
+    {
+      "templateId": "itm_y_964da1b1",
+      "name": "磨刀石",
+      "kind": "Y",
+      "effect": 5,
+      "stack": 1,
+      "behaviorId": "mod_whetstone",
+      "tags": [
+        "name:磨刀石"
+      ]
+    },
+    {
+      "templateId": "itm_y_978b24aa",
+      "name": "风祭河水",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "util_water",
+      "tags": [
+        "name:风祭河水"
+      ]
+    },
+    {
+      "templateId": "itm_y_98b71ae7",
+      "name": "笔记本电脑",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:笔记本电脑"
+      ]
+    },
+    {
+      "templateId": "itm_y_9a72200a",
+      "name": "手机",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:手机"
+      ]
+    },
+    {
+      "templateId": "itm_y_9d49fa2e",
+      "name": "御神签",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "util_divine",
+      "tags": [
+        "name:御神签"
+      ]
+    },
+    {
+      "templateId": "itm_y_9f949e0e",
+      "name": "调制解调器",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "story_deferred",
+      "tags": [
+        "name:调制解调器"
+      ]
+    },
+    {
+      "templateId": "itm_y_a98f9776",
+      "name": "锅？",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:锅？"
+      ]
+    },
+    {
+      "templateId": "itm_y_a9d5510f",
+      "name": "✦种火钥匙",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "story_deferred",
+      "tags": [
+        "name:✦种火钥匙"
+      ]
+    },
+    {
+      "templateId": "itm_y_a_83358ab1",
+      "name": "提示纸条A",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "util_hint_note",
+      "tags": [
+        "name:提示纸条A"
+      ]
+    },
+    {
+      "templateId": "itm_y_ab3c252e",
+      "name": "人才钉钉",
+      "kind": "Y",
+      "effect": 30,
+      "stack": 1,
+      "behaviorId": "mod_nail",
+      "tags": [
+        "name:人才钉钉"
+      ]
+    },
+    {
+      "templateId": "itm_y_b0173843",
+      "name": "【我想要领略真正的红杀之力】",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:【我想要领略真正的红杀之力】"
+      ]
+    },
+    {
+      "templateId": "itm_y_b43e31f1",
+      "name": "针线包",
+      "kind": "Y",
+      "effect": 10,
+      "stack": 1,
+      "behaviorId": "mod_needle",
+      "tags": [
+        "name:针线包"
+      ]
+    },
+    {
+      "templateId": "itm_y_b553046f",
+      "name": "磨刀石",
+      "kind": "Y",
+      "effect": 20,
+      "stack": 1,
+      "behaviorId": "mod_whetstone",
+      "tags": [
+        "name:磨刀石"
+      ]
+    },
+    {
+      "templateId": "itm_y_b5721cf8",
+      "name": "针线包",
+      "kind": "Y",
+      "effect": 777,
+      "stack": 1,
+      "behaviorId": "mod_needle",
+      "tags": [
+        "name:针线包"
+      ]
+    },
+    {
+      "templateId": "itm_y_b_c74df2db",
+      "name": "提示纸条B",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "util_hint_note",
+      "tags": [
+        "name:提示纸条B"
+      ]
+    },
+    {
+      "templateId": "itm_y_bdb7f4d5",
+      "name": "艾莲娜的圣钉",
+      "kind": "Y",
+      "effect": 40,
+      "stack": 10,
+      "behaviorId": "mod_nail",
+      "tags": [
+        "name:艾莲娜的圣钉"
+      ]
+    },
+    {
+      "templateId": "itm_y_be62caa9",
+      "name": "混沌黑磨刀石",
+      "kind": "Y",
+      "effect": 40,
+      "stack": 8,
+      "behaviorId": "mod_whetstone",
+      "tags": [
+        "name:混沌黑磨刀石"
+      ]
+    },
+    {
+      "templateId": "itm_y_bf940d08",
+      "name": "磨刀石",
+      "kind": "Y",
+      "effect": 777,
+      "stack": 1,
+      "behaviorId": "mod_whetstone",
+      "tags": [
+        "name:磨刀石"
+      ]
+    },
+    {
+      "templateId": "itm_y_c3d139df",
+      "name": "😂我太酷啦！😂",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "x",
+        "X"
+      ],
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:😂我太酷啦！😂"
+      ]
+    },
+    {
+      "templateId": "itm_y_c76c0e9e",
+      "name": "钉",
+      "kind": "Y",
+      "effect": 5,
+      "stack": 1,
+      "behaviorId": "mod_nail",
+      "tags": [
+        "name:钉"
+      ]
+    },
+    {
+      "templateId": "itm_y_c9737b0f",
+      "name": "钉",
+      "kind": "Y",
+      "effect": 18,
+      "stack": 1,
+      "behaviorId": "mod_nail",
+      "tags": [
+        "name:钉"
+      ]
+    },
+    {
+      "templateId": "itm_y_c_1d30b50d",
+      "name": "提示纸条C",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "util_hint_note",
+      "tags": [
+        "name:提示纸条C"
+      ]
+    },
+    {
+      "templateId": "itm_y_c_h_a_o_s_e52fb214",
+      "name": "『C.H.A.O.S』",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:『C.H.A.O.S』"
+      ]
+    },
+    {
+      "templateId": "itm_y_cbb41e4c",
+      "name": "贤者之磨刀石",
+      "kind": "Y",
+      "effect": 60,
+      "stack": 1,
+      "behaviorId": "mod_whetstone",
+      "tags": [
+        "name:贤者之磨刀石"
+      ]
+    },
+    {
+      "templateId": "itm_y_cebb4104",
+      "name": "✦种火聚集装置✦",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:✦种火聚集装置✦"
+      ]
+    },
+    {
+      "templateId": "itm_y_d3160895",
+      "name": "钉",
+      "kind": "Y",
+      "effect": 10,
+      "stack": 1,
+      "behaviorId": "mod_nail",
+      "tags": [
+        "name:钉"
+      ]
+    },
+    {
+      "templateId": "itm_y_d3dd6892",
+      "name": "脸",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:脸"
+      ]
+    },
+    {
+      "templateId": "itm_y_d4a53988",
+      "name": "游戏解除钥匙",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "v"
+      ],
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:游戏解除钥匙"
+      ]
+    },
+    {
+      "templateId": "itm_y_d9649d4f",
+      "name": "毒药",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "util_poison",
+      "params": {
+        "needsTarget": true,
+        "targetKind": "food"
+      },
+      "tags": [
+        "name:毒药"
+      ]
+    },
+    {
+      "templateId": "itm_y_d_1bdaf1eb",
+      "name": "提示纸条D",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "util_hint_note",
+      "tags": [
+        "name:提示纸条D"
+      ]
+    },
+    {
+      "templateId": "itm_y_deathnote_113f0d55",
+      "name": "四面亲手制作的■DeathNote■",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "z"
+      ],
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:四面亲手制作的■DeathNote■"
+      ]
+    },
+    {
+      "templateId": "itm_y_deathnote_1c0a8c7f",
+      "name": "■DeathNote■",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "z"
+      ],
+      "behaviorId": "story_deferred",
+      "tags": [
+        "name:■DeathNote■"
+      ]
+    },
+    {
+      "templateId": "itm_y_deathnote_f4431d89",
+      "name": "■DeathNote■",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "story_deferred",
+      "tags": [
+        "name:■DeathNote■"
+      ]
+    },
+    {
+      "templateId": "itm_y_e074f412",
+      "name": "钉钉",
+      "kind": "Y",
+      "effect": 48,
+      "stack": 1,
+      "behaviorId": "mod_nail",
+      "tags": [
+        "name:钉钉"
+      ]
+    },
+    {
+      "templateId": "itm_y_e1a3a5ce",
+      "name": "游戏解除钥匙",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "Z",
+        "v"
+      ],
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:游戏解除钥匙"
+      ]
+    },
+    {
+      "templateId": "itm_y_e1c73c32",
+      "name": "钉",
+      "kind": "Y",
+      "effect": 7,
+      "stack": 1,
+      "behaviorId": "mod_nail",
+      "tags": [
+        "name:钉"
+      ]
+    },
+    {
+      "templateId": "itm_y_e239fe6f",
+      "name": "沉默磨刀石",
+      "kind": "Y",
+      "effect": 5,
+      "stack": 1,
+      "behaviorId": "mod_whetstone_silence",
+      "tags": [
+        "name:沉默磨刀石"
+      ]
+    },
+    {
+      "templateId": "itm_y_e_2c7c71c2",
+      "name": "提示纸条E",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "util_hint_note",
+      "tags": [
+        "name:提示纸条E"
+      ]
+    },
+    {
+      "templateId": "itm_y_e_s_c_a_p_e_e2acf4d7",
+      "name": "【E.S.C.A.P.E】",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:【E.S.C.A.P.E】"
+      ]
+    },
+    {
+      "templateId": "itm_y_ea4fc846",
+      "name": "挑战者之印",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:挑战者之印"
+      ]
+    },
+    {
+      "templateId": "itm_y_f1252824",
+      "name": "磨刀石",
+      "kind": "Y",
+      "effect": 200,
+      "stack": 1,
+      "behaviorId": "mod_whetstone",
+      "tags": [
+        "name:磨刀石"
+      ]
+    },
+    {
+      "templateId": "itm_y_f8c78f03",
+      "name": "钉",
+      "kind": "Y",
+      "effect": 3,
+      "stack": 4,
+      "behaviorId": "mod_nail",
+      "tags": [
+        "name:钉"
+      ]
+    },
+    {
+      "templateId": "itm_y_f_e2e4d463",
+      "name": "提示纸条F",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "util_hint_note",
+      "tags": [
+        "name:提示纸条F"
+      ]
+    },
+    {
+      "templateId": "itm_y_fadae3fc",
+      "name": "黑色碎片",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:黑色碎片"
+      ]
+    },
+    {
+      "templateId": "itm_y_fc581130",
+      "name": "喷雾器罐",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:喷雾器罐"
+      ]
+    },
+    {
+      "templateId": "itm_y_ffa527d5",
+      "name": "针线包",
+      "kind": "Y",
+      "effect": 100,
+      "stack": 1,
+      "behaviorId": "mod_needle",
+      "tags": [
+        "name:针线包"
+      ]
+    },
+    {
+      "templateId": "itm_y_g_422e1c47",
+      "name": "提示纸条G",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "util_hint_note",
+      "tags": [
+        "name:提示纸条G"
+      ]
+    },
+    {
+      "templateId": "itm_y_g_a_m_e_o_v_e_r_8609dba7",
+      "name": "『G.A.M.E.O.V.E.R』",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "v"
+      ],
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:『G.A.M.E.O.V.E.R』"
+      ]
+    },
+    {
+      "templateId": "itm_y_h173_1766490a",
+      "name": "装有H173的注射器",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "story_deferred",
+      "tags": [
+        "name:装有H173的注射器"
+      ]
+    },
+    {
+      "templateId": "itm_y_h_2846ce60",
+      "name": "提示纸条H",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "util_hint_note",
+      "tags": [
+        "name:提示纸条H"
+      ]
+    },
+    {
+      "templateId": "itm_y_i_82be086f",
+      "name": "提示纸条I",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "util_hint_note",
+      "tags": [
+        "name:提示纸条I"
+      ]
+    },
+    {
+      "templateId": "itm_y_j_ab99bc5f",
+      "name": "提示纸条J",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "util_hint_note",
+      "tags": [
+        "name:提示纸条J"
+      ]
+    },
+    {
+      "templateId": "itm_y_k_9b6b2b4a",
+      "name": "提示纸条K",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "util_hint_note",
+      "tags": [
+        "name:提示纸条K"
+      ]
+    },
+    {
+      "templateId": "itm_y_l_91acc292",
+      "name": "提示纸条L",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "util_hint_note",
+      "tags": [
+        "name:提示纸条L"
+      ]
+    },
+    {
+      "templateId": "itm_y_m_2eb7a770",
+      "name": "提示纸条M",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "util_hint_note",
+      "tags": [
+        "name:提示纸条M"
+      ]
+    },
+    {
+      "templateId": "itm_y_n_bc247432",
+      "name": "提示纸条N",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "util_hint_note",
+      "tags": [
+        "name:提示纸条N"
+      ]
+    },
+    {
+      "templateId": "itm_y_npc_0fff1748",
+      "name": "✦NPC钥匙·一阶段",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "story_deferred",
+      "tags": [
+        "name:✦NPC钥匙·一阶段"
+      ]
+    },
+    {
+      "templateId": "itm_y_npc_151e173d",
+      "name": "✦✦NPC钥匙·二阶段",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "story_deferred",
+      "tags": [
+        "name:✦✦NPC钥匙·二阶段"
+      ]
+    },
+    {
+      "templateId": "itm_y_o_e3b054a0",
+      "name": "提示纸条O",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "util_hint_note",
+      "tags": [
+        "name:提示纸条O"
+      ]
+    },
+    {
+      "templateId": "itm_y_p_8529cb7c",
+      "name": "提示纸条P",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "util_hint_note",
+      "tags": [
+        "name:提示纸条P"
+      ]
+    },
+    {
+      "templateId": "itm_y_q_158a30e2",
+      "name": "提示纸条Q",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "util_hint_note",
+      "tags": [
+        "name:提示纸条Q"
+      ]
+    },
+    {
+      "templateId": "itm_y_r_a4c3975c",
+      "name": "提示纸条R",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "util_hint_note",
+      "tags": [
+        "name:提示纸条R"
+      ]
+    },
+    {
+      "templateId": "itm_y_s_764ad4b9",
+      "name": "提示纸条S",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "util_hint_note",
+      "tags": [
+        "name:提示纸条S"
+      ]
+    },
+    {
+      "templateId": "itm_y_scp_294_pt_arnval_0d204604",
+      "name": "溶剂SCP-294_PT_Arnval",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "story_deferred",
+      "tags": [
+        "name:溶剂SCP-294_PT_Arnval"
+      ]
+    },
+    {
+      "templateId": "itm_y_scp_294_pt_erultro_1462d729",
+      "name": "溶剂SCP-294_PT_ErulTron",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "story_deferred",
+      "tags": [
+        "name:溶剂SCP-294_PT_ErulTron"
+      ]
+    },
+    {
+      "templateId": "itm_y_scp_294_pt_poini_k_c23275ab",
+      "name": "溶剂SCP-294_PT_Poini_Kune",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "story_deferred",
+      "tags": [
+        "name:溶剂SCP-294_PT_Poini_Kune"
+      ]
+    },
+    {
+      "templateId": "itm_y_scp_294_pt_strarf_6ee7e98f",
+      "name": "溶剂SCP-294_PT_Strarf",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "story_deferred",
+      "tags": [
+        "name:溶剂SCP-294_PT_Strarf"
+      ]
+    },
+    {
+      "templateId": "itm_y_t_22ceccbd",
+      "name": "提示纸条T",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "util_hint_note",
+      "tags": [
+        "name:提示纸条T"
+      ]
+    },
+    {
+      "templateId": "itm_y_tdg_36aa92c7",
+      "name": "TDG压片猴",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:TDG压片猴"
+      ]
+    },
+    {
+      "templateId": "itm_y_u_f3e1968c",
+      "name": "提示纸条U",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "util_hint_note",
+      "tags": [
+        "name:提示纸条U"
+      ]
+    },
+    {
+      "templateId": "itm_ygo_070541cd",
+      "name": "卡牌包",
+      "kind": "ygo",
+      "effect": 1,
+      "stack": 7,
+      "behaviorId": "pack_ygo",
+      "tags": [
+        "name:卡牌包"
+      ]
+    },
+    {
+      "templateId": "itm_ygo_5ae01fe4",
+      "name": "游戏王卡包",
+      "kind": "ygo",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "pack_ygo",
+      "tags": [
+        "name:游戏王卡包"
+      ]
+    },
+    {
+      "templateId": "itm_z_3d98af84",
+      "name": "水果刀",
+      "kind": "Z",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "util_knife",
+      "tags": [
+        "name:水果刀"
+      ]
+    },
+    {
+      "templateId": "itm_z_529a966d",
+      "name": "罗德不列颠号机师钥匙",
+      "kind": "Z",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:罗德不列颠号机师钥匙"
+      ]
+    },
+    {
+      "templateId": "itm_z_539bc7d8",
+      "name": "势必寻之",
+      "kind": "Z",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:势必寻之"
+      ]
+    },
+    {
+      "templateId": "itm_z_57c35f13",
+      "name": "点击量终于爆表了！",
+      "kind": "Z",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:点击量终于爆表了！"
+      ]
+    },
+    {
+      "templateId": "itm_z_57cbb8ae",
+      "name": "生命之源",
+      "kind": "Z",
+      "effect": 1200,
+      "stack": 1,
+      "flags": [
+        "z"
+      ],
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:生命之源"
+      ]
+    },
+    {
+      "templateId": "itm_z_6c54f6ca",
+      "name": "✦种火钥匙",
+      "kind": "Z",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "story_deferred",
+      "tags": [
+        "name:✦种火钥匙"
+      ]
+    },
+    {
+      "templateId": "itm_z_7cca0255",
+      "name": "天然呆四面的奖赏",
+      "kind": "Z",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "z"
+      ],
+      "behaviorId": "mod_simian",
+      "tags": [
+        "name:天然呆四面的奖赏"
+      ]
+    },
+    {
+      "templateId": "itm_z_7ef6c15e",
+      "name": "越狱后的银色盒子",
+      "kind": "Z",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "Z"
+      ],
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:越狱后的银色盒子"
+      ]
+    },
+    {
+      "templateId": "itm_z_9a3099f0",
+      "name": "奇怪的按钮",
+      "kind": "Z",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "story_deferred",
+      "tags": [
+        "name:奇怪的按钮"
+      ]
+    },
+    {
+      "templateId": "itm_z_9a3ba95e",
+      "name": "荼荼丸的茶",
+      "kind": "Z",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:荼荼丸的茶"
+      ]
+    },
+    {
+      "templateId": "itm_z_a6958af1",
+      "name": "种火来临",
+      "kind": "Z",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:种火来临"
+      ]
+    },
+    {
+      "templateId": "itm_z_bcbb9543",
+      "name": "万事俱备",
+      "kind": "Z",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:万事俱备"
+      ]
+    },
+    {
+      "templateId": "itm_z_c1df2bca",
+      "name": "吾主飘零",
+      "kind": "Z",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:吾主飘零"
+      ]
+    },
+    {
+      "templateId": "itm_z_c9dc20a5",
+      "name": "圣光啊!你有看到那个敌人吗！",
+      "kind": "Z",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:圣光啊!你有看到那个敌人吗！"
+      ]
+    },
+    {
+      "templateId": "itm_z_e69e4f60",
+      "name": "随机数之神的庇佑",
+      "kind": "Z",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "Z",
+        "z"
+      ],
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:随机数之神的庇佑"
+      ]
+    },
+    {
+      "templateId": "itm_z_e706399a",
+      "name": "电掣召唤仪",
+      "kind": "Z",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:电掣召唤仪"
+      ]
+    },
+    {
+      "templateId": "itm_z_ef5ae65e",
+      "name": "忠义不渝",
+      "kind": "Z",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:忠义不渝"
+      ]
+    },
+    {
+      "templateId": "itm_z_fc2809a5",
+      "name": "群青多面体",
+      "kind": "Z",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "Z"
+      ],
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:群青多面体"
+      ]
+    },
+    {
+      "templateId": "itm_z_fff225cb",
+      "name": "脸",
+      "kind": "Z",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:脸"
+      ]
+    },
+    {
+      "templateId": "itm_z_hank_19338ac6",
+      "name": "我打败HANK了！",
+      "kind": "Z",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:我打败HANK了！"
+      ]
+    },
+    {
+      "templateId": "itm_z_id_5498457f",
+      "name": "社员专用的ID卡",
+      "kind": "Z",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:社员专用的ID卡"
+      ]
+    },
+    {
+      "templateId": "itm_z_id_e4fbcd43",
+      "name": "杏仁豆腐的ID卡",
+      "kind": "Z",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:杏仁豆腐的ID卡"
+      ]
+    },
+    {
+      "templateId": "itm_z_npc_5ecb08e3",
+      "name": "✦✦NPC钥匙·二阶段",
+      "kind": "Z",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "story_deferred",
+      "tags": [
+        "name:✦✦NPC钥匙·二阶段"
+      ]
+    },
+    {
+      "templateId": "itm_z_npc_a62c3171",
+      "name": "✦NPC钥匙·一阶段",
+      "kind": "Z",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "story_deferred",
+      "tags": [
+        "name:✦NPC钥匙·一阶段"
+      ]
+    },
+    {
+      "templateId": "itm_z_tdgsgl_f3e1da6c",
+      "name": "我成功TDGSGL了！",
+      "kind": "Z",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:我成功TDGSGL了！"
+      ]
+    },
+    {
+      "templateId": "itm_z_yes_sir_93525e22",
+      "name": "YES♂SIR",
+      "kind": "Z",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:YES♂SIR"
+      ]
+    },
+    {
+      "templateId": "itm_za_e22f7067",
+      "name": "→【神器任意门】←",
+      "kind": "ZA",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "story_deferred",
+      "tags": [
+        "name:→【神器任意门】←"
+      ]
+    },
+    {
+      "templateId": "itm_za_fda0ca5c",
+      "name": "→【单兵撤退按钮】←",
+      "kind": "ZA",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "story_deferred",
+      "tags": [
+        "name:→【单兵撤退按钮】←"
+      ]
+    },
+    {
+      "templateId": "itm_zb_20e0589b",
+      "name": "神秘的「🥚」",
+      "kind": "ZB",
+      "effect": 21,
+      "stack": 1,
+      "behaviorId": "story_deferred",
+      "tags": [
+        "name:神秘的「🥚」"
+      ]
+    },
+    {
+      "templateId": "itm_zb_8d247c2f",
+      "name": "「元素大师」称号卡",
+      "kind": "ZB",
+      "effect": 20,
+      "stack": 1,
+      "behaviorId": "story_deferred",
+      "tags": [
+        "name:「元素大师」称号卡"
+      ]
+    }
+  ]
+}

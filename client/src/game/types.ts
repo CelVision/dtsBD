@@ -1,7 +1,11 @@
 export interface EquipSlotView {
   slot: string;
+  templateId?: string;
   itemId?: string;
+  originName?: string;
+  enhanceLv?: number;
   behaviorId?: string;
+  weaponClass?: string;
   name: string;
   kind: string;
   effect: number;
@@ -24,8 +28,11 @@ export interface ActorView {
   clubWeaponKey: string;
   teamId?: string;
   weaponKey: string;
+  weaponClass?: string;
   weaponName: string;
   weaponMatched: boolean;
+  orbitVisual?: string;
+  scopeFogRadiusM?: number;
   weaponEffect?: number;
   weaponStack?: number;
   weaponFlags?: string[];
@@ -79,11 +86,17 @@ export interface ActorView {
   channelCanMove?: boolean;
   recoilFxKind?: '' | 'recoil_heavy' | 'recoil_light';
   recoilFxLeft?: number;
+  fireSlowLeft?: number;
+  gunSpreadDeg?: number;
+  gunMaxSpreadDeg?: number;
   gunButtReady?: boolean;
 
   magAmmo: number;
   magMax: number;
   reloadLeft: number;
+  unreloadable?: boolean;
+  requiredAmmoKind?: string;
+  requiredAmmoLabel?: string;
   mobilityCd: number;
   activeCd: number;
   enemyVisionM: number;
@@ -105,6 +118,9 @@ export interface ActorView {
   unbrokenTalent: boolean;
   aimingThrow?: boolean;
   aimDistM?: number;
+  attackCharging?: boolean;
+  attackChargePct?: number;
+  brickChaseLeft?: number;
   armedMines: number;
   pendingMines: number;
   maxMines: number;
@@ -128,8 +144,12 @@ export interface MapListEntry {
 
 export interface GroundItemView {
   id: number;
+  templateId?: string;
   itemId?: string;
+  originName?: string;
+  enhanceLv?: number;
   behaviorId?: string;
+  weaponClass?: string;
   name: string;
   kind: string;
   effect: number;
@@ -195,6 +215,11 @@ export interface ProjectileView {
   id: number;
   ownerId: number;
   kind: string;
+  subPattern?: string;
+  shape?: string;
+  color?: string;
+  colors?: string[];
+  radiusM?: number;
   x: number;
   y: number;
   vx: number;
@@ -207,6 +232,7 @@ export interface ProjectileView {
 export interface MineView {
   id: number;
   ownerId: number;
+  elem?: string;
   x: number;
   y: number;
   armed: boolean;
@@ -218,9 +244,15 @@ export interface SlashView {
   id: number;
   ownerId: number;
   kind: string;
+  subKind?: string;
+  comboStep?: number;
+  elem?: string;
+  color?: string;
+  colors?: string[];
   x: number;
   y: number;
   yaw: number;
+  minRadiusM?: number;
   radiusM: number;
   widthM?: number;
   arcDeg: number;
@@ -255,8 +287,12 @@ export interface CombatFloatView {
 
 export interface BagItemView {
   slot: number;
+  templateId?: string;
   itemId?: string;
+  originName?: string;
+  enhanceLv?: number;
   behaviorId?: string;
+  weaponClass?: string;
   name: string;
   kind: string;
   effect: number;
@@ -309,17 +345,100 @@ export interface WorldSnapshot {
 }
 
 export interface ItemSpec {
+  templateId?: string;
+  itemId?: string;
+  originName?: string;
+  enhanceLv?: number;
   name: string;
   kind: string;
   effect: number;
   stack: number;
   flags?: string[];
+  meta?: string;
+}
+
+export interface ItemParams {
+  weatherId?: number;
+  scanWide?: boolean;
+  learnSkillId?: string;
+  songKey?: string;
+  isFruit?: boolean;
+  presetPoisonId?: string;
+  trapLevel?: string;
+  dynamicOnly?: boolean;
+  starterOnly?: boolean;
+  needsTarget?: boolean;
+  targetKind?: string;
+  legacyMeta?: string;
+}
+
+export interface ItemTemplate {
+  templateId: string;
+  name: string;
+  kind: string;
+  effect: number;
+  stack: number;
+  flags?: string[];
+  meta?: string;
+  behaviorId: string;
+  params?: ItemParams;
+  tags?: string[];
+  deprecated?: boolean;
+  weaponClass?: string;
+}
+
+export interface ItemUsageRef {
+  source: string;
+  detail?: string;
+}
+
+export interface AdminCatalogItemEntry {
+  template: ItemTemplate;
+  whereUsedCount: number;
+  whereUsed?: ItemUsageRef[];
+}
+
+export interface CatalogHealthReport {
+  templateCount: number;
+  categoryCounts: Record<string, number>;
+  deprecatedTemplates?: string[];
+  deprecatedStillUsed?: string[];
+  unusedTemplates?: string[];
+  unresolvedIngredients?: string[];
+  unresolvedRefs?: string[];
 }
 
 export interface RecipeDef {
   class: string;
   stuff: string[];
   result: ItemSpec;
+}
+
+export interface SynchroRecipeDef {
+  result: ItemSpec;
+  star: number;
+  reqTuner?: string;
+  reqMaterials?: string[];
+}
+
+export interface OverlayRecipeDef {
+  result: ItemSpec;
+  star: number;
+  materialCount: number;
+}
+
+export interface WepChangeRecipeDef {
+  fromTemplateId?: string;
+  from?: string;
+  result: ItemSpec;
+  reversible: boolean;
+}
+
+export interface SpecialCraftCatalog {
+  version?: string;
+  synchro: SynchroRecipeDef[];
+  overlay: OverlayRecipeDef[];
+  wepchange: WepChangeRecipeDef[];
 }
 
 export interface ShopCatalog {

@@ -1,8 +1,11 @@
 import type {
+  AdminCatalogItemEntry,
   AdminOverview,
   AuthUser,
+  CatalogHealthReport,
   ClubInfoSummary,
   EntryRoomPreviewResponse,
+  ItemSpec,
   LobbyOverview,
   RoomSummary,
   SessionStatusResponse,
@@ -120,6 +123,75 @@ export function apiAdminSetUserRole(
   return requestJSON(`/api/admin/users/${userId}/role`, {
     method: 'POST',
     body: JSON.stringify({ role }),
+  }, token);
+}
+
+export function apiAdminCatalogHealth(token: string): Promise<{ health: CatalogHealthReport }> {
+  return requestJSON('/api/admin/catalog/health', {}, token);
+}
+
+export function apiAdminCatalogItems(
+  token: string,
+  params: { q?: string; category?: string; behavior?: string; deprecatedOnly?: boolean; limit?: number; offset?: number } = {},
+): Promise<{ total: number; offset: number; limit: number; items: AdminCatalogItemEntry[] }> {
+  const qs = new URLSearchParams();
+  if (params.q) qs.set('q', params.q);
+  if (params.category) qs.set('category', params.category);
+  if (params.behavior) qs.set('behavior', params.behavior);
+  if (params.deprecatedOnly) qs.set('deprecatedOnly', '1');
+  if (params.limit !== undefined) qs.set('limit', String(params.limit));
+  if (params.offset !== undefined) qs.set('offset', String(params.offset));
+  return requestJSON(`/api/admin/catalog/items?${qs.toString()}`, {}, token);
+}
+
+export function apiAdminCatalogValidate(
+  token: string,
+): Promise<{ ok: boolean; health?: CatalogHealthReport; error?: string }> {
+  return requestJSON('/api/admin/catalog/validate', { method: 'POST' }, token);
+}
+
+export function apiAdminCatalogReload(
+  token: string,
+): Promise<{ reloaded: boolean; health: CatalogHealthReport }> {
+  return requestJSON('/api/admin/catalog/reload', { method: 'POST' }, token);
+}
+
+export function apiAdminRoomActors(
+  token: string,
+  roomId: string,
+): Promise<{
+  roomId: string;
+  mode: string;
+  actors: Array<{
+    actorId: number;
+    userId: number;
+    name: string;
+    alive: boolean;
+    mapId: number;
+    mapName: string;
+    clubId: number;
+    weaponName: string;
+    weaponTemplateId?: string;
+  }>;
+}> {
+  return requestJSON(`/api/admin/rooms/${encodeURIComponent(roomId)}/actors`, {}, token);
+}
+
+export function apiAdminRoomGrantItem(
+  token: string,
+  roomId: string,
+  body: {
+    actorId?: number;
+    templateId: string;
+    effect?: number;
+    stack?: number;
+    flags?: string[];
+    allowQuick?: boolean;
+  },
+): Promise<{ granted: ItemSpec; delivery: string }> {
+  return requestJSON(`/api/admin/rooms/${encodeURIComponent(roomId)}/grant-item`, {
+    method: 'POST',
+    body: JSON.stringify(body),
   }, token);
 }
 

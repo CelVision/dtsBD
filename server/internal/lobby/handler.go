@@ -7,6 +7,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 
 	"dts2d/internal/config"
 	"dts2d/internal/engine"
@@ -14,12 +15,28 @@ import (
 )
 
 type Server struct {
+	dataMu   sync.RWMutex
 	GameData *config.GameData
 	Store    store.Repository
 	Rooms    *engine.RoomManager
 	Auth     *AuthService
 	ImgDir   string
 	WebDir   string
+}
+
+func (s *Server) currentGameData() *config.GameData {
+	s.dataMu.RLock()
+	defer s.dataMu.RUnlock()
+	return s.GameData
+}
+
+func (s *Server) swapGameData(next *config.GameData) {
+	if next == nil {
+		return
+	}
+	s.dataMu.Lock()
+	s.GameData = next
+	s.dataMu.Unlock()
 }
 
 func NewServer(gd *config.GameData, repo store.Repository, rooms *engine.RoomManager, imgDir, webDir string) *Server {
@@ -38,6 +55,7 @@ func (s *Server) Routes() http.Handler {
 	mux.HandleFunc("/healthz", s.handleHealth)
 	mux.HandleFunc("/api/config/summary", s.handleConfigSummary)
 	mux.HandleFunc("/api/config/recipes", s.handleRecipes)
+	mux.HandleFunc("/api/config/special-craft", s.handleSpecialCraft)
 	mux.HandleFunc("/api/config/shops", s.handleShops)
 	mux.HandleFunc("/api/config/clubs", s.handleClubs)
 	mux.HandleFunc("/api/config/audio", s.handleAudio)
@@ -57,6 +75,7 @@ func (s *Server) Routes() http.Handler {
 	mux.HandleFunc("/api/admin/notice", s.handleAdminNotice)
 	mux.HandleFunc("/api/admin/rooms/", s.handleAdminRoomDispatch)
 	mux.HandleFunc("/api/admin/users/", s.handleAdminUserDispatch)
+	mux.HandleFunc("/api/admin/catalog/", s.handleAdminCatalogDispatch)
 
 	mux.HandleFunc("/ws", s.handleWS)
 
@@ -174,33 +193,39 @@ func (s *Server) handleRooms(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) handleConfigSummary(w http.ResponseWriter, r *http.Request) {
+	gd := s.currentGameData()
 	writeJSON(w, http.StatusOK, map[string]any{
-		"mapCount":       len(s.GameData.Maps),
-		"npcCount":       len(s.GameData.NPCs.NPCs),
-		"recipeCount":    len(s.GameData.Recipes.Recipes),
-		"shopItemCount":  len(s.GameData.Shops.Items),
-		"shopCategories": len(s.GameData.Shops.Categories),
-		"clubCount":      len(s.GameData.Clubs.Clubs),
-		"weaponProfiles": len(s.GameData.Weapons.Profiles),
-		"mapSizeMeters":  s.GameData.Clubs.MapSizeMeters,
-		"baseSpeedMps":   s.GameData.Clubs.BaseMoveSpeedMps,
+		"mapCount":       len(gd.Maps),
+		"npcCount":       len(gd.NPCs.NPCs),
+		"recipeCount":    len(gd.Recipes.Recipes),
+		"shopItemCount":  len(gd.Shops.Items),
+		"shopCategories": len(gd.Shops.Categories),
+		"clubCount":      len(gd.Clubs.Clubs),
+		"weaponProfiles": len(gd.Weapons.Profiles),
+		"templateCount":  len(gd.Templates),
+		"mapSizeMeters":  gd.Clubs.MapSizeMeters,
+		"baseSpeedMps":   gd.Clubs.BaseMoveSpeedMps,
 	})
 }
 
 func (s *Server) handleRecipes(w http.ResponseWriter, r *http.Request) {
-	writeJSON(w, http.StatusOK, s.GameData.Recipes)
+	writeJSON(w, http.StatusOK, s.currentGameData().Recipes)
+}
+
+func (s *Server) handleSpecialCraft(w http.ResponseWriter, r *http.Request) {
+	writeJSON(w, http.StatusOK, s.currentGameData().SpecialCraft)
 }
 
 func (s *Server) handleShops(w http.ResponseWriter, r *http.Request) {
-	writeJSON(w, http.StatusOK, s.GameData.Shops)
+	writeJSON(w, http.StatusOK, s.currentGameData().Shops)
 }
 
 func (s *Server) handleClubs(w http.ResponseWriter, r *http.Request) {
-	writeJSON(w, http.StatusOK, s.GameData.Clubs)
+	writeJSON(w, http.StatusOK, s.currentGameData().Clubs)
 }
 
 func (s *Server) handleAudio(w http.ResponseWriter, r *http.Request) {
-	writeJSON(w, http.StatusOK, s.GameData.Audio)
+	writeJSON(w, http.StatusOK, s.currentGameData().Audio)
 }
 
 func (s *Server) handleRoomAction(w http.ResponseWriter, r *http.Request) {

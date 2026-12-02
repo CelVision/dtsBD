@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	"dts2d/internal/config"
+	"dts2d/internal/protocol"
 )
 
 func loadInternalTestData(t *testing.T) *config.GameData {
@@ -187,9 +188,9 @@ func TestMultiWepSwap_MobilePC_Anya_SoulGem_AndSinging(t *testing.T) {
 	if p.Equipment["weapon"].Name != "薛定谔的狂战斧" || p.Equipment["weapon"].Kind != "WK" {
 		t.Fatalf("expected equipped weapon to swap to 薛定谔的狂战斧(WK), got %+v", p.Equipment["weapon"])
 	}
-	w.SwapWeaponMode(pid, 1) // -> 薛定谔的喷火枪 (WG)
-	if p.Equipment["weapon"].Name != "薛定谔的喷火枪" || p.Equipment["weapon"].Kind != "WG" || p.MagMax != w.wgMagSize() {
-		t.Fatalf("expected equipped weapon to swap to 薛定谔的喷火枪(WG) & sync MagMax, got %+v mag=%d", p.Equipment["weapon"], p.MagMax)
+	w.SwapWeaponMode(pid, 1) // -> 薛定谔的喷火枪 (WG + u => GBi 18 cap, Stack 300)
+	if p.Equipment["weapon"].Name != "薛定谔的喷火枪" || p.Equipment["weapon"].Kind != "WG" || p.MagAmmo != 300 || p.MagMax != 18 {
+		t.Fatalf("expected equipped weapon to swap to 薛定谔的喷火枪(WG, 300 rounds, GBi cap 18), got %+v mag=%d/%d", p.Equipment["weapon"], p.MagAmmo, p.MagMax)
 	}
 	w.SwapWeaponMode(pid, 2) // bag SCAR-H -> SCAR-H Greande Launcher -> SCAR-H
 	if p.Inventory[0].Name != "SCAR-H Greande Launcher" || p.Inventory[0].Kind != "WJ" {
@@ -402,5 +403,403 @@ func TestEventBGMResolutionPriority(t *testing.T) {
 	snap, _, _ = w.BuildSnapshotFor(5, pid)
 	if len(snap.BgmBooks) != 1 || snap.BgmBooks[0] != "notYMCA" {
 		t.Fatalf("expected triggered event bgm [notYMCA] highest priority, got %+v reason=%q", snap.BgmBooks, snap.BgmReason)
+	}
+}
+
+func TestLegacyAmmoManagementSystem(t *testing.T) {
+	gd := loadInternalTestData(t)
+	w := NewSimWorldWithMode(gd, 771122, "demo")
+	pid := w.AddPlayer("ammo_master", "f_4.gif", 4)
+	p := w.actors[pid]
+
+	// Helper: clear pending reload cleanly after running ticks
+	finishReload := func(startTick uint64) uint64 {
+		for k := uint64(0); k < 90; k++ {
+			w.Step(startTick + k)
+			if p.ReloadLeft == 0 {
+				return startTick + k + 1
+			}
+		}
+		return startTick + 90
+	}
+
+	// 1. All 5 firearm->ammo mappings & reload caps
+	type ammoCase struct {
+		name      string
+		kind      string
+		flags     []string
+		initStack int
+		wantAmmo  string
+		wantCap   int
+		badAmmo   string
+	}
+	cases := []ammoCase{
+		{name: "★M92F手枪★", kind: "WG", flags: nil, initStack: -1, wantAmmo: "GB", wantCap: 12, badAmmo: "GBr"},
+		{name: "★P-90机关枪★", kind: "WG", flags: []string{"r"}, initStack: 2, wantAmmo: "GBr", wantCap: 24, badAmmo: "GB"},
+		{name: "冷冻光束枪", kind: "WG", flags: []string{"i"}, initStack: 5, wantAmmo: "GBi", wantCap: 18, badAmmo: "GBe"},
+		{name: "『精神震荡弹』", kind: "WG", flags: []string{"w"}, initStack: 3, wantAmmo: "GBe", wantCap: 18, badAmmo: "GBi"},
+		{name: "『巴雷特M82A1』", kind: "WJ", flags: []string{"N"}, initStack: 1, wantAmmo: "GBh", wantCap: 3, badAmmo: "GBr"},
+	}
+
+	tick := uint64(1)
+	for _, tc := range cases {
+		wep := config.ItemSpec{Name: tc.name, Kind: tc.kind, Effect: 120, Stack: tc.initStack, Flags: tc.flags}
+		_ = wep.Compile()
+		p.Equipment["weapon"] = &wep
+		w.syncActorGunStateLocked(p)
+
+		expCur := tc.initStack
+		if expCur < 0 {
+			expCur = 0
+		}
+		if p.MagAmmo != expCur || p.MagMax != tc.wantCap {
+			t.Fatalf("%s: expected initial %d/%d, got %d/%d", tc.name, expCur, tc.wantCap, p.MagAmmo, p.MagMax)
+		}
+
+		// Mismatched ammo must be rejected immediately without reload timer
+		p.Inventory = []config.ItemSpec{
+			{Name: "错配弹", Kind: tc.badAmmo, Effect: 1, Stack: 40},
+			{Name: "匹配弹", Kind: tc.wantAmmo, Effect: 1, Stack: 40},
+		}
+		w.UseBagSlot(pid, 2)
+		if p.ReloadLeft > 0 {
+			t.Fatalf("%s: mismatched ammo %s should not start reload", tc.name, tc.badAmmo)
+		}
+
+		// Matching ammo loads up to tc.wantCap directly into Equipment["weapon"].Stack
+		w.UseBagSlot(pid, 3)
+		if p.ReloadLeft <= 0 {
+			t.Fatalf("%s: matching ammo %s should start reload", tc.name, tc.wantAmmo)
+		}
+		tick = finishReload(tick)
+		if p.Equipment["weapon"].Stack != tc.wantCap || p.MagAmmo != tc.wantCap {
+			t.Fatalf("%s: expected reload up to %d, got wepStack=%d MagAmmo=%d", tc.name, tc.wantCap, p.Equipment["weapon"].Stack, p.MagAmmo)
+		}
+		wantLeft := 40 - (tc.wantCap - expCur)
+		if p.Inventory[1].Stack != wantLeft {
+			t.Fatalf("%s: expected %d ammo left in bag, got %d", tc.name, wantLeft, p.Inventory[1].Stack)
+		}
+	}
+
+	// 2. 'o' (一发) weapon cannot reload; fires until 0 -> Stack = -1 ($nosta) & gunbutt
+	oneShot := config.ItemSpec{Name: "『连射激光』", Kind: "WG", Effect: 64, Stack: 1, Flags: []string{"r", "o"}}
+	_ = oneShot.Compile()
+	p.Equipment["weapon"] = &oneShot
+	w.syncActorGunStateLocked(p)
+	p.Inventory = []config.ItemSpec{{Name: "机枪子弹", Kind: "GBr", Effect: 1, Stack: 20}, {Name: "手枪子弹", Kind: "GB", Effect: 1, Stack: 12}}
+	w.UseBagSlot(pid, 2)
+	if p.ReloadLeft > 0 {
+		t.Fatalf("expected 'o' flag gun to forbid ammo reload")
+	}
+	w.ManualReload(pid)
+	if p.ReloadLeft > 0 {
+		t.Fatalf("expected ManualReload on 'o' gun to be rejected")
+	}
+	p.AttackCD = 0
+	p.SP = 400
+	w.SetInput(pid, protocol.InputFrame{AimYaw: 0, ActionBit: protocol.ActionAttack})
+	w.Step(tick)
+	tick++
+	if p.Equipment["weapon"].Stack != -1 || p.MagAmmo != 0 {
+		t.Fatalf("expected firing final shot of 'o' gun to set Stack=-1 ($nosta) & MagAmmo=0, got Stack=%d MagAmmo=%d",
+			p.Equipment["weapon"].Stack, p.MagAmmo)
+	}
+	snapO, _, _ := w.BuildSnapshotFor(tick, pid)
+	if !snapO.Self.Unreloadable || !snapO.Self.GunButtReady {
+		t.Fatalf("expected Unreloadable=true and GunButtReady=true after 'o' gun empties, got %+v", snapO.Self)
+	}
+
+	// 3. Initial stack > ReloadCap (e.g. 玩具手枪 stack=24 vs GB cap 12): can fire 24, cannot reload until < 12
+	toy := config.ItemSpec{Name: "玩具手枪", Kind: "WG", Effect: 24, Stack: 24}
+	_ = toy.Compile()
+	p.Equipment["weapon"] = &toy
+	w.syncActorGunStateLocked(p)
+	p.Inventory = []config.ItemSpec{{Name: "手枪子弹", Kind: "GB", Effect: 1, Stack: 12}}
+	w.UseBagSlot(pid, 2)
+	if p.ReloadLeft > 0 {
+		t.Fatalf("expected toy gun with 24 >= 12 cap to disallow reload while over capacity")
+	}
+
+	// 4. Unequip & re-equip preserves gun's authentic Stack (no free reload exploit!)
+	toy.Stack = 7
+	w.syncActorGunStateLocked(p)
+	w.UnequipSlot(pid, "weapon") // goes into bag slot 3 (index 1)
+	w.EquipFromBag(pid, 3)
+	if p.Equipment["weapon"].Stack != 7 || p.MagAmmo != 7 {
+		t.Fatalf("expected re-equipping 7-round gun to preserve Stack=7 & MagAmmo=7 (no free refill), got Stack=%d MagAmmo=%d",
+			p.Equipment["weapon"].Stack, p.MagAmmo)
+	}
+}
+
+func TestCatalogProvenanceCloneIsolationAndMutations(t *testing.T) {
+	gd := loadInternalTestData(t)
+	w := NewSimWorldWithMode(gd, 991122, "quick")
+
+	// 1. Disambiguate multi-tier same-name items in catalog (磨刀石 eff=5 vs eff=20)
+	whet5 := gd.NewItemBySpec(config.ItemSpec{Name: "磨刀石", Kind: "Y", Effect: 5, Stack: 1})
+	whet20 := gd.NewItemBySpec(config.ItemSpec{Name: "磨刀石", Kind: "Y", Effect: 20, Stack: 1})
+	if whet5.TemplateID == "" || whet20.TemplateID == "" || whet5.TemplateID == whet20.TemplateID {
+		t.Fatalf("expected distinct catalog TemplateIDs for different whetstone tiers: got %q vs %q", whet5.TemplateID, whet20.TemplateID)
+	}
+
+	// 2. Clone isolation: attaching silencer ('S') on one copy must NEVER mutate GameData template or other copies.
+	gunTmplID := ""
+	for _, tmpl := range gd.Templates {
+		if strings.HasPrefix(tmpl.Kind, "WG") && len(tmpl.Flags) > 0 {
+			hasS := false
+			for _, f := range tmpl.Flags {
+				if f == "S" {
+					hasS = true
+				}
+			}
+			if !hasS {
+				gunTmplID = tmpl.TemplateID
+				break
+			}
+		}
+	}
+	if gunTmplID == "" {
+		t.Fatalf("expected at least one catalog WG firearm without S flag")
+	}
+	origFlagsLen := len(gd.TemplatesByID[gunTmplID].Flags)
+	gunA, _ := gd.NewItem(gunTmplID)
+	gunB, _ := gd.NewItem(gunTmplID)
+
+	pid := w.AddPlayer("测隔离", "f_0.gif", 4)
+	p := w.actors[pid]
+	p.Equipment["weapon"] = &gunA
+	sil := gd.NewItemBySpec(config.ItemSpec{Name: "消音器", Kind: "Y", Effect: 1, Stack: 1})
+	p.Inventory = []config.ItemSpec{sil}
+	w.UseBagSlot(pid, 2)
+	if !hasFlagToken(p.Equipment["weapon"].Flags, "S") {
+		t.Fatalf("expected silencer to append 'S' flag to equipped weapon")
+	}
+	if len(gd.TemplatesByID[gunTmplID].Flags) != origFlagsLen || hasFlagToken(gunB.Flags, "S") {
+		t.Fatalf("silencer mutation leaked back into catalog template or sibling clone!")
+	}
+
+	// 3. Immutable TemplateID across 残响兵器 rename preserves cyclic SwapWeaponMode + irreversible YGO conversion check
+	barrett := gd.NewItemBySpec(config.ItemSpec{
+		Name:   "『巴雷特M82A1』",
+		Kind:   "WJ",
+		Effect: 600,
+		Stack:  -1,
+		Flags:  []string{"N", "n", "j"},
+	})
+	if barrett.TemplateID == "" {
+		t.Fatalf("expected 『巴雷特M82A1』 to resolve catalog TemplateID")
+	}
+	renameTag := gd.NewItemBySpec(config.ItemSpec{Name: "残响兵器", Kind: "Y", Effect: 1, Stack: 1})
+	p.Equipment["weapon"] = &barrett
+	p.Inventory = []config.ItemSpec{renameTag}
+	w.UseBagSlotWithTarget(pid, 2, -1, "自命名大狙")
+	renamed := p.Equipment["weapon"]
+	if renamed.Name != "自命名大狙" || renamed.TemplateID != barrett.TemplateID || renamed.OriginName != "『巴雷特M82A1』" {
+		t.Fatalf("expected rename to keep TemplateID=%q and OriginName, got %+v", barrett.TemplateID, *renamed)
+	}
+	// Cyclic swap still toggles 『巴雷特M82A1』 <-> 『巴雷特M95』 even after custom rename!
+	w.SwapWeaponMode(pid, 1)
+	swapped1 := p.Equipment["weapon"]
+	if swapped1.Name != "『巴雷特M95』" || !hasFlagToken(swapped1.Flags, "j") {
+		t.Fatalf("expected SwapWeaponMode after rename to yield 『巴雷特M95』(j), got %+v", *swapped1)
+	}
+	w.SwapWeaponMode(pid, 1)
+	swapped2 := p.Equipment["weapon"]
+	if swapped2.Name != "『巴雷特M82A1』" || swapped2.Kind != "WJ" {
+		t.Fatalf("expected cyclic second SwapWeaponMode to return to 『巴雷特M82A1』(WJ), got %+v", *swapped2)
+	}
+
+	// YGO monster -> XYZ material conversion (e.g. 「电子龙」 ★5 -> 游戏王五星素材) is strictly ONE-WAY irreversible!
+	cyberDragon := gd.NewItemBySpec(config.ItemSpec{
+		Name:   "「电子龙」 ★5",
+		Kind:   "WC05",
+		Effect: 200,
+		Stack:  -1,
+		Flags:  []string{"e", "j"},
+	})
+	p.Equipment["weapon"] = &cyberDragon
+	w.SwapWeaponMode(pid, 1)
+	ygoMat := p.Equipment["weapon"]
+	if ygoMat.Name != "游戏王五星素材" || ygoMat.Kind != "WK05" || !hasFlagToken(ygoMat.Flags, "J") || hasFlagToken(ygoMat.Flags, "j") {
+		t.Fatalf("expected 「电子龙」 ★5 one-way conversion to clean 游戏王五星素材(WK05, J, no j), got %+v", *ygoMat)
+	}
+	// Attempting to swap back must refuse cleanly (irreversible)
+	w.SwapWeaponMode(pid, 1)
+	if p.Equipment["weapon"].Name != "游戏王五星素材" || p.Equipment["weapon"].Kind != "WK05" {
+		t.Fatalf("expected YGO material swap to be irreversible, got %+v", *p.Equipment["weapon"])
+	}
+
+	// 4. Fruit knife works on catalog fruit items carrying meta="🍎" (fixed previously-broken flag check)
+	banana := gd.NewItemBySpec(config.ItemSpec{Name: "香蕉", Kind: "HB", Effect: 25, Stack: 1, Meta: "🍎"})
+	if !banana.IsFruitItem() {
+		t.Fatalf("expected catalog banana with meta=🍎 to report IsFruitItem()==true")
+	}
+	knife := gd.NewItemBySpec(config.ItemSpec{Name: "水果刀", Kind: "Z", Effect: 1, Stack: 1})
+	p.Proficiencies["WK"] = 150
+	p.Inventory = []config.ItemSpec{knife, banana}
+	w.UseBagSlot(pid, 2)
+	if p.Inventory[1].Name != "★残骸★" || p.Inventory[1].Kind != "HB" {
+		t.Fatalf("expected skilled fruit knife to convert catalog banana into HB ★残骸★, got %+v", p.Inventory[1])
+	}
+}
+
+func TestYGOSynchroOverlayMultiResultAndNameProc(t *testing.T) {
+	gd := loadInternalTestData(t)
+	w := NewSimWorldWithMode(gd, 20261130, "quick")
+	pid := w.AddPlayerWithUser(92, "ygo_duelist", "m_0.gif", 3)
+	p := w.actors[pid]
+
+	// Helper lookups by exact catalog template
+	mustTmpl := func(id string) config.ItemSpec {
+		tData, ok := gd.TemplatesByID[id]
+		if !ok || tData == nil {
+			t.Fatalf("missing catalog template %q", id)
+		}
+		return tData.NewInstance()
+	}
+
+	tuner1 := mustTmpl("wep_wc01_1_b8618db6")    // 救世龙 ★1 (WC01, [M, s])
+	tuner2 := mustTmpl("wep_wc02_2_89ab81b1")    // 僵尸带菌者 ★2 (WC02, [p, s])
+	tuner3 := mustTmpl("wep_wc03_3_6d5ffb50")    // 盟军 次时代鸟人 ★3 (WC03, [w, s])
+	rose7 := mustTmpl("wep_wc07_7_9379c044")     // 黑蔷薇龙 ★7 (WC07)
+	cyDra5 := mustTmpl("wep_wc05_5_f9af5477")    // 「电子龙」 ★5 (WC05, [e, j])
+	redNova8F := mustTmpl("wep_wc_8_0120dcbe")   // 红莲魔龙 ★8 -仮 (WC, 0 star)
+	silverBox := mustTmpl("itm_p_55a261f8")      // 银白盒子 (p, [p, s], 0 star)
+	vamp5 := mustTmpl("wep_wc05_5_9994299f")     // 「吸血鬼领主」 ★5 (WC05)
+	mat4 := mustTmpl("wep_wk04_3ad68eb2")      // 游戏王四星素材 (WK04, [J])
+	aura4 := mustTmpl("wep_wc04_4_39fef7a5")     // 凭依装着-艾莉娅 ★4 (WC04, ★4)
+	zombie4 := mustTmpl("wep_wc04_4_5b11f98d")   // 「僵尸之主」 ★4 (WC04, ★4)
+
+	// 1. Synchro Star 8 (鸟人 ★3 + 电子龙 ★5) yields 3 results (星尘龙 ★8 / 红莲魔龙 ★8 -仮 / 正义盟军 光明守望者 ★8 -仮)
+	syn8Cands := config.EvaluateMix(gd, []config.ItemSpec{tuner3, cyDra5})
+	if len(syn8Cands) != 3 {
+		t.Fatalf("expected 3 Synchro Star-8 candidates, got %d (%+v)", len(syn8Cands), syn8Cands)
+	}
+	// Ambiguous CraftMix without resultTemplateId must NOT consume materials!
+	p.Inventory = []config.ItemSpec{tuner3.Clone(), cyDra5.Clone()}
+	w.CraftMix(pid, []int{2, 3}, "", "")
+	if len(p.Inventory) != 2 || p.Inventory[0].Name == "" || p.Inventory[1].Name == "" {
+		t.Fatalf("ambiguous multi-result CraftMix must not consume materials, bag=%+v", p.Inventory)
+	}
+	// Pick 星尘龙 ★8 explicitly
+	var stardustID string
+	for _, c := range syn8Cands {
+		if c.Result.Name == "星尘龙 ★8" {
+			stardustID = c.Result.TemplateID
+		}
+	}
+	if stardustID == "" {
+		t.Fatalf("expected 星尘龙 ★8 among Star-8 Synchro options")
+	}
+	w.CraftMix(pid, []int{2, 3}, "synchro", stardustID)
+	if len(p.Inventory) != 1 || p.Inventory[0].Name != "星尘龙 ★8" || p.Inventory[0].TemplateID != stardustID {
+		t.Fatalf("expected Stardust Dragon after Synchro choice, got %+v", p.Inventory)
+	}
+
+	// 2. Synchro Star 9:
+	// (a) Generic Star 9 (僵尸带菌者 ★2 + 黑蔷薇龙 ★7) yields ONLY 2 results (阿尔法大日 ★9, 超念力枪手 ★9)
+	syn9Gen := config.EvaluateMix(gd, []config.ItemSpec{tuner2, rose7})
+	if len(syn9Gen) != 2 {
+		t.Fatalf("expected 2 generic Star-9 Synchro results, got %d", len(syn9Gen))
+	}
+	// (b) Specific Star 9 (救世龙 ★1 + 星尘龙 ★8) yields 3 results: 救世星龙 -仮 + generic Star 9!
+	stardust := p.Inventory[0]
+	syn9Maj := config.EvaluateMix(gd, []config.ItemSpec{tuner1, stardust})
+	if len(syn9Maj) != 3 {
+		t.Fatalf("expected 3 Star-9 Synchro results for 救世龙 ★1 + 星尘龙 ★8, got %d", len(syn9Maj))
+	}
+	var majesticID string
+	for _, c := range syn9Maj {
+		if c.Result.Name == "救世星龙 -仮" {
+			majesticID = c.Result.TemplateID
+		}
+	}
+	if majesticID == "" {
+		t.Fatalf("expected 救世星龙 -仮 among Synchro options for 救世龙 ★1 + 星尘龙 ★8")
+	}
+	p.Inventory = []config.ItemSpec{tuner1.Clone(), stardust.Clone()}
+	w.CraftMix(pid, []int{2, 3}, "synchro", majesticID)
+	if len(p.Inventory) != 1 || p.Inventory[0].Name != "救世星龙 -仮" {
+		t.Fatalf("expected 救世星龙 -仮 after explicit choice, got %+v", p.Inventory)
+	}
+
+	// 3. Synchro negative guards: 2 tuners, -仮 without digits, 银白盒子 (Kind p, star 0)
+	if got := config.EvaluateMix(gd, []config.ItemSpec{tuner1, tuner2, cyDra5}); len(got) != 0 {
+		t.Fatalf("expected 2 tuners to be rejected by Synchro, got %d", len(got))
+	}
+	if got := config.EvaluateMix(gd, []config.ItemSpec{tuner1, redNova8F}); len(got) != 0 {
+		t.Fatalf("expected unauthenticated -仮 (Kind WC, 0 star) to be rejected by Synchro, got %d", len(got))
+	}
+	if got := config.EvaluateMix(gd, []config.ItemSpec{silverBox, rose7}); len(got) != 0 {
+		t.Fatalf("expected non-starred 银白盒子 (Kind p, flag s) to be rejected by Synchro, got %d", len(got))
+	}
+
+	// 4. Overlay Rank 4 x 2 (凭依装着-艾莉娅 ★4 + 游戏王四星素材) yields 4 choices
+	ovl4Cands := config.EvaluateMix(gd, []config.ItemSpec{aura4, mat4})
+	if len(ovl4Cands) != 4 {
+		t.Fatalf("expected 4 Rank-4 Overlay results, got %d", len(ovl4Cands))
+	}
+	// Also test two ★4 monsters directly without -仮
+	if got := config.EvaluateMix(gd, []config.ItemSpec{aura4, zombie4}); len(got) != 4 {
+		t.Fatalf("expected 4 Rank-4 Overlay results from two real ★4 cards, got %d", len(got))
+	}
+	// Summon No39.希望皇 霍普 ☆4
+	var utopiaID string
+	for _, c := range ovl4Cands {
+		if c.Result.Name == "No39.希望皇 霍普 ☆4" {
+			utopiaID = c.Result.TemplateID
+		}
+	}
+	if utopiaID == "" {
+		t.Fatalf("expected Utopia (No39) among Rank-4 Overlay results")
+	}
+	p.Inventory = []config.ItemSpec{aura4.Clone(), mat4.Clone()}
+	w.CraftMix(pid, []int{2, 3}, "overlay", utopiaID)
+	if len(p.Inventory) != 1 || p.Inventory[0].Name != "No39.希望皇 霍普 ☆4" {
+		t.Fatalf("expected No39.希望皇 霍普 ☆4 after Overlay choice, got %+v", p.Inventory)
+	}
+
+	// Overlay Star 5 using 吸血鬼领主 ★5 + one-way converted 游戏王五星素材 (WK05, J)
+	p.Equipment["weapon"] = &cyDra5
+	w.SwapWeaponMode(pid, 1) // becomes 游戏王五星素材
+	cyberMat5 := *p.Equipment["weapon"]
+	ovl5Cands := config.EvaluateMix(gd, []config.ItemSpec{vamp5, cyberMat5})
+	if len(ovl5Cands) != 1 || ovl5Cands[0].Result.Name != "始祖守护者 提拉斯 ☆5 -仮" {
+		t.Fatalf("expected 1 Rank-5 Overlay result (始祖守护者 提拉斯 ☆5 -仮), got %+v", ovl5Cands)
+	}
+
+	// Overlay rejects ★8 -仮 cards even if ★N appears in name
+	redNova8Fake := redNova8F.Clone()
+	redNova8Fake.Kind = "WC08"
+	if config.IsValidOverlayMaterial(redNova8Fake, 8) {
+		t.Fatalf("expected -仮 card to be rejected as Overlay material even with WC08 kind")
+	}
+
+	// 5. ProcessMixName (-改) + PHP itemreduce stack decrement parity on X consumables
+	var cydraFakeBase, star5Cert config.ItemSpec
+	if list := gd.TemplatesByName["「电子龙」-仮"]; len(list) > 0 {
+		for _, tm := range list {
+			if tm.Kind == "WC" {
+				cydraFakeBase = tm.NewInstance()
+				break
+			}
+		}
+	}
+	if list := gd.TemplatesByName["☆五星认证☆"]; len(list) > 0 {
+		star5Cert = list[0].NewInstance()
+	}
+	if cydraFakeBase.Name == "" || star5Cert.Name == "" {
+		t.Fatalf("missing 「电子龙」-仮 or ☆五星认证☆ in catalog")
+	}
+	cydraFakeBase.Name = "「电子龙」-仮-改"
+	star5Cert.Stack = 2
+	p.Inventory = []config.ItemSpec{cydraFakeBase, star5Cert}
+	evalMod := config.EvaluateMix(gd, p.Inventory)
+	if len(evalMod) != 1 || evalMod[0].Result.Name != "「电子龙」 ★5" {
+		t.Fatalf("expected -改 weapon to match normal OCG recipe via ProcessMixName, got %+v", evalMod)
+	}
+	w.CraftMix(pid, []int{2, 3}, "normal", evalMod[0].Result.TemplateID)
+	if len(p.Inventory) != 2 || p.Inventory[0].Name != "「电子龙」 ★5" || p.Inventory[1].Name != "☆五星认证☆" || p.Inventory[1].Stack != 1 {
+		t.Fatalf("expected stack=2 X consumable to decrement to 1 and result to fill first empty slot, got %+v", p.Inventory)
 	}
 }

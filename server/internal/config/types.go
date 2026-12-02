@@ -1,27 +1,203 @@
 package config
 
+import (
+	"bytes"
+	"encoding/json"
+	"fmt"
+	"strings"
+)
+
 // ItemSpec is the unified strongly-typed item model shared across maps, NPCs,
-// recipes, shops, loot pools, and special crafting.
+// recipes, shops, loot pools, special crafting, and runtime inventory slots.
+// When loaded from a catalog reference (`templateId != ""`), TemplateID stays
+// immutable even across runtime renames, poison conversions, or `+改` mods.
 // Stack == -1 represents infinite durability/uses (legacy "∞").
 type ItemSpec struct {
-	ItemID     string   `json:"itemId,omitempty"`
-	Name       string   `json:"name"`
-	Kind       string   `json:"kind"`
-	Effect     int      `json:"effect"`
-	Stack      int      `json:"stack"`
-	Flags      []string `json:"flags,omitempty"`
-	Meta       string   `json:"meta,omitempty"`
-	FlagsMask  uint64   `json:"-"`
-	BehaviorID string   `json:"-"`
+	WeaponClass string       `json:"weaponClass,omitempty"`
+	Barrage     *BarrageSpec `json:"barrage,omitempty"`
+	TemplateID string      `json:"templateId,omitempty"`
+	OriginName string      `json:"originName,omitempty"`
+	EnhanceLv  int         `json:"enhanceLv,omitempty"`
+	ItemID     string      `json:"itemId,omitempty"`
+	Name       string      `json:"name"`
+	Kind       string      `json:"kind"`
+	Effect     int         `json:"effect"`
+	Stack      int         `json:"stack"`
+	Flags      []string    `json:"flags,omitempty"`
+	Meta       string      `json:"meta,omitempty"`
+	FlagsMask  uint64      `json:"-"`
+	BehaviorID string      `json:"-"`
+	Params     *ItemParams `json:"-"`
+
+	// Explicit field presence bits set during JSON unmarshaling of catalog refs.
+	hasName   bool
+	hasKind   bool
+	hasEffect bool
+	hasStack  bool
+	hasFlags  bool
+	hasMeta   bool
 }
 
-// Compile recursively builds FlagsMask from Flags and binds canonical BehaviorID / ItemID.
-func (it *ItemSpec) Compile() error {
-	meta := ResolveItemBehavior(it)
-	it.BehaviorID = meta.BehaviorID
-	if it.ItemID == "" {
-		it.ItemID = meta.DefaultItemID
+// UnmarshalJSON tracks which override fields were explicitly specified alongside a templateId reference
+// (preserving explicit 0 or empty slice overrides vs omitted defaults).
+func (it *ItemSpec) UnmarshalJSON(data []byte) error {
+	if bytes.Equal(bytes.TrimSpace(data), []byte("null")) {
+		*it = ItemSpec{}
+		return nil
 	}
+	type rawItemSpec struct {
+		TemplateID string    `json:"templateId,omitempty"`
+		OriginName string    `json:"originName,omitempty"`
+		EnhanceLv  int       `json:"enhanceLv,omitempty"`
+		ItemID     string    `json:"itemId,omitempty"`
+		Name       *string   `json:"name,omitempty"`
+		Kind       *string   `json:"kind,omitempty"`
+		Effect     *int      `json:"effect,omitempty"`
+		Stack      *int      `json:"stack,omitempty"`
+		Flags      *[]string `json:"flags,omitempty"`
+		Meta       *string   `json:"meta,omitempty"`
+	}
+	var raw rawItemSpec
+	if err := json.Unmarshal(data, &raw); err != nil {
+		return err
+	}
+	*it = ItemSpec{
+		TemplateID: raw.TemplateID,
+		OriginName: raw.OriginName,
+		EnhanceLv:  raw.EnhanceLv,
+		ItemID:     raw.ItemID,
+	}
+	if raw.Name != nil {
+		it.Name = *raw.Name
+		it.hasName = true
+	}
+	if raw.Kind != nil {
+		it.Kind = *raw.Kind
+		it.hasKind = true
+	}
+	if raw.Effect != nil {
+		it.Effect = *raw.Effect
+		it.hasEffect = true
+	}
+	if raw.Stack != nil {
+		it.Stack = *raw.Stack
+		it.hasStack = true
+	}
+	if raw.Flags != nil {
+		it.Flags = append([]string(nil), (*raw.Flags)...)
+		it.hasFlags = true
+	}
+	if raw.Meta != nil {
+		it.Meta = *raw.Meta
+		it.hasMeta = true
+	}
+	return nil
+}
+
+// Clone returns a deep copy of ItemSpec with an isolated Flags slice and Params struct.
+func (it ItemSpec) Clone() ItemSpec {
+	if len(it.Flags) > 0 {
+		it.Flags = append([]string(nil), it.Flags...)
+	} else if it.Flags != nil {
+		it.Flags = []string{}
+	}
+	it.Params = it.Params.Clone()
+	it.Barrage = it.Barrage.Clone()
+	return it
+}
+
+// ClonePtr returns a deep-cloned heap pointer, or nil if it is nil.
+func (it *ItemSpec) ClonePtr() *ItemSpec {
+	if it == nil {
+		return nil
+	}
+	cp := it.Clone()
+	return &cp
+}
+
+// EffectiveOriginName returns the pre-mutation catalog name when recorded, otherwise Name.
+func (it *ItemSpec) EffectiveOriginName() string {
+	if strings.TrimSpace(it.OriginName) != "" {
+		return strings.TrimSpace(it.OriginName)
+	}
+	return strings.TrimSpace(it.Name)
+}
+
+// IsFruitItem reports whether the item carries fruit/peel metadata or flags ('🍎').
+func (it *ItemSpec) IsFruitItem() bool {
+	if it == nil || strings.TrimSpace(it.Name) == "" {
+		return false
+	}
+	if it.Params != nil && it.Params.IsFruit {
+		return true
+	}
+	if strings.TrimSpace(it.Meta) == "🍎" {
+		return true
+	}
+	return hasStringToken(it.Flags, "🍎")
+}
+
+// DefaultWeaponClass returns the canonical fallback weaponClass for a weapon kind.
+func DefaultWeaponClass(kind string) string {
+	k := strings.TrimSpace(kind)
+	if !strings.HasPrefix(k, "W") {
+		return ""
+	}
+	switch {
+	case k == "WN":
+		return "wn_unarmed"
+	case k == "WJ":
+		return "wj_heavy"
+	case k == "WB":
+		return "wb_default"
+	case k == "WD":
+		return "wd_mine"
+	case k == "WP":
+		return "wp_default"
+	case k == "WK":
+		return "wk_default"
+	case k == "WG":
+		return "wg_semi"
+	case k == "WC":
+		return "wc_flat"
+	case k == "WF":
+		return "wf_default"
+	case len(k) == 4 && strings.HasPrefix(k, "WK") && k[2] >= '0' && k[2] <= '9' && k[3] >= '0' && k[3] <= '9':
+		return "wk_default"
+	case len(k) == 4 && strings.HasPrefix(k, "WC") && k[2] >= '0' && k[2] <= '9' && k[3] >= '0' && k[3] <= '9':
+		return "wc_flat"
+	case len(k) == 3:
+		return "w_compound"
+	default:
+		return "w_compound"
+	}
+}
+
+// Compile recursively builds FlagsMask from Flags and binds canonical BehaviorID / ItemID / Params.
+// When TemplateID is already bound, ItemID remains pinned to TemplateID across runtime mutations.
+func (it *ItemSpec) Compile() error {
+	if it.WeaponClass == "" && strings.HasPrefix(it.Kind, "W") {
+		it.WeaponClass = DefaultWeaponClass(it.Kind)
+	}
+	meta := ResolveItemBehavior(it)
+	if it.TemplateID != "" {
+		if it.ItemID == "" {
+			it.ItemID = it.TemplateID
+		}
+		if it.OriginName == "" {
+			it.OriginName = it.Name
+		}
+		// Update BehaviorID only if unset or if Kind mutated into a poison food / deployed trap.
+		if it.BehaviorID == "" || meta.BehaviorID == BehaviorPoisonFood || meta.BehaviorID == BehaviorUtilTrapDeploy {
+			it.BehaviorID = meta.BehaviorID
+		}
+	} else {
+		it.BehaviorID = meta.BehaviorID
+		if it.ItemID == "" {
+			it.ItemID = meta.DefaultItemID
+		}
+	}
+	it.Params = MergeDerivedItemParams(it.Params, DeriveItemParams(it.Name, it.Kind, it.Meta, it.Flags, meta))
 	if len(it.Flags) == 0 {
 		it.FlagsMask = 0
 		return nil
@@ -29,6 +205,42 @@ func (it *ItemSpec) Compile() error {
 	mask, err := CompileFlags(it.Flags)
 	it.FlagsMask = mask
 	return err
+}
+
+// BarrageSpec parameterizes multi-pattern WF spellcard barrages defined on weapon templates.
+type BarrageSpec struct {
+	Preset          string   `json:"preset"`
+	SubPattern      string   `json:"subPattern,omitempty"`
+	Shape           string   `json:"shape,omitempty"`
+	Colors          []string `json:"colors,omitempty"`
+	CycleColors     []string `json:"cycleColors,omitempty"`
+	Count           int      `json:"count,omitempty"`
+	SpreadDeg       float64  `json:"spreadDeg,omitempty"`
+	SpeedMps        float64  `json:"speedMps,omitempty"`
+	RangeM          float64  `json:"rangeM,omitempty"`
+	RadiusM         float64  `json:"radiusM,omitempty"`
+	BeamWidthM      float64  `json:"beamWidthM,omitempty"`
+	BlastRadiusM    float64  `json:"blastRadiusM,omitempty"`
+	DelaySec        float64  `json:"delaySec,omitempty"`
+	StaggerDelaySec float64  `json:"staggerDelaySec,omitempty"`
+	SpeedCurve      string   `json:"speedCurve,omitempty"`
+	OrbitVisual     string   `json:"orbitVisual,omitempty"`
+	ScaleWithBurst  bool     `json:"scaleWithBurst,omitempty"`
+}
+
+// Clone returns an isolated deep copy of BarrageSpec.
+func (b *BarrageSpec) Clone() *BarrageSpec {
+	if b == nil {
+		return nil
+	}
+	cp := *b
+	if len(b.Colors) > 0 {
+		cp.Colors = append([]string(nil), b.Colors...)
+	}
+	if len(b.CycleColors) > 0 {
+		cp.CycleColors = append([]string(nil), b.CycleColors...)
+	}
+	return &cp
 }
 
 // --- Maps ---
@@ -266,8 +478,10 @@ type OverlayRecipe struct {
 }
 
 type WepChangeRecipe struct {
-	From   string   `json:"from"`
-	Result ItemSpec `json:"result"`
+	FromTemplateID string   `json:"fromTemplateId,omitempty"`
+	From           string   `json:"from,omitempty"`
+	Result         ItemSpec `json:"result"`
+	Reversible     bool     `json:"reversible"`
 }
 
 type SetItemsCatalog struct {
@@ -367,6 +581,29 @@ type WeaponActionsCatalog struct {
 }
 
 type WeaponActionSpec struct {
+	WeaponClass      string  `json:"weaponClass,omitempty"`
+	Delivery         string  `json:"delivery,omitempty"`
+	ChargeMaxSec     float64 `json:"chargeMaxSec,omitempty"`
+	MinDmgMult       float64 `json:"minDmgMult,omitempty"`
+	MaxDmgMult       float64 `json:"maxDmgMult,omitempty"`
+	MinRangeRatio    float64 `json:"minRangeRatio,omitempty"`
+	MinWidthRatio    float64 `json:"minWidthRatio,omitempty"`
+	DashDistM        float64 `json:"dashDistM,omitempty"`
+	DeadzoneRatio    float64 `json:"deadzoneRatio,omitempty"`
+	ChaseBuffSec     float64 `json:"chaseBuffSec,omitempty"`
+	ChaseBuffMult    float64 `json:"chaseBuffMult,omitempty"`
+	BurstByDefault   bool    `json:"burstByDefault,omitempty"`
+	BurstIntervalSec float64 `json:"burstIntervalSec,omitempty"`
+	PelletsMin       int     `json:"pelletsMin,omitempty"`
+	PelletsMax       int     `json:"pelletsMax,omitempty"`
+	SpreadDeg        float64 `json:"spreadDeg,omitempty"`
+	NoPierce         bool    `json:"noPierce,omitempty"`
+	ReverseAim       bool    `json:"reverseAim,omitempty"`
+	LobScale         float64 `json:"lobScale,omitempty"`
+	MoveSpeedAdd     float64 `json:"moveSpeedAdd,omitempty"`
+	MoveSpeedMult    float64 `json:"moveSpeedMult,omitempty"`
+	VulnMult         float64 `json:"vulnMult,omitempty"`
+	ScopeFogRadiusM  float64 `json:"scopeFogRadiusM,omitempty"`
 	Kind           string  `json:"kind"`
 	Name           string  `json:"name"`
 	Category       string  `json:"category"` // "melee" | "wave" | "lob" | "projectile" | "hitscan" | "trap"
@@ -485,22 +722,127 @@ type ItemBehavior struct {
 // --- Loaded GameData Container + Runtime Indexes ---
 
 type GameData struct {
-	MapIndex     MapIndex
-	Maps         []MapDef
-	MapsByID     map[int]*MapDef
-	NPCs         NpcCatalog
-	NPCsByID     map[int]*NpcDef
-	SpawnRules   SpawnRules
-	Recipes      RecipesCatalog
-	Shops        ShopCatalog
-	LootPools    LootPoolsCatalog
-	SpecialCraft SpecialCraftCatalog
-	SetItems     SetItemsCatalog
-	Audio        AudioCatalog
-	CombatMath   CombatMath
-	Weapons      WeaponActionsCatalog
-	Clubs        ClubsBase6Catalog
+	DataDir         string `json:"-"`
+	CatalogLoaded   bool
+	Templates       []*ItemTemplate
+	TemplatesByID   map[string]*ItemTemplate
+	TemplatesByName map[string][]*ItemTemplate
+	TemplatesByKey  map[string]*ItemTemplate
+	WhereUsed       map[string][]ItemUsageRef
+	Health          CatalogHealthReport
+
+	MapIndex       MapIndex
+	Maps           []MapDef
+	MapsByID       map[int]*MapDef
+	NPCs           NpcCatalog
+	NPCsByID       map[int]*NpcDef
+	SpawnRules     SpawnRules
+	Recipes        RecipesCatalog
+	Shops          ShopCatalog
+	LootPools      LootPoolsCatalog
+	SpecialCraft   SpecialCraftCatalog
+	SetItems       SetItemsCatalog
+	Audio          AudioCatalog
+	CombatMath     CombatMath
+	Weapons        WeaponActionsCatalog
+	Clubs          ClubsBase6Catalog
 	ClubsByID      map[int]*ClubSpec
 	ClubSkillsByID map[int]map[string]*ClubTreeSkill
-	Items        ItemsBehaviorCatalog
+	Items          ItemsBehaviorCatalog
+}
+
+// NewItem instantiates a deep-cloned runtime ItemSpec from the central catalog by templateId.
+func (gd *GameData) NewItem(templateID string) (ItemSpec, bool) {
+	if gd == nil || gd.TemplatesByID == nil {
+		return ItemSpec{}, false
+	}
+	tmpl, ok := gd.TemplatesByID[templateID]
+	if !ok || tmpl == nil {
+		return ItemSpec{}, false
+	}
+	return tmpl.NewInstance(), true
+}
+
+// NewItemOrFallback returns a deep-cloned instance from templateID, falling back safely if missing.
+func (gd *GameData) NewItemOrFallback(templateID string, fallback ItemSpec) ItemSpec {
+	if it, ok := gd.NewItem(templateID); ok {
+		return it
+	}
+	cp := fallback.Clone()
+	_ = cp.Compile()
+	return cp
+}
+
+// NewItemBySpec resolves a canonical ItemTemplate matching (Name, Kind, Effect, Flags, Meta)
+// and instantiates a deep-cloned runtime ItemSpec (overriding Stack only if distinct from template default).
+func (gd *GameData) NewItemBySpec(spec ItemSpec) ItemSpec {
+	if gd != nil && gd.TemplatesByKey != nil {
+		key := CanonicalSpecKey(spec.Name, spec.Kind, spec.Effect, spec.Flags, spec.Meta)
+		if tmpl, ok := gd.TemplatesByKey[key]; ok && tmpl != nil {
+			inst := tmpl.NewInstance()
+			inst.Stack = spec.Stack
+			_ = inst.Compile()
+			return inst
+		}
+	}
+	cp := spec.Clone()
+	_ = cp.Compile()
+	return cp
+}
+
+// NewUnarmedWeapon returns an isolated unarmed WN weapon instance backed by the catalog when loaded.
+func (gd *GameData) NewUnarmedWeapon() *ItemSpec {
+	wep := gd.NewItemBySpec(ItemSpec{Name: "空手", Kind: "WN", Effect: 0, Stack: -1})
+	return &wep
+}
+
+// NewGriefSeed returns an isolated 悲叹之种 instance backed by the catalog when loaded.
+func (gd *GameData) NewGriefSeed() ItemSpec {
+	return gd.NewItemBySpec(ItemSpec{Name: "悲叹之种", Kind: "X", Effect: 1, Stack: 1})
+}
+
+// ResolveItemSpec expands a catalog reference (`templateId` + optional local overrides) into a full compiled ItemSpec
+// and records reference provenance into gd.WhereUsed. If `templateId` is empty, falls back to legacy inline Compile().
+func (gd *GameData) ResolveItemSpec(it *ItemSpec, source, detail string) error {
+	if it == nil {
+		return nil
+	}
+	if it.TemplateID != "" {
+		if !gd.CatalogLoaded || gd.TemplatesByID == nil {
+			return fmt.Errorf("%s %s references templateId %q, but no item catalog is loaded", source, detail, it.TemplateID)
+		}
+		tmpl, ok := gd.TemplatesByID[it.TemplateID]
+		if !ok || tmpl == nil {
+			gd.Health.UnresolvedRefs = append(gd.Health.UnresolvedRefs, fmt.Sprintf("%s (%s): %s", source, detail, it.TemplateID))
+			return fmt.Errorf("%s %s references unknown templateId %q", source, detail, it.TemplateID)
+		}
+		resolved := tmpl.NewInstance()
+		if it.hasName {
+			resolved.Name = it.Name
+		}
+		if it.hasKind {
+			resolved.Kind = it.Kind
+		}
+		if it.hasEffect {
+			resolved.Effect = it.Effect
+		}
+		if it.hasStack {
+			resolved.Stack = it.Stack
+		}
+		if it.hasFlags {
+			resolved.Flags = append([]string(nil), it.Flags...)
+		}
+		if it.hasMeta {
+			resolved.Meta = it.Meta
+		}
+		*it = resolved
+		if gd.WhereUsed != nil {
+			gd.WhereUsed[tmpl.TemplateID] = append(gd.WhereUsed[tmpl.TemplateID], ItemUsageRef{
+				Source: source,
+				Detail: detail,
+			})
+		}
+		return it.Compile()
+	}
+	return it.Compile()
 }

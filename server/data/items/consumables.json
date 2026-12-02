@@ -1,0 +1,3350 @@
+{
+  "version": "dts2d-catalog-v1",
+  "category": "consumables",
+  "items": [
+    {
+      "templateId": "con_ca_2d88b76e",
+      "name": "全恢复药剂",
+      "kind": "Ca",
+      "effect": 5,
+      "stack": 1,
+      "behaviorId": "heal_ailment",
+      "tags": [
+        "name:全恢复药剂"
+      ]
+    },
+    {
+      "templateId": "con_ca_4a05a074",
+      "name": "全恢复药剂",
+      "kind": "Ca",
+      "effect": 1,
+      "stack": 3,
+      "behaviorId": "heal_ailment",
+      "tags": [
+        "name:全恢复药剂"
+      ]
+    },
+    {
+      "templateId": "con_ce_68b43316",
+      "name": "麻痹药剂",
+      "kind": "Ce",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "heal_ailment",
+      "tags": [
+        "name:麻痹药剂"
+      ]
+    },
+    {
+      "templateId": "con_ci_668ff0c6",
+      "name": "解冻药水",
+      "kind": "Ci",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "heal_ailment",
+      "tags": [
+        "name:解冻药水"
+      ]
+    },
+    {
+      "templateId": "con_cp_c9e72855",
+      "name": "解毒剂",
+      "kind": "Cp",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "heal_ailment",
+      "tags": [
+        "name:解毒剂"
+      ]
+    },
+    {
+      "templateId": "con_cu_eb43c4e7",
+      "name": "烧伤药剂",
+      "kind": "Cu",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "heal_ailment",
+      "tags": [
+        "name:烧伤药剂"
+      ]
+    },
+    {
+      "templateId": "con_cw_c2d594e7",
+      "name": "清醒药剂",
+      "kind": "Cw",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "heal_ailment",
+      "tags": [
+        "name:清醒药剂"
+      ]
+    },
+    {
+      "templateId": "con_hb_01f4aa90",
+      "name": "月光碎片",
+      "kind": "HB",
+      "effect": 80,
+      "stack": 2,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:月光碎片"
+      ]
+    },
+    {
+      "templateId": "con_hb_044dc71e",
+      "name": "甜生姜",
+      "kind": "HB",
+      "effect": 42,
+      "stack": 5,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:甜生姜"
+      ]
+    },
+    {
+      "templateId": "con_hb_0725cc71",
+      "name": "大圆脸",
+      "kind": "HB",
+      "effect": 666,
+      "stack": 998,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:大圆脸"
+      ]
+    },
+    {
+      "templateId": "con_hb_09ef4078",
+      "name": "秋刀鱼罐头",
+      "kind": "HB",
+      "effect": 70,
+      "stack": 15,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:秋刀鱼罐头"
+      ]
+    },
+    {
+      "templateId": "con_hb_0ac1be8f",
+      "name": "龙料理",
+      "kind": "HB",
+      "effect": 1500,
+      "stack": 2,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:龙料理"
+      ]
+    },
+    {
+      "templateId": "con_hb_0c21f424",
+      "name": "霜火雪糕",
+      "kind": "HB",
+      "effect": 70,
+      "stack": 5,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:霜火雪糕"
+      ]
+    },
+    {
+      "templateId": "con_hb_0e44a9c0",
+      "name": "电子寿司",
+      "kind": "HB",
+      "effect": 70,
+      "stack": 5,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:电子寿司"
+      ]
+    },
+    {
+      "templateId": "con_hb_0fe42530",
+      "name": "亲手制作的鲷鱼烧",
+      "kind": "HB",
+      "effect": 500,
+      "stack": 150,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:亲手制作的鲷鱼烧"
+      ]
+    },
+    {
+      "templateId": "con_hb_1305b6d0",
+      "name": "脸",
+      "kind": "HB",
+      "effect": 1,
+      "stack": 1,
+      "meta": "🍎",
+      "behaviorId": "heal_both",
+      "params": {
+        "isFruit": true
+      },
+      "tags": [
+        "name:脸"
+      ]
+    },
+    {
+      "templateId": "con_hb_1541c466",
+      "name": "大脸",
+      "kind": "HB",
+      "effect": 300,
+      "stack": 998,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:大脸"
+      ]
+    },
+    {
+      "templateId": "con_hb_1e26f4a9",
+      "name": "最强-バカ⑨制冰块",
+      "kind": "HB",
+      "effect": 99,
+      "stack": 99,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:最强-バカ⑨制冰块"
+      ]
+    },
+    {
+      "templateId": "con_hb_2bb87e44",
+      "name": "☆法式长棍面包☆",
+      "kind": "HB",
+      "effect": 100,
+      "stack": 3,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:☆法式长棍面包☆"
+      ]
+    },
+    {
+      "templateId": "con_hb_33f48522",
+      "name": "寂寞",
+      "kind": "HB",
+      "effect": 76,
+      "stack": 5,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:寂寞"
+      ]
+    },
+    {
+      "templateId": "con_hb_34c16b25",
+      "name": "奇怪的液体",
+      "kind": "HB",
+      "effect": 265,
+      "stack": 11,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:奇怪的液体"
+      ]
+    },
+    {
+      "templateId": "con_hb_406142a4",
+      "name": "★小得奇怪的香蕉★",
+      "kind": "HB",
+      "effect": 3600,
+      "stack": 1,
+      "meta": "🍎",
+      "behaviorId": "heal_both",
+      "params": {
+        "isFruit": true
+      },
+      "tags": [
+        "name:★小得奇怪的香蕉★"
+      ]
+    },
+    {
+      "templateId": "con_hb_44a9e72b",
+      "name": "奇迹-友情",
+      "kind": "HB",
+      "effect": 5676,
+      "stack": 5,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:奇迹-友情"
+      ]
+    },
+    {
+      "templateId": "con_hb_55b3510e",
+      "name": "压缩饼干",
+      "kind": "HB",
+      "effect": 35,
+      "stack": 10,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:压缩饼干"
+      ]
+    },
+    {
+      "templateId": "con_hb_5828e967",
+      "name": "西瓜",
+      "kind": "HB",
+      "effect": 60,
+      "stack": 1,
+      "meta": "🍎",
+      "behaviorId": "heal_both",
+      "params": {
+        "isFruit": true
+      },
+      "tags": [
+        "name:西瓜"
+      ]
+    },
+    {
+      "templateId": "con_hb_5a749760",
+      "name": "珍珠奶茶",
+      "kind": "HB",
+      "effect": 200,
+      "stack": 12,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:珍珠奶茶"
+      ]
+    },
+    {
+      "templateId": "con_hb_5b8e681a",
+      "name": "浓厚粘稠果汁",
+      "kind": "HB",
+      "effect": 50,
+      "stack": 20,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:浓厚粘稠果汁"
+      ]
+    },
+    {
+      "templateId": "con_hb_65ca2a74",
+      "name": "麻婆豆腐",
+      "kind": "HB",
+      "effect": 100,
+      "stack": 2,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:麻婆豆腐"
+      ]
+    },
+    {
+      "templateId": "con_hb_65f7eb23",
+      "name": "黄金秋刀鱼",
+      "kind": "HB",
+      "effect": 9999,
+      "stack": -1,
+      "flags": [
+        "Z"
+      ],
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:黄金秋刀鱼"
+      ]
+    },
+    {
+      "templateId": "con_hb_67673a46",
+      "name": "杏仁豆腐",
+      "kind": "HB",
+      "effect": 77,
+      "stack": 1,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:杏仁豆腐"
+      ]
+    },
+    {
+      "templateId": "con_hb_68ea7487",
+      "name": "◆火之碎片",
+      "kind": "HB",
+      "effect": 13337,
+      "stack": 1,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:◆火之碎片"
+      ]
+    },
+    {
+      "templateId": "con_hb_6a1fbe39",
+      "name": "水果月饼",
+      "kind": "HB",
+      "effect": 70,
+      "stack": 5,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:水果月饼"
+      ]
+    },
+    {
+      "templateId": "con_hb_6a9d19e1",
+      "name": "埃克索特三明治",
+      "kind": "HB",
+      "effect": 70,
+      "stack": 5,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:埃克索特三明治"
+      ]
+    },
+    {
+      "templateId": "con_hb_6ed26789",
+      "name": "奇迹-希望",
+      "kind": "HB",
+      "effect": 4565,
+      "stack": 4,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:奇迹-希望"
+      ]
+    },
+    {
+      "templateId": "con_hb_77256d9e",
+      "name": "白色雏菊",
+      "kind": "HB",
+      "effect": 120,
+      "stack": 1,
+      "flags": [
+        "z"
+      ],
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:白色雏菊"
+      ]
+    },
+    {
+      "templateId": "con_hb_79359ea1",
+      "name": "●好味之键●",
+      "kind": "HB",
+      "effect": 655,
+      "stack": 120,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:●好味之键●"
+      ]
+    },
+    {
+      "templateId": "con_hb_7d739e6d",
+      "name": "奇迹-幻想",
+      "kind": "HB",
+      "effect": 2343,
+      "stack": 2,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:奇迹-幻想"
+      ]
+    },
+    {
+      "templateId": "con_hb_7f6b3f5c",
+      "name": "★全图不唯一的野生巨大香蕉★",
+      "kind": "HB",
+      "effect": 2400,
+      "stack": 1,
+      "meta": "🍎",
+      "behaviorId": "heal_both",
+      "params": {
+        "isFruit": true
+      },
+      "tags": [
+        "name:★全图不唯一的野生巨大香蕉★"
+      ]
+    },
+    {
+      "templateId": "con_hb_80ccc1ce",
+      "name": "鲨鱼鳍",
+      "kind": "HB",
+      "effect": 120,
+      "stack": 1,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:鲨鱼鳍"
+      ]
+    },
+    {
+      "templateId": "con_hb_86962d67",
+      "name": "特级恢复药",
+      "kind": "HB",
+      "effect": 120,
+      "stack": 2,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:特级恢复药"
+      ]
+    },
+    {
+      "templateId": "con_hb_8c17d730",
+      "name": "妹汁",
+      "kind": "HB",
+      "effect": 300,
+      "stack": 5,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:妹汁"
+      ]
+    },
+    {
+      "templateId": "con_hb_8e341b58",
+      "name": "超级蜂蜜",
+      "kind": "HB",
+      "effect": 999,
+      "stack": -1,
+      "flags": [
+        "Z"
+      ],
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:超级蜂蜜"
+      ]
+    },
+    {
+      "templateId": "con_hb_9181bcdd",
+      "name": "非常食",
+      "kind": "HB",
+      "effect": 788,
+      "stack": 2,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:非常食"
+      ]
+    },
+    {
+      "templateId": "con_hb_a053fcfa",
+      "name": "香蕉",
+      "kind": "HB",
+      "effect": 25,
+      "stack": 1,
+      "meta": "🍎",
+      "behaviorId": "heal_both",
+      "params": {
+        "isFruit": true
+      },
+      "tags": [
+        "name:香蕉"
+      ]
+    },
+    {
+      "templateId": "con_hb_a0d33684",
+      "name": "奇迹-永恒",
+      "kind": "HB",
+      "effect": 3454,
+      "stack": 3,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:奇迹-永恒"
+      ]
+    },
+    {
+      "templateId": "con_hb_a41f88a7",
+      "name": "牛肉汤",
+      "kind": "HB",
+      "effect": 100,
+      "stack": 2,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:牛肉汤"
+      ]
+    },
+    {
+      "templateId": "con_hb_a7fee1aa",
+      "name": "【燃烧的鸡尾酒】",
+      "kind": "HB",
+      "effect": 233,
+      "stack": 2,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:【燃烧的鸡尾酒】"
+      ]
+    },
+    {
+      "templateId": "con_hb_a8156a48",
+      "name": "院长红酒",
+      "kind": "HB",
+      "effect": 70,
+      "stack": 5,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:院长红酒"
+      ]
+    },
+    {
+      "templateId": "con_hb_a9fa7138",
+      "name": "索拉利斯之雨",
+      "kind": "HB",
+      "effect": 15,
+      "stack": 15,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:索拉利斯之雨"
+      ]
+    },
+    {
+      "templateId": "con_hb_aa896a5e",
+      "name": "奇迹-白魔法",
+      "kind": "HB",
+      "effect": 1232,
+      "stack": 1,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:奇迹-白魔法"
+      ]
+    },
+    {
+      "templateId": "con_hb_abb88ab9",
+      "name": "秋生大叔的面包",
+      "kind": "HB",
+      "effect": 500,
+      "stack": 150,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:秋生大叔的面包"
+      ]
+    },
+    {
+      "templateId": "con_hb_ad3d42bd",
+      "name": "バカ⑨制冰块",
+      "kind": "HB",
+      "effect": 9,
+      "stack": 99,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:バカ⑨制冰块"
+      ]
+    },
+    {
+      "templateId": "con_hb_b3b7333f",
+      "name": "小毬汁",
+      "kind": "HB",
+      "effect": 420,
+      "stack": 5,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:小毬汁"
+      ]
+    },
+    {
+      "templateId": "con_hb_b80512b1",
+      "name": "终极红宝石之秘药",
+      "kind": "HB",
+      "effect": 386,
+      "stack": 76,
+      "flags": [
+        "z"
+      ],
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:终极红宝石之秘药"
+      ]
+    },
+    {
+      "templateId": "con_hb_b_cf6b008c",
+      "name": "无铭补给B",
+      "kind": "HB",
+      "effect": 60,
+      "stack": 5,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:无铭补给B"
+      ]
+    },
+    {
+      "templateId": "con_hb_c0a93787",
+      "name": "月光碎片",
+      "kind": "HB",
+      "effect": 100,
+      "stack": 2,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:月光碎片"
+      ]
+    },
+    {
+      "templateId": "con_hb_c5f29618",
+      "name": "奇怪的三色饮料",
+      "kind": "HB",
+      "effect": 133,
+      "stack": 2,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:奇怪的三色饮料"
+      ]
+    },
+    {
+      "templateId": "con_hb_c68475c8",
+      "name": "草莓果酱",
+      "kind": "HB",
+      "effect": 100,
+      "stack": 4,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:草莓果酱"
+      ]
+    },
+    {
+      "templateId": "con_hb_c77d88eb",
+      "name": "曾经的荣光-橙黄",
+      "kind": "HB",
+      "effect": 50,
+      "stack": 2,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:曾经的荣光-橙黄"
+      ]
+    },
+    {
+      "templateId": "con_hb_cbfe4f7d",
+      "name": "异世界调味品",
+      "kind": "HB",
+      "effect": 222,
+      "stack": 8,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:异世界调味品"
+      ]
+    },
+    {
+      "templateId": "con_hb_cc7d5197",
+      "name": "魔王咖喱",
+      "kind": "HB",
+      "effect": 70,
+      "stack": 5,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:魔王咖喱"
+      ]
+    },
+    {
+      "templateId": "con_hb_d2fa6015",
+      "name": "节操",
+      "kind": "HB",
+      "effect": 120,
+      "stack": 5,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:节操"
+      ]
+    },
+    {
+      "templateId": "con_hb_d381457a",
+      "name": "美味水",
+      "kind": "HB",
+      "effect": 75,
+      "stack": 2,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:美味水"
+      ]
+    },
+    {
+      "templateId": "con_hb_d4ffc509",
+      "name": "大天使的气息",
+      "kind": "HB",
+      "effect": 10000,
+      "stack": 2,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:大天使的气息"
+      ]
+    },
+    {
+      "templateId": "con_hb_d52771e3",
+      "name": "超级猫罐头！",
+      "kind": "HB",
+      "effect": 999,
+      "stack": 1,
+      "flags": [
+        "Z"
+      ],
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:超级猫罐头！"
+      ]
+    },
+    {
+      "templateId": "con_hb_d8981b43",
+      "name": "早苗面包",
+      "kind": "HB",
+      "effect": 100,
+      "stack": 10,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:早苗面包"
+      ]
+    },
+    {
+      "templateId": "con_hb_e5f09a16",
+      "name": "鲜红的生血",
+      "kind": "HB",
+      "effect": 580,
+      "stack": 1,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:鲜红的生血"
+      ]
+    },
+    {
+      "templateId": "con_hb_e6a2a68b",
+      "name": "【烈焰红唇】",
+      "kind": "HB",
+      "effect": 233,
+      "stack": 2,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:【烈焰红唇】"
+      ]
+    },
+    {
+      "templateId": "con_hb_e7ee7fb1",
+      "name": "培根蛋+？",
+      "kind": "HB",
+      "effect": 500,
+      "stack": 150,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:培根蛋+？"
+      ]
+    },
+    {
+      "templateId": "con_hb_e8cb7feb",
+      "name": "❀愈合数据❀",
+      "kind": "HB",
+      "effect": 300,
+      "stack": -1,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:❀愈合数据❀"
+      ]
+    },
+    {
+      "templateId": "con_hb_e8e1b124",
+      "name": "草莓圣代",
+      "kind": "HB",
+      "effect": 270,
+      "stack": 8,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:草莓圣代"
+      ]
+    },
+    {
+      "templateId": "con_hb_e92c0cf6",
+      "name": "地雷酥糖",
+      "kind": "HB",
+      "effect": 70,
+      "stack": 5,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:地雷酥糖"
+      ]
+    },
+    {
+      "templateId": "con_hb_e9573268",
+      "name": "美味菜包",
+      "kind": "HB",
+      "effect": 70,
+      "stack": 5,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:美味菜包"
+      ]
+    },
+    {
+      "templateId": "con_hb_e9bfe6b4",
+      "name": "脸",
+      "kind": "HB",
+      "effect": 60,
+      "stack": 998,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:脸"
+      ]
+    },
+    {
+      "templateId": "con_hb_ea6f96cd",
+      "name": "苹果",
+      "kind": "HB",
+      "effect": 45,
+      "stack": 1,
+      "meta": "🍎",
+      "behaviorId": "heal_both",
+      "params": {
+        "isFruit": true
+      },
+      "tags": [
+        "name:苹果"
+      ]
+    },
+    {
+      "templateId": "con_hb_ef8d3db4",
+      "name": "海星面包",
+      "kind": "HB",
+      "effect": 135,
+      "stack": 2,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:海星面包"
+      ]
+    },
+    {
+      "templateId": "con_hb_f57d6931",
+      "name": "牛肉汤",
+      "kind": "HB",
+      "effect": 80,
+      "stack": 2,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:牛肉汤"
+      ]
+    },
+    {
+      "templateId": "con_hb_f606eec8",
+      "name": "立顿茶包",
+      "kind": "HB",
+      "effect": 15,
+      "stack": 1,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:立顿茶包"
+      ]
+    },
+    {
+      "templateId": "con_hb_f8c770ba",
+      "name": "盒装马卡龙",
+      "kind": "HB",
+      "effect": 120,
+      "stack": 8,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:盒装马卡龙"
+      ]
+    },
+    {
+      "templateId": "con_hb_fcb7a4bb",
+      "name": "压缩饼干",
+      "kind": "HB",
+      "effect": 70,
+      "stack": 5,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:压缩饼干"
+      ]
+    },
+    {
+      "templateId": "con_hb_feb9cf3b",
+      "name": "像围棋子一样的饼干",
+      "kind": "HB",
+      "effect": 9999,
+      "stack": 1,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:像围棋子一样的饼干"
+      ]
+    },
+    {
+      "templateId": "con_hb_key_3606f45f",
+      "name": "KEY系儿童套餐",
+      "kind": "HB",
+      "effect": 333,
+      "stack": 33,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:KEY系儿童套餐"
+      ]
+    },
+    {
+      "templateId": "con_hb_scp_294_ba553bc2",
+      "name": "SCP-294的饮料",
+      "kind": "HB",
+      "effect": 500,
+      "stack": 10,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:SCP-294的饮料"
+      ]
+    },
+    {
+      "templateId": "con_hh_01f98e92",
+      "name": "三明治",
+      "kind": "HH",
+      "effect": 40,
+      "stack": 1,
+      "behaviorId": "heal_hp",
+      "tags": [
+        "name:三明治"
+      ]
+    },
+    {
+      "templateId": "con_hh_07f69fc7",
+      "name": "友情巧克力",
+      "kind": "HH",
+      "effect": 10,
+      "stack": 1,
+      "behaviorId": "heal_hp",
+      "tags": [
+        "name:友情巧克力"
+      ]
+    },
+    {
+      "templateId": "con_hh_0fdbe7ca",
+      "name": "★残骸★",
+      "kind": "HH",
+      "effect": 0,
+      "stack": 1,
+      "behaviorId": "heal_hp",
+      "params": {
+        "dynamicOnly": true
+      },
+      "tags": [
+        "name:★残骸★",
+        "origin:dynamic"
+      ]
+    },
+    {
+      "templateId": "con_hh_1c06253f",
+      "name": "好伤药",
+      "kind": "HH",
+      "effect": 120,
+      "stack": 1,
+      "behaviorId": "heal_hp",
+      "tags": [
+        "name:好伤药"
+      ]
+    },
+    {
+      "templateId": "con_hh_278ea488",
+      "name": "伤药",
+      "kind": "HH",
+      "effect": 60,
+      "stack": 1,
+      "behaviorId": "heal_hp",
+      "tags": [
+        "name:伤药"
+      ]
+    },
+    {
+      "templateId": "con_hh_339b2777",
+      "name": "果汁",
+      "kind": "HH",
+      "effect": 25,
+      "stack": 1,
+      "behaviorId": "heal_hp",
+      "tags": [
+        "name:果汁"
+      ]
+    },
+    {
+      "templateId": "con_hh_364ad58e",
+      "name": "饼干",
+      "kind": "HH",
+      "effect": 50,
+      "stack": 2,
+      "behaviorId": "heal_hp",
+      "tags": [
+        "name:饼干"
+      ]
+    },
+    {
+      "templateId": "con_hh_38d82f8c",
+      "name": "安康鱼",
+      "kind": "HH",
+      "effect": 20,
+      "stack": 1,
+      "behaviorId": "heal_hp",
+      "tags": [
+        "name:安康鱼"
+      ]
+    },
+    {
+      "templateId": "con_hh_42771142",
+      "name": "中药",
+      "kind": "HH",
+      "effect": 50,
+      "stack": 1,
+      "behaviorId": "heal_hp",
+      "tags": [
+        "name:中药"
+      ]
+    },
+    {
+      "templateId": "con_hh_437061d7",
+      "name": "便当",
+      "kind": "HH",
+      "effect": 120,
+      "stack": 1,
+      "behaviorId": "heal_hp",
+      "tags": [
+        "name:便当"
+      ]
+    },
+    {
+      "templateId": "con_hh_46715ddc",
+      "name": "“狐不理”包子",
+      "kind": "HH",
+      "effect": 55,
+      "stack": 3,
+      "behaviorId": "heal_hp",
+      "tags": [
+        "name:“狐不理”包子"
+      ]
+    },
+    {
+      "templateId": "con_hh_52dbe438",
+      "name": "咖喱",
+      "kind": "HH",
+      "effect": 20,
+      "stack": 1,
+      "behaviorId": "heal_hp",
+      "tags": [
+        "name:咖喱"
+      ]
+    },
+    {
+      "templateId": "con_hh_542c7379",
+      "name": "杂炊",
+      "kind": "HH",
+      "effect": 100,
+      "stack": 8,
+      "behaviorId": "heal_hp",
+      "params": {
+        "starterOnly": true
+      },
+      "tags": [
+        "name:杂炊",
+        "origin:starter"
+      ]
+    },
+    {
+      "templateId": "con_hh_57bc56bb",
+      "name": "脸",
+      "kind": "HH",
+      "effect": 1,
+      "stack": 1,
+      "meta": "🍎",
+      "behaviorId": "heal_hp",
+      "params": {
+        "isFruit": true
+      },
+      "tags": [
+        "name:脸"
+      ]
+    },
+    {
+      "templateId": "con_hh_61e66fda",
+      "name": "治疗针",
+      "kind": "HH",
+      "effect": 200,
+      "stack": 5,
+      "behaviorId": "heal_hp",
+      "tags": [
+        "name:治疗针"
+      ]
+    },
+    {
+      "templateId": "con_hh_640ad838",
+      "name": "治疗针",
+      "kind": "HH",
+      "effect": 220,
+      "stack": 1,
+      "behaviorId": "heal_hp",
+      "tags": [
+        "name:治疗针"
+      ]
+    },
+    {
+      "templateId": "con_hh_7673b6c4",
+      "name": "面包",
+      "kind": "HH",
+      "effect": 120,
+      "stack": 1,
+      "behaviorId": "heal_hp",
+      "params": {
+        "starterOnly": true
+      },
+      "tags": [
+        "name:面包",
+        "origin:starter"
+      ]
+    },
+    {
+      "templateId": "con_hh_7e53c0ad",
+      "name": "疗伤药",
+      "kind": "HH",
+      "effect": 40,
+      "stack": 1,
+      "behaviorId": "heal_hp",
+      "tags": [
+        "name:疗伤药"
+      ]
+    },
+    {
+      "templateId": "con_hh_8317589a",
+      "name": "面包",
+      "kind": "HH",
+      "effect": 40,
+      "stack": 1,
+      "behaviorId": "heal_hp",
+      "tags": [
+        "name:面包"
+      ]
+    },
+    {
+      "templateId": "con_hh_8d9e99ff",
+      "name": "运动饮料",
+      "kind": "HH",
+      "effect": 50,
+      "stack": 1,
+      "behaviorId": "heal_hp",
+      "tags": [
+        "name:运动饮料"
+      ]
+    },
+    {
+      "templateId": "con_hh_9253bbbd",
+      "name": "糯米丸子",
+      "kind": "HH",
+      "effect": 10,
+      "stack": 1,
+      "behaviorId": "heal_hp",
+      "tags": [
+        "name:糯米丸子"
+      ]
+    },
+    {
+      "templateId": "con_hh_99e064d2",
+      "name": "咖喱面包",
+      "kind": "HH",
+      "effect": 140,
+      "stack": 2,
+      "behaviorId": "heal_hp",
+      "tags": [
+        "name:咖喱面包"
+      ]
+    },
+    {
+      "templateId": "con_hh_9a268cc6",
+      "name": "情人巧克力",
+      "kind": "HH",
+      "effect": 30,
+      "stack": 1,
+      "behaviorId": "heal_hp",
+      "tags": [
+        "name:情人巧克力"
+      ]
+    },
+    {
+      "templateId": "con_hh_a32a5c67",
+      "name": "牛奶",
+      "kind": "HH",
+      "effect": 30,
+      "stack": 1,
+      "behaviorId": "heal_hp",
+      "tags": [
+        "name:牛奶"
+      ]
+    },
+    {
+      "templateId": "con_hh_b9945fbc",
+      "name": "咖喱面包",
+      "kind": "HH",
+      "effect": 120,
+      "stack": 1,
+      "behaviorId": "heal_hp",
+      "tags": [
+        "name:咖喱面包"
+      ]
+    },
+    {
+      "templateId": "con_hh_bb9c8b26",
+      "name": "健康食品",
+      "kind": "HH",
+      "effect": 80,
+      "stack": 1,
+      "behaviorId": "heal_hp",
+      "tags": [
+        "name:健康食品"
+      ]
+    },
+    {
+      "templateId": "con_hh_c3eeb37d",
+      "name": "河豚鱼",
+      "kind": "HH",
+      "effect": 250,
+      "stack": 1,
+      "behaviorId": "heal_hp",
+      "tags": [
+        "name:河豚鱼"
+      ]
+    },
+    {
+      "templateId": "con_hh_c7309198",
+      "name": "面包",
+      "kind": "HH",
+      "effect": 70,
+      "stack": 1,
+      "behaviorId": "heal_hp",
+      "tags": [
+        "name:面包"
+      ]
+    },
+    {
+      "templateId": "con_hh_cd2bab31",
+      "name": "冰沙",
+      "kind": "HH",
+      "effect": 80,
+      "stack": 1,
+      "behaviorId": "heal_hp",
+      "tags": [
+        "name:冰沙"
+      ]
+    },
+    {
+      "templateId": "con_hh_cdd5fc6f",
+      "name": "超级治疗针",
+      "kind": "HH",
+      "effect": 640,
+      "stack": 1,
+      "behaviorId": "heal_hp",
+      "tags": [
+        "name:超级治疗针"
+      ]
+    },
+    {
+      "templateId": "con_hh_d5261143",
+      "name": "点心",
+      "kind": "HH",
+      "effect": 150,
+      "stack": 6,
+      "behaviorId": "heal_hp",
+      "tags": [
+        "name:点心"
+      ]
+    },
+    {
+      "templateId": "con_hh_d7cbd0bc",
+      "name": "媚药",
+      "kind": "HH",
+      "effect": 200,
+      "stack": 1,
+      "behaviorId": "heal_hp",
+      "tags": [
+        "name:媚药"
+      ]
+    },
+    {
+      "templateId": "con_hh_e8547a1a",
+      "name": "青草汁",
+      "kind": "HH",
+      "effect": 35,
+      "stack": 1,
+      "behaviorId": "heal_hp",
+      "tags": [
+        "name:青草汁"
+      ]
+    },
+    {
+      "templateId": "con_hh_eb822e86",
+      "name": "特效药",
+      "kind": "HH",
+      "effect": 150,
+      "stack": 1,
+      "behaviorId": "heal_hp",
+      "tags": [
+        "name:特效药"
+      ]
+    },
+    {
+      "templateId": "con_hh_edb78cae",
+      "name": "彩虹光芒的面包",
+      "kind": "HH",
+      "effect": 250,
+      "stack": 2,
+      "behaviorId": "heal_hp",
+      "tags": [
+        "name:彩虹光芒的面包"
+      ]
+    },
+    {
+      "templateId": "con_hh_f9320eed",
+      "name": "酒心巧克力",
+      "kind": "HH",
+      "effect": 80,
+      "stack": 12,
+      "behaviorId": "heal_hp",
+      "tags": [
+        "name:酒心巧克力"
+      ]
+    },
+    {
+      "templateId": "con_hm_13bbe6dd",
+      "name": "破旧录音机",
+      "kind": "HM",
+      "effect": 80,
+      "stack": 1,
+      "behaviorId": "util_song_max",
+      "tags": [
+        "name:破旧录音机"
+      ]
+    },
+    {
+      "templateId": "con_hm_53757e44",
+      "name": "魂之结晶",
+      "kind": "HM",
+      "effect": 90,
+      "stack": 1,
+      "behaviorId": "util_song_max",
+      "tags": [
+        "name:魂之结晶"
+      ]
+    },
+    {
+      "templateId": "con_hm_6a062396",
+      "name": "黄色雏菊",
+      "kind": "HM",
+      "effect": 120,
+      "stack": 1,
+      "flags": [
+        "z"
+      ],
+      "behaviorId": "util_song_max",
+      "tags": [
+        "name:黄色雏菊"
+      ]
+    },
+    {
+      "templateId": "con_hm_a719b097",
+      "name": "葱娘肉包",
+      "kind": "HM",
+      "effect": 50,
+      "stack": 1,
+      "behaviorId": "util_song_max",
+      "tags": [
+        "name:葱娘肉包"
+      ]
+    },
+    {
+      "templateId": "con_hm_aaae14ca",
+      "name": "音乐录像",
+      "kind": "HM",
+      "effect": 50,
+      "stack": 1,
+      "behaviorId": "util_song_max",
+      "tags": [
+        "name:音乐录像"
+      ]
+    },
+    {
+      "templateId": "con_hm_angel_player_c72d88d4",
+      "name": "Angel Player",
+      "kind": "HM",
+      "effect": 30,
+      "stack": 1,
+      "behaviorId": "util_song_max",
+      "tags": [
+        "name:Angel Player"
+      ]
+    },
+    {
+      "templateId": "con_hm_ec6c26be",
+      "name": "潜意识信息播放器",
+      "kind": "HM",
+      "effect": 30,
+      "stack": 1,
+      "behaviorId": "util_song_max",
+      "tags": [
+        "name:潜意识信息播放器"
+      ]
+    },
+    {
+      "templateId": "con_hr_c4e1587f",
+      "name": "食堂的盒饭",
+      "kind": "HR",
+      "effect": 50,
+      "stack": 1,
+      "behaviorId": "heal_both",
+      "tags": [
+        "name:食堂的盒饭"
+      ]
+    },
+    {
+      "templateId": "con_hs_146f61eb",
+      "name": "一氧化二氢",
+      "kind": "HS",
+      "effect": 50,
+      "stack": 2,
+      "behaviorId": "heal_sp",
+      "tags": [
+        "name:一氧化二氢"
+      ]
+    },
+    {
+      "templateId": "con_hs_14d658f7",
+      "name": "杯装水",
+      "kind": "HS",
+      "effect": 60,
+      "stack": 1,
+      "behaviorId": "heal_sp",
+      "tags": [
+        "name:杯装水"
+      ]
+    },
+    {
+      "templateId": "con_hs_17706e92",
+      "name": "天然水",
+      "kind": "HS",
+      "effect": 55,
+      "stack": 3,
+      "flags": [
+        "z"
+      ],
+      "behaviorId": "heal_sp",
+      "tags": [
+        "name:天然水"
+      ]
+    },
+    {
+      "templateId": "con_hs_1a00227e",
+      "name": "★黑白色的烂苹果★",
+      "kind": "HS",
+      "effect": 999,
+      "stack": 1,
+      "meta": "🍎",
+      "behaviorId": "heal_sp",
+      "params": {
+        "isFruit": true
+      },
+      "tags": [
+        "name:★黑白色的烂苹果★"
+      ]
+    },
+    {
+      "templateId": "con_hs_1fd1165f",
+      "name": "营养饮料",
+      "kind": "HS",
+      "effect": 75,
+      "stack": 1,
+      "behaviorId": "heal_sp",
+      "tags": [
+        "name:营养饮料"
+      ]
+    },
+    {
+      "templateId": "con_hs_27b6cd78",
+      "name": "便当",
+      "kind": "HS",
+      "effect": 120,
+      "stack": 1,
+      "behaviorId": "heal_sp",
+      "tags": [
+        "name:便当"
+      ]
+    },
+    {
+      "templateId": "con_hs_3300db8d",
+      "name": "圆形罐头",
+      "kind": "HS",
+      "effect": 600,
+      "stack": 1,
+      "behaviorId": "heal_sp",
+      "tags": [
+        "name:圆形罐头"
+      ]
+    },
+    {
+      "templateId": "con_hs_34607a10",
+      "name": "七彩潘趣酒",
+      "kind": "HS",
+      "effect": 120,
+      "stack": 15,
+      "behaviorId": "heal_sp",
+      "tags": [
+        "name:七彩潘趣酒"
+      ]
+    },
+    {
+      "templateId": "con_hs_3791fabf",
+      "name": "红石榴汁",
+      "kind": "HS",
+      "effect": 75,
+      "stack": 2,
+      "behaviorId": "heal_sp",
+      "tags": [
+        "name:红石榴汁"
+      ]
+    },
+    {
+      "templateId": "con_hs_3bddc4e1",
+      "name": "红豆面包",
+      "kind": "HS",
+      "effect": 200,
+      "stack": 1,
+      "behaviorId": "heal_sp",
+      "tags": [
+        "name:红豆面包"
+      ]
+    },
+    {
+      "templateId": "con_hs_41221a65",
+      "name": "威士忌酒",
+      "kind": "HS",
+      "effect": 160,
+      "stack": 10,
+      "behaviorId": "heal_sp",
+      "tags": [
+        "name:威士忌酒"
+      ]
+    },
+    {
+      "templateId": "con_hs_439e9c11",
+      "name": "杏仁水",
+      "kind": "HS",
+      "effect": 100,
+      "stack": 1,
+      "behaviorId": "heal_sp",
+      "tags": [
+        "name:杏仁水"
+      ]
+    },
+    {
+      "templateId": "con_hs_46952f73",
+      "name": "精神制剂",
+      "kind": "HS",
+      "effect": 75,
+      "stack": 1,
+      "behaviorId": "heal_sp",
+      "tags": [
+        "name:精神制剂"
+      ]
+    },
+    {
+      "templateId": "con_hs_4ad49f4e",
+      "name": "体力回复药",
+      "kind": "HS",
+      "effect": 200,
+      "stack": 5,
+      "behaviorId": "heal_sp",
+      "tags": [
+        "name:体力回复药"
+      ]
+    },
+    {
+      "templateId": "con_hs_4f010da5",
+      "name": "咖啡酒",
+      "kind": "HS",
+      "effect": 35,
+      "stack": 1,
+      "behaviorId": "heal_sp",
+      "tags": [
+        "name:咖啡酒"
+      ]
+    },
+    {
+      "templateId": "con_hs_5028099e",
+      "name": "蒸馏水",
+      "kind": "HS",
+      "effect": 55,
+      "stack": 3,
+      "flags": [
+        "z"
+      ],
+      "behaviorId": "heal_sp",
+      "tags": [
+        "name:蒸馏水"
+      ]
+    },
+    {
+      "templateId": "con_hs_54cac643",
+      "name": "炒冰",
+      "kind": "HS",
+      "effect": 35,
+      "stack": 1,
+      "behaviorId": "heal_sp",
+      "tags": [
+        "name:炒冰"
+      ]
+    },
+    {
+      "templateId": "con_hs_5a793c2d",
+      "name": "减肥食品",
+      "kind": "HS",
+      "effect": 80,
+      "stack": 1,
+      "behaviorId": "heal_sp",
+      "tags": [
+        "name:减肥食品"
+      ]
+    },
+    {
+      "templateId": "con_hs_5eac0ca3",
+      "name": "仙贝面包",
+      "kind": "HS",
+      "effect": 90,
+      "stack": 2,
+      "behaviorId": "heal_sp",
+      "tags": [
+        "name:仙贝面包"
+      ]
+    },
+    {
+      "templateId": "con_hs_620a03f9",
+      "name": "矿泉水",
+      "kind": "HS",
+      "effect": 120,
+      "stack": 1,
+      "behaviorId": "heal_sp",
+      "tags": [
+        "name:矿泉水"
+      ]
+    },
+    {
+      "templateId": "con_hs_6c7a21f3",
+      "name": "饭团",
+      "kind": "HS",
+      "effect": 30,
+      "stack": 1,
+      "behaviorId": "heal_sp",
+      "tags": [
+        "name:饭团"
+      ]
+    },
+    {
+      "templateId": "con_hs_6e83fb44",
+      "name": "水",
+      "kind": "HS",
+      "effect": 60,
+      "stack": 1,
+      "behaviorId": "heal_sp",
+      "tags": [
+        "name:水"
+      ]
+    },
+    {
+      "templateId": "con_hs_707f07db",
+      "name": "水",
+      "kind": "HS",
+      "effect": 70,
+      "stack": 8,
+      "behaviorId": "heal_sp",
+      "tags": [
+        "name:水"
+      ]
+    },
+    {
+      "templateId": "con_hs_7d938a00",
+      "name": "脸",
+      "kind": "HS",
+      "effect": 1,
+      "stack": 1,
+      "meta": "🍎",
+      "behaviorId": "heal_sp",
+      "params": {
+        "isFruit": true
+      },
+      "tags": [
+        "name:脸"
+      ]
+    },
+    {
+      "templateId": "con_hs_7e6a642d",
+      "name": "百利甜",
+      "kind": "HS",
+      "effect": 35,
+      "stack": 1,
+      "behaviorId": "heal_sp",
+      "tags": [
+        "name:百利甜"
+      ]
+    },
+    {
+      "templateId": "con_hs_7e74d3a1",
+      "name": "强壮剂",
+      "kind": "HS",
+      "effect": 85,
+      "stack": 1,
+      "behaviorId": "heal_sp",
+      "tags": [
+        "name:强壮剂"
+      ]
+    },
+    {
+      "templateId": "con_hs_8393c9ff",
+      "name": "松茸御饭",
+      "kind": "HS",
+      "effect": 120,
+      "stack": 10,
+      "behaviorId": "heal_sp",
+      "tags": [
+        "name:松茸御饭"
+      ]
+    },
+    {
+      "templateId": "con_hs_854f32dd",
+      "name": "桔黄色的果酱",
+      "kind": "HS",
+      "effect": 150,
+      "stack": 5,
+      "behaviorId": "heal_sp",
+      "tags": [
+        "name:桔黄色的果酱"
+      ]
+    },
+    {
+      "templateId": "con_hs_864e9baa",
+      "name": "长森牛奶",
+      "kind": "HS",
+      "effect": 55,
+      "stack": 3,
+      "behaviorId": "heal_sp",
+      "tags": [
+        "name:长森牛奶"
+      ]
+    },
+    {
+      "templateId": "con_hs_986f8f0a",
+      "name": "点心",
+      "kind": "HS",
+      "effect": 150,
+      "stack": 4,
+      "behaviorId": "heal_sp",
+      "tags": [
+        "name:点心"
+      ]
+    },
+    {
+      "templateId": "con_hs_a5140466",
+      "name": "柠檬汁",
+      "kind": "HS",
+      "effect": 75,
+      "stack": 2,
+      "behaviorId": "heal_sp",
+      "tags": [
+        "name:柠檬汁"
+      ]
+    },
+    {
+      "templateId": "con_hs_a83dd5c0",
+      "name": "蔬菜汁",
+      "kind": "HS",
+      "effect": 55,
+      "stack": 1,
+      "behaviorId": "heal_sp",
+      "tags": [
+        "name:蔬菜汁"
+      ]
+    },
+    {
+      "templateId": "con_hs_ade1f668",
+      "name": "苹果酒",
+      "kind": "HS",
+      "effect": 150,
+      "stack": 12,
+      "behaviorId": "heal_sp",
+      "tags": [
+        "name:苹果酒"
+      ]
+    },
+    {
+      "templateId": "con_hs_aed1763f",
+      "name": "清涼饮料",
+      "kind": "HS",
+      "effect": 40,
+      "stack": 1,
+      "behaviorId": "heal_sp",
+      "tags": [
+        "name:清涼饮料"
+      ]
+    },
+    {
+      "templateId": "con_hs_aefdb2a7",
+      "name": "黑色雏菊",
+      "kind": "HS",
+      "effect": 120,
+      "stack": 1,
+      "flags": [
+        "z"
+      ],
+      "behaviorId": "heal_sp",
+      "tags": [
+        "name:黑色雏菊"
+      ]
+    },
+    {
+      "templateId": "con_hs_b1126f35",
+      "name": "鸡尾酒",
+      "kind": "HS",
+      "effect": 150,
+      "stack": 12,
+      "behaviorId": "heal_sp",
+      "tags": [
+        "name:鸡尾酒"
+      ]
+    },
+    {
+      "templateId": "con_hs_b25d93d8",
+      "name": "松茸",
+      "kind": "HS",
+      "effect": 50,
+      "stack": 1,
+      "behaviorId": "heal_sp",
+      "tags": [
+        "name:松茸"
+      ]
+    },
+    {
+      "templateId": "con_hs_b5f2cf37",
+      "name": "媚药",
+      "kind": "HS",
+      "effect": 200,
+      "stack": 1,
+      "behaviorId": "heal_sp",
+      "tags": [
+        "name:媚药"
+      ]
+    },
+    {
+      "templateId": "con_hs_bf2a1ab8",
+      "name": "蘑菇",
+      "kind": "HS",
+      "effect": 30,
+      "stack": 1,
+      "behaviorId": "heal_sp",
+      "tags": [
+        "name:蘑菇"
+      ]
+    },
+    {
+      "templateId": "con_hs_c393b92f",
+      "name": "杂炊",
+      "kind": "HS",
+      "effect": 120,
+      "stack": 1,
+      "behaviorId": "heal_sp",
+      "tags": [
+        "name:杂炊"
+      ]
+    },
+    {
+      "templateId": "con_hs_d17ab168",
+      "name": "水",
+      "kind": "HS",
+      "effect": 75,
+      "stack": 2,
+      "behaviorId": "heal_sp",
+      "tags": [
+        "name:水"
+      ]
+    },
+    {
+      "templateId": "con_hs_df9e9437",
+      "name": "香菇",
+      "kind": "HS",
+      "effect": 35,
+      "stack": 1,
+      "behaviorId": "heal_sp",
+      "tags": [
+        "name:香菇"
+      ]
+    },
+    {
+      "templateId": "con_hs_e1092227",
+      "name": "矿泉水",
+      "kind": "HS",
+      "effect": 140,
+      "stack": 15,
+      "behaviorId": "heal_sp",
+      "params": {
+        "starterOnly": true
+      },
+      "tags": [
+        "name:矿泉水",
+        "origin:starter"
+      ]
+    },
+    {
+      "templateId": "con_hs_e3d8b39e",
+      "name": "曾经的荣光-香蕉",
+      "kind": "HS",
+      "effect": 999,
+      "stack": 1,
+      "behaviorId": "heal_sp",
+      "tags": [
+        "name:曾经的荣光-香蕉"
+      ]
+    },
+    {
+      "templateId": "con_hs_eebf0002",
+      "name": "水",
+      "kind": "HS",
+      "effect": 50,
+      "stack": 2,
+      "behaviorId": "heal_sp",
+      "tags": [
+        "name:水"
+      ]
+    },
+    {
+      "templateId": "con_hs_ef571e77",
+      "name": "一杯八分满的啤酒",
+      "kind": "HS",
+      "effect": 99,
+      "stack": 1,
+      "behaviorId": "heal_sp",
+      "tags": [
+        "name:一杯八分满的啤酒"
+      ]
+    },
+    {
+      "templateId": "con_hs_f397220a",
+      "name": "向日葵",
+      "kind": "HS",
+      "effect": 50,
+      "stack": 2,
+      "behaviorId": "heal_sp",
+      "tags": [
+        "name:向日葵"
+      ]
+    },
+    {
+      "templateId": "con_hs_fbdb46cf",
+      "name": "鲷鱼烧",
+      "kind": "HS",
+      "effect": 55,
+      "stack": 3,
+      "behaviorId": "heal_sp",
+      "tags": [
+        "name:鲷鱼烧"
+      ]
+    },
+    {
+      "templateId": "con_hs_fc319f8f",
+      "name": "体力回复药",
+      "kind": "HS",
+      "effect": 240,
+      "stack": 1,
+      "behaviorId": "heal_sp",
+      "tags": [
+        "name:体力回复药"
+      ]
+    },
+    {
+      "templateId": "con_hs_fc7debda",
+      "name": "桃子果酒",
+      "kind": "HS",
+      "effect": 100,
+      "stack": 20,
+      "behaviorId": "heal_sp",
+      "tags": [
+        "name:桃子果酒"
+      ]
+    },
+    {
+      "templateId": "con_hs_fe221445",
+      "name": "血腥麝香葡萄",
+      "kind": "HS",
+      "effect": 150,
+      "stack": 12,
+      "behaviorId": "heal_sp",
+      "tags": [
+        "name:血腥麝香葡萄"
+      ]
+    },
+    {
+      "templateId": "con_hs_fed22213",
+      "name": "伏特加",
+      "kind": "HS",
+      "effect": 35,
+      "stack": 1,
+      "behaviorId": "heal_sp",
+      "tags": [
+        "name:伏特加"
+      ]
+    },
+    {
+      "templateId": "con_ht_9bf647f9",
+      "name": "神奇的八音盒",
+      "kind": "HT",
+      "effect": 80,
+      "stack": 1,
+      "behaviorId": "util_song_heal",
+      "tags": [
+        "name:神奇的八音盒"
+      ]
+    },
+    {
+      "templateId": "con_ht_9e6fe014",
+      "name": "五线乐谱",
+      "kind": "HT",
+      "effect": 50,
+      "stack": 1,
+      "behaviorId": "util_song_heal",
+      "tags": [
+        "name:五线乐谱"
+      ]
+    },
+    {
+      "templateId": "con_ht_e342e89d",
+      "name": "粉红雏菊",
+      "kind": "HT",
+      "effect": 120,
+      "stack": 1,
+      "flags": [
+        "z"
+      ],
+      "behaviorId": "util_song_heal",
+      "tags": [
+        "name:粉红雏菊"
+      ]
+    },
+    {
+      "templateId": "con_ht_f36cdfeb",
+      "name": "歌手之魂",
+      "kind": "HT",
+      "effect": 90,
+      "stack": 1,
+      "behaviorId": "util_song_heal",
+      "tags": [
+        "name:歌手之魂"
+      ]
+    },
+    {
+      "templateId": "con_ht_v_56cd1ef1",
+      "name": "V家蔬菜汁",
+      "kind": "HT",
+      "effect": 50,
+      "stack": 1,
+      "behaviorId": "util_song_heal",
+      "tags": [
+        "name:V家蔬菜汁"
+      ]
+    },
+    {
+      "templateId": "con_ma_056476ca",
+      "name": "攻击之源",
+      "kind": "MA",
+      "effect": 24,
+      "stack": 4,
+      "behaviorId": "stat_att",
+      "tags": [
+        "name:攻击之源"
+      ]
+    },
+    {
+      "templateId": "con_ma_252a68ea",
+      "name": "攻击之源",
+      "kind": "MA",
+      "effect": 12,
+      "stack": 2,
+      "behaviorId": "stat_att",
+      "tags": [
+        "name:攻击之源"
+      ]
+    },
+    {
+      "templateId": "con_ma_595b03a0",
+      "name": "冴月麟的生日蛋糕-红",
+      "kind": "MA",
+      "effect": 20,
+      "stack": 4,
+      "behaviorId": "stat_att",
+      "tags": [
+        "name:冴月麟的生日蛋糕-红"
+      ]
+    },
+    {
+      "templateId": "con_ma_6a2eaf0a",
+      "name": "【腕力强化剂】",
+      "kind": "MA",
+      "effect": 20,
+      "stack": 2,
+      "behaviorId": "stat_att",
+      "tags": [
+        "name:【腕力强化剂】"
+      ]
+    },
+    {
+      "templateId": "con_ma_9eda4efc",
+      "name": "勇气数据",
+      "kind": "MA",
+      "effect": 151,
+      "stack": 1,
+      "behaviorId": "stat_att",
+      "tags": [
+        "name:勇气数据"
+      ]
+    },
+    {
+      "templateId": "con_ma_d6ff222a",
+      "name": "【触手的萃取液】",
+      "kind": "MA",
+      "effect": 20,
+      "stack": 4,
+      "behaviorId": "stat_att",
+      "tags": [
+        "name:【触手的萃取液】"
+      ]
+    },
+    {
+      "templateId": "con_md_17909801",
+      "name": "冴月麟的生日蛋糕-橙",
+      "kind": "MD",
+      "effect": 10,
+      "stack": 4,
+      "behaviorId": "stat_def",
+      "tags": [
+        "name:冴月麟的生日蛋糕-橙"
+      ]
+    },
+    {
+      "templateId": "con_md_1ff4a496",
+      "name": "防卫数据",
+      "kind": "MD",
+      "effect": 142,
+      "stack": 3,
+      "behaviorId": "stat_def",
+      "tags": [
+        "name:防卫数据"
+      ]
+    },
+    {
+      "templateId": "con_md_4f66d6cc",
+      "name": "防御之源",
+      "kind": "MD",
+      "effect": 24,
+      "stack": 2,
+      "behaviorId": "stat_def",
+      "tags": [
+        "name:防御之源"
+      ]
+    },
+    {
+      "templateId": "con_md_6904cad8",
+      "name": "【圣防护罩-反射之力】",
+      "kind": "MD",
+      "effect": 20,
+      "stack": 4,
+      "behaviorId": "stat_def",
+      "tags": [
+        "name:【圣防护罩-反射之力】"
+      ]
+    },
+    {
+      "templateId": "con_md_9fa8169f",
+      "name": "防御之源",
+      "kind": "MD",
+      "effect": 12,
+      "stack": 2,
+      "behaviorId": "stat_def",
+      "tags": [
+        "name:防御之源"
+      ]
+    },
+    {
+      "templateId": "con_md_e4cdb935",
+      "name": "【皮肤强化剂】",
+      "kind": "MD",
+      "effect": 20,
+      "stack": 2,
+      "behaviorId": "stat_def",
+      "tags": [
+        "name:【皮肤强化剂】"
+      ]
+    },
+    {
+      "templateId": "con_me_25a912f6",
+      "name": "超人药",
+      "kind": "ME",
+      "effect": 1234,
+      "stack": 1,
+      "behaviorId": "stat_exp",
+      "tags": [
+        "name:超人药"
+      ]
+    },
+    {
+      "templateId": "con_me_47c503a6",
+      "name": "奇异甜食",
+      "kind": "ME",
+      "effect": 12,
+      "stack": 2,
+      "behaviorId": "stat_exp",
+      "tags": [
+        "name:奇异甜食"
+      ]
+    },
+    {
+      "templateId": "con_me_7e84d1e7",
+      "name": "【神经强化剂】",
+      "kind": "ME",
+      "effect": 20,
+      "stack": 2,
+      "behaviorId": "stat_exp",
+      "tags": [
+        "name:【神经强化剂】"
+      ]
+    },
+    {
+      "templateId": "con_me_9170c690",
+      "name": "冴月麟的生日蛋糕-黄",
+      "kind": "ME",
+      "effect": 10,
+      "stack": 4,
+      "behaviorId": "stat_exp",
+      "tags": [
+        "name:冴月麟的生日蛋糕-黄"
+      ]
+    },
+    {
+      "templateId": "con_me_acdts_farming_help_75cba087",
+      "name": "ACDTS Farming Helper",
+      "kind": "ME",
+      "effect": 20,
+      "stack": 80,
+      "flags": [
+        "z"
+      ],
+      "behaviorId": "stat_exp",
+      "tags": [
+        "name:ACDTS Farming Helper"
+      ]
+    },
+    {
+      "templateId": "con_me_caa1b0a6",
+      "name": "【金蚕王】",
+      "kind": "ME",
+      "effect": 20,
+      "stack": 4,
+      "behaviorId": "stat_exp",
+      "tags": [
+        "name:【金蚕王】"
+      ]
+    },
+    {
+      "templateId": "con_me_f1328f06",
+      "name": "曾经的荣光-经验",
+      "kind": "ME",
+      "effect": 20,
+      "stack": 8,
+      "behaviorId": "stat_exp",
+      "tags": [
+        "name:曾经的荣光-经验"
+      ]
+    },
+    {
+      "templateId": "con_me_scp_500_2af543ad",
+      "name": "SCP-500",
+      "kind": "ME",
+      "effect": 20,
+      "stack": 6,
+      "behaviorId": "stat_exp",
+      "tags": [
+        "name:SCP-500"
+      ]
+    },
+    {
+      "templateId": "con_mh_24f1ee4e",
+      "name": "【残机碎片】",
+      "kind": "MH",
+      "effect": 20,
+      "stack": 4,
+      "behaviorId": "stat_mhp",
+      "tags": [
+        "name:【残机碎片】"
+      ]
+    },
+    {
+      "templateId": "con_mh_5d3463ad",
+      "name": "【肉体强化剂】",
+      "kind": "MH",
+      "effect": 20,
+      "stack": 2,
+      "behaviorId": "stat_mhp",
+      "tags": [
+        "name:【肉体强化剂】"
+      ]
+    },
+    {
+      "templateId": "con_mh_c367576d",
+      "name": "冴月麟的生日蛋糕-绿",
+      "kind": "MH",
+      "effect": 10,
+      "stack": 4,
+      "behaviorId": "stat_mhp",
+      "tags": [
+        "name:冴月麟的生日蛋糕-绿"
+      ]
+    },
+    {
+      "templateId": "con_ms_d6ff7f76",
+      "name": "冴月麟的生日蛋糕-青",
+      "kind": "MS",
+      "effect": 10,
+      "stack": 4,
+      "behaviorId": "stat_msp",
+      "tags": [
+        "name:冴月麟的生日蛋糕-青"
+      ]
+    },
+    {
+      "templateId": "con_ms_dda8ea87",
+      "name": "【线粒体强化剂】",
+      "kind": "MS",
+      "effect": 20,
+      "stack": 2,
+      "behaviorId": "stat_msp",
+      "tags": [
+        "name:【线粒体强化剂】"
+      ]
+    },
+    {
+      "templateId": "con_ms_s2_e0a27fb6",
+      "name": "【S2机关】",
+      "kind": "MS",
+      "effect": 20,
+      "stack": 4,
+      "behaviorId": "stat_msp",
+      "tags": [
+        "name:【S2机关】"
+      ]
+    },
+    {
+      "templateId": "con_ms_scp_294_89f7b406",
+      "name": "SCP-294的饮料",
+      "kind": "MS",
+      "effect": 30,
+      "stack": 4,
+      "behaviorId": "stat_msp",
+      "tags": [
+        "name:SCP-294的饮料"
+      ]
+    },
+    {
+      "templateId": "con_mv_16c4a3f9",
+      "name": "【我已经天下无敌了！】",
+      "kind": "MV",
+      "effect": 20,
+      "stack": 4,
+      "behaviorId": "stat_all_prof",
+      "tags": [
+        "name:【我已经天下无敌了！】"
+      ]
+    },
+    {
+      "templateId": "con_mv_4f6eb264",
+      "name": "始源蓝宝石之秘药",
+      "kind": "MV",
+      "effect": 76,
+      "stack": 2,
+      "flags": [
+        "z"
+      ],
+      "behaviorId": "stat_all_prof",
+      "tags": [
+        "name:始源蓝宝石之秘药"
+      ]
+    },
+    {
+      "templateId": "con_mv_8fac14a2",
+      "name": "【幻想御手】",
+      "kind": "MV",
+      "effect": 25,
+      "stack": 2,
+      "behaviorId": "stat_all_prof",
+      "tags": [
+        "name:【幻想御手】"
+      ]
+    },
+    {
+      "templateId": "con_mv_a6694afe",
+      "name": "冴月麟的生日蛋糕-蓝",
+      "kind": "MV",
+      "effect": 10,
+      "stack": 4,
+      "behaviorId": "stat_all_prof",
+      "tags": [
+        "name:冴月麟的生日蛋糕-蓝"
+      ]
+    },
+    {
+      "templateId": "con_mv_d20a73ce",
+      "name": "【超级战士药剂】",
+      "kind": "MV",
+      "effect": 20,
+      "stack": 2,
+      "behaviorId": "stat_all_prof",
+      "tags": [
+        "name:【超级战士药剂】"
+      ]
+    },
+    {
+      "templateId": "con_pb2_1404f49e",
+      "name": "天然气",
+      "kind": "PB2",
+      "effect": 55,
+      "stack": 3,
+      "flags": [
+        "z"
+      ],
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:天然气"
+      ]
+    },
+    {
+      "templateId": "con_pb2_23f288cb",
+      "name": "甲醇",
+      "kind": "PB2",
+      "effect": 200,
+      "stack": 1,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:甲醇"
+      ]
+    },
+    {
+      "templateId": "con_pb2_41088bbf",
+      "name": "怨灵",
+      "kind": "PB2",
+      "effect": 100,
+      "stack": 1,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:怨灵"
+      ]
+    },
+    {
+      "templateId": "con_pb2_485dece7",
+      "name": "魔王咖喱",
+      "kind": "PB2",
+      "effect": 70,
+      "stack": 5,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:魔王咖喱"
+      ]
+    },
+    {
+      "templateId": "con_pb2_48ed329f",
+      "name": "甲烷",
+      "kind": "PB2",
+      "effect": 250,
+      "stack": 1,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:甲烷"
+      ]
+    },
+    {
+      "templateId": "con_pb2_55cd9911",
+      "name": "南京挂花鸭",
+      "kind": "PB2",
+      "effect": 70,
+      "stack": 5,
+      "meta": "19",
+      "behaviorId": "poison_food",
+      "params": {
+        "presetPoisonId": "19"
+      },
+      "tags": [
+        "name:南京挂花鸭"
+      ]
+    },
+    {
+      "templateId": "con_pb2_63de7957",
+      "name": "氯化氢",
+      "kind": "PB2",
+      "effect": 300,
+      "stack": 1,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:氯化氢"
+      ]
+    },
+    {
+      "templateId": "con_pb2_72c2a73c",
+      "name": "地雷酥糖",
+      "kind": "PB2",
+      "effect": 70,
+      "stack": 5,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:地雷酥糖"
+      ]
+    },
+    {
+      "templateId": "con_pb2_86f20374",
+      "name": "南京挂花鸭",
+      "kind": "PB2",
+      "effect": 70,
+      "stack": 5,
+      "meta": "268",
+      "behaviorId": "poison_food",
+      "params": {
+        "presetPoisonId": "268"
+      },
+      "tags": [
+        "name:南京挂花鸭"
+      ]
+    },
+    {
+      "templateId": "con_pb2_a5fe56a7",
+      "name": "鲨鱼鳍",
+      "kind": "PB2",
+      "effect": 120,
+      "stack": 1,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:鲨鱼鳍"
+      ]
+    },
+    {
+      "templateId": "con_pb2_c94979be",
+      "name": "霜火雪糕",
+      "kind": "PB2",
+      "effect": 70,
+      "stack": 5,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:霜火雪糕"
+      ]
+    },
+    {
+      "templateId": "con_pb2_cf83d9fd",
+      "name": "水果月饼",
+      "kind": "PB2",
+      "effect": 70,
+      "stack": 5,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:水果月饼"
+      ]
+    },
+    {
+      "templateId": "con_pb2_d10763fd",
+      "name": "肥料",
+      "kind": "PB2",
+      "effect": 250,
+      "stack": 1,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:肥料"
+      ]
+    },
+    {
+      "templateId": "con_pb2_d308b3c9",
+      "name": "甜生姜",
+      "kind": "PB2",
+      "effect": 42,
+      "stack": 5,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:甜生姜"
+      ]
+    },
+    {
+      "templateId": "con_pb2_dc81b20a",
+      "name": "烂苹果",
+      "kind": "PB2",
+      "effect": 90,
+      "stack": 1,
+      "meta": "🍎",
+      "behaviorId": "poison_food",
+      "params": {
+        "isFruit": true,
+        "presetPoisonId": "🍎"
+      },
+      "tags": [
+        "name:烂苹果"
+      ]
+    },
+    {
+      "templateId": "con_pb2_f79c5f12",
+      "name": "小毬汁",
+      "kind": "PB2",
+      "effect": 420,
+      "stack": 5,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:小毬汁"
+      ]
+    },
+    {
+      "templateId": "con_pb2_fbe18e08",
+      "name": "幽灵",
+      "kind": "PB2",
+      "effect": 100,
+      "stack": 1,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:幽灵"
+      ]
+    },
+    {
+      "templateId": "con_pb_072348a0",
+      "name": "早苗面包",
+      "kind": "PB",
+      "effect": 100,
+      "stack": 10,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:早苗面包"
+      ]
+    },
+    {
+      "templateId": "con_pb_169bde28",
+      "name": "脸",
+      "kind": "PB",
+      "effect": 1,
+      "stack": 1,
+      "meta": "🍎",
+      "behaviorId": "poison_food",
+      "params": {
+        "isFruit": true,
+        "presetPoisonId": "🍎"
+      },
+      "tags": [
+        "name:脸"
+      ]
+    },
+    {
+      "templateId": "con_pb_19771c2e",
+      "name": "苹果",
+      "kind": "PB",
+      "effect": 45,
+      "stack": 1,
+      "meta": "🍎",
+      "behaviorId": "poison_food",
+      "params": {
+        "isFruit": true,
+        "presetPoisonId": "🍎"
+      },
+      "tags": [
+        "name:苹果"
+      ]
+    },
+    {
+      "templateId": "con_pb_19f129fa",
+      "name": "电子寿司",
+      "kind": "PB",
+      "effect": 70,
+      "stack": 5,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:电子寿司"
+      ]
+    },
+    {
+      "templateId": "con_pb_1ed0cd61",
+      "name": "浓厚粘稠果汁",
+      "kind": "PB",
+      "effect": 50,
+      "stack": 20,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:浓厚粘稠果汁"
+      ]
+    },
+    {
+      "templateId": "con_pb_3c3a2f52",
+      "name": "寂寞",
+      "kind": "PB",
+      "effect": 76,
+      "stack": 5,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:寂寞"
+      ]
+    },
+    {
+      "templateId": "con_pb_3e319c07",
+      "name": "像围棋子一样的饼干",
+      "kind": "PB",
+      "effect": 9999,
+      "stack": 1,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:像围棋子一样的饼干"
+      ]
+    },
+    {
+      "templateId": "con_pb_4660ac2b",
+      "name": "麻婆豆腐",
+      "kind": "PB",
+      "effect": 100,
+      "stack": 2,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:麻婆豆腐"
+      ]
+    },
+    {
+      "templateId": "con_pb_4bf9809f",
+      "name": "西瓜",
+      "kind": "PB",
+      "effect": 60,
+      "stack": 1,
+      "meta": "🍎",
+      "behaviorId": "poison_food",
+      "params": {
+        "isFruit": true,
+        "presetPoisonId": "🍎"
+      },
+      "tags": [
+        "name:西瓜"
+      ]
+    },
+    {
+      "templateId": "con_pb_55098f1e",
+      "name": "鲜红的生血",
+      "kind": "PB",
+      "effect": 580,
+      "stack": 1,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:鲜红的生血"
+      ]
+    },
+    {
+      "templateId": "con_pb_6cb1f761",
+      "name": "大夭使的气息",
+      "kind": "PB",
+      "effect": 10000,
+      "stack": 2,
+      "meta": "18",
+      "behaviorId": "poison_food",
+      "params": {
+        "presetPoisonId": "18"
+      },
+      "tags": [
+        "name:大夭使的气息"
+      ]
+    },
+    {
+      "templateId": "con_pb_6f59f2f5",
+      "name": "更改菜谱后的不甜酱包",
+      "kind": "PB",
+      "effect": 300,
+      "stack": 8,
+      "meta": "20",
+      "behaviorId": "poison_food",
+      "params": {
+        "presetPoisonId": "20"
+      },
+      "tags": [
+        "name:更改菜谱后的不甜酱包"
+      ]
+    },
+    {
+      "templateId": "con_pb_751c5691",
+      "name": "院长红酒",
+      "kind": "PB",
+      "effect": 70,
+      "stack": 5,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:院长红酒"
+      ]
+    },
+    {
+      "templateId": "con_pb_7d4afe9a",
+      "name": "海星面包",
+      "kind": "PB",
+      "effect": 135,
+      "stack": 2,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:海星面包"
+      ]
+    },
+    {
+      "templateId": "con_pb_8870d191",
+      "name": "香蕉",
+      "kind": "PB",
+      "effect": 25,
+      "stack": 1,
+      "meta": "🍎",
+      "behaviorId": "poison_food",
+      "params": {
+        "isFruit": true,
+        "presetPoisonId": "🍎"
+      },
+      "tags": [
+        "name:香蕉"
+      ]
+    },
+    {
+      "templateId": "con_pb_ad9bf0cb",
+      "name": "埃克索特三明治",
+      "kind": "PB",
+      "effect": 70,
+      "stack": 5,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:埃克索特三明治"
+      ]
+    },
+    {
+      "templateId": "con_pb_b449154a",
+      "name": "埃克法-魔嗜",
+      "kind": "PB",
+      "effect": 25,
+      "stack": 1,
+      "flags": [
+        "Z"
+      ],
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:埃克法-魔嗜"
+      ]
+    },
+    {
+      "templateId": "con_pb_bef0e4b5",
+      "name": "节操",
+      "kind": "PB",
+      "effect": 120,
+      "stack": 5,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:节操"
+      ]
+    },
+    {
+      "templateId": "con_pb_c1a854af",
+      "name": "索拉利斯之雨",
+      "kind": "PB",
+      "effect": 15,
+      "stack": 15,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:索拉利斯之雨"
+      ]
+    },
+    {
+      "templateId": "con_pb_c5a74beb",
+      "name": "美味菜包",
+      "kind": "PB",
+      "effect": 70,
+      "stack": 5,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:美味菜包"
+      ]
+    },
+    {
+      "templateId": "con_pb_e8a89107",
+      "name": "大夭使的气息",
+      "kind": "PB",
+      "effect": 10000,
+      "stack": 2,
+      "meta": "267",
+      "behaviorId": "poison_food",
+      "params": {
+        "presetPoisonId": "267"
+      },
+      "tags": [
+        "name:大夭使的气息"
+      ]
+    },
+    {
+      "templateId": "con_pb_f5fe7d1c",
+      "name": "妹汁",
+      "kind": "PB",
+      "effect": 300,
+      "stack": 5,
+      "meta": "20",
+      "behaviorId": "poison_food",
+      "params": {
+        "presetPoisonId": "20"
+      },
+      "tags": [
+        "name:妹汁"
+      ]
+    },
+    {
+      "templateId": "con_pb_scp_294_6bfb62fc",
+      "name": "SCP-294的饮料",
+      "kind": "PB",
+      "effect": 500,
+      "stack": 10,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:SCP-294的饮料"
+      ]
+    },
+    {
+      "templateId": "con_pb_scp_294_b6e8fddb",
+      "name": "SCP-294",
+      "kind": "PB",
+      "effect": 70,
+      "stack": -1,
+      "flags": [
+        "Z"
+      ],
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:SCP-294"
+      ]
+    },
+    {
+      "templateId": "con_ph2_45000c22",
+      "name": "河豚鱼",
+      "kind": "PH2",
+      "effect": 250,
+      "stack": 1,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:河豚鱼"
+      ]
+    },
+    {
+      "templateId": "con_ph2_46b16f3c",
+      "name": "彩虹光芒的面包",
+      "kind": "PH2",
+      "effect": 250,
+      "stack": 2,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:彩虹光芒的面包"
+      ]
+    },
+    {
+      "templateId": "con_ph2_a0f8ba2c",
+      "name": "冰沙",
+      "kind": "PH2",
+      "effect": 80,
+      "stack": 1,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:冰沙"
+      ]
+    },
+    {
+      "templateId": "con_ph2_ca8b6ffc",
+      "name": "肥料",
+      "kind": "PH2",
+      "effect": 200,
+      "stack": 1,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:肥料"
+      ]
+    },
+    {
+      "templateId": "con_ph_0d5efcd8",
+      "name": "饼干",
+      "kind": "PH",
+      "effect": 50,
+      "stack": 2,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:饼干"
+      ]
+    },
+    {
+      "templateId": "con_ph_19383a9e",
+      "name": "脸",
+      "kind": "PH",
+      "effect": 1,
+      "stack": 1,
+      "meta": "🍎",
+      "behaviorId": "poison_food",
+      "params": {
+        "isFruit": true
+      },
+      "tags": [
+        "name:脸"
+      ]
+    },
+    {
+      "templateId": "con_ph_508256e4",
+      "name": "走失的猫咪",
+      "kind": "PH",
+      "effect": 400,
+      "stack": 1,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:走失的猫咪"
+      ]
+    },
+    {
+      "templateId": "con_ph_6f3e2971",
+      "name": "伤药",
+      "kind": "PH",
+      "effect": 60,
+      "stack": 1,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:伤药"
+      ]
+    },
+    {
+      "templateId": "con_ph_7bd81b79",
+      "name": "好伤药",
+      "kind": "PH",
+      "effect": 120,
+      "stack": 1,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:好伤药"
+      ]
+    },
+    {
+      "templateId": "con_ph_82e839c0",
+      "name": "野生的雪貂",
+      "kind": "PH",
+      "effect": 400,
+      "stack": 1,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:野生的雪貂"
+      ]
+    },
+    {
+      "templateId": "con_ph_86ab40af",
+      "name": "媚药",
+      "kind": "PH",
+      "effect": 200,
+      "stack": 1,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:媚药"
+      ]
+    },
+    {
+      "templateId": "con_ph_a23b7893",
+      "name": "花天牛",
+      "kind": "PH",
+      "effect": 300,
+      "stack": 1,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:花天牛"
+      ]
+    },
+    {
+      "templateId": "con_ph_adaeed69",
+      "name": "安康鱼",
+      "kind": "PH",
+      "effect": 20,
+      "stack": 1,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:安康鱼"
+      ]
+    },
+    {
+      "templateId": "con_ph_b76825e8",
+      "name": "便当",
+      "kind": "PH",
+      "effect": 120,
+      "stack": 1,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:便当"
+      ]
+    },
+    {
+      "templateId": "con_ph_dc368a20",
+      "name": "健康食品",
+      "kind": "PH",
+      "effect": 80,
+      "stack": 1,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:健康食品"
+      ]
+    },
+    {
+      "templateId": "con_ph_f17db061",
+      "name": "疗伤药",
+      "kind": "PH",
+      "effect": 40,
+      "stack": 1,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:疗伤药"
+      ]
+    },
+    {
+      "templateId": "con_ph_fb9dd6ae",
+      "name": "“狐不理”包子",
+      "kind": "PH",
+      "effect": 55,
+      "stack": 3,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:“狐不理”包子"
+      ]
+    },
+    {
+      "templateId": "con_ps2_088dad65",
+      "name": "桔黄色的果酱",
+      "kind": "PS2",
+      "effect": 150,
+      "stack": 5,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:桔黄色的果酱"
+      ]
+    },
+    {
+      "templateId": "con_ps2_7e3fa7e9",
+      "name": "轻油",
+      "kind": "PS2",
+      "effect": 200,
+      "stack": 1,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:轻油"
+      ]
+    },
+    {
+      "templateId": "con_ps2_c8287fb8",
+      "name": "汽油",
+      "kind": "PS2",
+      "effect": 200,
+      "stack": 1,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:汽油"
+      ]
+    },
+    {
+      "templateId": "con_ps_1af4b8c0",
+      "name": "香菇",
+      "kind": "PS",
+      "effect": 35,
+      "stack": 1,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:香菇"
+      ]
+    },
+    {
+      "templateId": "con_ps_280c0f0f",
+      "name": "营养饮料",
+      "kind": "PS",
+      "effect": 75,
+      "stack": 1,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:营养饮料"
+      ]
+    },
+    {
+      "templateId": "con_ps_4591cc36",
+      "name": "精神制剂",
+      "kind": "PS",
+      "effect": 75,
+      "stack": 1,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:精神制剂"
+      ]
+    },
+    {
+      "templateId": "con_ps_5116645a",
+      "name": "长森牛奶",
+      "kind": "PS",
+      "effect": 55,
+      "stack": 3,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:长森牛奶"
+      ]
+    },
+    {
+      "templateId": "con_ps_6811668f",
+      "name": "仙贝面包",
+      "kind": "PS",
+      "effect": 90,
+      "stack": 2,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:仙贝面包"
+      ]
+    },
+    {
+      "templateId": "con_ps_8a37284d",
+      "name": "松茸",
+      "kind": "PS",
+      "effect": 50,
+      "stack": 1,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:松茸"
+      ]
+    },
+    {
+      "templateId": "con_ps_8ec201c5",
+      "name": "减肥食品",
+      "kind": "PS",
+      "effect": 80,
+      "stack": 1,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:减肥食品"
+      ]
+    },
+    {
+      "templateId": "con_ps_9affe8cb",
+      "name": "杯装水",
+      "kind": "PS",
+      "effect": 60,
+      "stack": 1,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:杯装水"
+      ]
+    },
+    {
+      "templateId": "con_ps_bf169aa4",
+      "name": "脸",
+      "kind": "PS",
+      "effect": 1,
+      "stack": 1,
+      "meta": "🍎",
+      "behaviorId": "poison_food",
+      "params": {
+        "isFruit": true
+      },
+      "tags": [
+        "name:脸"
+      ]
+    },
+    {
+      "templateId": "con_ps_c5ad9b36",
+      "name": "蘑菇",
+      "kind": "PS",
+      "effect": 30,
+      "stack": 1,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:蘑菇"
+      ]
+    },
+    {
+      "templateId": "con_ps_dad7529b",
+      "name": "水",
+      "kind": "PS",
+      "effect": 60,
+      "stack": 1,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:水"
+      ]
+    },
+    {
+      "templateId": "con_ps_f6420d3e",
+      "name": "鲷鱼烧",
+      "kind": "PS",
+      "effect": 55,
+      "stack": 3,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:鲷鱼烧"
+      ]
+    },
+    {
+      "templateId": "con_ps_fd980532",
+      "name": "便当",
+      "kind": "PS",
+      "effect": 120,
+      "stack": 1,
+      "behaviorId": "poison_food",
+      "tags": [
+        "name:便当"
+      ]
+    }
+  ]
+}

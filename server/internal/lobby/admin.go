@@ -4,9 +4,11 @@ import (
 	"encoding/json"
 	"errors"
 	"net/http"
+	"sort"
 	"strconv"
 	"strings"
 
+	"dts2d/internal/config"
 	"dts2d/internal/engine"
 	"dts2d/internal/store"
 )
@@ -96,8 +98,55 @@ func (s *Server) handleAdminRoomDispatch(w http.ResponseWriter, r *http.Request)
 		return
 	}
 
+	if len(parts) == 2 && r.Method == http.MethodGet && parts[1] == "actors" {
+		rm, ok := s.Rooms.GetRoom(roomID)
+		if !ok || rm == nil {
+			writeJSON(w, http.StatusNotFound, map[string]any{"error": "房间不存在"})
+			return
+		}
+		writeJSON(w, http.StatusOK, map[string]any{
+			"roomId": roomID,
+			"mode":   rm.Mode,
+			"actors": rm.Sim.ListPlayerActors(),
+		})
+		return
+	}
+
 	if len(parts) == 2 && r.Method == http.MethodPost {
 		action := parts[1]
+		if action == "grant-item" {
+			rm, ok := s.Rooms.GetRoom(roomID)
+			if !ok || rm == nil {
+				writeJSON(w, http.StatusNotFound, map[string]any{"error": "房间不存在"})
+				return
+			}
+			var req struct {
+				ActorID    uint64   `json:"actorId"`
+				TemplateID string   `json:"templateId"`
+				Effect     *int     `json:"effect"`
+				Stack      *int     `json:"stack"`
+				Flags      []string `json:"flags"`
+				AllowQuick bool     `json:"allowQuick"`
+			}
+			if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+				writeJSON(w, http.StatusBadRequest, map[string]any{"error": "请求格式错误"})
+				return
+			}
+			if rm.Mode != "demo" && !req.AllowQuick {
+				writeJSON(w, http.StatusBadRequest, map[string]any{"error": "安全保护：非 Demo 沙盒房间发放物品需明确确认 allowQuick=true"})
+				return
+			}
+			granted, delivery, err := rm.Sim.AdminGrantItem(req.ActorID, req.TemplateID, req.Effect, req.Stack, req.Flags)
+			if err != nil {
+				writeJSON(w, http.StatusBadRequest, map[string]any{"error": err.Error()})
+				return
+			}
+			writeJSON(w, http.StatusOK, map[string]any{
+				"granted":  granted,
+				"delivery": delivery,
+			})
+			return
+		}
 		var err error
 		switch action {
 		case "advance":
@@ -182,4 +231,158 @@ func (s *Server) handleAdminUserDispatch(w http.ResponseWriter, r *http.Request)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"user": updated})
+}
+
+type adminCatalogItemEntry struct {
+	Template       *config.ItemTemplate  `json:"template"`
+	WhereUsedCount int                   `json:"whereUsedCount"`
+	WhereUsed      []config.ItemUsageRef `json:"whereUsed,omitempty"`
+}
+
+// handleAdminCatalogDispatch handles /api/admin/catalog/{items,health,validate,reload}.
+func (s *Server) handleAdminCatalogDispatch(w http.ResponseWriter, r *http.Request) {
+	if _, ok := s.requireAdmin(w, r); !ok {
+		return
+	}
+	action := strings.Trim(strings.TrimPrefix(r.URL.Path, "/api/admin/catalog/"), "/")
+	gd := s.currentGameData()
+
+	switch action {
+	case "health":
+		if r.Method != http.MethodGet {
+			writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "method not allowed"})
+			return
+		}
+		writeJSON(w, http.StatusOK, map[string]any{"health": gd.Health})
+
+	case "items":
+		if r.Method != http.MethodGet {
+			writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "method not allowed"})
+			return
+		}
+		qp := r.URL.Query()
+		q := strings.ToLower(strings.TrimSpace(qp.Get("q")))
+		cat := strings.TrimSpace(qp.Get("category"))
+		beh := strings.TrimSpace(qp.Get("behavior"))
+		depOnly := qp.Get("deprecatedOnly") == "true" || qp.Get("deprecatedOnly") == "1"
+		limit := 50
+		if lv, err := strconv.Atoi(qp.Get("limit")); err == nil && lv > 0 {
+			if lv > 200 {
+				lv = 200
+			}
+			limit = lv
+		}
+		offset := 0
+		if ov, err := strconv.Atoi(qp.Get("offset")); err == nil && ov >= 0 {
+			offset = ov
+		}
+
+		var matched []*config.ItemTemplate
+		if exact, ok := gd.TemplatesByID[strings.TrimSpace(qp.Get("q"))]; ok && exact != nil {
+			matched = []*config.ItemTemplate{exact}
+		} else {
+			for _, tmpl := range gd.Templates {
+				if cat != "" {
+					dom, _ := config.CatalogDomainForKind(tmpl.Kind)
+					if dom != cat {
+						continue
+					}
+				}
+				if beh != "" && tmpl.BehaviorID != beh {
+					continue
+				}
+				if depOnly && !tmpl.Deprecated {
+					continue
+				}
+				if q != "" {
+					if !strings.Contains(strings.ToLower(tmpl.TemplateID), q) &&
+						!strings.Contains(strings.ToLower(tmpl.Name), q) &&
+						!strings.Contains(strings.ToLower(tmpl.Kind), q) &&
+						!strings.Contains(strings.ToLower(tmpl.BehaviorID), q) {
+						continue
+					}
+				}
+				matched = append(matched, tmpl)
+			}
+			sort.Slice(matched, func(i, j int) bool {
+				return matched[i].TemplateID < matched[j].TemplateID
+			})
+		}
+
+		total := len(matched)
+		if offset > total {
+			offset = total
+		}
+		end := offset + limit
+		if end > total {
+			end = total
+		}
+		slice := matched[offset:end]
+		entries := make([]adminCatalogItemEntry, len(slice))
+		for i, t := range slice {
+			refs := gd.WhereUsed[t.TemplateID]
+			shownRefs := refs
+			if len(shownRefs) > 40 && len(slice) > 1 {
+				shownRefs = refs[:40]
+			}
+			entries[i] = adminCatalogItemEntry{
+				Template:       t,
+				WhereUsedCount: len(refs),
+				WhereUsed:      shownRefs,
+			}
+		}
+		writeJSON(w, http.StatusOK, map[string]any{
+			"total":  total,
+			"offset": offset,
+			"limit":  limit,
+			"items":  entries,
+		})
+
+	case "validate":
+		if r.Method != http.MethodPost {
+			writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "method not allowed"})
+			return
+		}
+		if gd == nil || gd.DataDir == "" {
+			writeJSON(w, http.StatusBadRequest, map[string]any{"ok": false, "error": "服务端未配置 DataDir 路径"})
+			return
+		}
+		cand, err := config.LoadAll(gd.DataDir)
+		if err != nil {
+			writeJSON(w, http.StatusOK, map[string]any{"ok": false, "error": err.Error()})
+			return
+		}
+		if err := cand.ValidateCatalogStrict(); err != nil {
+			writeJSON(w, http.StatusOK, map[string]any{"ok": false, "health": cand.Health, "error": err.Error()})
+			return
+		}
+		writeJSON(w, http.StatusOK, map[string]any{"ok": true, "health": cand.Health})
+
+	case "reload":
+		if r.Method != http.MethodPost {
+			writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "method not allowed"})
+			return
+		}
+		if gd == nil || gd.DataDir == "" {
+			writeJSON(w, http.StatusBadRequest, map[string]any{"error": "服务端未配置 DataDir 路径"})
+			return
+		}
+		next, err := config.LoadAll(gd.DataDir)
+		if err != nil {
+			writeJSON(w, http.StatusBadRequest, map[string]any{"error": "重载失败: " + err.Error()})
+			return
+		}
+		if err := next.ValidateCatalogStrict(); err != nil {
+			writeJSON(w, http.StatusBadRequest, map[string]any{"error": "严格完整性校验未通过: " + err.Error(), "health": next.Health})
+			return
+		}
+		s.swapGameData(next)
+		if s.Rooms != nil {
+			s.Rooms.SetGameData(next)
+		}
+		writeJSON(w, http.StatusOK, map[string]any{"reloaded": true, "health": next.Health})
+
+	default:
+		writeJSON(w, http.StatusNotFound, map[string]any{"error": "未知图鉴管理接口"})
+	}
 }

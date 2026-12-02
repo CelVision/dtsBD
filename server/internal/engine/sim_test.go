@@ -348,14 +348,14 @@ func TestUpdatedWeaponMechanicsWF_WC_WG(t *testing.T) {
 		t.Fatalf("expected slower WC projectile speed ~8.5 m/s, got %v", pSpd)
 	}
 
-	// 3. WG: 6-round magazine, slower fire rate (~0.68s CD), auto/manual reload
+	// 3. WG: original weapon.Stack ammo tracking & 12-round GB reload cap, auto/manual reload
 	wWG := engine.NewSimWorld(gd)
 	wg := wWG.AddPlayer("wg_test", "f_4.gif", 4)
 	wWG.SetInput(wg, protocol.InputFrame{AimYaw: 0, ActionBit: protocol.ActionAttack})
 	wWG.Step(1)
 	gCopy, _ := wWG.GetActorCopy(wg)
-	if gCopy.MagAmmo != 5 || gCopy.MagMax != 6 {
-		t.Fatalf("expected WG 5/6 after 1 shot, got %d/%d", gCopy.MagAmmo, gCopy.MagMax)
+	if gCopy.MagAmmo != 11 || gCopy.MagMax != 12 {
+		t.Fatalf("expected WG 11/12 after 1 shot, got %d/%d", gCopy.MagAmmo, gCopy.MagMax)
 	}
 	wWG.ManualReload(wg)
 	gCopy, _ = wWG.GetActorCopy(wg)

@@ -1,196 +1,163 @@
 {
-    "id":  20,
-    "name":  "春之镇",
-    "tag":  "seed",
-    "branches":  [
-                     {
-                         "branchId":  0,
-                         "name":  "春之镇",
-                         "gridCoord":  "I-7",
-                         "description":  "尽管处于春季，也无法掩饰衰败的萧条小镇。\n逗留在这里总使人感到命运无情……",
-                         "bg":  "20",
-                         "isIndoor":  true,
-                         "tag":  "seed",
-                         "itemSpawns":  [
-                                            {
-                                                "areaStage":  0,
-                                                "count":  2,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "水果刀",
-                                                             "kind":  "Z",
-                                                             "effect":  1,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  3,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "棒球",
-                                                             "kind":  "WC",
-                                                             "effect":  12,
-                                                             "stack":  15
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  5,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "团子玩偶",
-                                                             "kind":  "X",
-                                                             "effect":  1,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  99,
-                                                "count":  10,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "团子",
-                                                             "kind":  "WC",
-                                                             "effect":  1,
-                                                             "stack":  25
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  2,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "仙贝面包",
-                                                             "kind":  "HS",
-                                                             "effect":  90,
-                                                             "stack":  2
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  4,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "仙贝面包",
-                                                             "kind":  "PS",
-                                                             "effect":  90,
-                                                             "stack":  2
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  2,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "彩虹光芒的面包",
-                                                             "kind":  "HH",
-                                                             "effect":  250,
-                                                             "stack":  2
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  4,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "彩虹光芒的面包",
-                                                             "kind":  "PH2",
-                                                             "effect":  250,
-                                                             "stack":  2
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  2,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "海星面包",
-                                                             "kind":  "HB",
-                                                             "effect":  135,
-                                                             "stack":  2
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  4,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "海星面包",
-                                                             "kind":  "PB",
-                                                             "effect":  135,
-                                                             "stack":  2
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  10,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "喷雾器罐",
-                                                             "kind":  "Y",
-                                                             "effect":  1,
-                                                             "stack":  1
-                                                         }
-                                            }
-                                        ],
-                         "npcSpawns":  {
-                                           "92":  1
-                                       },
-                         "spatial":  {
-                                         "width":  90,
-                                         "height":  90,
-                                         "landmarks":  [
-                                                           {
-                                                               "name":  "春之镇中心",
-                                                               "kind":  "zone_center",
-                                                               "x":  45,
-                                                               "y":  45
-                                                           }
-                                                       ],
-                                         "chestPoints":  [
-                                                             {
-                                                                 "x":  22,
-                                                                 "y":  22
-                                                             },
-                                                             {
-                                                                 "x":  68,
-                                                                 "y":  68
-                                                             }
-                                                         ]
-                                     }
-                     },
-                     {
-                         "branchId":  1,
-                         "name":  "",
-                         "bg":  "20",
-                         "isIndoor":  false,
-                         "tag":  "seed",
-                         "npcSpawns":  {
-                                           "92":  1
-                                       },
-                         "spatial":  {
-                                         "width":  90,
-                                         "height":  90,
-                                         "landmarks":  [
-                                                           {
-                                                               "name":  "春之镇中心",
-                                                               "kind":  "zone_center",
-                                                               "x":  45,
-                                                               "y":  45
-                                                           }
-                                                       ],
-                                         "chestPoints":  [
-                                                             {
-                                                                 "x":  22,
-                                                                 "y":  22
-                                                             },
-                                                             {
-                                                                 "x":  68,
-                                                                 "y":  68
-                                                             }
-                                                         ]
-                                     }
-                     }
-                 ]
+  "id": 20,
+  "name": "春之镇",
+  "tag": "seed",
+  "branches": [
+    {
+      "branchId": 0,
+      "name": "春之镇",
+      "gridCoord": "I-7",
+      "description": "尽管处于春季，也无法掩饰衰败的萧条小镇。\n逗留在这里总使人感到命运无情……",
+      "bg": "20",
+      "isIndoor": true,
+      "tag": "seed",
+      "itemSpawns": [
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "itm_z_3d98af84"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "wep_wc_ef0448dc"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "itm_x_0d65ff3b"
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "wep_wc_7950bbb7"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_hs_5eac0ca3"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 4,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_ps_6811668f"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_hh_edb78cae"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 4,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_ph2_46b16f3c"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_hb_ef8d3db4"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 4,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_pb_7d4afe9a"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "itm_y_fc581130"
+          }
+        }
+      ],
+      "npcSpawns": {
+        "92": 1
+      },
+      "spatial": {
+        "width": 90,
+        "height": 90,
+        "landmarks": [
+          {
+            "name": "春之镇中心",
+            "kind": "zone_center",
+            "x": 45,
+            "y": 45
+          }
+        ],
+        "chestPoints": [
+          {
+            "x": 22,
+            "y": 22
+          },
+          {
+            "x": 68,
+            "y": 68
+          }
+        ]
+      }
+    },
+    {
+      "branchId": 1,
+      "name": "",
+      "bg": "20",
+      "isIndoor": false,
+      "tag": "seed",
+      "npcSpawns": {
+        "92": 1
+      },
+      "spatial": {
+        "width": 90,
+        "height": 90,
+        "landmarks": [
+          {
+            "name": "春之镇中心",
+            "kind": "zone_center",
+            "x": 45,
+            "y": 45
+          }
+        ],
+        "chestPoints": [
+          {
+            "x": 22,
+            "y": 22
+          },
+          {
+            "x": 68,
+            "y": 68
+          }
+        ]
+      }
+    }
+  ]
 }

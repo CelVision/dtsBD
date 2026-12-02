@@ -1,305 +1,237 @@
 {
-    "id":  17,
-    "name":  "常磐台中学",
-    "tag":  "equip",
-    "branches":  [
-                     {
-                         "branchId":  0,
-                         "name":  "常磐台中学",
-                         "gridCoord":  "A-5",
-                         "description":  "不同于现世的先进设备兀自运转着，令人觉得是不是来到了某个技术先进的域外之城。\n自动防御系统还在忠实地工作着，看来需要随时保持警惕。",
-                         "bg":  "17",
-                         "isIndoor":  true,
-                         "tag":  "equip",
-                         "itemSpawns":  [
-                                            {
-                                                "areaStage":  0,
-                                                "count":  7,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "学院都市防御装置",
-                                                             "kind":  "TO",
-                                                             "effect":  400,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  1,
-                                                "count":  7,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "学院都市防御装置",
-                                                             "kind":  "TO",
-                                                             "effect":  500,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  2,
-                                                "count":  7,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "学院都市防御装置",
-                                                             "kind":  "TO",
-                                                             "effect":  600,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  99,
-                                                "count":  2,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "造雾设备",
-                                                             "kind":  "EW",
-                                                             "effect":  1,
-                                                             "stack":  1,
-                                                             "meta":  "96"
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  1,
-                                                "count":  1,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "天候棒",
-                                                             "kind":  "EW",
-                                                             "effect":  1,
-                                                             "stack":  1,
-                                                             "meta":  "98"
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  5,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "安全裤",
-                                                             "kind":  "DB",
-                                                             "effect":  5,
-                                                             "stack":  200
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  10,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "硬币",
-                                                             "kind":  "GBe",
-                                                             "effect":  1,
-                                                             "stack":  10
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  10,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "轻油",
-                                                             "kind":  "PS2",
-                                                             "effect":  200,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  6,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "信管",
-                                                             "kind":  "X",
-                                                             "effect":  1,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  2,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "【幻想御手】",
-                                                             "kind":  "MV",
-                                                             "effect":  25,
-                                                             "stack":  2
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  1,
-                                                "count":  2,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "【幻想御手】",
-                                                             "kind":  "MV",
-                                                             "effect":  25,
-                                                             "stack":  2
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  2,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "随身听",
-                                                             "kind":  "A",
-                                                             "effect":  1,
-                                                             "stack":  2,
-                                                             "flags":  [
-                                                                           "W"
-                                                                       ]
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  2,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "媚药",
-                                                             "kind":  "HS",
-                                                             "effect":  200,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  2,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "媚药",
-                                                             "kind":  "HH",
-                                                             "effect":  200,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  5,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "媚药",
-                                                             "kind":  "PH",
-                                                             "effect":  200,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  7,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "红石榴汁",
-                                                             "kind":  "HS",
-                                                             "effect":  75,
-                                                             "stack":  2
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  2,
-                                                "count":  7,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "红石榴汁",
-                                                             "kind":  "HS",
-                                                             "effect":  75,
-                                                             "stack":  2
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  2,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "某种机械设备",
-                                                             "kind":  "WP",
-                                                             "effect":  100,
-                                                             "stack":  2
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  4,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "某种电子零件",
-                                                             "kind":  "A",
-                                                             "effect":  1,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  1,
-                                                "count":  0,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "某种电子零件",
-                                                             "kind":  "A",
-                                                             "effect":  1,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  3,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "高压线圈",
-                                                             "kind":  "WP",
-                                                             "effect":  120,
-                                                             "stack":  2
-                                                         }
-                                            }
-                                        ],
-                         "spatial":  {
-                                         "width":  90,
-                                         "height":  90,
-                                         "landmarks":  [
-                                                           {
-                                                               "name":  "常磐台中学中心",
-                                                               "kind":  "zone_center",
-                                                               "x":  45,
-                                                               "y":  45
-                                                           }
-                                                       ],
-                                         "chestPoints":  [
-                                                             {
-                                                                 "x":  22,
-                                                                 "y":  22
-                                                             },
-                                                             {
-                                                                 "x":  68,
-                                                                 "y":  68
-                                                             }
-                                                         ]
-                                     }
-                     },
-                     {
-                         "branchId":  1,
-                         "name":  "",
-                         "bg":  "17",
-                         "isIndoor":  false,
-                         "tag":  "equip",
-                         "spatial":  {
-                                         "width":  90,
-                                         "height":  90,
-                                         "landmarks":  [
-                                                           {
-                                                               "name":  "常磐台中学中心",
-                                                               "kind":  "zone_center",
-                                                               "x":  45,
-                                                               "y":  45
-                                                           }
-                                                       ],
-                                         "chestPoints":  [
-                                                             {
-                                                                 "x":  22,
-                                                                 "y":  22
-                                                             },
-                                                             {
-                                                                 "x":  68,
-                                                                 "y":  68
-                                                             }
-                                                         ]
-                                     }
-                     }
-                 ]
+  "id": 17,
+  "name": "常磐台中学",
+  "tag": "equip",
+  "branches": [
+    {
+      "branchId": 0,
+      "name": "常磐台中学",
+      "gridCoord": "A-5",
+      "description": "不同于现世的先进设备兀自运转着，令人觉得是不是来到了某个技术先进的域外之城。\n自动防御系统还在忠实地工作着，看来需要随时保持警惕。",
+      "bg": "17",
+      "isIndoor": true,
+      "tag": "equip",
+      "itemSpawns": [
+        {
+          "areaStage": 0,
+          "count": 7,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "trp_to_388b6a24"
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 7,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "trp_to_355ab658"
+          }
+        },
+        {
+          "areaStage": 2,
+          "count": 7,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "trp_to_901772d2"
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "itm_ew_ccb6c570"
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "itm_ew_6f8398c6"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "arm_db_7c53ff74"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "amm_gbe_355773ed"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_ps2_7e3fa7e9"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 6,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "itm_x_61789bba"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_mv_8fac14a2"
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_mv_8fac14a2"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "acc_a_1af6a3bc"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_hs_b5f2cf37"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_hh_d7cbd0bc"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_ph_86ab40af"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 7,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_hs_3791fabf"
+          }
+        },
+        {
+          "areaStage": 2,
+          "count": 7,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_hs_3791fabf"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "wep_wp_22454fad"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 4,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "acc_a_f2a25934"
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 0,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "acc_a_f2a25934"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "wep_wp_a856dca8"
+          }
+        }
+      ],
+      "spatial": {
+        "width": 90,
+        "height": 90,
+        "landmarks": [
+          {
+            "name": "常磐台中学中心",
+            "kind": "zone_center",
+            "x": 45,
+            "y": 45
+          }
+        ],
+        "chestPoints": [
+          {
+            "x": 22,
+            "y": 22
+          },
+          {
+            "x": 68,
+            "y": 68
+          }
+        ]
+      }
+    },
+    {
+      "branchId": 1,
+      "name": "",
+      "bg": "17",
+      "isIndoor": false,
+      "tag": "equip",
+      "spatial": {
+        "width": 90,
+        "height": 90,
+        "landmarks": [
+          {
+            "name": "常磐台中学中心",
+            "kind": "zone_center",
+            "x": 45,
+            "y": 45
+          }
+        ],
+        "chestPoints": [
+          {
+            "x": 22,
+            "y": 22
+          },
+          {
+            "x": 68,
+            "y": 68
+          }
+        ]
+      }
+    }
+  ]
 }

@@ -111,7 +111,7 @@
               <div class="flex flex-wrap items-center gap-2">
                 <select v-model="selectedRoomId" class="min-w-[300px]" @change="onRoomChanged">
                   <option v-for="rm in rooms" :key="rm.id" :value="rm.id">
-                    [{{ rm.id }}] {{ rm.name }} [{{ rm.mode === 'demo' ? '沙盒Demo' : '正式10分禁' }}] ({{ rm.restrictStage }}/{{ rm.maxRestrictStages }}禁 · {{ rm.alivePlayers }}存活)
+                    [{{ rm.id }}] {{ rm.name }} [{{ rm.mode === 'demo' ? '练习房间' : '快速模式' }}] ({{ rm.restrictStage }}/{{ rm.maxRestrictStages }}禁 · {{ rm.alivePlayers }}存活)
                   </option>
                 </select>
                 <button type="button" class="dts-classic-btn" @click="refreshRoomsOnly">刷新房间</button>
@@ -309,7 +309,7 @@
                   v-if="slotRow.item"
                   class="px-1.5 py-0.2 bg-[#16271d] border border-[#4a6354] text-[#98fb98]"
                 >
-                  {{ itemKindLabel(slotRow.item.kind) }} ({{ slotRow.item.kind }})
+                  {{ itemKindLabel(slotRow.item.kind) }}
                 </span>
                 <span v-else class="grey">—</span>
               </td>
@@ -321,7 +321,7 @@
                 {{ slotRow.item ? slotRow.item.effect : '-' }}
               </td>
               <td class="b3 font-mono text-amber-200">
-                {{ slotRow.item ? formatDurability(slotRow.item.stack) : '-' }}
+                {{ slotRow.item ? formatDurability(slotRow.item.stack, slotRow.item.kind) : '-' }}
               </td>
               <td class="b3">
                 <div v-if="slotRow.item" class="flex flex-wrap items-center gap-1">
@@ -331,7 +331,7 @@
                     class="px-1 py-0.2 text-[10px] bg-[#1a2234] border border-[#475569] text-cyan-200"
                   >{{ fl.label }}</span>
                   <span v-if="slotRow.slotKey === 'weapon' && recommendedClub" class="text-[11px] text-[#98fb98]">
-                    推荐社团：<b class="underline">{{ recommendedClub.primaryWeaponKey }} · {{ recommendedClub.name }}</b>
+                    推荐社团：<b class="underline">{{ weaponShortLabel(recommendedClub.primaryWeaponKey) }} · {{ recommendedClub.name }}</b>
                   </span>
                   <span v-else-if="slotRow.slotKey === 'weapon'" class="text-[11px] text-slate-400">
                     可通过包裹补给包切换主手
@@ -356,7 +356,7 @@
                       <span class="b text-slate-100 ml-1">{{ it.name }}</span>
                     </div>
                     <span class="text-[11px] font-mono text-amber-200 shrink-0">
-                      {{ it.kind }} · 效{{ it.effect }} ×{{ formatDurability(it.stack) }}
+                      {{ itemKindLabel(it.kind) }} · 效{{ it.effect }} ×{{ formatDurability(it.stack, it.kind) }}
                     </span>
                   </div>
                 </div>
@@ -384,7 +384,7 @@
                   :class="selectedClubId === c.id ? '!border-[#98fb98] !text-[#98fb98] bg-[#102418]' : ''"
                 >
                   <div class="flex items-center justify-between gap-1">
-                    <span class="font-bold">{{ c.primaryWeaponKey }} · {{ c.name }}</span>
+                    <span class="font-bold">{{ weaponShortLabel(c.primaryWeaponKey) }} · {{ c.name }}</span>
                     <span
                       v-if="recommendedClub && recommendedClub.id === c.id"
                       class="px-1 py-0.2 text-[10px] bg-emerald-900/80 border border-emerald-400 text-emerald-200"
@@ -439,7 +439,7 @@
                     <span v-else class="text-[10px] px-1 bg-emerald-950 border border-emerald-500/50 text-emerald-300">开放中</span>
                   </div>
                   <div class="text-[11px] text-slate-400 mt-1 line-clamp-1">
-                    {{ mp.tag ? `标签: ${mp.tag} · ` : '' }}玩家 {{ mp.playerCount }} / NPC {{ mp.npcCount }}
+                    玩家 {{ mp.playerCount }} / NPC {{ mp.npcCount }}
                   </div>
                 </button>
               </div>
@@ -475,7 +475,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
 import { apiClubs, apiLobbyOverview, apiPrepareEntry } from '../game/api';
-import { formatDurability, formatItemFlags, itemKindLabel } from '../game/itemMeta';
+import { formatDurability, formatItemFlags, itemKindLabel, weaponShortLabel } from '../game/itemMeta';
 import { formatAfkCountdown, type ActiveBattleSession } from '../game/session';
 import type { AuthUser, ClubInfoSummary, EntryRoomPreviewResponse, ItemSpec, RoomSummary } from '../game/types';
 import { navigateTo, type AppRoutePath } from '../router';
@@ -578,7 +578,7 @@ const displayPlayerName = computed(() =>
 );
 
 const storyLines = computed(() => preview.value?.storyLines ?? [
-  '「欢迎来到常磐大逃杀 · 二维战术演化试验场（快速模式）。」',
+  '「欢迎来到常磐大逃杀 2D 实时版（快速模式）。」',
   '「无月之影在开局即为永久禁区与终局首领试炼点，请先完成参战资料与个人宣言登记，随后领取配给并择定社团与开放降落区。」',
 ]);
 
@@ -601,12 +601,12 @@ const recommendedClub = computed(() => {
 const fullEquipSlots = computed(() => {
   const tkt = preview.value?.ticket;
   const rows: Array<{ slotKey: string; slotLabel: string; item: ItemSpec | null }> = [
-    { slotKey: 'weapon', slotLabel: '主手武器 [WEP]', item: tkt?.weapon ?? null },
-    { slotKey: 'body', slotLabel: '身体防具 [ARB]', item: tkt?.body ?? null },
-    { slotKey: 'head', slotLabel: '头部防具 [ARH]', item: null },
-    { slotKey: 'arm', slotLabel: '手臂防具 [ARA]', item: null },
-    { slotKey: 'foot', slotLabel: '腿部防具 [ARF]', item: null },
-    { slotKey: 'accessory', slotLabel: '饰品装备 [ART]', item: null },
+    { slotKey: 'weapon', slotLabel: '主手武器', item: tkt?.weapon ?? null },
+    { slotKey: 'body', slotLabel: '身体防具', item: tkt?.body ?? null },
+    { slotKey: 'head', slotLabel: '头部防具', item: null },
+    { slotKey: 'arm', slotLabel: '手臂防具', item: null },
+    { slotKey: 'foot', slotLabel: '腿部防具', item: null },
+    { slotKey: 'accessory', slotLabel: '饰品装备', item: null },
   ];
   return rows;
 });

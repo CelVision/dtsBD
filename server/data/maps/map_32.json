@@ -1,168 +1,141 @@
 {
-    "id":  32,
-    "name":  "SCP研究设施",
-    "tag":  "growth",
-    "branches":  [
-                     {
-                         "branchId":  0,
-                         "name":  "SCP研究设施",
-                         "gridCoord":  "J-2",
-                         "description":  "最近突然在地平线远端出现的第二座大型建筑，\n感觉有种不祥的气息……",
-                         "bg":  "32",
-                         "isIndoor":  false,
-                         "flags":  [
-                                       "deepzone"
-                                   ],
-                         "tag":  "growth",
-                         "itemSpawns":  [
-                                            {
-                                                "areaStage":  0,
-                                                "count":  1,
-                                                "spawnTier":  "chest",
-                                                "item":  {
-                                                             "name":  "浮☆云",
-                                                             "kind":  "fy",
-                                                             "effect":  1,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  20,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "SCP-294的饮料",
-                                                             "kind":  "PB",
-                                                             "effect":  500,
-                                                             "stack":  10
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  20,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "SCP-294的饮料",
-                                                             "kind":  "HB",
-                                                             "effect":  500,
-                                                             "stack":  10
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  5,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "SCP-294的饮料",
-                                                             "kind":  "MS",
-                                                             "effect":  30,
-                                                             "stack":  4
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  5,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "SCP-006",
-                                                             "kind":  "VV",
-                                                             "effect":  60,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  5,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "SCP-294",
-                                                             "kind":  "PB",
-                                                             "effect":  70,
-                                                             "stack":  -1,
-                                                             "flags":  [
-                                                                           "Z"
-                                                                       ]
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  5,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "SCP-500",
-                                                             "kind":  "ME",
-                                                             "effect":  20,
-                                                             "stack":  6
-                                                         }
-                                            }
-                                        ],
-                         "npcSpawns":  {
-                                           "88":  4
-                                       },
-                         "spatial":  {
-                                         "width":  90,
-                                         "height":  90,
-                                         "landmarks":  [
-                                                           {
-                                                               "name":  "SCP研究设施中心",
-                                                               "kind":  "zone_center",
-                                                               "x":  45,
-                                                               "y":  45
-                                                           }
-                                                       ],
-                                         "chestPoints":  [
-                                                             {
-                                                                 "x":  22,
-                                                                 "y":  22
-                                                             },
-                                                             {
-                                                                 "x":  68,
-                                                                 "y":  68
-                                                             }
-                                                         ]
-                                     }
-                     },
-                     {
-                         "branchId":  1,
-                         "name":  "Level 0",
-                         "bg":  "32",
-                         "isIndoor":  false,
-                         "tag":  "growth",
-                         "itemSpawns":  [
-                                            {
-                                                "areaStage":  0,
-                                                "count":  20,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "杏仁水",
-                                                             "kind":  "HS",
-                                                             "effect":  100,
-                                                             "stack":  1
-                                                         }
-                                            }
-                                        ],
-                         "spatial":  {
-                                         "width":  90,
-                                         "height":  90,
-                                         "landmarks":  [
-                                                           {
-                                                               "name":  "Level 0中心",
-                                                               "kind":  "zone_center",
-                                                               "x":  45,
-                                                               "y":  45
-                                                           }
-                                                       ],
-                                         "chestPoints":  [
-                                                             {
-                                                                 "x":  22,
-                                                                 "y":  22
-                                                             },
-                                                             {
-                                                                 "x":  68,
-                                                                 "y":  68
-                                                             }
-                                                         ]
-                                     }
-                     }
-                 ]
+  "id": 32,
+  "name": "SCP研究设施",
+  "tag": "growth",
+  "branches": [
+    {
+      "branchId": 0,
+      "name": "SCP研究设施",
+      "gridCoord": "J-2",
+      "description": "最近突然在地平线远端出现的第二座大型建筑，\n感觉有种不祥的气息……",
+      "bg": "32",
+      "isIndoor": false,
+      "flags": [
+        "deepzone"
+      ],
+      "tag": "growth",
+      "itemSpawns": [
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "chest",
+          "item": {
+            "templateId": "itm_fy_02b82330"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 20,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_pb_scp_294_6bfb62fc"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 20,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_hb_scp_294_ba553bc2"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_ms_scp_294_89f7b406"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "itm_vv_scp_006_45284819"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_pb_scp_294_b6e8fddb"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_me_scp_500_2af543ad"
+          }
+        }
+      ],
+      "npcSpawns": {
+        "88": 4
+      },
+      "spatial": {
+        "width": 90,
+        "height": 90,
+        "landmarks": [
+          {
+            "name": "SCP研究设施中心",
+            "kind": "zone_center",
+            "x": 45,
+            "y": 45
+          }
+        ],
+        "chestPoints": [
+          {
+            "x": 22,
+            "y": 22
+          },
+          {
+            "x": 68,
+            "y": 68
+          }
+        ]
+      }
+    },
+    {
+      "branchId": 1,
+      "name": "Level 0",
+      "bg": "32",
+      "isIndoor": false,
+      "tag": "growth",
+      "itemSpawns": [
+        {
+          "areaStage": 0,
+          "count": 20,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_hs_439e9c11"
+          }
+        }
+      ],
+      "spatial": {
+        "width": 90,
+        "height": 90,
+        "landmarks": [
+          {
+            "name": "Level 0中心",
+            "kind": "zone_center",
+            "x": 45,
+            "y": 45
+          }
+        ],
+        "chestPoints": [
+          {
+            "x": 22,
+            "y": 22
+          },
+          {
+            "x": 68,
+            "y": 68
+          }
+        ]
+      }
+    }
+  ]
 }

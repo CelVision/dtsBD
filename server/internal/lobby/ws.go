@@ -40,11 +40,13 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 	}
 
 	var userID int64
+	wsIsAdmin := false
 	name := strings.TrimSpace(q.Get("name"))
 	avatar := strings.TrimSpace(q.Get("avatar"))
 	if s.Auth != nil {
 		if user, err := s.Auth.ExtractUser(r); err == nil && user != nil {
 			userID = user.ID
+			wsIsAdmin = user.Role == "admin"
 			if name == "" {
 				name = user.DisplayName
 			}
@@ -102,6 +104,7 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 	defer cancel()
 
 	// Send initial welcome payload containing club definitions, room metadata, sessionToken, and assigned actor ID.
+	gd := s.currentGameData()
 	welcomeBytes, _ := json.Marshal(map[string]any{
 		"actorId":      sub.ActorID,
 		"roomId":       room.ID,
@@ -109,8 +112,8 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 		"roomMode":     room.Mode,
 		"sessionToken": sub.SessionToken,
 		"resumed":      resumed,
-		"clubs":        s.GameData.Clubs,
-		"audio":        s.GameData.Audio,
+		"clubs":        gd.Clubs,
+		"audio":        gd.Audio,
 	})
 	if err := writeEnvelope(ctx, conn, protocol.EventEnvelope{
 		Type:    "welcome",
@@ -257,6 +260,15 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 			if err := json.Unmarshal(env.Payload, &p); err == nil {
 				room.Sim.CraftRecipe(sub.ActorID, p.RecipeIdx)
 			}
+		case "craft_mix":
+			var p struct {
+				BagSlots         []int  `json:"bagSlots"`
+				MixType          string `json:"mixType,omitempty"`
+				ResultTemplateID string `json:"resultTemplateId,omitempty"`
+			}
+			if err := json.Unmarshal(env.Payload, &p); err == nil {
+				room.Sim.CraftMix(sub.ActorID, p.BagSlots, p.MixType, p.ResultTemplateID)
+			}
 		case "upgrade_skill":
 			var p struct {
 				SkillID string `json:"skillId"`
@@ -297,6 +309,27 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 		case "advance_restrict":
 			if room.Mode == "demo" {
 				room.Sim.AdvanceRestrictionStage(sub.ActorID)
+			}
+		case "admin_spawn_item":
+			if room.Mode == "demo" || wsIsAdmin {
+				var p struct {
+					TemplateID string   `json:"templateId"`
+					Effect     *int     `json:"effect,omitempty"`
+					Stack      *int     `json:"stack,omitempty"`
+					Flags      []string `json:"flags,omitempty"`
+				}
+				if err := json.Unmarshal(env.Payload, &p); err == nil && p.TemplateID != "" {
+					_, _, _ = room.Sim.AdminGrantItem(sub.ActorID, p.TemplateID, p.Effect, p.Stack, p.Flags)
+				}
+			}
+		case "admin_inspect_item":
+			if room.Mode == "demo" || wsIsAdmin {
+				var p struct {
+					Slot int `json:"slot"`
+				}
+				if err := json.Unmarshal(env.Payload, &p); err == nil {
+					room.Sim.AdminInspectSlot(sub.ActorID, p.Slot)
+				}
 			}
 		case "reload":
 			room.Sim.ManualReload(sub.ActorID)

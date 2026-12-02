@@ -3,132 +3,63 @@
   "synchro": [
     {
       "result": {
-        "name": "星尘龙 ★8",
-        "kind": "WC08",
-        "effect": 170,
-        "stack": 100,
-        "flags": [
-          "w",
-          "M",
-          "c"
-        ]
+        "templateId": "wep_wc08_8_48d993e5"
       },
       "star": 8
     },
     {
       "result": {
-        "name": "救世星龙 -仮",
-        "kind": "WC",
-        "effect": 100,
-        "stack": -1,
-        "flags": [
-          "c",
-          "Z"
-        ]
+        "templateId": "wep_wc_b70c64ac"
       },
       "star": 9,
       "reqTuner": "救世龙 ★1+星尘龙 ★8"
     },
     {
       "result": {
-        "name": "救世魔龙 -仮",
-        "kind": "WC",
-        "effect": 100,
-        "stack": -1,
-        "flags": [
-          "c",
-          "d"
-        ]
+        "templateId": "wep_wc_41e3f732"
       },
       "star": 9,
       "reqTuner": "救世龙 ★1+红莲魔龙 ★8"
     },
     {
       "result": {
-        "name": "红莲魔龙 ★8 -仮",
-        "kind": "WC",
-        "effect": 130,
-        "stack": -1,
-        "flags": [
-          "c",
-          "u"
-        ]
+        "templateId": "wep_wc_8_0120dcbe"
       },
       "star": 8
     },
     {
       "result": {
-        "name": "正义盟军 光明守望者 ★8 -仮",
-        "kind": "WC",
-        "effect": 101,
-        "stack": -1,
-        "flags": [
-          "Z"
-        ]
+        "templateId": "wep_wc_8_8bbc30c1"
       },
       "star": 8
     },
     {
       "result": {
-        "name": "阿尔法大日 ★9",
-        "kind": "WC09",
-        "effect": 33,
-        "stack": 99,
-        "flags": [
-          "e",
-          "b",
-          "r",
-          "j"
-        ]
+        "templateId": "wep_wc09_9_4a5ac8f4"
       },
       "star": 9
     },
     {
       "result": {
-        "name": "超念力枪手 ★9",
-        "kind": "WC09",
-        "effect": 180,
-        "stack": -1,
-        "flags": [
-          "N",
-          "H"
-        ]
+        "templateId": "wep_wc09_9_90cf1a19"
       },
       "star": 9
     },
     {
       "result": {
-        "name": "黑蔷薇龙 ★7",
-        "kind": "WC07",
-        "effect": 180,
-        "stack": 70,
-        "flags": [
-          "u"
-        ]
+        "templateId": "wep_wc07_7_9379c044"
       },
       "star": 7
     },
     {
       "result": {
-        "name": "机巧将军 无零 ★7",
-        "kind": "WC07",
-        "effect": 252,
-        "stack": -1,
-        "flags": [
-          "Z"
-        ]
+        "templateId": "wep_wc07_7_b19483d2"
       },
       "star": 7
     },
     {
       "result": {
-        "name": "流星龙 ★10 -仮",
-        "kind": "WC",
-        "effect": 120,
-        "stack": -1,
-        "flags": [
-          "c"
-        ]
+        "templateId": "wep_wc_10_832715df"
       },
       "star": 10
     }
@@ -136,137 +67,70 @@
   "overlay": [
     {
       "result": {
-        "name": "No91.雷闪龙 ☆4",
-        "kind": "WC",
-        "effect": 380,
-        "stack": -1,
-        "flags": [
-          "A",
-          "a",
-          "r"
-        ]
+        "templateId": "wep_wc_no91_4_32982a99"
       },
       "star": 4,
       "materialCount": 5
     },
     {
       "result": {
-        "name": "No39.希望皇 霍普 ☆4",
-        "kind": "WC",
-        "effect": 240,
-        "stack": -1,
-        "flags": [
-          "A"
-        ]
+        "templateId": "wep_wc_no39_4_6645bf32"
       },
       "star": 4,
       "materialCount": 2
     },
     {
       "result": {
-        "name": "英豪冠军 英弓王",
-        "kind": "WB",
-        "effect": 210,
-        "stack": -1,
-        "flags": [
-          "d"
-        ]
+        "templateId": "wep_wb_732dada5"
       },
       "star": 4,
       "materialCount": 2
     },
     {
       "result": {
-        "name": "No9.天盖星 戴森球 ☆9",
-        "kind": "WC",
-        "effect": 233,
-        "stack": -1,
-        "flags": [
-          "e",
-          "a"
-        ]
+        "templateId": "wep_wc_no9_9_38fab8ee"
       },
       "star": 9,
       "materialCount": 2
     },
     {
       "result": {
-        "name": "星圣 欧米伽星云 ☆4",
-        "kind": "WC",
-        "effect": 251,
-        "stack": -1,
-        "flags": [
-          "M",
-          "i"
-        ]
+        "templateId": "wep_wc_4_52534a9e"
       },
       "star": 4,
       "materialCount": 2
     },
     {
       "result": {
-        "name": "机甲忍者 刃心 ☆4",
-        "kind": "WC",
-        "effect": 160,
-        "stack": -1,
-        "flags": [
-          "c",
-          "r"
-        ]
+        "templateId": "wep_wc_4_0133335f"
       },
       "star": 4,
       "materialCount": 2
     },
     {
       "result": {
-        "name": "英豪冠军 草雉剑王",
-        "kind": "WK",
-        "effect": 150,
-        "stack": 200,
-        "flags": [
-          "n",
-          "c"
-        ]
+        "templateId": "wep_wk_a3b9e93e"
       },
       "star": 4,
       "materialCount": 3
     },
     {
       "result": {
-        "name": "始祖守护者 提拉斯 ☆5 -仮",
-        "kind": "WC",
-        "effect": 200,
-        "stack": -1
+        "templateId": "wep_wc_5_d1199063"
       },
       "star": 5,
       "materialCount": 2
     },
     {
       "result": {
-        "name": "NO7.幸运条纹人 ☆7",
-        "kind": "WC",
-        "effect": 300,
-        "stack": -1,
-        "flags": [
-          "r",
-          "c"
-        ]
+        "templateId": "wep_wc_no7_7_71974923"
       },
       "star": 7,
       "materialCount": 3
     },
     {
       "result": {
-        "name": "超次元机器人 银河破坏王 ☆10",
-        "kind": "WC",
-        "effect": 800,
-        "stack": -1,
-        "flags": [
-          "r",
-          "d",
-          "c",
-          "m"
-        ]
+        "templateId": "wep_wc_10_7f31eae0"
       },
       "star": 10,
       "materialCount": 3
@@ -274,675 +138,356 @@
   ],
   "wepchange": [
     {
+      "fromTemplateId": "wep_wp_bef5b2d9",
       "from": "薛定谔的棒球棍",
       "result": {
-        "name": "薛定谔的狂战斧",
-        "kind": "WK",
-        "effect": 3000,
-        "stack": 300,
-        "flags": [
-          "n",
-          "j"
-        ]
+        "templateId": "wep_wk_cc3b9c84"
       }
     },
     {
+      "fromTemplateId": "wep_wk_cc3b9c84",
       "from": "薛定谔的狂战斧",
       "result": {
-        "name": "薛定谔的喷火枪",
-        "kind": "WG",
-        "effect": 3000,
-        "stack": 300,
-        "flags": [
-          "u",
-          "j"
-        ]
+        "templateId": "wep_wg_3a94f8c7"
       }
     },
     {
+      "fromTemplateId": "wep_wg_3a94f8c7",
       "from": "薛定谔的喷火枪",
       "result": {
-        "name": "薛定谔的火箭筒",
-        "kind": "WJ",
-        "effect": 3000,
-        "stack": 300,
-        "flags": [
-          "N",
-          "j"
-        ]
+        "templateId": "wep_wj_b1662acc"
       }
     },
     {
+      "fromTemplateId": "wep_wj_b1662acc",
       "from": "薛定谔的火箭筒",
       "result": {
-        "name": "薛定谔的超级球",
-        "kind": "WC",
-        "effect": 3000,
-        "stack": -1,
-        "flags": [
-          "r",
-          "j"
-        ]
+        "templateId": "wep_wc_97d04f47"
       }
     },
     {
+      "fromTemplateId": "wep_wc_97d04f47",
       "from": "薛定谔的超级球",
       "result": {
-        "name": "薛定谔的炸药包",
-        "kind": "WD",
-        "effect": 3000,
-        "stack": -1,
-        "flags": [
-          "d",
-          "j"
-        ]
+        "templateId": "wep_wd_bddf088d"
       }
     },
     {
+      "fromTemplateId": "wep_wd_bddf088d",
       "from": "薛定谔的炸药包",
       "result": {
-        "name": "薛定谔的狂想曲",
-        "kind": "WF",
-        "effect": 3000,
-        "stack": -1,
-        "flags": [
-          "w",
-          "j"
-        ]
+        "templateId": "wep_wf_d24527a7"
       }
     },
     {
+      "fromTemplateId": "wep_wf_d24527a7",
       "from": "薛定谔的狂想曲",
       "result": {
-        "name": "薛定谔的棒球棍",
-        "kind": "WP",
-        "effect": 3000,
-        "stack": 300,
-        "flags": [
-          "c",
-          "j"
-        ]
+        "templateId": "wep_wp_bef5b2d9"
       }
     },
     {
+      "fromTemplateId": "wep_wg_scar_h_8ee1ae52",
       "from": "SCAR-H",
       "result": {
-        "name": "SCAR-H Greande Launcher",
-        "kind": "WJ",
-        "effect": 200,
-        "stack": 1,
-        "flags": [
-          "N",
-          "d",
-          "j"
-        ]
+        "templateId": "wep_wj_scar_h_greande_lau_dbc18b27"
       }
     },
     {
+      "fromTemplateId": "wep_wj_scar_h_greande_lau_dbc18b27",
       "from": "SCAR-H Greande Launcher",
       "result": {
-        "name": "SCAR-H",
-        "kind": "WG",
-        "effect": 115,
-        "stack": 20,
-        "flags": [
-          "u",
-          "j"
-        ]
+        "templateId": "wep_wg_scar_h_8ee1ae52"
       }
     },
     {
+      "fromTemplateId": "wep_wg_g36c_85dfd41f",
       "from": "G36C",
       "result": {
-        "name": "G36C Shotgun",
-        "kind": "WG",
-        "effect": 300,
-        "stack": 4,
-        "flags": [
-          "N",
-          "j"
-        ]
+        "templateId": "wep_wg_g36c_shotgun_405e2fbf"
       }
     },
     {
+      "fromTemplateId": "wep_wg_g36c_shotgun_405e2fbf",
       "from": "G36C Shotgun",
       "result": {
-        "name": "G36C",
-        "kind": "WG",
-        "effect": 110,
-        "stack": 30,
-        "flags": [
-          "r",
-          "j"
-        ]
+        "templateId": "wep_wg_g36c_85dfd41f"
       }
     },
     {
+      "fromTemplateId": "wep_wg_qbz95_burst_fire_7746f925",
       "from": "QBZ95 Burst Fire",
       "result": {
-        "name": "QBZ95 Bayonet",
-        "kind": "WK",
-        "effect": 360,
-        "stack": 10,
-        "flags": [
-          "n",
-          "j"
-        ]
+        "templateId": "wep_wk_qbz95_bayonet_cdd7f3cc"
       }
     },
     {
+      "fromTemplateId": "wep_wk_qbz95_bayonet_cdd7f3cc",
       "from": "QBZ95 Bayonet",
       "result": {
-        "name": "QBZ95",
-        "kind": "WG",
-        "effect": 90,
-        "stack": 30,
-        "flags": [
-          "r",
-          "j"
-        ]
+        "templateId": "wep_wg_qbz95_7af10852"
       }
     },
     {
+      "fromTemplateId": "wep_wg_qbz95_7af10852",
       "from": "QBZ95",
       "result": {
-        "name": "QBZ95 Burst Fire",
-        "kind": "WG",
-        "effect": 140,
-        "stack": 30,
-        "flags": [
-          "u",
-          "j"
-        ]
+        "templateId": "wep_wg_qbz95_burst_fire_7746f925"
       }
     },
     {
+      "fromTemplateId": "wep_wj_m82a1_42b40dda",
       "from": "『巴雷特M82A1』",
       "result": {
-        "name": "『巴雷特M95』",
-        "kind": "WJ",
-        "effect": 600,
-        "stack": -1,
-        "flags": [
-          "c",
-          "f",
-          "j"
-        ]
+        "templateId": "wep_wj_m95_88bb5a83"
       }
     },
     {
+      "fromTemplateId": "wep_wj_m95_88bb5a83",
       "from": "『巴雷特M95』",
       "result": {
-        "name": "『巴雷特M82A1』",
-        "kind": "WJ",
-        "effect": 600,
-        "stack": -1,
-        "flags": [
-          "N",
-          "n",
-          "j"
-        ]
+        "templateId": "wep_wj_m82a1_42b40dda"
       }
     },
     {
+      "fromTemplateId": "wep_wp_f72b7965",
       "from": "篝酱的奇迹☆丝带～棍",
       "result": {
-        "name": "篝酱的奇迹☆丝带～刃",
-        "kind": "WK",
-        "effect": 4200,
-        "stack": 300,
-        "flags": [
-          "c",
-          "N",
-          "j"
-        ]
+        "templateId": "wep_wk_a4869b07",
+        "stack": 300
       }
     },
     {
+      "fromTemplateId": "wep_wf_1e19272b",
       "from": "篝酱的奇迹☆丝带～炎",
       "result": {
-        "name": "篝酱的奇迹☆丝带～棍",
-        "kind": "WP",
-        "effect": 4200,
-        "stack": 300,
-        "flags": [
-          "d",
-          "e",
-          "j"
-        ]
+        "templateId": "wep_wp_f72b7965"
       }
     },
     {
+      "fromTemplateId": "wep_wk_a4869b07",
       "from": "篝酱的奇迹☆丝带～刃",
       "result": {
-        "name": "篝酱的奇迹☆丝带～炎",
-        "kind": "WF",
-        "effect": 4200,
-        "stack": 300,
-        "flags": [
-          "l",
-          "u",
-          "j"
-        ]
+        "templateId": "wep_wf_1e19272b"
       }
     },
     {
+      "fromTemplateId": "wep_wp_5bd9f9a7",
       "from": "篝酱的奇迹☆胶带～棍",
       "result": {
-        "name": "篝酱的奇迹☆胶带～刃",
-        "kind": "WK",
-        "effect": 42,
-        "stack": 300,
-        "flags": [
-          "c",
-          "N",
-          "j"
-        ]
+        "templateId": "wep_wk_945af0d0",
+        "stack": 300
       }
     },
     {
+      "fromTemplateId": "wep_wf_06c771a5",
       "from": "篝酱的奇迹☆胶带～炎",
       "result": {
-        "name": "篝酱的奇迹☆胶带～棍",
-        "kind": "WP",
-        "effect": 42,
-        "stack": 300,
-        "flags": [
-          "d",
-          "e",
-          "j"
-        ]
+        "templateId": "wep_wp_5bd9f9a7"
       }
     },
     {
+      "fromTemplateId": "wep_wk_945af0d0",
       "from": "篝酱的奇迹☆胶带～刃",
       "result": {
-        "name": "篝酱的奇迹☆胶带～炎",
-        "kind": "WF",
-        "effect": 42,
-        "stack": 300,
-        "flags": [
-          "l",
-          "u",
-          "j"
-        ]
+        "templateId": "wep_wf_06c771a5"
       }
     },
     {
+      "fromTemplateId": "wep_wgk_d566ca6c",
       "from": "喷气式红杀铁剑",
       "result": {
-        "name": "重斩式红杀铁剑",
-        "kind": "WKP",
-        "effect": 368,
-        "stack": 102,
-        "flags": [
-          "j",
-          "d",
-          "N",
-          "u"
-        ]
+        "templateId": "wep_wkp_b9182a41"
       }
     },
     {
+      "fromTemplateId": "wep_wkp_b9182a41",
       "from": "重斩式红杀铁剑",
       "result": {
-        "name": "精神系红杀铁剑",
-        "kind": "WFK",
-        "effect": 368,
-        "stack": 102,
-        "flags": [
-          "j",
-          "d",
-          "N",
-          "u"
-        ]
+        "templateId": "wep_wfk_28657794"
       }
     },
     {
+      "fromTemplateId": "wep_wfk_28657794",
       "from": "精神系红杀铁剑",
       "result": {
-        "name": "喷气式红杀铁剑",
-        "kind": "WGK",
-        "effect": 368,
-        "stack": 102,
-        "flags": [
-          "j",
-          "d",
-          "N",
-          "u"
-        ]
+        "templateId": "wep_wgk_d566ca6c"
       }
     },
     {
+      "fromTemplateId": "wep_wc02_d_2_a9b51e1f",
       "from": "卡片汽车 D ★2",
       "result": {
-        "name": "游戏王两星素材",
-        "kind": "WK02",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "J"
-        ]
+        "templateId": "wep_wk02_5b9a094b"
       }
     },
     {
+      "fromTemplateId": "wep_wc03_3_35b277e9",
       "from": "水灵使-艾莉娅 ★3",
       "result": {
-        "name": "游戏王三星素材",
-        "kind": "WK03",
-        "effect": 1,
-        "stack": 2,
-        "flags": [
-          "J"
-        ]
+        "templateId": "wep_wk03_ae637fd3",
+        "stack": 2
       }
     },
     {
+      "fromTemplateId": "wep_wc03_3_c0a83125",
       "from": "火灵使-希塔 ★3",
       "result": {
-        "name": "游戏王三星素材",
-        "kind": "WK03",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "J"
-        ]
+        "templateId": "wep_wk03_ae637fd3"
       }
     },
     {
+      "fromTemplateId": "wep_wc03_3_a1f55188",
       "from": "风灵使-薇茵 ★3",
       "result": {
-        "name": "游戏王三星素材",
-        "kind": "WK03",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "J"
-        ]
+        "templateId": "wep_wk03_ae637fd3"
       }
     },
     {
+      "fromTemplateId": "wep_wc03_3_941f393b",
       "from": "暗灵使-达克 ★3",
       "result": {
-        "name": "游戏王三星素材",
-        "kind": "WK03",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "J"
-        ]
+        "templateId": "wep_wk03_ae637fd3"
       }
     },
     {
+      "fromTemplateId": "wep_wc03_3_d580eaec",
       "from": "地灵使-奥丝 ★3",
       "result": {
-        "name": "游戏王三星素材",
-        "kind": "WK03",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "J"
-        ]
+        "templateId": "wep_wk03_ae637fd3"
       }
     },
     {
+      "fromTemplateId": "wep_wc03_3_b79b9e0c",
       "from": "光灵使-莱娜 ★3",
       "result": {
-        "name": "游戏王三星素材",
-        "kind": "WK03",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "J"
-        ]
+        "templateId": "wep_wk03_ae637fd3"
       }
     },
     {
+      "fromTemplateId": "wep_wc01_1_31f3f172",
       "from": "「栗子球」★1",
       "result": {
-        "name": "游戏王一星素材",
-        "kind": "WK01",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "J"
-        ]
+        "templateId": "wep_wk01_1df92e02"
       }
     },
     {
+      "fromTemplateId": "wep_wc02_2_c7151e7e",
       "from": "梦魇马 ★2",
       "result": {
-        "name": "游戏王两星素材",
-        "kind": "WK02",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "J"
-        ]
+        "templateId": "wep_wk02_5b9a094b"
       }
     },
     {
+      "fromTemplateId": "wep_wc04_4_0d58d249",
       "from": "「骷髅指挥」 ★4",
       "result": {
-        "name": "游戏王四星素材",
-        "kind": "WK04",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "J"
-        ]
+        "templateId": "wep_wk04_3ad68eb2"
       }
     },
     {
+      "fromTemplateId": "wep_wc04_4_5b11f98d",
       "from": "「僵尸之主」 ★4",
       "result": {
-        "name": "游戏王四星素材",
-        "kind": "WK04",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "J"
-        ]
+        "templateId": "wep_wk04_3ad68eb2"
       }
     },
     {
-      "from": "「僵尸之主」 ★4",
-      "result": {
-        "name": "游戏王四星素材",
-        "kind": "WK04",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "J"
-        ]
-      }
-    },
-    {
+      "fromTemplateId": "wep_wc04_4_2e16e30f",
       "from": "「死灵之颜」 ★4",
       "result": {
-        "name": "游戏王四星素材",
-        "kind": "WK04",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "J"
-        ]
+        "templateId": "wep_wk04_3ad68eb2"
       }
     },
     {
+      "fromTemplateId": "wep_wc05_5_9994299f",
       "from": "「吸血鬼领主」 ★5",
       "result": {
-        "name": "游戏王五星素材",
-        "kind": "WK05",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "J"
-        ]
+        "templateId": "wep_wk05_fc23817e"
       }
     },
     {
+      "fromTemplateId": "wep_wc04_4_39fef7a5",
       "from": "凭依装着-艾莉娅 ★4",
       "result": {
-        "name": "游戏王四星素材",
-        "kind": "WK04",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "J"
-        ]
+        "templateId": "wep_wk04_3ad68eb2"
       }
     },
     {
+      "fromTemplateId": "wep_wc04_4_600d7100",
       "from": "凭依装着-希塔 ★4",
       "result": {
-        "name": "游戏王四星素材",
-        "kind": "WK04",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "J"
-        ]
+        "templateId": "wep_wk04_3ad68eb2"
       }
     },
     {
+      "fromTemplateId": "wep_wc04_4_d9677fd8",
       "from": "凭依装着-薇茵 ★4",
       "result": {
-        "name": "游戏王四星素材",
-        "kind": "WK04",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "J"
-        ]
+        "templateId": "wep_wk04_3ad68eb2"
       }
     },
     {
+      "fromTemplateId": "wep_wc04_4_46050ad7",
       "from": "凭依装着-达克 ★4",
       "result": {
-        "name": "游戏王四星素材",
-        "kind": "WK04",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "J"
-        ]
+        "templateId": "wep_wk04_3ad68eb2"
       }
     },
     {
+      "fromTemplateId": "wep_wc04_4_b2080555",
       "from": "凭依装着-奥丝 ★4",
       "result": {
-        "name": "游戏王四星素材",
-        "kind": "WK04",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "J"
-        ]
+        "templateId": "wep_wk04_3ad68eb2"
       }
     },
     {
+      "fromTemplateId": "wep_wc04_4_a434b8cd",
       "from": "凭依装着-莱娜 ★4",
       "result": {
-        "name": "游戏王四星素材",
-        "kind": "WK04",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "J"
-        ]
+        "templateId": "wep_wk04_3ad68eb2"
       }
     },
     {
+      "fromTemplateId": "wep_wc05_5_f9af5477",
       "from": "「电子龙」 ★5",
       "result": {
-        "name": "游戏王五星素材",
-        "kind": "WK05",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "J",
-          "j"
-        ]
+        "templateId": "wep_wk05_fc23817e"
       }
     },
     {
-      "from": "游戏王五星素材 ",
-      "result": {
-        "name": "「电子龙」 ★5",
-        "kind": "X",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "j"
-        ]
-      }
-    },
-    {
+      "fromTemplateId": "wep_wc09_9_4a5ac8f4",
       "from": "阿尔法大日 ★9",
       "result": {
-        "name": "游戏王九星素材",
-        "kind": "WK09",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "J"
-        ]
+        "templateId": "wep_wk09_269efd45"
       }
     },
     {
+      "fromTemplateId": "wep_wc09_9_90cf1a19",
       "from": "超念力枪手 ★9",
       "result": {
-        "name": "游戏王九星素材",
-        "kind": "WK09",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "J"
-        ]
+        "templateId": "wep_wk09_269efd45"
       }
     },
     {
+      "fromTemplateId": "wep_wc10_10_4713b713",
       "from": "流星龙 ★10",
       "result": {
-        "name": "游戏王十星素材",
-        "kind": "WK10",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "J"
-        ]
+        "templateId": "wep_wk10_f298c4d4"
       }
     },
     {
+      "fromTemplateId": "wep_wc_df0daa2b",
       "from": "⬢达克赛德总统⬢",
       "result": {
-        "name": "⬡达克赛德总统⬡",
-        "kind": "WC",
-        "effect": 120000,
-        "stack": -1,
-        "flags": [
-          "R",
-          "x",
-          "j"
-        ]
+        "templateId": "wep_wc_d63eb5be"
       }
     },
     {
+      "fromTemplateId": "wep_wc_d63eb5be",
       "from": "⬡达克赛德总统⬡",
       "result": {
-        "name": "⬢达克赛德总统⬢",
-        "kind": "WC",
-        "effect": 2000,
-        "stack": -1,
-        "flags": [
-          "r",
-          "c",
-          "n",
-          "N",
-          "A",
-          "j"
-        ]
+        "templateId": "wep_wc_df0daa2b"
       }
     }
   ]

@@ -58,6 +58,23 @@ func (m *RoomManager) CreateRoom(name, mode, createdBy string) (*Room, error) {
 	return m.createRoomInternal("", name, mode, createdBy)
 }
 
+// GameData returns the current baseline config snapshot used for newly created rooms.
+func (m *RoomManager) GameData() *config.GameData {
+	m.mu.RLock()
+	defer m.mu.RUnlock()
+	return m.gd
+}
+
+// SetGameData updates the baseline config snapshot for subsequent rooms without mutating running matches.
+func (m *RoomManager) SetGameData(next *config.GameData) {
+	if next == nil {
+		return
+	}
+	m.mu.Lock()
+	m.gd = next
+	m.mu.Unlock()
+}
+
 func (m *RoomManager) createRoomInternal(fixedID, name, mode, createdBy string) (*Room, error) {
 	m.mu.Lock()
 	if len(m.rooms) >= MaxActiveRooms {
@@ -200,6 +217,7 @@ func (m *RoomManager) ResetRoom(id string) error {
 	if !ok {
 		return ErrRoomNotFound
 	}
+	r.SetGameData(m.GameData())
 	r.Sim.AdminResetMatch()
 	r.ClearEntryTickets()
 	var matchDBID int64

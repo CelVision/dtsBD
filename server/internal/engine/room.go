@@ -121,6 +121,18 @@ func (r *Room) TickCount() uint64 {
 	return r.tick.Load()
 }
 
+func (r *Room) SetGameData(gd *config.GameData) {
+	if gd == nil {
+		return
+	}
+	r.metaMu.Lock()
+	r.GameData = gd
+	r.metaMu.Unlock()
+	if r.Sim != nil {
+		r.Sim.AdminSetGameData(gd)
+	}
+}
+
 func (r *Room) SubscriberCount() int {
 	r.subMu.RLock()
 	defer r.subMu.RUnlock()

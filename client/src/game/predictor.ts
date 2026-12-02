@@ -18,9 +18,11 @@ interface PendingInput {
   moveX: number;
   moveY: number;
   stance: string;
+  weaponKey: string;
   injuries: string;
   slowed: boolean;
   reloading: boolean;
+  fireSlowLeft: number;
   canPredictMove: boolean;
 }
 
@@ -81,11 +83,24 @@ function stepPhysics(
   return { x: nextX, y: nextY };
 }
 
-function computePredictSpeed(stance: string, injuries: string, slowed: boolean, reloading: boolean): number {
+function computePredictSpeed(
+  stance: string,
+  weaponKey: string,
+  injuries: string,
+  slowed: boolean,
+  reloading: boolean,
+  fireSlowLeft = 0,
+): number {
   let spd = BASE_MOVE_SPEED * (STANCE_SPEED_MULT[stance] ?? 1.0);
+  if (weaponKey === 'WN') spd += 0.3;
+  else if (weaponKey === 'WJ') spd *= 0.7;
   if (injuries.includes('f')) spd *= 0.8;
   if (slowed) spd *= 0.65;
   if (reloading) spd *= 0.7;
+  if (fireSlowLeft > 0) {
+    const ratio = Math.max(0, Math.min(1, fireSlowLeft / 0.5));
+    spd *= 1.0 - 0.3 * ratio;
+  }
   return spd;
 }
 
@@ -135,9 +150,11 @@ export class ClientPredictor {
       moveX,
       moveY,
       stance: snap.self.stance,
+      weaponKey: snap.self.weaponKey,
       injuries: snap.self.injuries || '',
       slowed: snap.self.slowed,
       reloading: snap.self.reloadLeft > 0,
+      fireSlowLeft: snap.self.fireSlowLeft ?? 0,
       canPredictMove: movable,
     };
     this.pending.push(entry);
@@ -146,7 +163,7 @@ export class ClientPredictor {
     }
 
     if (!movable) return;
-    const spd = computePredictSpeed(entry.stance, entry.injuries, entry.slowed, entry.reloading);
+    const spd = computePredictSpeed(entry.stance, entry.weaponKey, entry.injuries, entry.slowed, entry.reloading, entry.fireSlowLeft);
     const next = stepPhysics(this.predX, this.predY, moveX, moveY, spd, snap.obstacles ?? []);
     this.predX = next.x;
     this.predY = next.y;
@@ -171,13 +188,15 @@ export class ClientPredictor {
     this.pending = this.pending.filter((p) => p.seq > snap.lastInputSeq);
     let rx = snap.self.x;
     let ry = snap.self.y;
+    let remFireSlow = snap.self.fireSlowLeft ?? 0;
     const obstacles = snap.obstacles ?? [];
     for (const p of this.pending) {
       if (!p.canPredictMove) continue;
-      const spd = computePredictSpeed(p.stance, p.injuries, p.slowed, p.reloading);
+      const spd = computePredictSpeed(p.stance, p.weaponKey, p.injuries, p.slowed, p.reloading, remFireSlow);
       const next = stepPhysics(rx, ry, p.moveX, p.moveY, spd, obstacles);
       rx = next.x;
       ry = next.y;
+      if (remFireSlow > 0) remFireSlow = Math.max(0, remFireSlow - FIXED_DT);
     }
 
     const diffX = wrapDelta(rx - this.predX);

@@ -31,7 +31,7 @@
           <tr v-for="slot in 11" :key="slot">
             <td class="b3 font-mono grey">#{{ slot - 1 }}</td>
             <td class="b3 evergreen">11 区快速模式区域槽位 #{{ slot }}</td>
-            <td class="b3 grey">growth / equip / shop</td>
+            <td class="b3 grey">发育 / 装备 / 补给</td>
             <td class="b3 grey">待接入实时房间分区域快照</td>
             <td class="b3 font-mono grey">-</td>
             <td class="b3 font-mono grey">-</td>
@@ -104,7 +104,7 @@
           </tr>
           <tr>
             <td class="b3 grey py-6" colspan="6">
-              幸存者公开情报卡片与排名表框架已就绪，后续版本接入 `/api/rooms/{id}/alive` 实时列表。
+              幸存者公开情报卡片与排名表框架已就绪，后续版本将接入实时生存者列表。
             </td>
           </tr>
         </tbody>
@@ -184,7 +184,7 @@
             <td class="b2">最高单局伤害</td>
           </tr>
           <tr>
-            <td class="b3 grey py-6" colspan="6">排行榜视图框架已就绪，后续接入 SQLite `match_participants` 聚合查询接口。</td>
+            <td class="b3 grey py-6" colspan="6">排行榜视图框架已就绪，后续版本将接入战绩统计榜单。</td>
           </tr>
         </tbody>
       </table>

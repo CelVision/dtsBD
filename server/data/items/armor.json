@@ -1,0 +1,6877 @@
+{
+  "version": "dts2d-catalog-v1",
+  "category": "armor",
+  "items": [
+    {
+      "templateId": "arm_da04_ad4e6f57",
+      "name": "曾经的荣光-巨盾",
+      "kind": "DA04",
+      "effect": 260,
+      "stack": 4,
+      "behaviorId": "equip",
+      "tags": [
+        "name:曾经的荣光-巨盾"
+      ]
+    },
+    {
+      "templateId": "arm_da_05fd13b0",
+      "name": "老式电子表",
+      "kind": "DA",
+      "effect": 2333,
+      "stack": 300,
+      "flags": [
+        "Z",
+        "H"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:老式电子表"
+      ]
+    },
+    {
+      "templateId": "arm_da_07b7f49b",
+      "name": "电子马克笔",
+      "kind": "DA",
+      "effect": 53,
+      "stack": 75,
+      "flags": [
+        "Z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:电子马克笔"
+      ]
+    },
+    {
+      "templateId": "arm_da_0a9424fb",
+      "name": "手链",
+      "kind": "DA",
+      "effect": 30,
+      "stack": 3,
+      "behaviorId": "equip",
+      "tags": [
+        "name:手链"
+      ]
+    },
+    {
+      "templateId": "arm_da_1140b82d",
+      "name": "智能手环",
+      "kind": "DA",
+      "effect": 25,
+      "stack": 50,
+      "behaviorId": "equip",
+      "tags": [
+        "name:智能手环"
+      ]
+    },
+    {
+      "templateId": "arm_da_140a81d2",
+      "name": "★华残火★",
+      "kind": "DA",
+      "effect": 200,
+      "stack": 100,
+      "flags": [
+        "b",
+        "Z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:★华残火★"
+      ]
+    },
+    {
+      "templateId": "arm_da_15156295",
+      "name": "绿色信号缎带",
+      "kind": "DA",
+      "effect": 640,
+      "stack": 50,
+      "behaviorId": "equip",
+      "tags": [
+        "name:绿色信号缎带"
+      ]
+    },
+    {
+      "templateId": "arm_da_15c73b8d",
+      "name": "卫生贴纸",
+      "kind": "DA",
+      "effect": 2,
+      "stack": 10,
+      "behaviorId": "equip",
+      "tags": [
+        "name:卫生贴纸"
+      ]
+    },
+    {
+      "templateId": "arm_da_16ce926d",
+      "name": "★至尊魔戒★",
+      "kind": "DA",
+      "effect": 120,
+      "stack": 40,
+      "flags": [
+        "R",
+        "c"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:★至尊魔戒★"
+      ]
+    },
+    {
+      "templateId": "arm_da_1762c287",
+      "name": "生物能量缎带",
+      "kind": "DA",
+      "effect": 1800,
+      "stack": 150,
+      "flags": [
+        "a",
+        "c"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:生物能量缎带"
+      ]
+    },
+    {
+      "templateId": "arm_da_1b659179",
+      "name": "小空",
+      "kind": "DA",
+      "effect": 500,
+      "stack": 150,
+      "flags": [
+        "C",
+        "D"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:小空"
+      ]
+    },
+    {
+      "templateId": "arm_da_28f3aef7",
+      "name": "【执行官护手-改】",
+      "kind": "DA",
+      "effect": 1480,
+      "stack": 120,
+      "flags": [
+        "c"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:【执行官护手-改】"
+      ]
+    },
+    {
+      "templateId": "arm_da_29a8825e",
+      "name": "弱点探测器",
+      "kind": "DA",
+      "effect": 35,
+      "stack": 15,
+      "flags": [
+        "c"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:弱点探测器"
+      ]
+    },
+    {
+      "templateId": "arm_da_2e127b78",
+      "name": "红色的丝带",
+      "kind": "DA",
+      "effect": 1200,
+      "stack": 1,
+      "flags": [
+        "A",
+        "a"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:红色的丝带"
+      ]
+    },
+    {
+      "templateId": "arm_da_33440b99",
+      "name": "真猎人的信念",
+      "kind": "DA",
+      "effect": 80,
+      "stack": 80,
+      "behaviorId": "equip",
+      "tags": [
+        "name:真猎人的信念"
+      ]
+    },
+    {
+      "templateId": "arm_da_3aabe84e",
+      "name": "乐呼呼的老鼠！",
+      "kind": "DA",
+      "effect": 640,
+      "stack": 70,
+      "behaviorId": "equip",
+      "tags": [
+        "name:乐呼呼的老鼠！"
+      ]
+    },
+    {
+      "templateId": "arm_da_410f85b9",
+      "name": "手套",
+      "kind": "DA",
+      "effect": 12,
+      "stack": 5,
+      "flags": [
+        "I"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:手套"
+      ]
+    },
+    {
+      "templateId": "arm_da_471a195a",
+      "name": "护腕",
+      "kind": "DA",
+      "effect": 10,
+      "stack": 5,
+      "behaviorId": "equip",
+      "tags": [
+        "name:护腕"
+      ]
+    },
+    {
+      "templateId": "arm_da_472f40e8",
+      "name": "传说的绒边手套",
+      "kind": "DA",
+      "effect": 888,
+      "stack": 888,
+      "flags": [
+        "H"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:传说的绒边手套"
+      ]
+    },
+    {
+      "templateId": "arm_da_4a2f162a",
+      "name": "善良与欢笑",
+      "kind": "DA",
+      "effect": 120,
+      "stack": 80,
+      "behaviorId": "equip",
+      "tags": [
+        "name:善良与欢笑"
+      ]
+    },
+    {
+      "templateId": "arm_da_4d3757aa",
+      "name": "马桶盖子",
+      "kind": "DA",
+      "effect": 22,
+      "stack": 22,
+      "behaviorId": "equip",
+      "tags": [
+        "name:马桶盖子"
+      ]
+    },
+    {
+      "templateId": "arm_da_500f8bf9",
+      "name": "神之操控",
+      "kind": "DA",
+      "effect": 888,
+      "stack": 888,
+      "flags": [
+        "H"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:神之操控"
+      ]
+    },
+    {
+      "templateId": "arm_da_515189a7",
+      "name": "坚强戒指",
+      "kind": "DA",
+      "effect": 180,
+      "stack": 80,
+      "behaviorId": "equip",
+      "tags": [
+        "name:坚强戒指"
+      ]
+    },
+    {
+      "templateId": "arm_da_56ffc1ec",
+      "name": "战斗手套",
+      "kind": "DA",
+      "effect": 250,
+      "stack": 80,
+      "flags": [
+        "G",
+        "P"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:战斗手套"
+      ]
+    },
+    {
+      "templateId": "arm_da_596d24b0",
+      "name": "《小黄的钓鱼竿》",
+      "kind": "DA",
+      "effect": 30,
+      "stack": 30,
+      "behaviorId": "equip",
+      "tags": [
+        "name:《小黄的钓鱼竿》"
+      ]
+    },
+    {
+      "templateId": "arm_da_5a9af02a",
+      "name": "天神的荣光",
+      "kind": "DA",
+      "effect": 4000,
+      "stack": 300,
+      "behaviorId": "equip",
+      "tags": [
+        "name:天神的荣光"
+      ]
+    },
+    {
+      "templateId": "arm_da_5d9e0919",
+      "name": "结婚戒指",
+      "kind": "DA",
+      "effect": 10,
+      "stack": 3,
+      "flags": [
+        "l"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:结婚戒指"
+      ]
+    },
+    {
+      "templateId": "arm_da_5edbf557",
+      "name": "☆金属拳套☆",
+      "kind": "DA",
+      "effect": 45,
+      "stack": 15,
+      "behaviorId": "equip",
+      "tags": [
+        "name:☆金属拳套☆"
+      ]
+    },
+    {
+      "templateId": "arm_da_69d545c5",
+      "name": "疾风手套",
+      "kind": "DA",
+      "effect": 603,
+      "stack": 15,
+      "flags": [
+        "Z",
+        "K",
+        "q"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:疾风手套"
+      ]
+    },
+    {
+      "templateId": "arm_da_6c3b8af2",
+      "name": "洁白羽翼",
+      "kind": "DA",
+      "effect": 4000,
+      "stack": 300,
+      "behaviorId": "equip",
+      "tags": [
+        "name:洁白羽翼"
+      ]
+    },
+    {
+      "templateId": "arm_da_7178d538",
+      "name": "☆金属拳套☆",
+      "kind": "DA",
+      "effect": 45,
+      "stack": 15,
+      "flags": [
+        "c"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:☆金属拳套☆"
+      ]
+    },
+    {
+      "templateId": "arm_da_7295934d",
+      "name": "幻之手镯",
+      "kind": "DA",
+      "effect": 70,
+      "stack": 40,
+      "behaviorId": "equip",
+      "tags": [
+        "name:幻之手镯"
+      ]
+    },
+    {
+      "templateId": "arm_da_749e8e76",
+      "name": "阿婆主的点击量",
+      "kind": "DA",
+      "effect": 888,
+      "stack": 888,
+      "flags": [
+        "H"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:阿婆主的点击量"
+      ]
+    },
+    {
+      "templateId": "arm_da_78a63160",
+      "name": "垫肩",
+      "kind": "DA",
+      "effect": 50,
+      "stack": 5,
+      "flags": [
+        "I"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:垫肩"
+      ]
+    },
+    {
+      "templateId": "arm_da_7bc8d778",
+      "name": "■热光学迷彩披风■",
+      "kind": "DA",
+      "effect": 1900,
+      "stack": 300,
+      "flags": [
+        "H"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:■热光学迷彩披风■"
+      ]
+    },
+    {
+      "templateId": "arm_da_7caa046b",
+      "name": "永恒之手镯",
+      "kind": "DA",
+      "effect": 70,
+      "stack": 20,
+      "behaviorId": "equip",
+      "tags": [
+        "name:永恒之手镯"
+      ]
+    },
+    {
+      "templateId": "arm_da_7dadd350",
+      "name": "简易盾牌",
+      "kind": "DA",
+      "effect": 75,
+      "stack": 7,
+      "flags": [
+        "C"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:简易盾牌"
+      ]
+    },
+    {
+      "templateId": "arm_da_83e4a064",
+      "name": "棒球手套",
+      "kind": "DA",
+      "effect": 30,
+      "stack": 30,
+      "flags": [
+        "C"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:棒球手套"
+      ]
+    },
+    {
+      "templateId": "arm_da_8541e5f1",
+      "name": "警用盾牌",
+      "kind": "DA",
+      "effect": 92,
+      "stack": 9,
+      "flags": [
+        "C",
+        "P"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:警用盾牌"
+      ]
+    },
+    {
+      "templateId": "arm_da_878cef7a",
+      "name": "水晶宝石盾",
+      "kind": "DA",
+      "effect": 240,
+      "stack": 180,
+      "flags": [
+        "P",
+        "C"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:水晶宝石盾"
+      ]
+    },
+    {
+      "templateId": "arm_da_8ad71548",
+      "name": "电子巫女袖甲",
+      "kind": "DA",
+      "effect": 360,
+      "stack": 220,
+      "flags": [
+        "H"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:电子巫女袖甲"
+      ]
+    },
+    {
+      "templateId": "arm_da_8b9a7963",
+      "name": "节操",
+      "kind": "DA",
+      "effect": 120,
+      "stack": 5,
+      "behaviorId": "equip",
+      "tags": [
+        "name:节操"
+      ]
+    },
+    {
+      "templateId": "arm_da_8bffa99e",
+      "name": "奇怪的袋子",
+      "kind": "DA",
+      "effect": 640,
+      "stack": 50,
+      "behaviorId": "equip",
+      "tags": [
+        "name:奇怪的袋子"
+      ]
+    },
+    {
+      "templateId": "arm_da_8cda79a2",
+      "name": "垫肩",
+      "kind": "DA",
+      "effect": 5,
+      "stack": 3,
+      "flags": [
+        "B",
+        "b"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:垫肩"
+      ]
+    },
+    {
+      "templateId": "arm_da_91d564aa",
+      "name": "幻之手镯",
+      "kind": "DA",
+      "effect": 80,
+      "stack": 40,
+      "behaviorId": "equip",
+      "tags": [
+        "name:幻之手镯"
+      ]
+    },
+    {
+      "templateId": "arm_da_9831cc0b",
+      "name": "手套",
+      "kind": "DA",
+      "effect": 12,
+      "stack": 5,
+      "behaviorId": "equip",
+      "tags": [
+        "name:手套"
+      ]
+    },
+    {
+      "templateId": "arm_da_99cd1e35",
+      "name": "■胶冻的手套■",
+      "kind": "DA",
+      "effect": 1900,
+      "stack": 300,
+      "flags": [
+        "H"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:■胶冻的手套■"
+      ]
+    },
+    {
+      "templateId": "arm_da_9e92f95f",
+      "name": "全息幻象的虚拟手套",
+      "kind": "DA",
+      "effect": 75,
+      "stack": 100,
+      "behaviorId": "equip",
+      "tags": [
+        "name:全息幻象的虚拟手套"
+      ]
+    },
+    {
+      "templateId": "arm_da_a3f79060",
+      "name": "【陷阱拦截护盾】",
+      "kind": "DA",
+      "effect": 360,
+      "stack": 200,
+      "flags": [
+        "m"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:【陷阱拦截护盾】"
+      ]
+    },
+    {
+      "templateId": "arm_da_a51bf5d4",
+      "name": "★蔷薇水晶★",
+      "kind": "DA",
+      "effect": 60,
+      "stack": 30,
+      "behaviorId": "equip",
+      "tags": [
+        "name:★蔷薇水晶★"
+      ]
+    },
+    {
+      "templateId": "arm_da_a_21152138",
+      "name": "奥术盔甲A - 霜",
+      "kind": "DA",
+      "effect": 1444,
+      "stack": 3000,
+      "behaviorId": "equip",
+      "tags": [
+        "name:奥术盔甲A - 霜"
+      ]
+    },
+    {
+      "templateId": "arm_da_a_38c0da1e",
+      "name": "武神战甲A",
+      "kind": "DA",
+      "effect": 2000,
+      "stack": 300,
+      "flags": [
+        "H"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:武神战甲A"
+      ]
+    },
+    {
+      "templateId": "arm_da_a_64c91dbc",
+      "name": "冰炎盔甲A",
+      "kind": "DA",
+      "effect": 4000,
+      "stack": 3300,
+      "flags": [
+        "H"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:冰炎盔甲A"
+      ]
+    },
+    {
+      "templateId": "arm_da_a_66d21eff",
+      "name": "英雄战甲A模样的杏仁豆腐",
+      "kind": "DA",
+      "effect": 600,
+      "stack": 300,
+      "flags": [
+        "H"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:英雄战甲A模样的杏仁豆腐"
+      ]
+    },
+    {
+      "templateId": "arm_da_a_97b470b7",
+      "name": "黑曲装备A-改",
+      "kind": "DA",
+      "effect": 2333,
+      "stack": 233,
+      "flags": [
+        "H"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:黑曲装备A-改"
+      ]
+    },
+    {
+      "templateId": "arm_da_a_a2e0a185",
+      "name": "人工干扰力场A",
+      "kind": "DA",
+      "effect": 300,
+      "stack": 3,
+      "flags": [
+        "-"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:人工干扰力场A"
+      ]
+    },
+    {
+      "templateId": "arm_da_a_bb22296b",
+      "name": "英雄战甲A",
+      "kind": "DA",
+      "effect": 600,
+      "stack": 300,
+      "flags": [
+        "H"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:英雄战甲A"
+      ]
+    },
+    {
+      "templateId": "arm_da_a_bf5c1cc1",
+      "name": "人工湮灭立场A",
+      "kind": "DA",
+      "effect": 300,
+      "stack": 3,
+      "flags": [
+        "*"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:人工湮灭立场A"
+      ]
+    },
+    {
+      "templateId": "arm_da_a_cb4ead0e",
+      "name": "奥术盔甲A - 炎",
+      "kind": "DA",
+      "effect": 1444,
+      "stack": 3000,
+      "behaviorId": "equip",
+      "tags": [
+        "name:奥术盔甲A - 炎"
+      ]
+    },
+    {
+      "templateId": "arm_da_a_ce5301be",
+      "name": "实验装甲A",
+      "kind": "DA",
+      "effect": 60,
+      "stack": 1,
+      "behaviorId": "equip",
+      "tags": [
+        "name:实验装甲A"
+      ]
+    },
+    {
+      "templateId": "arm_da_a_eb66bcf6",
+      "name": "人工波动力场A",
+      "kind": "DA",
+      "effect": 300,
+      "stack": 3,
+      "flags": [
+        "+"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:人工波动力场A"
+      ]
+    },
+    {
+      "templateId": "arm_da_a_f4ca6ee2",
+      "name": "黑曲装备A",
+      "kind": "DA",
+      "effect": 233,
+      "stack": 300,
+      "flags": [
+        "z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:黑曲装备A"
+      ]
+    },
+    {
+      "templateId": "arm_da_ab16ae93",
+      "name": "☆防暴盾牌☆",
+      "kind": "DA",
+      "effect": 30,
+      "stack": 10,
+      "behaviorId": "equip",
+      "tags": [
+        "name:☆防暴盾牌☆"
+      ]
+    },
+    {
+      "templateId": "arm_da_ab61fc43",
+      "name": "手镯",
+      "kind": "DA",
+      "effect": 6,
+      "stack": 10,
+      "behaviorId": "equip",
+      "tags": [
+        "name:手镯"
+      ]
+    },
+    {
+      "templateId": "arm_da_aba119be",
+      "name": "☆军用盾牌☆",
+      "kind": "DA",
+      "effect": 75,
+      "stack": 15,
+      "flags": [
+        "K",
+        "P"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:☆军用盾牌☆"
+      ]
+    },
+    {
+      "templateId": "arm_da_ac85a494",
+      "name": "☾真残火☽",
+      "kind": "DA",
+      "effect": 500,
+      "stack": 500,
+      "flags": [
+        "b",
+        "Z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:☾真残火☽"
+      ]
+    },
+    {
+      "templateId": "arm_da_aef1cab0",
+      "name": "永恒之手镯",
+      "kind": "DA",
+      "effect": 80,
+      "stack": 30,
+      "behaviorId": "equip",
+      "tags": [
+        "name:永恒之手镯"
+      ]
+    },
+    {
+      "templateId": "arm_da_af6a2634",
+      "name": "化学强化手套",
+      "kind": "DA",
+      "effect": 1200,
+      "stack": 150,
+      "flags": [
+        "b",
+        "c"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:化学强化手套"
+      ]
+    },
+    {
+      "templateId": "arm_da_afebe15d",
+      "name": "✦✦✦烈残火",
+      "kind": "DA",
+      "effect": 200,
+      "stack": 50,
+      "flags": [
+        "a"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:✦✦✦烈残火"
+      ]
+    },
+    {
+      "templateId": "arm_da_b1600c74",
+      "name": "金色缠腕",
+      "kind": "DA",
+      "effect": 150,
+      "stack": 80,
+      "behaviorId": "equip",
+      "tags": [
+        "name:金色缠腕"
+      ]
+    },
+    {
+      "templateId": "arm_da_b36124cf",
+      "name": "厚重熊装包",
+      "kind": "DA",
+      "effect": 220,
+      "stack": 100,
+      "behaviorId": "equip",
+      "tags": [
+        "name:厚重熊装包"
+      ]
+    },
+    {
+      "templateId": "arm_da_b4858127",
+      "name": "新华里的手表",
+      "kind": "DA",
+      "effect": 120,
+      "stack": 80,
+      "flags": [
+        "c"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:新华里的手表"
+      ]
+    },
+    {
+      "templateId": "arm_da_b6420cd8",
+      "name": "[数据删除]",
+      "kind": "DA",
+      "effect": 8888,
+      "stack": 8888,
+      "flags": [
+        "H",
+        "c"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:[数据删除]"
+      ]
+    },
+    {
+      "templateId": "arm_da_b83b57bd",
+      "name": "佐佑酱",
+      "kind": "DA",
+      "effect": 5,
+      "stack": 2,
+      "flags": [
+        "c"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:佐佑酱"
+      ]
+    },
+    {
+      "templateId": "arm_da_bb4950b0",
+      "name": "◆◆◆残火",
+      "kind": "DA",
+      "effect": 50,
+      "stack": 1,
+      "flags": [
+        "a"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:◆◆◆残火"
+      ]
+    },
+    {
+      "templateId": "arm_da_c05f1f68",
+      "name": "黑铁镣铐",
+      "kind": "DA",
+      "effect": 5,
+      "stack": 15,
+      "behaviorId": "equip",
+      "tags": [
+        "name:黑铁镣铐"
+      ]
+    },
+    {
+      "templateId": "arm_da_c0b968d6",
+      "name": "神抽之手",
+      "kind": "DA",
+      "effect": 200,
+      "stack": 80,
+      "flags": [
+        "x"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:神抽之手"
+      ]
+    },
+    {
+      "templateId": "arm_da_c15e8da8",
+      "name": "露指手套",
+      "kind": "DA",
+      "effect": 200,
+      "stack": 80,
+      "flags": [
+        "P"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:露指手套"
+      ]
+    },
+    {
+      "templateId": "arm_da_c21eeaba",
+      "name": "皮手套",
+      "kind": "DA",
+      "effect": 45,
+      "stack": 15,
+      "flags": [
+        "I"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:皮手套"
+      ]
+    },
+    {
+      "templateId": "arm_da_c272aee3",
+      "name": "【工作用数位笔】",
+      "kind": "DA",
+      "effect": 1900,
+      "stack": 300,
+      "flags": [
+        "H"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:【工作用数位笔】"
+      ]
+    },
+    {
+      "templateId": "arm_da_c2f377e3",
+      "name": "☼残火☼",
+      "kind": "DA",
+      "effect": 3000,
+      "stack": 3000,
+      "flags": [
+        "b",
+        "Z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:☼残火☼"
+      ]
+    },
+    {
+      "templateId": "arm_da_c6bd367f",
+      "name": "脸",
+      "kind": "DA",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "equip",
+      "tags": [
+        "name:脸"
+      ]
+    },
+    {
+      "templateId": "arm_da_c74b110f",
+      "name": "坦克装甲",
+      "kind": "DA",
+      "effect": 400,
+      "stack": 180,
+      "flags": [
+        "G"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:坦克装甲"
+      ]
+    },
+    {
+      "templateId": "arm_da_c7d67c30",
+      "name": "手镯",
+      "kind": "DA",
+      "effect": 10,
+      "stack": 10,
+      "behaviorId": "equip",
+      "tags": [
+        "name:手镯"
+      ]
+    },
+    {
+      "templateId": "arm_da_c7db0630",
+      "name": "手表",
+      "kind": "DA",
+      "effect": 40,
+      "stack": 4,
+      "behaviorId": "equip",
+      "tags": [
+        "name:手表"
+      ]
+    },
+    {
+      "templateId": "arm_da_ce8bb3a8",
+      "name": "结婚戒指",
+      "kind": "DA",
+      "effect": 4,
+      "stack": 3,
+      "behaviorId": "equip",
+      "tags": [
+        "name:结婚戒指"
+      ]
+    },
+    {
+      "templateId": "arm_da_d18e554c",
+      "name": "高阶督军的护手",
+      "kind": "DA",
+      "effect": 500,
+      "stack": 180,
+      "behaviorId": "equip",
+      "tags": [
+        "name:高阶督军的护手"
+      ]
+    },
+    {
+      "templateId": "arm_da_d1c1ef13",
+      "name": "✦烈残火",
+      "kind": "DA",
+      "effect": 50,
+      "stack": 5,
+      "flags": [
+        "a"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:✦烈残火"
+      ]
+    },
+    {
+      "templateId": "arm_da_d2fc2db1",
+      "name": "职人的拿手",
+      "kind": "DA",
+      "effect": 888,
+      "stack": 888,
+      "flags": [
+        "H"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:职人的拿手"
+      ]
+    },
+    {
+      "templateId": "arm_da_d5a3163f",
+      "name": "红色的丝带",
+      "kind": "DA",
+      "effect": 800,
+      "stack": 15,
+      "flags": [
+        "b"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:红色的丝带"
+      ]
+    },
+    {
+      "templateId": "arm_da_d6cfdde2",
+      "name": "杏仁豆腐模样的童话伪翼",
+      "kind": "DA",
+      "effect": 333,
+      "stack": 333,
+      "flags": [
+        "U",
+        "I"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:杏仁豆腐模样的童话伪翼"
+      ]
+    },
+    {
+      "templateId": "arm_da_d6eebf94",
+      "name": "广播装置手表α",
+      "kind": "DA",
+      "effect": 75,
+      "stack": 100,
+      "behaviorId": "equip",
+      "tags": [
+        "name:广播装置手表α"
+      ]
+    },
+    {
+      "templateId": "arm_da_d85f5d51",
+      "name": "《小黄的钓鱼竿》",
+      "kind": "DA",
+      "effect": 70,
+      "stack": 100,
+      "behaviorId": "equip",
+      "tags": [
+        "name:《小黄的钓鱼竿》"
+      ]
+    },
+    {
+      "templateId": "arm_da_da8c0eb0",
+      "name": "寂寞",
+      "kind": "DA",
+      "effect": 76,
+      "stack": 5,
+      "behaviorId": "equip",
+      "tags": [
+        "name:寂寞"
+      ]
+    },
+    {
+      "templateId": "arm_da_db5cbd68",
+      "name": "◆残火",
+      "kind": "DA",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "a"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:◆残火"
+      ]
+    },
+    {
+      "templateId": "arm_da_ded8515a",
+      "name": "印着【驱寒颂歌】的歌词卡模样的杏仁豆腐",
+      "kind": "DA",
+      "effect": 1,
+      "stack": 50,
+      "flags": [
+        "z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:印着【驱寒颂歌】的歌词卡模样的杏仁豆腐"
+      ]
+    },
+    {
+      "templateId": "arm_da_e1c83dbb",
+      "name": "护腕",
+      "kind": "DA",
+      "effect": 8,
+      "stack": 5,
+      "behaviorId": "equip",
+      "tags": [
+        "name:护腕"
+      ]
+    },
+    {
+      "templateId": "arm_da_e2ea61d3",
+      "name": "带翅膀的书包",
+      "kind": "DA",
+      "effect": 37,
+      "stack": 17,
+      "behaviorId": "equip",
+      "tags": [
+        "name:带翅膀的书包"
+      ]
+    },
+    {
+      "templateId": "arm_da_eb8a0f1c",
+      "name": "罪业遮蔽装置",
+      "kind": "DA",
+      "effect": 360,
+      "stack": 220,
+      "flags": [
+        "H"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:罪业遮蔽装置"
+      ]
+    },
+    {
+      "templateId": "arm_da_ec0f9a90",
+      "name": "☆防暴盾牌☆",
+      "kind": "DA",
+      "effect": 30,
+      "stack": 10,
+      "flags": [
+        "C",
+        "G"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:☆防暴盾牌☆"
+      ]
+    },
+    {
+      "templateId": "arm_da_eccc6b8e",
+      "name": "硬汉的铁拳",
+      "kind": "DA",
+      "effect": 700,
+      "stack": 180,
+      "behaviorId": "equip",
+      "tags": [
+        "name:硬汉的铁拳"
+      ]
+    },
+    {
+      "templateId": "arm_da_ecfcf112",
+      "name": "奇怪的塑料袋『錯節』",
+      "kind": "DA",
+      "effect": 2000,
+      "stack": 150,
+      "flags": [
+        "c"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:奇怪的塑料袋『錯節』"
+      ]
+    },
+    {
+      "templateId": "arm_da_f0345b73",
+      "name": "吉祥物",
+      "kind": "DA",
+      "effect": 1,
+      "stack": 10000,
+      "behaviorId": "equip",
+      "tags": [
+        "name:吉祥物"
+      ]
+    },
+    {
+      "templateId": "arm_da_f3b297d2",
+      "name": "肩章",
+      "kind": "DA",
+      "effect": 5,
+      "stack": 10,
+      "behaviorId": "equip",
+      "tags": [
+        "name:肩章"
+      ]
+    },
+    {
+      "templateId": "arm_da_f48c8ec3",
+      "name": "绝缘手套",
+      "kind": "DA",
+      "effect": 62,
+      "stack": 12,
+      "flags": [
+        "E"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:绝缘手套"
+      ]
+    },
+    {
+      "templateId": "arm_da_f75e95ac",
+      "name": "《小黄的钓鱼竿》",
+      "kind": "DA",
+      "effect": 50,
+      "stack": 70,
+      "behaviorId": "equip",
+      "tags": [
+        "name:《小黄的钓鱼竿》"
+      ]
+    },
+    {
+      "templateId": "arm_da_f7a8048e",
+      "name": "魔法力场",
+      "kind": "DA",
+      "effect": 300,
+      "stack": 350,
+      "behaviorId": "equip",
+      "tags": [
+        "name:魔法力场"
+      ]
+    },
+    {
+      "templateId": "arm_da_fantasm_267b1c60",
+      "name": "Fantasm",
+      "kind": "DA",
+      "effect": 3000,
+      "stack": 300,
+      "flags": [
+        "H",
+        "x"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:Fantasm"
+      ]
+    },
+    {
+      "templateId": "arm_da_ff5ce638",
+      "name": "手套",
+      "kind": "DA",
+      "effect": 25,
+      "stack": 30,
+      "behaviorId": "equip",
+      "tags": [
+        "name:手套"
+      ]
+    },
+    {
+      "templateId": "arm_da_micorsoft_applocal_c784566c",
+      "name": "Micorsoft AppLocale",
+      "kind": "DA",
+      "effect": 2333,
+      "stack": 300,
+      "flags": [
+        "H"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:Micorsoft AppLocale"
+      ]
+    },
+    {
+      "templateId": "arm_da_mp3_a469da32",
+      "name": "Mp3播放器",
+      "kind": "DA",
+      "effect": 640,
+      "stack": 50,
+      "behaviorId": "equip",
+      "tags": [
+        "name:Mp3播放器"
+      ]
+    },
+    {
+      "templateId": "arm_da_wayeb_e25c8301",
+      "name": "附魔之爪 Wayeb",
+      "kind": "DA",
+      "effect": 75,
+      "stack": 100,
+      "flags": [
+        "N"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:附魔之爪 Wayeb"
+      ]
+    },
+    {
+      "templateId": "arm_db_0245393b",
+      "name": "☆防弹背心☆",
+      "kind": "DB",
+      "effect": 45,
+      "stack": 20,
+      "flags": [
+        "G"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:☆防弹背心☆"
+      ]
+    },
+    {
+      "templateId": "arm_db_055d32d5",
+      "name": "硬汉的躯体",
+      "kind": "DB",
+      "effect": 200,
+      "stack": 180,
+      "flags": [
+        "Z",
+        "A",
+        "a"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:硬汉的躯体"
+      ]
+    },
+    {
+      "templateId": "arm_db_08c190e2",
+      "name": "救生服",
+      "kind": "DB",
+      "effect": 120,
+      "stack": 25,
+      "flags": [
+        "I"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:救生服"
+      ]
+    },
+    {
+      "templateId": "arm_db_0910b82c",
+      "name": "【学园针织罩衫】",
+      "kind": "DB",
+      "effect": 1800,
+      "stack": 300,
+      "flags": [
+        "A"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:【学园针织罩衫】"
+      ]
+    },
+    {
+      "templateId": "arm_db_09645ef2",
+      "name": "厚重熊装",
+      "kind": "DB",
+      "effect": 500,
+      "stack": 350,
+      "flags": [
+        "Z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:厚重熊装"
+      ]
+    },
+    {
+      "templateId": "arm_db_0b79d05b",
+      "name": "☆能量装甲☆",
+      "kind": "DB",
+      "effect": 350,
+      "stack": 300,
+      "flags": [
+        "G",
+        "C"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:☆能量装甲☆"
+      ]
+    },
+    {
+      "templateId": "arm_db_0c1a8018",
+      "name": "假面骑士装",
+      "kind": "DB",
+      "effect": 30,
+      "stack": 15,
+      "behaviorId": "equip",
+      "tags": [
+        "name:假面骑士装"
+      ]
+    },
+    {
+      "templateId": "arm_db_0ce361d1",
+      "name": "浴衣",
+      "kind": "DB",
+      "effect": 92,
+      "stack": 9,
+      "flags": [
+        "I"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:浴衣"
+      ]
+    },
+    {
+      "templateId": "arm_db_0e05ee0f",
+      "name": "蓝白巫女服",
+      "kind": "DB",
+      "effect": 10,
+      "stack": 20,
+      "behaviorId": "equip",
+      "tags": [
+        "name:蓝白巫女服"
+      ]
+    },
+    {
+      "templateId": "arm_db_126277f6",
+      "name": "『扭曲力场』",
+      "kind": "DB",
+      "effect": 80,
+      "stack": 25,
+      "flags": [
+        "q",
+        "E"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:『扭曲力场』"
+      ]
+    },
+    {
+      "templateId": "arm_db_155c62e9",
+      "name": "接待员制服",
+      "kind": "DB",
+      "effect": 75,
+      "stack": 50,
+      "flags": [
+        "a"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:接待员制服"
+      ]
+    },
+    {
+      "templateId": "arm_db_158bd80e",
+      "name": "白衣",
+      "kind": "DB",
+      "effect": 100,
+      "stack": 20,
+      "behaviorId": "equip",
+      "tags": [
+        "name:白衣"
+      ]
+    },
+    {
+      "templateId": "arm_db_1941f2c0",
+      "name": "◆篝火",
+      "kind": "DB",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "H"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:◆篝火"
+      ]
+    },
+    {
+      "templateId": "arm_db_1a8afcd8",
+      "name": "『传说中的公主服』",
+      "kind": "DB",
+      "effect": 50,
+      "stack": 20,
+      "flags": [
+        "z",
+        "a"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:『传说中的公主服』"
+      ]
+    },
+    {
+      "templateId": "arm_db_1c9e0cfd",
+      "name": "《小黄的背心》",
+      "kind": "DB",
+      "effect": 80,
+      "stack": 100,
+      "flags": [
+        "G"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:《小黄的背心》"
+      ]
+    },
+    {
+      "templateId": "arm_db_1cc454fc",
+      "name": "桔黄色的大衣",
+      "kind": "DB",
+      "effect": 37,
+      "stack": 17,
+      "flags": [
+        "I"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:桔黄色的大衣"
+      ]
+    },
+    {
+      "templateId": "arm_db_1ef791ea",
+      "name": "埃克法-幻影",
+      "kind": "DB",
+      "effect": 5,
+      "stack": 25,
+      "flags": [
+        "H",
+        "Z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:埃克法-幻影"
+      ]
+    },
+    {
+      "templateId": "arm_db_244054ca",
+      "name": "幻之甲",
+      "kind": "DB",
+      "effect": 80,
+      "stack": 40,
+      "behaviorId": "equip",
+      "tags": [
+        "name:幻之甲"
+      ]
+    },
+    {
+      "templateId": "arm_db_27698bc0",
+      "name": "女生校服",
+      "kind": "DB",
+      "effect": 20,
+      "stack": 10,
+      "behaviorId": "equip",
+      "tags": [
+        "name:女生校服"
+      ]
+    },
+    {
+      "templateId": "arm_db_2911d556",
+      "name": "不合身的衬衫",
+      "kind": "DB",
+      "effect": 5,
+      "stack": 20,
+      "behaviorId": "equip",
+      "tags": [
+        "name:不合身的衬衫"
+      ]
+    },
+    {
+      "templateId": "arm_db_2ac4f698",
+      "name": "『扭曲力场』",
+      "kind": "DB",
+      "effect": 80,
+      "stack": 25,
+      "flags": [
+        "W",
+        "D"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:『扭曲力场』"
+      ]
+    },
+    {
+      "templateId": "arm_db_2aec1e18",
+      "name": "星辰披风",
+      "kind": "DB",
+      "effect": 200,
+      "stack": 80,
+      "flags": [
+        "F",
+        "a"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:星辰披风"
+      ]
+    },
+    {
+      "templateId": "arm_db_2b6c3a71",
+      "name": "工作装",
+      "kind": "DB",
+      "effect": 65,
+      "stack": 8,
+      "flags": [
+        "c"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:工作装"
+      ]
+    },
+    {
+      "templateId": "arm_db_2bd8b516",
+      "name": "工作装",
+      "kind": "DB",
+      "effect": 15,
+      "stack": 8,
+      "flags": [
+        "H",
+        "z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:工作装"
+      ]
+    },
+    {
+      "templateId": "arm_db_2c605fba",
+      "name": "高阶督军的铠甲",
+      "kind": "DB",
+      "effect": 100,
+      "stack": 180,
+      "flags": [
+        "Z",
+        "A",
+        "a"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:高阶督军的铠甲"
+      ]
+    },
+    {
+      "templateId": "arm_db_2cb333b7",
+      "name": "★诅咒铠甲★",
+      "kind": "DB",
+      "effect": 120,
+      "stack": 40,
+      "flags": [
+        "R",
+        "c"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:★诅咒铠甲★"
+      ]
+    },
+    {
+      "templateId": "arm_db_2cf166c2",
+      "name": "数据……碎片",
+      "kind": "DB",
+      "effect": 3756,
+      "stack": 7,
+      "flags": [
+        "Z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:数据……碎片"
+      ]
+    },
+    {
+      "templateId": "arm_db_2e8d3d19",
+      "name": "【宇航服】",
+      "kind": "DB",
+      "effect": 90,
+      "stack": 30,
+      "flags": [
+        "a"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:【宇航服】"
+      ]
+    },
+    {
+      "templateId": "arm_db_2e99e06e",
+      "name": "死库水",
+      "kind": "DB",
+      "effect": 1,
+      "stack": 75,
+      "flags": [
+        "z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:死库水"
+      ]
+    },
+    {
+      "templateId": "arm_db_3624debb",
+      "name": "高性能『天使队』制服",
+      "kind": "DB",
+      "effect": 221,
+      "stack": 221,
+      "flags": [
+        "A"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:高性能『天使队』制服"
+      ]
+    },
+    {
+      "templateId": "arm_db_362e552a",
+      "name": "诚实与魔法",
+      "kind": "DB",
+      "effect": 120,
+      "stack": 80,
+      "behaviorId": "equip",
+      "tags": [
+        "name:诚实与魔法"
+      ]
+    },
+    {
+      "templateId": "arm_db_380947bb",
+      "name": "魔法力场",
+      "kind": "DB",
+      "effect": 300,
+      "stack": 350,
+      "flags": [
+        "Z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:魔法力场"
+      ]
+    },
+    {
+      "templateId": "arm_db_3a1e7c4b",
+      "name": "漂水盔甲",
+      "kind": "DB",
+      "effect": 602,
+      "stack": 15,
+      "flags": [
+        "Z",
+        "E",
+        "G"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:漂水盔甲"
+      ]
+    },
+    {
+      "templateId": "arm_db_3d83d7a3",
+      "name": "黑色连衣裙",
+      "kind": "DB",
+      "effect": 800,
+      "stack": 20,
+      "flags": [
+        "A",
+        "a"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:黑色连衣裙"
+      ]
+    },
+    {
+      "templateId": "arm_db_40ea3f48",
+      "name": "兄贵装",
+      "kind": "DB",
+      "effect": 20,
+      "stack": 10,
+      "behaviorId": "equip",
+      "tags": [
+        "name:兄贵装"
+      ]
+    },
+    {
+      "templateId": "arm_db_41da720a",
+      "name": "真 - 幻想戏服",
+      "kind": "DB",
+      "effect": 500,
+      "stack": 150,
+      "flags": [
+        "P",
+        "F"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:真 - 幻想戏服"
+      ]
+    },
+    {
+      "templateId": "arm_db_427b25cc",
+      "name": "气息遮蔽装置",
+      "kind": "DB",
+      "effect": 400,
+      "stack": 220,
+      "flags": [
+        "A",
+        "a"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:气息遮蔽装置"
+      ]
+    },
+    {
+      "templateId": "arm_db_459fa7db",
+      "name": "萝莉装",
+      "kind": "DB",
+      "effect": 15,
+      "stack": 10,
+      "behaviorId": "equip",
+      "tags": [
+        "name:萝莉装"
+      ]
+    },
+    {
+      "templateId": "arm_db_45a6eac1",
+      "name": "坦克装甲",
+      "kind": "DB",
+      "effect": 400,
+      "stack": 180,
+      "flags": [
+        "a"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:坦克装甲"
+      ]
+    },
+    {
+      "templateId": "arm_db_47c2312c",
+      "name": "【蝶古拉的斗篷】",
+      "kind": "DB",
+      "effect": 500,
+      "stack": 1,
+      "flags": [
+        "B",
+        "b"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:【蝶古拉的斗篷】"
+      ]
+    },
+    {
+      "templateId": "arm_db_4b5b952e",
+      "name": "【执行官装甲-改】",
+      "kind": "DB",
+      "effect": 2700,
+      "stack": 120,
+      "flags": [
+        "A",
+        "a"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:【执行官装甲-改】"
+      ]
+    },
+    {
+      "templateId": "arm_db_4bcbf63e",
+      "name": "时尚书包",
+      "kind": "DB",
+      "effect": 25,
+      "stack": 25,
+      "flags": [
+        "^"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:时尚书包"
+      ]
+    },
+    {
+      "templateId": "arm_db_4d2eb2d8",
+      "name": "特种部队制服",
+      "kind": "DB",
+      "effect": 80,
+      "stack": 20,
+      "flags": [
+        "G"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:特种部队制服"
+      ]
+    },
+    {
+      "templateId": "arm_db_4d4269c8",
+      "name": "【智代专用熊装】",
+      "kind": "DB",
+      "effect": 80,
+      "stack": 20,
+      "flags": [
+        "G",
+        "D"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:【智代专用熊装】"
+      ]
+    },
+    {
+      "templateId": "arm_db_4de70319",
+      "name": "纸铠甲",
+      "kind": "DB",
+      "effect": 35,
+      "stack": 15,
+      "behaviorId": "equip",
+      "tags": [
+        "name:纸铠甲"
+      ]
+    },
+    {
+      "templateId": "arm_db_4fcfa64b",
+      "name": "神之装束",
+      "kind": "DB",
+      "effect": 888,
+      "stack": 888,
+      "flags": [
+        "a"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:神之装束"
+      ]
+    },
+    {
+      "templateId": "arm_db_50ac6e73",
+      "name": "黑色哥特装",
+      "kind": "DB",
+      "effect": 25,
+      "stack": 20,
+      "behaviorId": "equip",
+      "tags": [
+        "name:黑色哥特装"
+      ]
+    },
+    {
+      "templateId": "arm_db_5212898e",
+      "name": "全息幻象的虚拟制服",
+      "kind": "DB",
+      "effect": 150,
+      "stack": 100,
+      "behaviorId": "equip",
+      "tags": [
+        "name:全息幻象的虚拟制服"
+      ]
+    },
+    {
+      "templateId": "arm_db_52cb1b4d",
+      "name": "内裤",
+      "kind": "DB",
+      "effect": 80,
+      "stack": 8,
+      "flags": [
+        "F"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:内裤"
+      ]
+    },
+    {
+      "templateId": "arm_db_538db079",
+      "name": "吉祥物",
+      "kind": "DB",
+      "effect": 1,
+      "stack": 10000,
+      "flags": [
+        "A",
+        "a"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:吉祥物"
+      ]
+    },
+    {
+      "templateId": "arm_db_55cf2689",
+      "name": "[数据删除]",
+      "kind": "DB",
+      "effect": 8888,
+      "stack": 8888,
+      "flags": [
+        "A",
+        "a"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:[数据删除]"
+      ]
+    },
+    {
+      "templateId": "arm_db_55d3d260",
+      "name": "《小黄的背心》",
+      "kind": "DB",
+      "effect": 40,
+      "stack": 30,
+      "flags": [
+        "G"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:《小黄的背心》"
+      ]
+    },
+    {
+      "templateId": "arm_db_58d96648",
+      "name": "哥特萝莉装",
+      "kind": "DB",
+      "effect": 55,
+      "stack": 20,
+      "behaviorId": "equip",
+      "tags": [
+        "name:哥特萝莉装"
+      ]
+    },
+    {
+      "templateId": "arm_db_5c5674ef",
+      "name": "宅男装",
+      "kind": "DB",
+      "effect": 10,
+      "stack": 20,
+      "behaviorId": "equip",
+      "tags": [
+        "name:宅男装"
+      ]
+    },
+    {
+      "templateId": "arm_db_5e8268e5",
+      "name": "永恒之甲",
+      "kind": "DB",
+      "effect": 80,
+      "stack": 30,
+      "flags": [
+        "q"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:永恒之甲"
+      ]
+    },
+    {
+      "templateId": "arm_db_5f7e87d6",
+      "name": "防火服",
+      "kind": "DB",
+      "effect": 80,
+      "stack": 15,
+      "flags": [
+        "U"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:防火服"
+      ]
+    },
+    {
+      "templateId": "arm_db_6105318a",
+      "name": "☆龟甲缚☆",
+      "kind": "DB",
+      "effect": 55,
+      "stack": 20,
+      "behaviorId": "equip",
+      "tags": [
+        "name:☆龟甲缚☆"
+      ]
+    },
+    {
+      "templateId": "arm_db_691e78d0",
+      "name": "☆光学迷彩试验型☆",
+      "kind": "DB",
+      "effect": 60,
+      "stack": 15,
+      "behaviorId": "equip",
+      "tags": [
+        "name:☆光学迷彩试验型☆"
+      ]
+    },
+    {
+      "templateId": "arm_db_6a3197b1",
+      "name": "☆防弹背心☆",
+      "kind": "DB",
+      "effect": 75,
+      "stack": 15,
+      "flags": [
+        "G"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:☆防弹背心☆"
+      ]
+    },
+    {
+      "templateId": "arm_db_6a71d340",
+      "name": "伪娘装",
+      "kind": "DB",
+      "effect": 15,
+      "stack": 15,
+      "behaviorId": "equip",
+      "tags": [
+        "name:伪娘装"
+      ]
+    },
+    {
+      "templateId": "arm_db_6c8f32aa",
+      "name": "埃克法-救赎",
+      "kind": "DB",
+      "effect": 20,
+      "stack": 5,
+      "flags": [
+        "F",
+        "Z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:埃克法-救赎"
+      ]
+    },
+    {
+      "templateId": "arm_db_736a22a3",
+      "name": "破碎布衣",
+      "kind": "DB",
+      "effect": 200,
+      "stack": 17,
+      "flags": [
+        "Z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:破碎布衣"
+      ]
+    },
+    {
+      "templateId": "arm_db_750939dd",
+      "name": "迷彩服",
+      "kind": "DB",
+      "effect": 45,
+      "stack": 10,
+      "flags": [
+        "q"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:迷彩服"
+      ]
+    },
+    {
+      "templateId": "arm_db_77b61f3c",
+      "name": "德军军服",
+      "kind": "DB",
+      "effect": 55,
+      "stack": 25,
+      "behaviorId": "equip",
+      "tags": [
+        "name:德军军服"
+      ]
+    },
+    {
+      "templateId": "arm_db_7b941dc4",
+      "name": "化学强化风衣",
+      "kind": "DB",
+      "effect": 2700,
+      "stack": 200,
+      "flags": [
+        "a",
+        "A"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:化学强化风衣"
+      ]
+    },
+    {
+      "templateId": "arm_db_7bb12e59",
+      "name": "萝莉装",
+      "kind": "DB",
+      "effect": 35,
+      "stack": 10,
+      "behaviorId": "equip",
+      "tags": [
+        "name:萝莉装"
+      ]
+    },
+    {
+      "templateId": "arm_db_7c53ff74",
+      "name": "安全裤",
+      "kind": "DB",
+      "effect": 5,
+      "stack": 200,
+      "behaviorId": "equip",
+      "tags": [
+        "name:安全裤"
+      ]
+    },
+    {
+      "templateId": "arm_db_85b98067",
+      "name": "【春雨夏海，秋叶冬雪】",
+      "kind": "DB",
+      "effect": 600,
+      "stack": 600,
+      "flags": [
+        "Z",
+        "B",
+        "b"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:【春雨夏海，秋叶冬雪】"
+      ]
+    },
+    {
+      "templateId": "arm_db_85d30eee",
+      "name": "铁甲蛹壳",
+      "kind": "DB",
+      "effect": 30,
+      "stack": 10,
+      "flags": [
+        "E"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:铁甲蛹壳"
+      ]
+    },
+    {
+      "templateId": "arm_db_86f70450",
+      "name": "兄贵装",
+      "kind": "DB",
+      "effect": 40,
+      "stack": 10,
+      "behaviorId": "equip",
+      "tags": [
+        "name:兄贵装"
+      ]
+    },
+    {
+      "templateId": "arm_db_876ea446",
+      "name": "战术背心",
+      "kind": "DB",
+      "effect": 300,
+      "stack": 80,
+      "flags": [
+        "G",
+        "K"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:战术背心"
+      ]
+    },
+    {
+      "templateId": "arm_db_8946c957",
+      "name": "巫女服",
+      "kind": "DB",
+      "effect": 10,
+      "stack": 15,
+      "behaviorId": "equip",
+      "tags": [
+        "name:巫女服"
+      ]
+    },
+    {
+      "templateId": "arm_db_8dc26cd8",
+      "name": "女王装",
+      "kind": "DB",
+      "effect": 25,
+      "stack": 20,
+      "behaviorId": "equip",
+      "tags": [
+        "name:女王装"
+      ]
+    },
+    {
+      "templateId": "arm_db_8f9b089a",
+      "name": "巫女服",
+      "kind": "DB",
+      "effect": 20,
+      "stack": 10,
+      "behaviorId": "equip",
+      "tags": [
+        "name:巫女服"
+      ]
+    },
+    {
+      "templateId": "arm_db_9ac24d00",
+      "name": "电子巫女装甲",
+      "kind": "DB",
+      "effect": 400,
+      "stack": 220,
+      "flags": [
+        "Z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:电子巫女装甲"
+      ]
+    },
+    {
+      "templateId": "arm_db_9ad2cde0",
+      "name": "宅男装",
+      "kind": "DB",
+      "effect": 40,
+      "stack": 20,
+      "behaviorId": "equip",
+      "tags": [
+        "name:宅男装"
+      ]
+    },
+    {
+      "templateId": "arm_db_9d13608c",
+      "name": "新华里的西服",
+      "kind": "DB",
+      "effect": 120,
+      "stack": 80,
+      "flags": [
+        "c"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:新华里的西服"
+      ]
+    },
+    {
+      "templateId": "arm_db_9de1a4b3",
+      "name": "『传说中的银白裙』",
+      "kind": "DB",
+      "effect": 75,
+      "stack": 75,
+      "flags": [
+        "A",
+        "a"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:『传说中的银白裙』"
+      ]
+    },
+    {
+      "templateId": "arm_db_a2287fbf",
+      "name": "哥特萝莉装",
+      "kind": "DB",
+      "effect": 45,
+      "stack": 20,
+      "behaviorId": "equip",
+      "tags": [
+        "name:哥特萝莉装"
+      ]
+    },
+    {
+      "templateId": "arm_db_a3411c10",
+      "name": "真猎人的追求",
+      "kind": "DB",
+      "effect": 80,
+      "stack": 80,
+      "behaviorId": "equip",
+      "tags": [
+        "name:真猎人的追求"
+      ]
+    },
+    {
+      "templateId": "arm_db_a4f9b547",
+      "name": "天神的荣光",
+      "kind": "DB",
+      "effect": 6000,
+      "stack": 400,
+      "flags": [
+        "A",
+        "a"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:天神的荣光"
+      ]
+    },
+    {
+      "templateId": "arm_db_a61af08a",
+      "name": "《小黄的背心》",
+      "kind": "DB",
+      "effect": 60,
+      "stack": 70,
+      "flags": [
+        "G"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:《小黄的背心》"
+      ]
+    },
+    {
+      "templateId": "arm_db_aa398432",
+      "name": "★光学迷彩★",
+      "kind": "DB",
+      "effect": 90,
+      "stack": 25,
+      "flags": [
+        "P",
+        "K"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:★光学迷彩★"
+      ]
+    },
+    {
+      "templateId": "arm_db_ab182e56",
+      "name": "女王装",
+      "kind": "DB",
+      "effect": 35,
+      "stack": 20,
+      "behaviorId": "equip",
+      "tags": [
+        "name:女王装"
+      ]
+    },
+    {
+      "templateId": "arm_db_ab651ff6",
+      "name": "【宇航服】",
+      "kind": "DB",
+      "effect": 80,
+      "stack": 30,
+      "flags": [
+        "a"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:【宇航服】"
+      ]
+    },
+    {
+      "templateId": "arm_db_abb761af",
+      "name": "女生校服",
+      "kind": "DB",
+      "effect": 5,
+      "stack": 15,
+      "behaviorId": "equip",
+      "params": {
+        "starterOnly": true
+      },
+      "tags": [
+        "name:女生校服",
+        "origin:starter"
+      ]
+    },
+    {
+      "templateId": "arm_db_ac35f210",
+      "name": "『扭曲力场』",
+      "kind": "DB",
+      "effect": 80,
+      "stack": 25,
+      "flags": [
+        "U",
+        "I"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:『扭曲力场』"
+      ]
+    },
+    {
+      "templateId": "arm_db_ac912c00",
+      "name": "纸铠甲",
+      "kind": "DB",
+      "effect": 15,
+      "stack": 15,
+      "behaviorId": "equip",
+      "tags": [
+        "name:纸铠甲"
+      ]
+    },
+    {
+      "templateId": "arm_db_ac9d3d38",
+      "name": "【空羽亚乃亚的泳装】",
+      "kind": "DB",
+      "effect": 30,
+      "stack": 30,
+      "flags": [
+        "a"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:【空羽亚乃亚的泳装】"
+      ]
+    },
+    {
+      "templateId": "arm_db_ae88344b",
+      "name": "☾真篝火☽",
+      "kind": "DB",
+      "effect": 500,
+      "stack": 500,
+      "flags": [
+        "a",
+        "Z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:☾真篝火☽"
+      ]
+    },
+    {
+      "templateId": "arm_db_af2ec5a5",
+      "name": "【德古拉的斗篷（笑）】",
+      "kind": "DB",
+      "effect": 500,
+      "stack": 1,
+      "flags": [
+        "B",
+        "b"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:【德古拉的斗篷（笑）】"
+      ]
+    },
+    {
+      "templateId": "arm_db_at_4af2cf4b",
+      "name": "☆AT力场☆",
+      "kind": "DB",
+      "effect": 70,
+      "stack": 20,
+      "behaviorId": "equip",
+      "tags": [
+        "name:☆AT力场☆"
+      ]
+    },
+    {
+      "templateId": "arm_db_at_75785908",
+      "name": "★AT力场★",
+      "kind": "DB",
+      "effect": 200,
+      "stack": 20,
+      "flags": [
+        "A"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:★AT力场★"
+      ]
+    },
+    {
+      "templateId": "arm_db_at_ef92258b",
+      "name": "☆AT力场☆",
+      "kind": "DB",
+      "effect": 70,
+      "stack": 20,
+      "flags": [
+        "A"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:☆AT力场☆"
+      ]
+    },
+    {
+      "templateId": "arm_db_b0e1771f",
+      "name": "【宇航服】",
+      "kind": "DB",
+      "effect": 160,
+      "stack": 30,
+      "flags": [
+        "a"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:【宇航服】"
+      ]
+    },
+    {
+      "templateId": "arm_db_b22ac039",
+      "name": "★华篝火★",
+      "kind": "DB",
+      "effect": 200,
+      "stack": 100,
+      "flags": [
+        "a",
+        "Z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:★华篝火★"
+      ]
+    },
+    {
+      "templateId": "arm_db_b66ca2d4",
+      "name": "光坂高校校服",
+      "kind": "DB",
+      "effect": 22,
+      "stack": 22,
+      "behaviorId": "equip",
+      "tags": [
+        "name:光坂高校校服"
+      ]
+    },
+    {
+      "templateId": "arm_db_b767a2ad",
+      "name": "德军军服",
+      "kind": "DB",
+      "effect": 35,
+      "stack": 25,
+      "behaviorId": "equip",
+      "tags": [
+        "name:德军军服"
+      ]
+    },
+    {
+      "templateId": "arm_db_b80dc714",
+      "name": "塑料铠甲",
+      "kind": "DB",
+      "effect": 20,
+      "stack": 20,
+      "behaviorId": "equip",
+      "tags": [
+        "name:塑料铠甲"
+      ]
+    },
+    {
+      "templateId": "arm_db_b9141c73",
+      "name": "核电站工作服",
+      "kind": "DB",
+      "effect": 85,
+      "stack": 20,
+      "flags": [
+        "U"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:核电站工作服"
+      ]
+    },
+    {
+      "templateId": "arm_db_b9790dc9",
+      "name": "千年积木",
+      "kind": "DB",
+      "effect": 170,
+      "stack": 80,
+      "behaviorId": "equip",
+      "tags": [
+        "name:千年积木"
+      ]
+    },
+    {
+      "templateId": "arm_db_b9fb309d",
+      "name": "女生校服",
+      "kind": "DB",
+      "effect": 20,
+      "stack": 20,
+      "flags": [
+        "Z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:女生校服"
+      ]
+    },
+    {
+      "templateId": "arm_db_b_262e48f3",
+      "name": "奥术盔甲B - 炎",
+      "kind": "DB",
+      "effect": 3000,
+      "stack": 3000,
+      "flags": [
+        "A",
+        "b"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:奥术盔甲B - 炎"
+      ]
+    },
+    {
+      "templateId": "arm_db_b_3024a2ed",
+      "name": "英雄战甲B",
+      "kind": "DB",
+      "effect": 1000,
+      "stack": 300,
+      "flags": [
+        "A"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:英雄战甲B"
+      ]
+    },
+    {
+      "templateId": "arm_db_b_36e91b5e",
+      "name": "实验装甲B",
+      "kind": "DB",
+      "effect": 60,
+      "stack": 1,
+      "behaviorId": "equip",
+      "tags": [
+        "name:实验装甲B"
+      ]
+    },
+    {
+      "templateId": "arm_db_b_3796441c",
+      "name": "英雄战甲B模样的杏仁豆腐",
+      "kind": "DB",
+      "effect": 1000,
+      "stack": 300,
+      "flags": [
+        "A"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:英雄战甲B模样的杏仁豆腐"
+      ]
+    },
+    {
+      "templateId": "arm_db_b_48ea165c",
+      "name": "黑曲装备B",
+      "kind": "DB",
+      "effect": 400,
+      "stack": 300,
+      "flags": [
+        "z",
+        "h"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:黑曲装备B"
+      ]
+    },
+    {
+      "templateId": "arm_db_b_5b8bcd50",
+      "name": "黑曲装备B-改",
+      "kind": "DB",
+      "effect": 2333,
+      "stack": 233,
+      "flags": [
+        "z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:黑曲装备B-改"
+      ]
+    },
+    {
+      "templateId": "arm_db_b_686b8b5d",
+      "name": "冰炎盔甲B",
+      "kind": "DB",
+      "effect": 4000,
+      "stack": 3300,
+      "flags": [
+        "A",
+        "a"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:冰炎盔甲B"
+      ]
+    },
+    {
+      "templateId": "arm_db_b_968bcbe4",
+      "name": "奥术盔甲B - 霜",
+      "kind": "DB",
+      "effect": 3000,
+      "stack": 3000,
+      "flags": [
+        "A",
+        "a"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:奥术盔甲B - 霜"
+      ]
+    },
+    {
+      "templateId": "arm_db_b_b307115a",
+      "name": "妖精幻象装备B",
+      "kind": "DB",
+      "effect": 1000,
+      "stack": 500,
+      "flags": [
+        "A"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:妖精幻象装备B"
+      ]
+    },
+    {
+      "templateId": "arm_db_b_c9e41b07",
+      "name": "武神战甲B",
+      "kind": "DB",
+      "effect": 3000,
+      "stack": 300,
+      "flags": [
+        "A"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:武神战甲B"
+      ]
+    },
+    {
+      "templateId": "arm_db_ba1f8559",
+      "name": "洁白羽翼",
+      "kind": "DB",
+      "effect": 6000,
+      "stack": 400,
+      "flags": [
+        "A",
+        "b"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:洁白羽翼"
+      ]
+    },
+    {
+      "templateId": "arm_db_bc159e67",
+      "name": "『传说中的飞行员服』",
+      "kind": "DB",
+      "effect": 50,
+      "stack": 20,
+      "flags": [
+        "Z",
+        "A"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:『传说中的飞行员服』"
+      ]
+    },
+    {
+      "templateId": "arm_db_bc58cf69",
+      "name": "☼篝火☼",
+      "kind": "DB",
+      "effect": 3000,
+      "stack": 3000,
+      "flags": [
+        "a",
+        "Z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:☼篝火☼"
+      ]
+    },
+    {
+      "templateId": "arm_db_bd29fe8d",
+      "name": "◆◆◆篝火",
+      "kind": "DB",
+      "effect": 50,
+      "stack": 1,
+      "flags": [
+        "H"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:◆◆◆篝火"
+      ]
+    },
+    {
+      "templateId": "arm_db_bd887b2c",
+      "name": "假面骑士装",
+      "kind": "DB",
+      "effect": 50,
+      "stack": 15,
+      "behaviorId": "equip",
+      "tags": [
+        "name:假面骑士装"
+      ]
+    },
+    {
+      "templateId": "arm_db_bed2f345",
+      "name": "防火服",
+      "kind": "DB",
+      "effect": 40,
+      "stack": 15,
+      "flags": [
+        "U"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:防火服"
+      ]
+    },
+    {
+      "templateId": "arm_db_c29bb6ae",
+      "name": "软扑扑的斗蓬！",
+      "kind": "DB",
+      "effect": 500,
+      "stack": 350,
+      "flags": [
+        "Z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:软扑扑的斗蓬！"
+      ]
+    },
+    {
+      "templateId": "arm_db_c393aaea",
+      "name": "杏仁豆腐模样的以太结晶",
+      "kind": "DB",
+      "effect": 333,
+      "stack": 333,
+      "flags": [
+        "A"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:杏仁豆腐模样的以太结晶"
+      ]
+    },
+    {
+      "templateId": "arm_db_c4b9ec30",
+      "name": "★光学迷彩★",
+      "kind": "DB",
+      "effect": 90,
+      "stack": 25,
+      "flags": [
+        "D",
+        "F"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:★光学迷彩★"
+      ]
+    },
+    {
+      "templateId": "arm_db_c61fc74f",
+      "name": "男生校服",
+      "kind": "DB",
+      "effect": 5,
+      "stack": 15,
+      "behaviorId": "equip",
+      "params": {
+        "starterOnly": true
+      },
+      "tags": [
+        "name:男生校服",
+        "origin:starter"
+      ]
+    },
+    {
+      "templateId": "arm_db_c6dc3f77",
+      "name": "风祭学院校服",
+      "kind": "DB",
+      "effect": 75,
+      "stack": 50,
+      "behaviorId": "equip",
+      "tags": [
+        "name:风祭学院校服"
+      ]
+    },
+    {
+      "templateId": "arm_db_c9b1c06b",
+      "name": "☆龟甲缚☆",
+      "kind": "DB",
+      "effect": 75,
+      "stack": 20,
+      "behaviorId": "equip",
+      "tags": [
+        "name:☆龟甲缚☆"
+      ]
+    },
+    {
+      "templateId": "arm_db_ca775baa",
+      "name": "黄色的冲锋衣",
+      "kind": "DB",
+      "effect": 25,
+      "stack": 50,
+      "behaviorId": "equip",
+      "tags": [
+        "name:黄色的冲锋衣"
+      ]
+    },
+    {
+      "templateId": "arm_db_cd5863ce",
+      "name": "☆光学迷彩试验型☆",
+      "kind": "DB",
+      "effect": 90,
+      "stack": 15,
+      "behaviorId": "equip",
+      "tags": [
+        "name:☆光学迷彩试验型☆"
+      ]
+    },
+    {
+      "templateId": "arm_db_cd81ebd8",
+      "name": "阿婆主的点击量",
+      "kind": "DB",
+      "effect": 888,
+      "stack": 888,
+      "flags": [
+        "a"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:阿婆主的点击量"
+      ]
+    },
+    {
+      "templateId": "arm_db_cd8a5d79",
+      "name": "曾经的荣光-斗篷",
+      "kind": "DB",
+      "effect": 500,
+      "stack": 5,
+      "flags": [
+        "A",
+        "a"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:曾经的荣光-斗篷"
+      ]
+    },
+    {
+      "templateId": "arm_db_d0466ccc",
+      "name": "高级军服",
+      "kind": "DB",
+      "effect": 60,
+      "stack": 40,
+      "flags": [
+        "P",
+        "C"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:高级军服"
+      ]
+    },
+    {
+      "templateId": "arm_db_d1274e0e",
+      "name": "风祭学院校服",
+      "kind": "DB",
+      "effect": 76,
+      "stack": 5,
+      "behaviorId": "equip",
+      "tags": [
+        "name:风祭学院校服"
+      ]
+    },
+    {
+      "templateId": "arm_db_d181b8c3",
+      "name": "伪娘装",
+      "kind": "DB",
+      "effect": 35,
+      "stack": 15,
+      "behaviorId": "equip",
+      "tags": [
+        "name:伪娘装"
+      ]
+    },
+    {
+      "templateId": "arm_db_d18451b1",
+      "name": "✦✦✦烈篝火",
+      "kind": "DB",
+      "effect": 200,
+      "stack": 50,
+      "flags": [
+        "H"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:✦✦✦烈篝火"
+      ]
+    },
+    {
+      "templateId": "arm_db_d1a8c3ac",
+      "name": "文化衫『东亚』",
+      "kind": "DB",
+      "effect": 4500,
+      "stack": 200,
+      "flags": [
+        "A",
+        "a"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:文化衫『东亚』"
+      ]
+    },
+    {
+      "templateId": "arm_db_d3e1dfdf",
+      "name": "☆光学迷彩改进型☆",
+      "kind": "DB",
+      "effect": 2900,
+      "stack": 200,
+      "flags": [
+        "a"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:☆光学迷彩改进型☆"
+      ]
+    },
+    {
+      "templateId": "arm_db_d576181b",
+      "name": "高密度金属护甲",
+      "kind": "DB",
+      "effect": 3200,
+      "stack": 270,
+      "flags": [
+        "A"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:高密度金属护甲"
+      ]
+    },
+    {
+      "templateId": "arm_db_d6ccd89e",
+      "name": "☆高级军服☆",
+      "kind": "DB",
+      "effect": 60,
+      "stack": 40,
+      "flags": [
+        "I"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:☆高级军服☆"
+      ]
+    },
+    {
+      "templateId": "arm_db_d7331a57",
+      "name": "【属性防御装甲】",
+      "kind": "DB",
+      "effect": 480,
+      "stack": 200,
+      "flags": [
+        "a"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:【属性防御装甲】"
+      ]
+    },
+    {
+      "templateId": "arm_db_d7981604",
+      "name": "永恒之甲",
+      "kind": "DB",
+      "effect": 70,
+      "stack": 20,
+      "behaviorId": "equip",
+      "tags": [
+        "name:永恒之甲"
+      ]
+    },
+    {
+      "templateId": "arm_db_d8cdf454",
+      "name": "塑料铠甲",
+      "kind": "DB",
+      "effect": 40,
+      "stack": 20,
+      "behaviorId": "equip",
+      "tags": [
+        "name:塑料铠甲"
+      ]
+    },
+    {
+      "templateId": "arm_db_da1fcb0f",
+      "name": "树叶",
+      "kind": "DB",
+      "effect": 1,
+      "stack": 30,
+      "behaviorId": "equip",
+      "tags": [
+        "name:树叶"
+      ]
+    },
+    {
+      "templateId": "arm_db_daa92eb5",
+      "name": "■胶冻的风衣■",
+      "kind": "DB",
+      "effect": 1800,
+      "stack": 300,
+      "flags": [
+        "A"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:■胶冻的风衣■"
+      ]
+    },
+    {
+      "templateId": "arm_db_ddbe263f",
+      "name": "【宇航服】",
+      "kind": "DB",
+      "effect": 80,
+      "stack": 30,
+      "flags": [
+        "A",
+        "a"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:【宇航服】"
+      ]
+    },
+    {
+      "templateId": "arm_db_de913023",
+      "name": "职人的佩服",
+      "kind": "DB",
+      "effect": 888,
+      "stack": 888,
+      "flags": [
+        "a"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:职人的佩服"
+      ]
+    },
+    {
+      "templateId": "arm_db_e0c6b641",
+      "name": "✦烈篝火",
+      "kind": "DB",
+      "effect": 50,
+      "stack": 5,
+      "flags": [
+        "H"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:✦烈篝火"
+      ]
+    },
+    {
+      "templateId": "arm_db_e1090a82",
+      "name": "节操",
+      "kind": "DB",
+      "effect": 120,
+      "stack": 5,
+      "behaviorId": "equip",
+      "tags": [
+        "name:节操"
+      ]
+    },
+    {
+      "templateId": "arm_db_e288e815",
+      "name": "★光学迷彩★",
+      "kind": "DB",
+      "effect": 90,
+      "stack": 25,
+      "flags": [
+        "G",
+        "C"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:★光学迷彩★"
+      ]
+    },
+    {
+      "templateId": "arm_db_e62597df",
+      "name": "防化服",
+      "kind": "DB",
+      "effect": 40,
+      "stack": 15,
+      "flags": [
+        "q"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:防化服"
+      ]
+    },
+    {
+      "templateId": "arm_db_e86293b6",
+      "name": "海尔兄弟的内裤",
+      "kind": "DB",
+      "effect": 40,
+      "stack": 40,
+      "flags": [
+        "I"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:海尔兄弟的内裤"
+      ]
+    },
+    {
+      "templateId": "arm_db_eba5d957",
+      "name": "红色的丝带",
+      "kind": "DB",
+      "effect": 1200,
+      "stack": 1,
+      "flags": [
+        "A",
+        "a"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:红色的丝带"
+      ]
+    },
+    {
+      "templateId": "arm_db_ecdbed6b",
+      "name": "空军制服",
+      "kind": "DB",
+      "effect": 2333,
+      "stack": 300,
+      "flags": [
+        "Z",
+        "A"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:空军制服"
+      ]
+    },
+    {
+      "templateId": "arm_db_eecbcda1",
+      "name": "德古拉的斗篷",
+      "kind": "DB",
+      "effect": 520,
+      "stack": -1,
+      "flags": [
+        "B"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:德古拉的斗篷"
+      ]
+    },
+    {
+      "templateId": "arm_db_efac5d8d",
+      "name": "防化服",
+      "kind": "DB",
+      "effect": 80,
+      "stack": 15,
+      "flags": [
+        "q"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:防化服"
+      ]
+    },
+    {
+      "templateId": "arm_db_efcec064",
+      "name": "绝热工作服",
+      "kind": "DB",
+      "effect": 64,
+      "stack": 20,
+      "flags": [
+        "U",
+        "I"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:绝热工作服"
+      ]
+    },
+    {
+      "templateId": "arm_db_emon_5_04916847",
+      "name": "【Emon 5的沙滩短裤】",
+      "kind": "DB",
+      "effect": 99999,
+      "stack": 1,
+      "behaviorId": "equip",
+      "tags": [
+        "name:【Emon 5的沙滩短裤】"
+      ]
+    },
+    {
+      "templateId": "arm_db_erul_tron_864efa98",
+      "name": "【Erul Tron的泳装】",
+      "kind": "DB",
+      "effect": 30,
+      "stack": 30,
+      "flags": [
+        "b"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:【Erul Tron的泳装】"
+      ]
+    },
+    {
+      "templateId": "arm_db_erul_tron_b5d0997e",
+      "name": "『Erul Tron的泳装』",
+      "kind": "DB",
+      "effect": 10,
+      "stack": 75,
+      "behaviorId": "equip",
+      "tags": [
+        "name:『Erul Tron的泳装』"
+      ]
+    },
+    {
+      "templateId": "arm_db_f12aa20b",
+      "name": "男生校服",
+      "kind": "DB",
+      "effect": 20,
+      "stack": 10,
+      "behaviorId": "equip",
+      "tags": [
+        "name:男生校服"
+      ]
+    },
+    {
+      "templateId": "arm_db_f5b6792b",
+      "name": "潜水服",
+      "kind": "DB",
+      "effect": 20,
+      "stack": 25,
+      "flags": [
+        "I"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:潜水服"
+      ]
+    },
+    {
+      "templateId": "arm_db_f61cd075",
+      "name": "女仆装",
+      "kind": "DB",
+      "effect": 35,
+      "stack": 10,
+      "behaviorId": "equip",
+      "tags": [
+        "name:女仆装"
+      ]
+    },
+    {
+      "templateId": "arm_db_f63f1e04",
+      "name": "西装",
+      "kind": "DB",
+      "effect": 35,
+      "stack": 30,
+      "behaviorId": "equip",
+      "tags": [
+        "name:西装"
+      ]
+    },
+    {
+      "templateId": "arm_db_f6d54166",
+      "name": "女仆装",
+      "kind": "DB",
+      "effect": 15,
+      "stack": 10,
+      "behaviorId": "equip",
+      "tags": [
+        "name:女仆装"
+      ]
+    },
+    {
+      "templateId": "arm_db_f6ec406f",
+      "name": "脸",
+      "kind": "DB",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "equip",
+      "tags": [
+        "name:脸"
+      ]
+    },
+    {
+      "templateId": "arm_db_fbbf448f",
+      "name": "幻之甲",
+      "kind": "DB",
+      "effect": 70,
+      "stack": 40,
+      "flags": [
+        "q"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:幻之甲"
+      ]
+    },
+    {
+      "templateId": "arm_db_fcca13bb",
+      "name": "黑色夺魂曲",
+      "kind": "DB",
+      "effect": 57,
+      "stack": 77,
+      "flags": [
+        "Z",
+        "B",
+        "b"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:黑色夺魂曲"
+      ]
+    },
+    {
+      "templateId": "arm_db_fdbce13c",
+      "name": "蓝色马甲",
+      "kind": "DB",
+      "effect": 200,
+      "stack": 80,
+      "flags": [
+        "G"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:蓝色马甲"
+      ]
+    },
+    {
+      "templateId": "arm_db_fe5a1fa3",
+      "name": "睡衣",
+      "kind": "DB",
+      "effect": 50,
+      "stack": 10,
+      "behaviorId": "equip",
+      "tags": [
+        "name:睡衣"
+      ]
+    },
+    {
+      "templateId": "arm_db_feee55b6",
+      "name": "『天使队』制服",
+      "kind": "DB",
+      "effect": 120,
+      "stack": 60,
+      "flags": [
+        "G"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:『天使队』制服"
+      ]
+    },
+    {
+      "templateId": "arm_db_g_d8ca9e9b",
+      "name": "『天使队』制服G",
+      "kind": "DB",
+      "effect": 200,
+      "stack": 100,
+      "flags": [
+        "G",
+        "D"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:『天使队』制服G"
+      ]
+    },
+    {
+      "templateId": "arm_db_g_e_t_ca756027",
+      "name": "天使队制服G-E.T",
+      "kind": "DB",
+      "effect": 888,
+      "stack": 888,
+      "flags": [
+        "a"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:天使队制服G-E.T"
+      ]
+    },
+    {
+      "templateId": "arm_db_i_a1c7ccbb",
+      "name": "★I-力场★",
+      "kind": "DB",
+      "effect": 200,
+      "stack": 5,
+      "flags": [
+        "b"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:★I-力场★"
+      ]
+    },
+    {
+      "templateId": "arm_db_madoka_ffc206d6",
+      "name": "【Madoka的死库水】",
+      "kind": "DB",
+      "effect": 10,
+      "stack": 10,
+      "flags": [
+        "A",
+        "B"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:【Madoka的死库水】"
+      ]
+    },
+    {
+      "templateId": "arm_db_microsoft_visual_s_1112f265",
+      "name": "Microsoft Visual Studio 2010",
+      "kind": "DB",
+      "effect": 2333,
+      "stack": 300,
+      "flags": [
+        "A"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:Microsoft Visual Studio 2010"
+      ]
+    },
+    {
+      "templateId": "arm_db_miku_87613a50",
+      "name": "MIKU的原味内裤",
+      "kind": "DB",
+      "effect": 50,
+      "stack": 20,
+      "behaviorId": "equip",
+      "tags": [
+        "name:MIKU的原味内裤"
+      ]
+    },
+    {
+      "templateId": "arm_db_miku_95771ec4",
+      "name": "MIKU的原味内裤",
+      "kind": "DB",
+      "effect": 30,
+      "stack": 20,
+      "behaviorId": "equip",
+      "tags": [
+        "name:MIKU的原味内裤"
+      ]
+    },
+    {
+      "templateId": "arm_db_miku_b86e3a20",
+      "name": "MIKU的内裤",
+      "kind": "DB",
+      "effect": 90,
+      "stack": 200,
+      "flags": [
+        "F"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:MIKU的内裤"
+      ]
+    },
+    {
+      "templateId": "arm_db_mtkkk_4676e6fb",
+      "name": "似乎是把殿下的mtkkk扒了穿上身的白色泳衣",
+      "kind": "DB",
+      "effect": 1,
+      "stack": 50,
+      "flags": [
+        "A"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:似乎是把殿下的mtkkk扒了穿上身的白色泳衣"
+      ]
+    },
+    {
+      "templateId": "arm_db_poini_kune_0d609bb4",
+      "name": "【Poini Kune的死库水】",
+      "kind": "DB",
+      "effect": 5,
+      "stack": 5,
+      "flags": [
+        "B",
+        "b"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:【Poini Kune的死库水】"
+      ]
+    },
+    {
+      "templateId": "arm_db_poini_kune_fb5cc589",
+      "name": "『Poini Kune的死库水』",
+      "kind": "DB",
+      "effect": 5,
+      "stack": 75,
+      "behaviorId": "equip",
+      "tags": [
+        "name:『Poini Kune的死库水』"
+      ]
+    },
+    {
+      "templateId": "arm_db_reality_marble_83055e2e",
+      "name": "Reality marble",
+      "kind": "DB",
+      "effect": 3000,
+      "stack": 500,
+      "flags": [
+        "A",
+        "x"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:Reality marble"
+      ]
+    },
+    {
+      "templateId": "arm_db_rf_9e0c07f6",
+      "name": "RF高校校服",
+      "kind": "DB",
+      "effect": 75,
+      "stack": 50,
+      "flags": [
+        "a"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:RF高校校服"
+      ]
+    },
+    {
+      "templateId": "arm_db_sm_06cf3507",
+      "name": "SM装",
+      "kind": "DB",
+      "effect": 40,
+      "stack": 25,
+      "behaviorId": "equip",
+      "tags": [
+        "name:SM装"
+      ]
+    },
+    {
+      "templateId": "arm_db_sm_2311a5c7",
+      "name": "SM装",
+      "kind": "DB",
+      "effect": 20,
+      "stack": 25,
+      "behaviorId": "equip",
+      "tags": [
+        "name:SM装"
+      ]
+    },
+    {
+      "templateId": "arm_db_sss_c871543f",
+      "name": "SSS战队校服",
+      "kind": "DB",
+      "effect": 150,
+      "stack": 100,
+      "behaviorId": "equip",
+      "tags": [
+        "name:SSS战队校服"
+      ]
+    },
+    {
+      "templateId": "arm_db_tita_nium_78c93bb5",
+      "name": "【Tita Nium的泳装】",
+      "kind": "DB",
+      "effect": 25,
+      "stack": 25,
+      "flags": [
+        "A",
+        "a"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:【Tita Nium的泳装】"
+      ]
+    },
+    {
+      "templateId": "arm_db_type3_dfa9e163",
+      "name": "■Type3防弹插板■",
+      "kind": "DB",
+      "effect": 1800,
+      "stack": 300,
+      "flags": [
+        "A"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:■Type3防弹插板■"
+      ]
+    },
+    {
+      "templateId": "arm_df05_eb131235",
+      "name": "曾经的荣光-迷宫",
+      "kind": "DF05",
+      "effect": 300,
+      "stack": 5,
+      "behaviorId": "equip",
+      "tags": [
+        "name:曾经的荣光-迷宫"
+      ]
+    },
+    {
+      "templateId": "arm_df_027a2e27",
+      "name": "阿婆主的点击量",
+      "kind": "DF",
+      "effect": 888,
+      "stack": 888,
+      "flags": [
+        "m"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:阿婆主的点击量"
+      ]
+    },
+    {
+      "templateId": "arm_df_0764df16",
+      "name": "☼永火☼",
+      "kind": "DF",
+      "effect": 3000,
+      "stack": 3000,
+      "flags": [
+        "M",
+        "Z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:☼永火☼"
+      ]
+    },
+    {
+      "templateId": "arm_df_0b7b39ac",
+      "name": "牛仔裤",
+      "kind": "DF",
+      "effect": 200,
+      "stack": 80,
+      "flags": [
+        "a"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:牛仔裤"
+      ]
+    },
+    {
+      "templateId": "arm_df_104015ac",
+      "name": "【执行官战靴-改】",
+      "kind": "DF",
+      "effect": 1480,
+      "stack": 120,
+      "behaviorId": "equip",
+      "tags": [
+        "name:【执行官战靴-改】"
+      ]
+    },
+    {
+      "templateId": "arm_df_12208ea6",
+      "name": "☆黑丝☆",
+      "kind": "DF",
+      "effect": 40,
+      "stack": 15,
+      "behaviorId": "equip",
+      "tags": [
+        "name:☆黑丝☆"
+      ]
+    },
+    {
+      "templateId": "arm_df_150af378",
+      "name": "蓝色信号缎带",
+      "kind": "DF",
+      "effect": 640,
+      "stack": 50,
+      "behaviorId": "equip",
+      "tags": [
+        "name:蓝色信号缎带"
+      ]
+    },
+    {
+      "templateId": "arm_df_195c06e3",
+      "name": "过街鞋",
+      "kind": "DF",
+      "effect": 30,
+      "stack": 20,
+      "behaviorId": "equip",
+      "tags": [
+        "name:过街鞋"
+      ]
+    },
+    {
+      "templateId": "arm_df_1ba7d2dc",
+      "name": "橙黄学生鞋",
+      "kind": "DF",
+      "effect": 75,
+      "stack": 100,
+      "behaviorId": "equip",
+      "tags": [
+        "name:橙黄学生鞋"
+      ]
+    },
+    {
+      "templateId": "arm_df_226eb814",
+      "name": "厚重靴子",
+      "kind": "DF",
+      "effect": 320,
+      "stack": 200,
+      "flags": [
+        "Z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:厚重靴子"
+      ]
+    },
+    {
+      "templateId": "arm_df_233_5821_ba284bd8",
+      "name": "你怎么知道我在233服5821局唱了两万六千次歌？",
+      "kind": "DF",
+      "effect": 1,
+      "stack": 50,
+      "flags": [
+        "h"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:你怎么知道我在233服5821局唱了两万六千次歌？"
+      ]
+    },
+    {
+      "templateId": "arm_df_2381074b",
+      "name": "冷冰冰的灵体！",
+      "kind": "DF",
+      "effect": 320,
+      "stack": 200,
+      "flags": [
+        "Z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:冷冰冰的灵体！"
+      ]
+    },
+    {
+      "templateId": "arm_df_24afa925",
+      "name": "波动能量缎带",
+      "kind": "DF",
+      "effect": 1800,
+      "stack": 150,
+      "flags": [
+        "M"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:波动能量缎带"
+      ]
+    },
+    {
+      "templateId": "arm_df_25b32f59",
+      "name": "性感的高跟鞋",
+      "kind": "DF",
+      "effect": 15,
+      "stack": 10,
+      "flags": [
+        "l"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:性感的高跟鞋"
+      ]
+    },
+    {
+      "templateId": "arm_df_2c12f564",
+      "name": "✦烈永火",
+      "kind": "DF",
+      "effect": 50,
+      "stack": 5,
+      "flags": [
+        "M"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:✦烈永火"
+      ]
+    },
+    {
+      "templateId": "arm_df_307ce96a",
+      "name": "钻石靴子",
+      "kind": "DF",
+      "effect": 360,
+      "stack": 180,
+      "flags": [
+        "G",
+        "F",
+        "a"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:钻石靴子"
+      ]
+    },
+    {
+      "templateId": "arm_df_32cd7e0b",
+      "name": "寂寞",
+      "kind": "DF",
+      "effect": 76,
+      "stack": 5,
+      "behaviorId": "equip",
+      "tags": [
+        "name:寂寞"
+      ]
+    },
+    {
+      "templateId": "arm_df_334221a8",
+      "name": "【哥哥鞋】",
+      "kind": "DF",
+      "effect": 81,
+      "stack": 27,
+      "flags": [
+        "a",
+        "m"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:【哥哥鞋】"
+      ]
+    },
+    {
+      "templateId": "arm_df_3943765f",
+      "name": "永恒之靴",
+      "kind": "DF",
+      "effect": 70,
+      "stack": 20,
+      "behaviorId": "equip",
+      "tags": [
+        "name:永恒之靴"
+      ]
+    },
+    {
+      "templateId": "arm_df_3de942d6",
+      "name": "《小黄的行军靴》",
+      "kind": "DF",
+      "effect": 50,
+      "stack": 70,
+      "behaviorId": "equip",
+      "tags": [
+        "name:《小黄的行军靴》"
+      ]
+    },
+    {
+      "templateId": "arm_df_43d0470e",
+      "name": "全息幻象的虚拟鞋子",
+      "kind": "DF",
+      "effect": 75,
+      "stack": 100,
+      "behaviorId": "equip",
+      "tags": [
+        "name:全息幻象的虚拟鞋子"
+      ]
+    },
+    {
+      "templateId": "arm_df_4562cec5",
+      "name": "【学园制服鞋】",
+      "kind": "DF",
+      "effect": 1700,
+      "stack": 300,
+      "flags": [
+        "a"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:【学园制服鞋】"
+      ]
+    },
+    {
+      "templateId": "arm_df_4c469d36",
+      "name": "裂地跑鞋",
+      "kind": "DF",
+      "effect": 604,
+      "stack": 15,
+      "flags": [
+        "Z",
+        "I",
+        "W"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:裂地跑鞋"
+      ]
+    },
+    {
+      "templateId": "arm_df_4e5d7a4e",
+      "name": "天神的荣光",
+      "kind": "DF",
+      "effect": 4000,
+      "stack": 300,
+      "behaviorId": "equip",
+      "tags": [
+        "name:天神的荣光"
+      ]
+    },
+    {
+      "templateId": "arm_df_4f625522",
+      "name": "皮鞋",
+      "kind": "DF",
+      "effect": 25,
+      "stack": 30,
+      "behaviorId": "equip",
+      "tags": [
+        "name:皮鞋"
+      ]
+    },
+    {
+      "templateId": "arm_df_50de732d",
+      "name": "[数据删除]",
+      "kind": "DF",
+      "effect": 8888,
+      "stack": 8888,
+      "flags": [
+        "M",
+        "m"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:[数据删除]"
+      ]
+    },
+    {
+      "templateId": "arm_df_52908afc",
+      "name": "幻之靴",
+      "kind": "DF",
+      "effect": 70,
+      "stack": 40,
+      "behaviorId": "equip",
+      "tags": [
+        "name:幻之靴"
+      ]
+    },
+    {
+      "templateId": "arm_df_58738684",
+      "name": "脸",
+      "kind": "DF",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "equip",
+      "tags": [
+        "name:脸"
+      ]
+    },
+    {
+      "templateId": "arm_df_5d734a17",
+      "name": "人字拖",
+      "kind": "DF",
+      "effect": 2,
+      "stack": 5,
+      "behaviorId": "equip",
+      "tags": [
+        "name:人字拖"
+      ]
+    },
+    {
+      "templateId": "arm_df_638b8d19",
+      "name": "少女的高筒靴",
+      "kind": "DF",
+      "effect": 888,
+      "stack": 888,
+      "flags": [
+        "m"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:少女的高筒靴"
+      ]
+    },
+    {
+      "templateId": "arm_df_6b518353",
+      "name": "军靴",
+      "kind": "DF",
+      "effect": 25,
+      "stack": 10,
+      "flags": [
+        "c"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:军靴"
+      ]
+    },
+    {
+      "templateId": "arm_df_7351d097",
+      "name": "✦✦✦烈永火",
+      "kind": "DF",
+      "effect": 200,
+      "stack": 50,
+      "flags": [
+        "M"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:✦✦✦烈永火"
+      ]
+    },
+    {
+      "templateId": "arm_df_73da0596",
+      "name": "电子狐狸尾巴",
+      "kind": "DF",
+      "effect": 360,
+      "stack": 220,
+      "flags": [
+        "Z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:电子狐狸尾巴"
+      ]
+    },
+    {
+      "templateId": "arm_df_743f4733",
+      "name": "长筒袜",
+      "kind": "DF",
+      "effect": 20,
+      "stack": 20,
+      "flags": [
+        "Z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:长筒袜"
+      ]
+    },
+    {
+      "templateId": "arm_df_78b99e44",
+      "name": "★华永火★",
+      "kind": "DF",
+      "effect": 200,
+      "stack": 100,
+      "flags": [
+        "M",
+        "Z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:★华永火★"
+      ]
+    },
+    {
+      "templateId": "arm_df_7a757dc9",
+      "name": "高跟鞋",
+      "kind": "DF",
+      "effect": 35,
+      "stack": 2,
+      "behaviorId": "equip",
+      "tags": [
+        "name:高跟鞋"
+      ]
+    },
+    {
+      "templateId": "arm_df_7f4f9a59",
+      "name": "运动鞋",
+      "kind": "DF",
+      "effect": 25,
+      "stack": 50,
+      "behaviorId": "equip",
+      "tags": [
+        "name:运动鞋"
+      ]
+    },
+    {
+      "templateId": "arm_df_84926fd9",
+      "name": "旱冰鞋",
+      "kind": "DF",
+      "effect": 15,
+      "stack": 5,
+      "behaviorId": "equip",
+      "tags": [
+        "name:旱冰鞋"
+      ]
+    },
+    {
+      "templateId": "arm_df_84a1faff",
+      "name": "反制遮蔽装置",
+      "kind": "DF",
+      "effect": 360,
+      "stack": 220,
+      "flags": [
+        "b"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:反制遮蔽装置"
+      ]
+    },
+    {
+      "templateId": "arm_df_84dbeaec",
+      "name": "杏仁豆腐模样的长筒靴",
+      "kind": "DF",
+      "effect": 333,
+      "stack": 333,
+      "flags": [
+        "q",
+        "E"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:杏仁豆腐模样的长筒靴"
+      ]
+    },
+    {
+      "templateId": "arm_df_89d32b49",
+      "name": "迷彩军裤",
+      "kind": "DF",
+      "effect": 300,
+      "stack": 80,
+      "behaviorId": "equip",
+      "tags": [
+        "name:迷彩军裤"
+      ]
+    },
+    {
+      "templateId": "arm_df_8c068dd1",
+      "name": "☆黑丝☆",
+      "kind": "DF",
+      "effect": 40,
+      "stack": 15,
+      "flags": [
+        "l"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:☆黑丝☆"
+      ]
+    },
+    {
+      "templateId": "arm_df_8d67ae9f",
+      "name": "硬汉的灵敏",
+      "kind": "DF",
+      "effect": 700,
+      "stack": 180,
+      "behaviorId": "equip",
+      "tags": [
+        "name:硬汉的灵敏"
+      ]
+    },
+    {
+      "templateId": "arm_df_8e8a7707",
+      "name": "华贵长裙",
+      "kind": "DF",
+      "effect": 200,
+      "stack": 80,
+      "behaviorId": "equip",
+      "tags": [
+        "name:华贵长裙"
+      ]
+    },
+    {
+      "templateId": "arm_df_9386a42b",
+      "name": "真猎人的倔强",
+      "kind": "DF",
+      "effect": 80,
+      "stack": 80,
+      "behaviorId": "equip",
+      "tags": [
+        "name:真猎人的倔强"
+      ]
+    },
+    {
+      "templateId": "arm_df_953c8f8c",
+      "name": "《小黄的行军靴》",
+      "kind": "DF",
+      "effect": 70,
+      "stack": 100,
+      "behaviorId": "equip",
+      "tags": [
+        "name:《小黄的行军靴》"
+      ]
+    },
+    {
+      "templateId": "arm_df_9692fb43",
+      "name": "钉鞋",
+      "kind": "DF",
+      "effect": 10,
+      "stack": 5,
+      "flags": [
+        "c",
+        "l"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:钉鞋"
+      ]
+    },
+    {
+      "templateId": "arm_df_9838050a",
+      "name": "高级学生跑鞋『凄舞』",
+      "kind": "DF",
+      "effect": 2000,
+      "stack": 150,
+      "flags": [
+        "m"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:高级学生跑鞋『凄舞』"
+      ]
+    },
+    {
+      "templateId": "arm_df_993b5c23",
+      "name": "运动鞋",
+      "kind": "DF",
+      "effect": 35,
+      "stack": 10,
+      "behaviorId": "equip",
+      "tags": [
+        "name:运动鞋"
+      ]
+    },
+    {
+      "templateId": "arm_df_9bd08eb2",
+      "name": "化学强化战靴",
+      "kind": "DF",
+      "effect": 1200,
+      "stack": 150,
+      "flags": [
+        "M"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:化学强化战靴"
+      ]
+    },
+    {
+      "templateId": "arm_df_9ea114ea",
+      "name": "黑色布鞋",
+      "kind": "DF",
+      "effect": 18,
+      "stack": 21,
+      "behaviorId": "equip",
+      "tags": [
+        "name:黑色布鞋"
+      ]
+    },
+    {
+      "templateId": "arm_df_9fc39745",
+      "name": "《小黄的行军靴》",
+      "kind": "DF",
+      "effect": 30,
+      "stack": 30,
+      "behaviorId": "equip",
+      "tags": [
+        "name:《小黄的行军靴》"
+      ]
+    },
+    {
+      "templateId": "arm_df_a58edee6",
+      "name": "神启之羽翼",
+      "kind": "DF",
+      "effect": 100,
+      "stack": 100,
+      "flags": [
+        "M",
+        "H"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:神启之羽翼"
+      ]
+    },
+    {
+      "templateId": "arm_df_a6af3563",
+      "name": "钉鞋",
+      "kind": "DF",
+      "effect": 40,
+      "stack": 5,
+      "behaviorId": "equip",
+      "tags": [
+        "name:钉鞋"
+      ]
+    },
+    {
+      "templateId": "arm_df_b047945c",
+      "name": "女式皮鞋",
+      "kind": "DF",
+      "effect": 640,
+      "stack": 50,
+      "behaviorId": "equip",
+      "tags": [
+        "name:女式皮鞋"
+      ]
+    },
+    {
+      "templateId": "arm_df_b3860427",
+      "name": "魔法力场",
+      "kind": "DF",
+      "effect": 300,
+      "stack": 350,
+      "flags": [
+        "Z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:魔法力场"
+      ]
+    },
+    {
+      "templateId": "arm_df_b98d9509",
+      "name": "篮球鞋",
+      "kind": "DF",
+      "effect": 35,
+      "stack": 15,
+      "behaviorId": "equip",
+      "tags": [
+        "name:篮球鞋"
+      ]
+    },
+    {
+      "templateId": "arm_df_ba0e436d",
+      "name": "绝缘胶鞋",
+      "kind": "DF",
+      "effect": 60,
+      "stack": 10,
+      "flags": [
+        "E"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:绝缘胶鞋"
+      ]
+    },
+    {
+      "templateId": "arm_df_ba74d116",
+      "name": "节操",
+      "kind": "DF",
+      "effect": 120,
+      "stack": 5,
+      "behaviorId": "equip",
+      "tags": [
+        "name:节操"
+      ]
+    },
+    {
+      "templateId": "arm_df_bbcbb444",
+      "name": "小五拖鞋",
+      "kind": "DF",
+      "effect": 55,
+      "stack": 55,
+      "behaviorId": "equip",
+      "tags": [
+        "name:小五拖鞋"
+      ]
+    },
+    {
+      "templateId": "arm_df_bbcdb069",
+      "name": "新华里的皮鞋",
+      "kind": "DF",
+      "effect": 120,
+      "stack": 80,
+      "flags": [
+        "c"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:新华里的皮鞋"
+      ]
+    },
+    {
+      "templateId": "arm_df_bc8d0d1a",
+      "name": "永恒之靴",
+      "kind": "DF",
+      "effect": 80,
+      "stack": 30,
+      "behaviorId": "equip",
+      "tags": [
+        "name:永恒之靴"
+      ]
+    },
+    {
+      "templateId": "arm_df_bd0fca87",
+      "name": "黑色布鞋",
+      "kind": "DF",
+      "effect": 800,
+      "stack": 21,
+      "behaviorId": "equip",
+      "tags": [
+        "name:黑色布鞋"
+      ]
+    },
+    {
+      "templateId": "arm_df_c6ef9174",
+      "name": "☾真永火☽",
+      "kind": "DF",
+      "effect": 500,
+      "stack": 500,
+      "flags": [
+        "M",
+        "Z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:☾真永火☽"
+      ]
+    },
+    {
+      "templateId": "arm_df_cdc9fd64",
+      "name": "光坂高校校裤",
+      "kind": "DF",
+      "effect": 22,
+      "stack": 22,
+      "behaviorId": "equip",
+      "tags": [
+        "name:光坂高校校裤"
+      ]
+    },
+    {
+      "templateId": "arm_df_ce4025b9",
+      "name": "女式运动鞋",
+      "kind": "DF",
+      "effect": 640,
+      "stack": 50,
+      "behaviorId": "equip",
+      "tags": [
+        "name:女式运动鞋"
+      ]
+    },
+    {
+      "templateId": "arm_df_d33ad9de",
+      "name": "■胶冻的跑鞋■",
+      "kind": "DF",
+      "effect": 1700,
+      "stack": 300,
+      "flags": [
+        "a"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:■胶冻的跑鞋■"
+      ]
+    },
+    {
+      "templateId": "arm_df_da6ea6d4",
+      "name": "性感的高跟鞋",
+      "kind": "DF",
+      "effect": 5,
+      "stack": 10,
+      "flags": [
+        "l"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:性感的高跟鞋"
+      ]
+    },
+    {
+      "templateId": "arm_df_e1e72b7e",
+      "name": "活力之靴",
+      "kind": "DF",
+      "effect": 180,
+      "stack": 80,
+      "behaviorId": "equip",
+      "tags": [
+        "name:活力之靴"
+      ]
+    },
+    {
+      "templateId": "arm_df_e534bb31",
+      "name": "◆永火",
+      "kind": "DF",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "M"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:◆永火"
+      ]
+    },
+    {
+      "templateId": "arm_df_e559f481",
+      "name": "大铁球",
+      "kind": "DF",
+      "effect": 320,
+      "stack": 600,
+      "flags": [
+        "Z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:大铁球"
+      ]
+    },
+    {
+      "templateId": "arm_df_e5d0f0fb",
+      "name": "蓝蓝路的大鞋",
+      "kind": "DF",
+      "effect": 100,
+      "stack": 25,
+      "flags": [
+        "E"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:蓝蓝路的大鞋"
+      ]
+    },
+    {
+      "templateId": "arm_df_e60dc5f7",
+      "name": "神之步伐",
+      "kind": "DF",
+      "effect": 888,
+      "stack": 888,
+      "flags": [
+        "m"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:神之步伐"
+      ]
+    },
+    {
+      "templateId": "arm_df_e929eb78",
+      "name": "◆◆◆永火",
+      "kind": "DF",
+      "effect": 50,
+      "stack": 1,
+      "flags": [
+        "M"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:◆◆◆永火"
+      ]
+    },
+    {
+      "templateId": "arm_df_eaa30e19",
+      "name": "【数据护膝】",
+      "kind": "DF",
+      "effect": 360,
+      "stack": 200,
+      "behaviorId": "equip",
+      "tags": [
+        "name:【数据护膝】"
+      ]
+    },
+    {
+      "templateId": "arm_df_ed757036",
+      "name": "高阶督军的战靴",
+      "kind": "DF",
+      "effect": 500,
+      "stack": 180,
+      "behaviorId": "equip",
+      "tags": [
+        "name:高阶督军的战靴"
+      ]
+    },
+    {
+      "templateId": "arm_df_efafa1c7",
+      "name": "洁白羽翼",
+      "kind": "DF",
+      "effect": 4000,
+      "stack": 300,
+      "behaviorId": "equip",
+      "tags": [
+        "name:洁白羽翼"
+      ]
+    },
+    {
+      "templateId": "arm_df_f1a89bac",
+      "name": "小马的腿",
+      "kind": "DF",
+      "effect": 120,
+      "stack": 80,
+      "behaviorId": "equip",
+      "tags": [
+        "name:小马的腿"
+      ]
+    },
+    {
+      "templateId": "arm_df_f27a6eeb",
+      "name": "海鲜之力",
+      "kind": "DF",
+      "effect": 160,
+      "stack": 80,
+      "behaviorId": "equip",
+      "tags": [
+        "name:海鲜之力"
+      ]
+    },
+    {
+      "templateId": "arm_df_f2ac5a80",
+      "name": "军靴",
+      "kind": "DF",
+      "effect": 15,
+      "stack": 20,
+      "behaviorId": "equip",
+      "tags": [
+        "name:军靴"
+      ]
+    },
+    {
+      "templateId": "arm_df_f5ff849f",
+      "name": "空军马裤",
+      "kind": "DF",
+      "effect": 2333,
+      "stack": 300,
+      "flags": [
+        "Z",
+        "a"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:空军马裤"
+      ]
+    },
+    {
+      "templateId": "arm_df_f9748c89",
+      "name": "☆军靴☆",
+      "kind": "DF",
+      "effect": 75,
+      "stack": 15,
+      "flags": [
+        "D"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:☆军靴☆"
+      ]
+    },
+    {
+      "templateId": "arm_df_f_00986f81",
+      "name": "奥术盔甲F - 霜",
+      "kind": "DF",
+      "effect": 1444,
+      "stack": 3000,
+      "behaviorId": "equip",
+      "tags": [
+        "name:奥术盔甲F - 霜"
+      ]
+    },
+    {
+      "templateId": "arm_df_f_04d81ec1",
+      "name": "奥术盔甲F - 炎",
+      "kind": "DF",
+      "effect": 1444,
+      "stack": 3000,
+      "behaviorId": "equip",
+      "tags": [
+        "name:奥术盔甲F - 炎"
+      ]
+    },
+    {
+      "templateId": "arm_df_f_07001495",
+      "name": "黑曲装备F-改",
+      "kind": "DF",
+      "effect": 2333,
+      "stack": 233,
+      "flags": [
+        "M"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:黑曲装备F-改"
+      ]
+    },
+    {
+      "templateId": "arm_df_f_26777230",
+      "name": "妖精幻象装备F",
+      "kind": "DF",
+      "effect": 1000,
+      "stack": 500,
+      "flags": [
+        "M"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:妖精幻象装备F"
+      ]
+    },
+    {
+      "templateId": "arm_df_f_57a1b8c0",
+      "name": "冰炎盔甲F",
+      "kind": "DF",
+      "effect": 4000,
+      "stack": 3300,
+      "flags": [
+        "b"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:冰炎盔甲F"
+      ]
+    },
+    {
+      "templateId": "arm_df_f_c40c6518",
+      "name": "英雄战甲F模样的杏仁豆腐",
+      "kind": "DF",
+      "effect": 500,
+      "stack": 300,
+      "flags": [
+        "a"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:英雄战甲F模样的杏仁豆腐"
+      ]
+    },
+    {
+      "templateId": "arm_df_f_d2346a1e",
+      "name": "武神战甲F",
+      "kind": "DF",
+      "effect": 2000,
+      "stack": 300,
+      "behaviorId": "equip",
+      "tags": [
+        "name:武神战甲F"
+      ]
+    },
+    {
+      "templateId": "arm_df_f_e3a2293e",
+      "name": "实验装甲F",
+      "kind": "DF",
+      "effect": 60,
+      "stack": 1,
+      "behaviorId": "equip",
+      "tags": [
+        "name:实验装甲F"
+      ]
+    },
+    {
+      "templateId": "arm_df_f_eee4db3d",
+      "name": "黑曲装备F",
+      "kind": "DF",
+      "effect": 233,
+      "stack": 300,
+      "flags": [
+        "z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:黑曲装备F"
+      ]
+    },
+    {
+      "templateId": "arm_df_f_fb37bcc6",
+      "name": "英雄战甲F",
+      "kind": "DF",
+      "effect": 500,
+      "stack": 300,
+      "flags": [
+        "a"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:英雄战甲F"
+      ]
+    },
+    {
+      "templateId": "arm_df_fa8c1e0c",
+      "name": "吉祥物",
+      "kind": "DF",
+      "effect": 1,
+      "stack": 10000,
+      "flags": [
+        "m"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:吉祥物"
+      ]
+    },
+    {
+      "templateId": "arm_df_fb891171",
+      "name": "幻之靴",
+      "kind": "DF",
+      "effect": 80,
+      "stack": 40,
+      "behaviorId": "equip",
+      "tags": [
+        "name:幻之靴"
+      ]
+    },
+    {
+      "templateId": "arm_df_fbb5f097",
+      "name": "轮椅",
+      "kind": "DF",
+      "effect": 99,
+      "stack": -1,
+      "behaviorId": "equip",
+      "tags": [
+        "name:轮椅"
+      ]
+    },
+    {
+      "templateId": "arm_df_fc6a4920",
+      "name": "职人的满足",
+      "kind": "DF",
+      "effect": 888,
+      "stack": 888,
+      "flags": [
+        "m"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:职人的满足"
+      ]
+    },
+    {
+      "templateId": "arm_df_fda3f10b",
+      "name": "重型履带",
+      "kind": "DF",
+      "effect": 400,
+      "stack": 180,
+      "behaviorId": "equip",
+      "tags": [
+        "name:重型履带"
+      ]
+    },
+    {
+      "templateId": "arm_df_fef5b5f9",
+      "name": "☆胶鞋☆",
+      "kind": "DF",
+      "effect": 25,
+      "stack": 10,
+      "flags": [
+        "E"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:☆胶鞋☆"
+      ]
+    },
+    {
+      "templateId": "arm_df_iop_t4_c63d9e9e",
+      "name": "■IOP T4外骨骼■",
+      "kind": "DF",
+      "effect": 1700,
+      "stack": 300,
+      "flags": [
+        "a"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:■IOP T4外骨骼■"
+      ]
+    },
+    {
+      "templateId": "arm_df_megui_212debbb",
+      "name": "MeGUI",
+      "kind": "DF",
+      "effect": 2333,
+      "stack": 300,
+      "flags": [
+        "a"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:MeGUI"
+      ]
+    },
+    {
+      "templateId": "arm_df_nevi_im_87b0d369",
+      "name": "Nevi’im",
+      "kind": "DF",
+      "effect": 3000,
+      "stack": 300,
+      "flags": [
+        "a",
+        "x"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:Nevi’im"
+      ]
+    },
+    {
+      "templateId": "arm_df_strike_unit_c59cd33d",
+      "name": "★Strike Unit★",
+      "kind": "DF",
+      "effect": 120,
+      "stack": 40,
+      "flags": [
+        "R",
+        "c"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:★Strike Unit★"
+      ]
+    },
+    {
+      "templateId": "arm_dh04_6fba0fe5",
+      "name": "曾经的荣光-晦暗",
+      "kind": "DH04",
+      "effect": 193,
+      "stack": 4,
+      "behaviorId": "equip",
+      "tags": [
+        "name:曾经的荣光-晦暗"
+      ]
+    },
+    {
+      "templateId": "arm_dh_0253a7fd",
+      "name": "■胶冻的兜帽■",
+      "kind": "DH",
+      "effect": 1200,
+      "stack": 300,
+      "flags": [
+        "D",
+        "F"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:■胶冻的兜帽■"
+      ]
+    },
+    {
+      "templateId": "arm_dh_052552a8",
+      "name": "面具",
+      "kind": "DH",
+      "effect": 4,
+      "stack": 5,
+      "behaviorId": "equip",
+      "tags": [
+        "name:面具"
+      ]
+    },
+    {
+      "templateId": "arm_dh_05998d65",
+      "name": "围巾",
+      "kind": "DH",
+      "effect": 3,
+      "stack": 20,
+      "behaviorId": "equip",
+      "tags": [
+        "name:围巾"
+      ]
+    },
+    {
+      "templateId": "arm_dh_07443398",
+      "name": "防灾头巾",
+      "kind": "DH",
+      "effect": 60,
+      "stack": 10,
+      "flags": [
+        "F"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:防灾头巾"
+      ]
+    },
+    {
+      "templateId": "arm_dh_0799f538",
+      "name": "炮盾",
+      "kind": "DH",
+      "effect": 400,
+      "stack": 180,
+      "flags": [
+        "D"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:炮盾"
+      ]
+    },
+    {
+      "templateId": "arm_dh_0972902b",
+      "name": "鼓舞士气的头带",
+      "kind": "DH",
+      "effect": 75,
+      "stack": 100,
+      "behaviorId": "equip",
+      "tags": [
+        "name:鼓舞士气的头带"
+      ]
+    },
+    {
+      "templateId": "arm_dh_0a442bca",
+      "name": "防毒面具",
+      "kind": "DH",
+      "effect": 120,
+      "stack": 10,
+      "flags": [
+        "q"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:防毒面具"
+      ]
+    },
+    {
+      "templateId": "arm_dh_0b48d793",
+      "name": "粉红双球发饰",
+      "kind": "DH",
+      "effect": 640,
+      "stack": 50,
+      "behaviorId": "equip",
+      "tags": [
+        "name:粉红双球发饰"
+      ]
+    },
+    {
+      "templateId": "arm_dh_0c797c5c",
+      "name": "飞翼发卡",
+      "kind": "DH",
+      "effect": 480,
+      "stack": 60,
+      "flags": [
+        "Z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:飞翼发卡"
+      ]
+    },
+    {
+      "templateId": "arm_dh_0ff51e48",
+      "name": "厨师帽",
+      "kind": "DH",
+      "effect": 50,
+      "stack": 7,
+      "behaviorId": "equip",
+      "tags": [
+        "name:厨师帽"
+      ]
+    },
+    {
+      "templateId": "arm_dh_11d49903",
+      "name": "毛茸茸的耳朵！",
+      "kind": "DH",
+      "effect": 480,
+      "stack": 440,
+      "flags": [
+        "Z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:毛茸茸的耳朵！"
+      ]
+    },
+    {
+      "templateId": "arm_dh_13169a80",
+      "name": "防毒面具",
+      "kind": "DH",
+      "effect": 50,
+      "stack": 15,
+      "flags": [
+        "q"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:防毒面具"
+      ]
+    },
+    {
+      "templateId": "arm_dh_154abb21",
+      "name": "『小毬的草帽挂件』",
+      "kind": "DH",
+      "effect": 80,
+      "stack": 80,
+      "flags": [
+        "z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:『小毬的草帽挂件』"
+      ]
+    },
+    {
+      "templateId": "arm_dh_15d3ad91",
+      "name": "◆◆◆埋火",
+      "kind": "DH",
+      "effect": 50,
+      "stack": 1,
+      "flags": [
+        "A"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:◆◆◆埋火"
+      ]
+    },
+    {
+      "templateId": "arm_dh_1bf51bff",
+      "name": "白色眼罩",
+      "kind": "DH",
+      "effect": 640,
+      "stack": 50,
+      "behaviorId": "equip",
+      "tags": [
+        "name:白色眼罩"
+      ]
+    },
+    {
+      "templateId": "arm_dh_1d5d3156",
+      "name": "黄色的骑行头盔",
+      "kind": "DH",
+      "effect": 25,
+      "stack": 50,
+      "behaviorId": "equip",
+      "tags": [
+        "name:黄色的骑行头盔"
+      ]
+    },
+    {
+      "templateId": "arm_dh_21e4b7cd",
+      "name": "精神界面",
+      "kind": "DH",
+      "effect": 30,
+      "stack": 15,
+      "flags": [
+        "F"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:精神界面"
+      ]
+    },
+    {
+      "templateId": "arm_dh_2b9aef62",
+      "name": "隔音头盔",
+      "kind": "DH",
+      "effect": 45,
+      "stack": 15,
+      "flags": [
+        "W"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:隔音头盔"
+      ]
+    },
+    {
+      "templateId": "arm_dh_2dba670d",
+      "name": "☆军用头盔☆",
+      "kind": "DH",
+      "effect": 75,
+      "stack": 15,
+      "flags": [
+        "C"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:☆军用头盔☆"
+      ]
+    },
+    {
+      "templateId": "arm_dh_30bc2c1f",
+      "name": "✦烈埋火",
+      "kind": "DH",
+      "effect": 50,
+      "stack": 5,
+      "flags": [
+        "A"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:✦烈埋火"
+      ]
+    },
+    {
+      "templateId": "arm_dh_3176074a",
+      "name": "灼眼头盔",
+      "kind": "DH",
+      "effect": 601,
+      "stack": 15,
+      "flags": [
+        "Z",
+        "U",
+        "C"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:灼眼头盔"
+      ]
+    },
+    {
+      "templateId": "arm_dh_32326be1",
+      "name": "☆钢盔☆",
+      "kind": "DH",
+      "effect": 40,
+      "stack": 25,
+      "flags": [
+        "G"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:☆钢盔☆"
+      ]
+    },
+    {
+      "templateId": "arm_dh_340371ee",
+      "name": "头巾",
+      "kind": "DH",
+      "effect": 30,
+      "stack": 5,
+      "behaviorId": "equip",
+      "tags": [
+        "name:头巾"
+      ]
+    },
+    {
+      "templateId": "arm_dh_3480bf02",
+      "name": "电焊面具",
+      "kind": "DH",
+      "effect": 35,
+      "stack": 25,
+      "flags": [
+        "U"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:电焊面具"
+      ]
+    },
+    {
+      "templateId": "arm_dh_34c403da",
+      "name": "职人的搞头",
+      "kind": "DH",
+      "effect": 888,
+      "stack": 888,
+      "flags": [
+        "F"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:职人的搞头"
+      ]
+    },
+    {
+      "templateId": "arm_dh_36c7301e",
+      "name": "蛇发饰",
+      "kind": "DH",
+      "effect": 125,
+      "stack": 15,
+      "flags": [
+        "c"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:蛇发饰"
+      ]
+    },
+    {
+      "templateId": "arm_dh_37752baf",
+      "name": "阿婆主的点击量",
+      "kind": "DH",
+      "effect": 888,
+      "stack": 888,
+      "flags": [
+        "K",
+        "D",
+        "F"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:阿婆主的点击量"
+      ]
+    },
+    {
+      "templateId": "arm_dh_39db441d",
+      "name": "电焊面具",
+      "kind": "DH",
+      "effect": 35,
+      "stack": 25,
+      "behaviorId": "equip",
+      "tags": [
+        "name:电焊面具"
+      ]
+    },
+    {
+      "templateId": "arm_dh_3a02f13b",
+      "name": "防毒面具",
+      "kind": "DH",
+      "effect": 15,
+      "stack": 12,
+      "flags": [
+        "q"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:防毒面具"
+      ]
+    },
+    {
+      "templateId": "arm_dh_3a591c62",
+      "name": "围巾",
+      "kind": "DH",
+      "effect": 30,
+      "stack": 20,
+      "flags": [
+        "I"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:围巾"
+      ]
+    },
+    {
+      "templateId": "arm_dh_43e44242",
+      "name": "安全帽",
+      "kind": "DH",
+      "effect": 35,
+      "stack": 10,
+      "flags": [
+        "C"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:安全帽"
+      ]
+    },
+    {
+      "templateId": "arm_dh_4469640c",
+      "name": "八咫镜",
+      "kind": "DH",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "b"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:八咫镜"
+      ]
+    },
+    {
+      "templateId": "arm_dh_45780d58",
+      "name": "安全帽",
+      "kind": "DH",
+      "effect": 30,
+      "stack": 20,
+      "behaviorId": "equip",
+      "tags": [
+        "name:安全帽"
+      ]
+    },
+    {
+      "templateId": "arm_dh_4a663ddc",
+      "name": "杨叔的眼镜",
+      "kind": "DH",
+      "effect": 100,
+      "stack": 25,
+      "flags": [
+        "M"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:杨叔的眼镜"
+      ]
+    },
+    {
+      "templateId": "arm_dh_4a6a67fd",
+      "name": "琪露诺的胖次",
+      "kind": "DH",
+      "effect": 1,
+      "stack": 50,
+      "flags": [
+        "a",
+        "I"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:琪露诺的胖次"
+      ]
+    },
+    {
+      "templateId": "arm_dh_4da54841",
+      "name": "全息幻象的虚拟头带",
+      "kind": "DH",
+      "effect": 75,
+      "stack": 100,
+      "behaviorId": "equip",
+      "tags": [
+        "name:全息幻象的虚拟头带"
+      ]
+    },
+    {
+      "templateId": "arm_dh_4e936371",
+      "name": "★华埋火★",
+      "kind": "DH",
+      "effect": 200,
+      "stack": 100,
+      "flags": [
+        "B",
+        "Z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:★华埋火★"
+      ]
+    },
+    {
+      "templateId": "arm_dh_515393f0",
+      "name": "身份遮蔽装置",
+      "kind": "DH",
+      "effect": 360,
+      "stack": 220,
+      "flags": [
+        "m"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:身份遮蔽装置"
+      ]
+    },
+    {
+      "templateId": "arm_dh_557cabf9",
+      "name": "永恒之盔",
+      "kind": "DH",
+      "effect": 80,
+      "stack": 30,
+      "behaviorId": "equip",
+      "tags": [
+        "name:永恒之盔"
+      ]
+    },
+    {
+      "templateId": "arm_dh_563d24d8",
+      "name": "防毒面具",
+      "kind": "DH",
+      "effect": 80,
+      "stack": 10,
+      "flags": [
+        "q"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:防毒面具"
+      ]
+    },
+    {
+      "templateId": "arm_dh_5ae07c1d",
+      "name": "真猎人的坚持",
+      "kind": "DH",
+      "effect": 80,
+      "stack": 80,
+      "behaviorId": "equip",
+      "tags": [
+        "name:真猎人的坚持"
+      ]
+    },
+    {
+      "templateId": "arm_dh_5f3667bc",
+      "name": "真-红色的发圈",
+      "kind": "DH",
+      "effect": 500,
+      "stack": 150,
+      "flags": [
+        "K",
+        "G"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:真-红色的发圈"
+      ]
+    },
+    {
+      "templateId": "arm_dh_6084ae14",
+      "name": "战斗力指示器",
+      "kind": "DH",
+      "effect": 76,
+      "stack": 54,
+      "flags": [
+        "c"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:战斗力指示器"
+      ]
+    },
+    {
+      "templateId": "arm_dh_622608a7",
+      "name": "兔耳頭带",
+      "kind": "DH",
+      "effect": 10,
+      "stack": 5,
+      "flags": [
+        "l"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:兔耳頭带"
+      ]
+    },
+    {
+      "templateId": "arm_dh_62d5cd1b",
+      "name": "节操",
+      "kind": "DH",
+      "effect": 120,
+      "stack": 5,
+      "behaviorId": "equip",
+      "tags": [
+        "name:节操"
+      ]
+    },
+    {
+      "templateId": "arm_dh_63e0d818",
+      "name": "墨镜",
+      "kind": "DH",
+      "effect": 25,
+      "stack": 30,
+      "behaviorId": "equip",
+      "tags": [
+        "name:墨镜"
+      ]
+    },
+    {
+      "templateId": "arm_dh_641291a2",
+      "name": "红色的发圈",
+      "kind": "DH",
+      "effect": 37,
+      "stack": 17,
+      "behaviorId": "equip",
+      "tags": [
+        "name:红色的发圈"
+      ]
+    },
+    {
+      "templateId": "arm_dh_647ea620",
+      "name": "永恒之盔",
+      "kind": "DH",
+      "effect": 70,
+      "stack": 20,
+      "behaviorId": "equip",
+      "tags": [
+        "name:永恒之盔"
+      ]
+    },
+    {
+      "templateId": "arm_dh_6650ef32",
+      "name": "【执行官头盔-改】",
+      "kind": "DH",
+      "effect": 1500,
+      "stack": 120,
+      "behaviorId": "equip",
+      "tags": [
+        "name:【执行官头盔-改】"
+      ]
+    },
+    {
+      "templateId": "arm_dh_687e481c",
+      "name": "兔耳頭带",
+      "kind": "DH",
+      "effect": 10,
+      "stack": 5,
+      "behaviorId": "equip",
+      "tags": [
+        "name:兔耳頭带"
+      ]
+    },
+    {
+      "templateId": "arm_dh_69df6724",
+      "name": "项圈",
+      "kind": "DH",
+      "effect": 100,
+      "stack": 12,
+      "behaviorId": "equip",
+      "tags": [
+        "name:项圈"
+      ]
+    },
+    {
+      "templateId": "arm_dh_6b7df1e0",
+      "name": "通信装置",
+      "kind": "DH",
+      "effect": 888,
+      "stack": 888,
+      "flags": [
+        "P",
+        "D",
+        "F"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:通信装置"
+      ]
+    },
+    {
+      "templateId": "arm_dh_6b84ca8d",
+      "name": "太阳镜",
+      "kind": "DH",
+      "effect": 25,
+      "stack": 10,
+      "flags": [
+        "U"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:太阳镜"
+      ]
+    },
+    {
+      "templateId": "arm_dh_744739c5",
+      "name": "☼埋火☼",
+      "kind": "DH",
+      "effect": 3000,
+      "stack": 3000,
+      "flags": [
+        "B",
+        "Z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:☼埋火☼"
+      ]
+    },
+    {
+      "templateId": "arm_dh_7745d0aa",
+      "name": "《小黄的草帽》",
+      "kind": "DH",
+      "effect": 50,
+      "stack": 70,
+      "behaviorId": "equip",
+      "tags": [
+        "name:《小黄的草帽》"
+      ]
+    },
+    {
+      "templateId": "arm_dh_7967518b",
+      "name": "天神的荣光",
+      "kind": "DH",
+      "effect": 4000,
+      "stack": 300,
+      "behaviorId": "equip",
+      "tags": [
+        "name:天神的荣光"
+      ]
+    },
+    {
+      "templateId": "arm_dh_7c889043",
+      "name": "狐狸耳朵？",
+      "kind": "DH",
+      "effect": 60,
+      "stack": 20,
+      "flags": [
+        "Z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:狐狸耳朵？"
+      ]
+    },
+    {
+      "templateId": "arm_dh_7f79a9e9",
+      "name": "安全帽",
+      "kind": "DH",
+      "effect": 30,
+      "stack": 20,
+      "flags": [
+        "P"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:安全帽"
+      ]
+    },
+    {
+      "templateId": "arm_dh_8413e7d6",
+      "name": "战术钢盔",
+      "kind": "DH",
+      "effect": 300,
+      "stack": 80,
+      "flags": [
+        "G",
+        "D"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:战术钢盔"
+      ]
+    },
+    {
+      "templateId": "arm_dh_84e146ff",
+      "name": "幻之盔",
+      "kind": "DH",
+      "effect": 80,
+      "stack": 40,
+      "behaviorId": "equip",
+      "tags": [
+        "name:幻之盔"
+      ]
+    },
+    {
+      "templateId": "arm_dh_858e4bf8",
+      "name": "【鱼形发卡】",
+      "kind": "DH",
+      "effect": 1200,
+      "stack": 300,
+      "flags": [
+        "D",
+        "F"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:【鱼形发卡】"
+      ]
+    },
+    {
+      "templateId": "arm_dh_8ba66b8e",
+      "name": "青蛙发卡",
+      "kind": "DH",
+      "effect": 125,
+      "stack": 15,
+      "flags": [
+        "I"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:青蛙发卡"
+      ]
+    },
+    {
+      "templateId": "arm_dh_8c34b3a8",
+      "name": "脸",
+      "kind": "DH",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "equip",
+      "tags": [
+        "name:脸"
+      ]
+    },
+    {
+      "templateId": "arm_dh_8c7c132c",
+      "name": "太阳眼镜",
+      "kind": "DH",
+      "effect": 66,
+      "stack": 3,
+      "flags": [
+        "U"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:太阳眼镜"
+      ]
+    },
+    {
+      "templateId": "arm_dh_8e3d6407",
+      "name": "新八的眼镜",
+      "kind": "DH",
+      "effect": 88,
+      "stack": 88,
+      "behaviorId": "equip",
+      "tags": [
+        "name:新八的眼镜"
+      ]
+    },
+    {
+      "templateId": "arm_dh_8e828e06",
+      "name": "棒球帽",
+      "kind": "DH",
+      "effect": 36,
+      "stack": 8,
+      "flags": [
+        "C"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:棒球帽"
+      ]
+    },
+    {
+      "templateId": "arm_dh_930cc588",
+      "name": "珍珠头盔",
+      "kind": "DH",
+      "effect": 360,
+      "stack": 180,
+      "flags": [
+        "K",
+        "D",
+        "a"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:珍珠头盔"
+      ]
+    },
+    {
+      "templateId": "arm_dh_93280774",
+      "name": "寂寞",
+      "kind": "DH",
+      "effect": 76,
+      "stack": 5,
+      "behaviorId": "equip",
+      "tags": [
+        "name:寂寞"
+      ]
+    },
+    {
+      "templateId": "arm_dh_933a4dc1",
+      "name": "法老之眼",
+      "kind": "DH",
+      "effect": 160,
+      "stack": 80,
+      "behaviorId": "equip",
+      "tags": [
+        "name:法老之眼"
+      ]
+    },
+    {
+      "templateId": "arm_dh_951c4164",
+      "name": "神之远见",
+      "kind": "DH",
+      "effect": 888,
+      "stack": 888,
+      "flags": [
+        "G",
+        "F"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:神之远见"
+      ]
+    },
+    {
+      "templateId": "arm_dh_96b529a9",
+      "name": "忠诚与慷慨",
+      "kind": "DH",
+      "effect": 120,
+      "stack": 80,
+      "behaviorId": "equip",
+      "tags": [
+        "name:忠诚与慷慨"
+      ]
+    },
+    {
+      "templateId": "arm_dh_996c928e",
+      "name": "【冲击防御头盔】",
+      "kind": "DH",
+      "effect": 360,
+      "stack": 200,
+      "flags": [
+        "A"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:【冲击防御头盔】"
+      ]
+    },
+    {
+      "templateId": "arm_dh_9a08ba34",
+      "name": "太阳镜",
+      "kind": "DH",
+      "effect": 5,
+      "stack": 10,
+      "behaviorId": "equip",
+      "tags": [
+        "name:太阳镜"
+      ]
+    },
+    {
+      "templateId": "arm_dh_9a53979a",
+      "name": "高阶督军的钢盔",
+      "kind": "DH",
+      "effect": 500,
+      "stack": 180,
+      "flags": [
+        "D"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:高阶督军的钢盔"
+      ]
+    },
+    {
+      "templateId": "arm_dh_9bbe6a3e",
+      "name": "飞行头盔",
+      "kind": "DH",
+      "effect": 40,
+      "stack": 12,
+      "flags": [
+        "W"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:飞行头盔"
+      ]
+    },
+    {
+      "templateId": "arm_dh_9d78fc51",
+      "name": "☆装甲兵头盔☆",
+      "kind": "DH",
+      "effect": 50,
+      "stack": 25,
+      "flags": [
+        "U"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:☆装甲兵头盔☆"
+      ]
+    },
+    {
+      "templateId": "arm_dh_a29bed50",
+      "name": "隔音头盔",
+      "kind": "DH",
+      "effect": 55,
+      "stack": 15,
+      "flags": [
+        "W"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:隔音头盔"
+      ]
+    },
+    {
+      "templateId": "arm_dh_a418eb67",
+      "name": "棒球帽",
+      "kind": "DH",
+      "effect": 6,
+      "stack": 8,
+      "behaviorId": "equip",
+      "tags": [
+        "name:棒球帽"
+      ]
+    },
+    {
+      "templateId": "arm_dh_a6e70310",
+      "name": "幻之盔",
+      "kind": "DH",
+      "effect": 70,
+      "stack": 40,
+      "behaviorId": "equip",
+      "tags": [
+        "name:幻之盔"
+      ]
+    },
+    {
+      "templateId": "arm_dh_a6fb378b",
+      "name": "新华里的领带",
+      "kind": "DH",
+      "effect": 120,
+      "stack": 80,
+      "flags": [
+        "c"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:新华里的领带"
+      ]
+    },
+    {
+      "templateId": "arm_dh_a9a118c0",
+      "name": "包头巾",
+      "kind": "DH",
+      "effect": 5,
+      "stack": 12,
+      "behaviorId": "equip",
+      "tags": [
+        "name:包头巾"
+      ]
+    },
+    {
+      "templateId": "arm_dh_adb69128",
+      "name": "◆埋火",
+      "kind": "DH",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "A"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:◆埋火"
+      ]
+    },
+    {
+      "templateId": "arm_dh_b0288a90",
+      "name": "日和耳机",
+      "kind": "DH",
+      "effect": 200,
+      "stack": 80,
+      "flags": [
+        "W"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:日和耳机"
+      ]
+    },
+    {
+      "templateId": "arm_dh_b55df13d",
+      "name": "炙热的绶带",
+      "kind": "DH",
+      "effect": 180,
+      "stack": 80,
+      "behaviorId": "equip",
+      "tags": [
+        "name:炙热的绶带"
+      ]
+    },
+    {
+      "templateId": "arm_dh_b78bc548",
+      "name": "电子狐狸耳朵",
+      "kind": "DH",
+      "effect": 360,
+      "stack": 220,
+      "flags": [
+        "Z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:电子狐狸耳朵"
+      ]
+    },
+    {
+      "templateId": "arm_dh_bdce594d",
+      "name": "不明饰物",
+      "kind": "DH",
+      "effect": 12,
+      "stack": 15,
+      "behaviorId": "equip",
+      "tags": [
+        "name:不明饰物"
+      ]
+    },
+    {
+      "templateId": "arm_dh_bed19620",
+      "name": "[数据删除]",
+      "kind": "DH",
+      "effect": 8888,
+      "stack": 8888,
+      "flags": [
+        "B",
+        "b"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:[数据删除]"
+      ]
+    },
+    {
+      "templateId": "arm_dh_bee6aa5c",
+      "name": "粉红双球发饰『彩虹』",
+      "kind": "DH",
+      "effect": 2000,
+      "stack": 150,
+      "flags": [
+        "b"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:粉红双球发饰『彩虹』"
+      ]
+    },
+    {
+      "templateId": "arm_dh_c07487dc",
+      "name": "洁白羽翼",
+      "kind": "DH",
+      "effect": 4000,
+      "stack": 300,
+      "behaviorId": "equip",
+      "tags": [
+        "name:洁白羽翼"
+      ]
+    },
+    {
+      "templateId": "arm_dh_c305cf36",
+      "name": "防灾头巾",
+      "kind": "DH",
+      "effect": 3,
+      "stack": 10,
+      "flags": [
+        "A",
+        "a"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:防灾头巾"
+      ]
+    },
+    {
+      "templateId": "arm_dh_c5e1c3d2",
+      "name": "飞行员头盔",
+      "kind": "DH",
+      "effect": 2333,
+      "stack": 300,
+      "flags": [
+        "Z",
+        "B"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:飞行员头盔"
+      ]
+    },
+    {
+      "templateId": "arm_dh_d37c8fe6",
+      "name": "红色的丝带",
+      "kind": "DH",
+      "effect": 800,
+      "stack": 15,
+      "flags": [
+        "B"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:红色的丝带"
+      ]
+    },
+    {
+      "templateId": "arm_dh_d96bb084",
+      "name": "【主角光环】",
+      "kind": "DH",
+      "effect": 250,
+      "stack": 250,
+      "flags": [
+        "A",
+        "M"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:【主角光环】"
+      ]
+    },
+    {
+      "templateId": "arm_dh_db90be89",
+      "name": "魔法力场",
+      "kind": "DH",
+      "effect": 300,
+      "stack": 350,
+      "flags": [
+        "Z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:魔法力场"
+      ]
+    },
+    {
+      "templateId": "arm_dh_dc_0e25d997",
+      "name": "DC军头盔",
+      "kind": "DH",
+      "effect": 25,
+      "stack": 5,
+      "behaviorId": "equip",
+      "tags": [
+        "name:DC军头盔"
+      ]
+    },
+    {
+      "templateId": "arm_dh_dc_34e559ce",
+      "name": "DC军头盔",
+      "kind": "DH",
+      "effect": 55,
+      "stack": 5,
+      "behaviorId": "equip",
+      "tags": [
+        "name:DC军头盔"
+      ]
+    },
+    {
+      "templateId": "arm_dh_df09c836",
+      "name": "★荆棘王冠★",
+      "kind": "DH",
+      "effect": 120,
+      "stack": 40,
+      "flags": [
+        "R",
+        "c"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:★荆棘王冠★"
+      ]
+    },
+    {
+      "templateId": "arm_dh_e0032423",
+      "name": "✦✦✦烈埋火",
+      "kind": "DH",
+      "effect": 200,
+      "stack": 50,
+      "flags": [
+        "A"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:✦✦✦烈埋火"
+      ]
+    },
+    {
+      "templateId": "arm_dh_e9920bba",
+      "name": "【楼主头】",
+      "kind": "DH",
+      "effect": 81,
+      "stack": 27,
+      "flags": [
+        "G",
+        "C",
+        "F"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:【楼主头】"
+      ]
+    },
+    {
+      "templateId": "arm_dh_ebd14bf3",
+      "name": "《小黄的草帽》",
+      "kind": "DH",
+      "effect": 30,
+      "stack": 30,
+      "behaviorId": "equip",
+      "tags": [
+        "name:《小黄的草帽》"
+      ]
+    },
+    {
+      "templateId": "arm_dh_ec0d9d3c",
+      "name": "口罩",
+      "kind": "DH",
+      "effect": 40,
+      "stack": 3,
+      "behaviorId": "equip",
+      "tags": [
+        "name:口罩"
+      ]
+    },
+    {
+      "templateId": "arm_dh_ec8b7a5f",
+      "name": "杏仁豆腐模样的狙击镜片",
+      "kind": "DH",
+      "effect": 333,
+      "stack": 333,
+      "flags": [
+        "c",
+        "W"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:杏仁豆腐模样的狙击镜片"
+      ]
+    },
+    {
+      "templateId": "arm_dh_edc58fd1",
+      "name": "吉祥物",
+      "kind": "DH",
+      "effect": 1,
+      "stack": 10000,
+      "behaviorId": "equip",
+      "tags": [
+        "name:吉祥物"
+      ]
+    },
+    {
+      "templateId": "arm_dh_f153d1d2",
+      "name": "硬汉的气魄",
+      "kind": "DH",
+      "effect": 700,
+      "stack": 180,
+      "flags": [
+        "D"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:硬汉的气魄"
+      ]
+    },
+    {
+      "templateId": "arm_dh_f2132541",
+      "name": "☾真埋火☽",
+      "kind": "DH",
+      "effect": 500,
+      "stack": 500,
+      "flags": [
+        "B",
+        "Z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:☾真埋火☽"
+      ]
+    },
+    {
+      "templateId": "arm_dh_f43bcfbe",
+      "name": "护士帽",
+      "kind": "DH",
+      "effect": 30,
+      "stack": 8,
+      "behaviorId": "equip",
+      "tags": [
+        "name:护士帽"
+      ]
+    },
+    {
+      "templateId": "arm_dh_f4ded2c2",
+      "name": "红色鸭舌帽",
+      "kind": "DH",
+      "effect": 220,
+      "stack": 80,
+      "flags": [
+        "F",
+        "D"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:红色鸭舌帽"
+      ]
+    },
+    {
+      "templateId": "arm_dh_f77e905b",
+      "name": "陷阱透视镜",
+      "kind": "DH",
+      "effect": 60,
+      "stack": 20,
+      "flags": [
+        "M"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:陷阱透视镜"
+      ]
+    },
+    {
+      "templateId": "arm_dh_f88cde98",
+      "name": "橙色信号缎带",
+      "kind": "DH",
+      "effect": 640,
+      "stack": 50,
+      "behaviorId": "equip",
+      "tags": [
+        "name:橙色信号缎带"
+      ]
+    },
+    {
+      "templateId": "arm_dh_fa547795",
+      "name": "厚重手套",
+      "kind": "DH",
+      "effect": 480,
+      "stack": 440,
+      "flags": [
+        "Z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:厚重手套"
+      ]
+    },
+    {
+      "templateId": "arm_dh_fdf11af3",
+      "name": "马桶盖子",
+      "kind": "DH",
+      "effect": 22,
+      "stack": 22,
+      "behaviorId": "equip",
+      "tags": [
+        "name:马桶盖子"
+      ]
+    },
+    {
+      "templateId": "arm_dh_fe57b26a",
+      "name": "《小黄的草帽》",
+      "kind": "DH",
+      "effect": 70,
+      "stack": 100,
+      "behaviorId": "equip",
+      "tags": [
+        "name:《小黄的草帽》"
+      ]
+    },
+    {
+      "templateId": "arm_dh_ffc657b5",
+      "name": "热源能量缎带",
+      "kind": "DH",
+      "effect": 1800,
+      "stack": 150,
+      "flags": [
+        "b"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:热源能量缎带"
+      ]
+    },
+    {
+      "templateId": "arm_dh_goldwave_5def0568",
+      "name": "GoldWave",
+      "kind": "DH",
+      "effect": 2333,
+      "stack": 300,
+      "flags": [
+        "b"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:GoldWave"
+      ]
+    },
+    {
+      "templateId": "arm_dh_h_01523599",
+      "name": "实验装甲H",
+      "kind": "DH",
+      "effect": 60,
+      "stack": 1,
+      "behaviorId": "equip",
+      "tags": [
+        "name:实验装甲H"
+      ]
+    },
+    {
+      "templateId": "arm_dh_h_266e9659",
+      "name": "黑曲装备H-改",
+      "kind": "DH",
+      "effect": 2333,
+      "stack": 233,
+      "flags": [
+        "m"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:黑曲装备H-改"
+      ]
+    },
+    {
+      "templateId": "arm_dh_h_3d33fb65",
+      "name": "妖精幻象装备H",
+      "kind": "DH",
+      "effect": 1000,
+      "stack": 500,
+      "flags": [
+        "c"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:妖精幻象装备H"
+      ]
+    },
+    {
+      "templateId": "arm_dh_h_4813586e",
+      "name": "奥术盔甲H - 霜",
+      "kind": "DH",
+      "effect": 1444,
+      "stack": 3000,
+      "behaviorId": "equip",
+      "tags": [
+        "name:奥术盔甲H - 霜"
+      ]
+    },
+    {
+      "templateId": "arm_dh_h_cb2c5601",
+      "name": "武神战甲H",
+      "kind": "DH",
+      "effect": 2000,
+      "stack": 300,
+      "flags": [
+        "D",
+        "F"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:武神战甲H"
+      ]
+    },
+    {
+      "templateId": "arm_dh_h_ced4c8bf",
+      "name": "英雄战甲H模样的杏仁豆腐",
+      "kind": "DH",
+      "effect": 600,
+      "stack": 300,
+      "flags": [
+        "D",
+        "F"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:英雄战甲H模样的杏仁豆腐"
+      ]
+    },
+    {
+      "templateId": "arm_dh_h_d8770fb8",
+      "name": "奥术盔甲H - 炎",
+      "kind": "DH",
+      "effect": 1444,
+      "stack": 3000,
+      "behaviorId": "equip",
+      "tags": [
+        "name:奥术盔甲H - 炎"
+      ]
+    },
+    {
+      "templateId": "arm_dh_h_d9419a55",
+      "name": "冰炎盔甲H",
+      "kind": "DH",
+      "effect": 4000,
+      "stack": 3300,
+      "flags": [
+        "m"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:冰炎盔甲H"
+      ]
+    },
+    {
+      "templateId": "arm_dh_h_e2006b1b",
+      "name": "黑曲装备H",
+      "kind": "DH",
+      "effect": 233,
+      "stack": 300,
+      "flags": [
+        "z"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:黑曲装备H"
+      ]
+    },
+    {
+      "templateId": "arm_dh_h_e7df7ca4",
+      "name": "英雄战甲H",
+      "kind": "DH",
+      "effect": 600,
+      "stack": 300,
+      "flags": [
+        "D",
+        "F"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:英雄战甲H"
+      ]
+    },
+    {
+      "templateId": "arm_dh_torah_31b92a28",
+      "name": "Torah",
+      "kind": "DH",
+      "effect": 3000,
+      "stack": 300,
+      "flags": [
+        "b",
+        "x"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:Torah"
+      ]
+    },
+    {
+      "templateId": "arm_dh_vfl_6_24_56_81138a63",
+      "name": "■VFL 6-24×56光学瞄具■",
+      "kind": "DH",
+      "effect": 1200,
+      "stack": 300,
+      "flags": [
+        "D",
+        "F"
+      ],
+      "behaviorId": "equip",
+      "tags": [
+        "name:■VFL 6-24×56光学瞄具■"
+      ]
+    }
+  ]
+}

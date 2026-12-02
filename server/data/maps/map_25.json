@@ -1,135 +1,120 @@
 {
-    "id":  25,
-    "name":  "妖精驿站",
-    "tag":  "growth",
-    "branches":  [
-                     {
-                         "branchId":  0,
-                         "name":  "妖精驿站",
-                         "gridCoord":  "D-2",
-                         "description":  "一间孤独的小屋子。\n貌似没有人住在这里了。\n门上贴着告示：\nTRAIN WITH MY HOLOGRAM IF YOU WANT TO --- GA-04",
-                         "bg":  "25",
-                         "isIndoor":  false,
-                         "tag":  "growth",
-                         "itemSpawns":  [
-                                            {
-                                                "areaStage":  0,
-                                                "count":  8,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "奇异甜食",
-                                                             "kind":  "ME",
-                                                             "effect":  12,
-                                                             "stack":  2
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  4,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "攻击之源",
-                                                             "kind":  "MA",
-                                                             "effect":  12,
-                                                             "stack":  2
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  4,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "防御之源",
-                                                             "kind":  "MD",
-                                                             "effect":  12,
-                                                             "stack":  2
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  1,
-                                                "count":  4,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "奇异甜食",
-                                                             "kind":  "ME",
-                                                             "effect":  12,
-                                                             "stack":  4
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  1,
-                                                "count":  4,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "攻击之源",
-                                                             "kind":  "MA",
-                                                             "effect":  12,
-                                                             "stack":  4
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  1,
-                                                "count":  4,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "防御之源",
-                                                             "kind":  "MD",
-                                                             "effect":  12,
-                                                             "stack":  4
-                                                         }
-                                            }
-                                        ],
-                         "spatial":  {
-                                         "width":  90,
-                                         "height":  90,
-                                         "landmarks":  [
-                                                           {
-                                                               "name":  "妖精驿站中心",
-                                                               "kind":  "zone_center",
-                                                               "x":  45,
-                                                               "y":  45
-                                                           }
-                                                       ],
-                                         "chestPoints":  [
-                                                             {
-                                                                 "x":  22,
-                                                                 "y":  22
-                                                             },
-                                                             {
-                                                                 "x":  68,
-                                                                 "y":  68
-                                                             }
-                                                         ]
-                                     }
-                     },
-                     {
-                         "branchId":  1,
-                         "name":  "",
-                         "bg":  "25",
-                         "isIndoor":  false,
-                         "tag":  "growth",
-                         "spatial":  {
-                                         "width":  90,
-                                         "height":  90,
-                                         "landmarks":  [
-                                                           {
-                                                               "name":  "妖精驿站中心",
-                                                               "kind":  "zone_center",
-                                                               "x":  45,
-                                                               "y":  45
-                                                           }
-                                                       ],
-                                         "chestPoints":  [
-                                                             {
-                                                                 "x":  22,
-                                                                 "y":  22
-                                                             },
-                                                             {
-                                                                 "x":  68,
-                                                                 "y":  68
-                                                             }
-                                                         ]
-                                     }
-                     }
-                 ]
+  "id": 25,
+  "name": "妖精驿站",
+  "tag": "growth",
+  "branches": [
+    {
+      "branchId": 0,
+      "name": "妖精驿站",
+      "gridCoord": "D-2",
+      "description": "一间孤独的小屋子。\n貌似没有人住在这里了。\n门上贴着告示：\nTRAIN WITH MY HOLOGRAM IF YOU WANT TO --- GA-04",
+      "bg": "25",
+      "isIndoor": false,
+      "tag": "growth",
+      "itemSpawns": [
+        {
+          "areaStage": 0,
+          "count": 8,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_me_47c503a6"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 4,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_ma_252a68ea"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 4,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_md_9fa8169f"
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 4,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_me_47c503a6",
+            "stack": 4
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 4,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_ma_252a68ea",
+            "stack": 4
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 4,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_md_9fa8169f",
+            "stack": 4
+          }
+        }
+      ],
+      "spatial": {
+        "width": 90,
+        "height": 90,
+        "landmarks": [
+          {
+            "name": "妖精驿站中心",
+            "kind": "zone_center",
+            "x": 45,
+            "y": 45
+          }
+        ],
+        "chestPoints": [
+          {
+            "x": 22,
+            "y": 22
+          },
+          {
+            "x": 68,
+            "y": 68
+          }
+        ]
+      }
+    },
+    {
+      "branchId": 1,
+      "name": "",
+      "bg": "25",
+      "isIndoor": false,
+      "tag": "growth",
+      "spatial": {
+        "width": 90,
+        "height": 90,
+        "landmarks": [
+          {
+            "name": "妖精驿站中心",
+            "kind": "zone_center",
+            "x": 45,
+            "y": 45
+          }
+        ],
+        "chestPoints": [
+          {
+            "x": 22,
+            "y": 22
+          },
+          {
+            "x": 68,
+            "y": 68
+          }
+        ]
+      }
+    }
+  ]
 }

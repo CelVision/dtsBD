@@ -68,6 +68,7 @@ function isDiscreteEventBook(books: string[]): boolean {
 
 export class GameAudioManager {
   private audioEl: HTMLAudioElement | null = null;
+  private sfxCtx: AudioContext | null = null;
   private catalog: AudioCatalog | null = null;
   private playlist: PlaylistTrack[] = [];
   private activeBooksKey = '';
@@ -368,6 +369,78 @@ export class GameAudioManager {
   private applyVolume(): void {
     if (this.audioEl) {
       this.audioEl.volume = this.effectiveVolume();
+    }
+  }
+
+  /** Synthesize concise zero-asset combat sound effects (explosion, laser, gunshot, deflect). */
+  playSoundPing(kind: string, distM = 0): void {
+    if (typeof window === 'undefined' || this.state.muted) return;
+    const AC = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!AC) return;
+    try {
+      if (!this.sfxCtx) this.sfxCtx = new AC();
+      if (this.sfxCtx.state === 'suspended') {
+        void this.sfxCtx.resume();
+      }
+      const ctx = this.sfxCtx;
+      const now = ctx.currentTime;
+      const atten = Math.max(0.18, 1 - Math.min(20, distM) / 24);
+      const gainVal = Math.max(0.03, Math.min(0.45, (this.state.volumePct / 100) * 0.45 * atten));
+
+      if (kind === 'explosion') {
+        // Noise burst + lowpunch sweep
+        const dur = 0.28;
+        const bufSize = Math.floor(ctx.sampleRate * dur);
+        const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+        const ch = buf.getChannelData(0);
+        for (let i = 0; i < bufSize; i++) ch[i] = (Math.random() * 2 - 1) * Math.exp((-i / bufSize) * 4.5);
+        const noise = ctx.createBufferSource();
+        noise.buffer = buf;
+        const filt = ctx.createBiquadFilter();
+        filt.type = 'lowpass';
+        filt.frequency.setValueAtTime(520, now);
+        filt.frequency.exponentialRampToValueAtTime(90, now + dur);
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(gainVal, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        noise.connect(filt).connect(g).connect(ctx.destination);
+        noise.start(now);
+        return;
+      }
+
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      if (kind === 'laser') {
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(920, now);
+        osc.frequency.exponentialRampToValueAtTime(240, now + 0.14);
+        g.gain.setValueAtTime(gainVal * 0.55, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+        osc.connect(g).connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.16);
+      } else if (kind === 'deflect') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(1100, now);
+        osc.frequency.exponentialRampToValueAtTime(1760, now + 0.09);
+        g.gain.setValueAtTime(gainVal * 0.6, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.10);
+        osc.connect(g).connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.11);
+      } else {
+        // gunshot
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(360, now);
+        osc.frequency.exponentialRampToValueAtTime(110, now + 0.07);
+        g.gain.setValueAtTime(gainVal * 0.45, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+        osc.connect(g).connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.09);
+      }
+    } catch {
+      // ignore autoplay-restricted AudioContext errors
     }
   }
 

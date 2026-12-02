@@ -45,7 +45,7 @@ func (w *SimWorld) setBagSlotLocked(a *Actor, hotbarSlot int, item config.ItemSp
 	for len(a.Inventory) <= idx {
 		a.Inventory = append(a.Inventory, config.ItemSpec{})
 	}
-	a.Inventory[idx] = item
+	a.Inventory[idx] = item.Clone()
 	trimTrailingEmptyBagSlots(a)
 	return true
 }
@@ -60,12 +60,8 @@ func (w *SimWorld) clearBagSlotLocked(a *Actor, hotbarSlot int) {
 }
 
 func (w *SimWorld) addBagItemLocked(a *Actor, item config.ItemSpec) int {
-	idx := w.firstEmptyBagIndex(a)
-	if idx < 0 {
-		return 0
-	}
-	w.setBagSlotLocked(a, idx+2, item)
-	return idx + 2
+	slot, _ := w.addBagItemLockedWithInfo(a, item)
+	return slot
 }
 
 func (w *SimWorld) resetWeaponRuntimeLocked(a *Actor, wepKey string) {
@@ -83,13 +79,18 @@ func (w *SimWorld) resetWeaponRuntimeLocked(a *Actor, wepKey string) {
 	a.WasHoldingAttack = false
 	a.ComboStep = 0
 	a.ReloadLeft = 0
+	a.FireSlowLeft = 0
 	a.ReloadAmmoSlot = -1
 	a.PendingBurstHits = 0
 	a.BurstTimer = 0
-	if wepKey == "WG" || wepKey == "WJ" {
-		a.MagMax = w.magSizeForWeapon(wepKey)
-		a.MagAmmo = a.MagMax
-	}
+	a.IsAtkCharging = false
+	a.AtkChargeElapsed = 0
+	a.BrickChaseLeft = 0
+	a.WfComboToggle = 0
+	a.BurstDelivery = ""
+	a.BurstWepClass = ""
+	a.BurstRangeM = 0
+	w.syncActorGunStateLocked(a)
 }
 
 // EquipFromBag moves an equipment item from bag slot (2..7) to the corresponding
@@ -115,11 +116,18 @@ func (w *SimWorld) EquipFromBag(id uint64, hotbarSlot int) {
 		a.Equipment = make(map[string]*config.ItemSpec)
 	}
 	prev := a.Equipment[slot]
-	copied := item
+	if slot == "weapon" && prev != nil {
+		if stk, merged := w.tryAutoMergeEquippedWeaponLocked(a, item); merged {
+			w.clearBagSlotLocked(a, hotbarSlot)
+			w.pushLog(id, "loot", fmt.Sprintf("将 [%d]「%s」合并至 [1] 主武器（当前数量 %d）。", hotbarSlot, item.Name, stk))
+			return
+		}
+	}
+	copied := item.Clone()
 	a.Equipment[slot] = &copied
 
 	if prev != nil && prev.Name != "" && !(slot == "weapon" && prev.Kind == "WN") {
-		w.setBagSlotLocked(a, hotbarSlot, *prev)
+		w.setBagSlotLocked(a, hotbarSlot, prev.Clone())
 	} else {
 		w.clearBagSlotLocked(a, hotbarSlot)
 	}
@@ -129,13 +137,13 @@ func (w *SimWorld) EquipFromBag(id uint64, hotbarSlot int) {
 		w.resetWeaponRuntimeLocked(a, wepKey)
 		club := w.gd.ClubsByID[a.ClubID]
 		if w.isClubWeaponMatched(a) && club != nil {
-			w.pushLog(id, "loot", fmt.Sprintf("已装备「%s」(%s)，与社团「%s」契合，社团特殊技能与被动已激活。", copied.Name, wepKey, club.Name))
+			w.pushLog(id, "loot", fmt.Sprintf("已装备「%s」（%s），与社团「%s」契合，社团特殊技能与被动已激活。", copied.Name, WeaponKeyLabel(wepKey), club.Name))
 		} else if club != nil {
-			w.pushLog(id, "system", fmt.Sprintf("已装备「%s」(%s)——与社团「%s」(%s系)不匹配！可使用武器基础攻击，但社团特殊技能与被动已禁用。", copied.Name, wepKey, club.Name, club.PrimaryWeaponKey))
+			w.pushLog(id, "system", fmt.Sprintf("已装备「%s」（%s）——与社团「%s」（需%s）不匹配！可使用武器基础攻击，但社团特殊技能与被动已禁用。", copied.Name, WeaponKeyLabel(wepKey), club.Name, WeaponKeyLabel(club.PrimaryWeaponKey)))
 		}
 		return
 	}
-	w.pushLog(id, "loot", fmt.Sprintf("已装备「%s」至 %s 槽位。", copied.Name, slot))
+	w.pushLog(id, "loot", fmt.Sprintf("已装备「%s」至 %s 槽位。", copied.Name, equipSlotLabel(slot)))
 }
 
 // UnequipSlot removes an equipped item from weapon/body/head/arm/foot/accessory and places it in the bag.
@@ -162,14 +170,14 @@ func (w *SimWorld) UnequipSlot(id uint64, slot string) {
 		w.pushLog(id, "loot", "当前已经是空手状态。")
 		return
 	}
-	copied := *eq
+	copied := eq.Clone()
 	bagSlot := w.addBagItemLocked(a, copied)
 	if bagSlot == 0 {
 		w.pushLog(id, "loot", fmt.Sprintf("包裹已满，无法卸下「%s」！", eq.Name))
 		return
 	}
 	if slot == "weapon" {
-		a.Equipment["weapon"] = &config.ItemSpec{Name: "空手", Kind: "WN", Effect: 0, Stack: -1}
+		a.Equipment["weapon"] = w.gd.NewUnarmedWeapon()
 		w.resetWeaponRuntimeLocked(a, "WN")
 	} else {
 		delete(a.Equipment, slot)
@@ -219,8 +227,9 @@ func (w *SimWorld) HealAilment(id uint64) {
 	w.pushLog(id, "system", "消耗 200 体力解除一项异常状态。")
 }
 
-// CraftRecipe checks whether all recipe ingredients exist in the player's 2~7 bag,
-// consumes them in place, and places the result into the first empty slot (or ground if full).
+// CraftRecipe checks whether all recipe ingredients exist in the player's 2~7 bag
+// (applying PHP itemmix_name_proc modifier stripping), consumes them via itemreduce rules,
+// and places the result into the first empty slot (or ground if full).
 func (w *SimWorld) CraftRecipe(id uint64, recipeIdx int) {
 	w.mu.Lock()
 	defer w.mu.Unlock()
@@ -235,12 +244,13 @@ func (w *SimWorld) CraftRecipe(id uint64, recipeIdx int) {
 
 	usedBag := make([]bool, len(a.Inventory))
 	for _, reqName := range rec.Stuff {
+		want := config.ProcessMixName(reqName)
 		found := false
 		for bi, it := range a.Inventory {
-			if it.Name == "" {
+			if it.Name == "" || it.Stack == 0 {
 				continue
 			}
-			if !usedBag[bi] && it.Name == reqName {
+			if !usedBag[bi] && config.ProcessMixName(it.Name) == want {
 				usedBag[bi] = true
 				found = true
 				break
@@ -252,24 +262,170 @@ func (w *SimWorld) CraftRecipe(id uint64, recipeIdx int) {
 		}
 	}
 
-	for bi := range a.Inventory {
-		if usedBag[bi] {
-			a.Inventory[bi] = config.ItemSpec{}
+	var slots []int
+	for bi, used := range usedBag {
+		if used {
+			slots = append(slots, bi+2)
 		}
+	}
+	w.finalizeMixConsumeAndGrantLocked(a, slots, config.MixCandidate{
+		Type:      "normal",
+		RecipeIdx: recipeIdx,
+		Class:     rec.Class,
+		Stuff:     rec.Stuff,
+		Result:    rec.Result.Clone(),
+	})
+}
+
+// CraftMix evaluates normal, YGO Synchro (同调), and YGO Overlay (超量) crafting over the selected
+// 2..7 bag slots. When multiple outputs match the same materials (e.g., Star-8 Synchro or Rank-4 Overlay),
+// callers must pass resultTemplateID (or choiceIdx when ambiguous only by name) to pick the output;
+// otherwise no materials are consumed and the candidate list is logged cleanly.
+func (w *SimWorld) CraftMix(id uint64, bagSlots []int, mixType, resultTemplateID string) {
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	a, ok := w.actors[id]
+	if !ok || !a.Alive {
+		return
+	}
+	if len(bagSlots) < 2 {
+		w.pushLog(id, "loot", "合成失败：至少需要选择 2 个背包道具作为素材。")
+		return
+	}
+	seen := make(map[int]bool, len(bagSlots))
+	selected := make([]config.ItemSpec, 0, len(bagSlots))
+	for _, slotNum := range bagSlots {
+		if seen[slotNum] {
+			w.pushLog(id, "loot", "合成失败：相同槽位的道具不能重复参与合成。")
+			return
+		}
+		seen[slotNum] = true
+		ptr, _ := w.bagSlotPtrLocked(a, slotNum)
+		if ptr == nil || ptr.Name == "" || ptr.Stack == 0 {
+			w.pushLog(id, "loot", fmt.Sprintf("合成失败：背包 %d 号位不存在有效道具。", slotNum))
+			return
+		}
+		selected = append(selected, *ptr)
+	}
+
+	cands := config.EvaluateMix(w.gd, selected)
+	if len(cands) == 0 {
+		names := make([]string, len(selected))
+		for i, it := range selected {
+			names[i] = it.Name
+		}
+		w.pushLog(id, "loot", fmt.Sprintf("「%s」无法进行常规合成、同调或超量召唤。", strings.Join(names, " + ")))
+		return
+	}
+
+	var filtered []config.MixCandidate
+	if resultTemplateID != "" || mixType != "" {
+		for _, c := range cands {
+			if mixType != "" && c.Type != mixType {
+				continue
+			}
+			if resultTemplateID != "" && c.Result.TemplateID != resultTemplateID {
+				continue
+			}
+			filtered = append(filtered, c)
+		}
+	} else {
+		filtered = cands
+	}
+
+	if len(filtered) == 0 {
+		w.pushLog(id, "loot", "指定的合成/同调/超量产物不在当前素材的可选结果中。")
+		return
+	}
+	if len(filtered) > 1 {
+		// Multiple valid results exist (e.g. multiple Synchro or XYZ monsters for the same star/materials).
+		opts := make([]string, 0, len(filtered))
+		for _, c := range filtered {
+			opts = append(opts, fmt.Sprintf("[%s]%s", config.MixModeLabel(c.Type), c.Result.Name))
+		}
+		w.pushLog(id, "loot", fmt.Sprintf("当前素材存在 %d 种可选结果，请在合成面板中指定目标：%s", len(filtered), strings.Join(opts, " / ")))
+		return
+	}
+
+	w.finalizeMixConsumeAndGrantLocked(a, bagSlots, filtered[0])
+}
+
+func (w *SimWorld) finalizeMixConsumeAndGrantLocked(a *Actor, bagSlots []int, chosen config.MixCandidate) {
+	materialNames := make([]string, 0, len(bagSlots))
+	for _, slotNum := range bagSlots {
+		idx := slotNum - 2
+		if idx < 0 || idx >= len(a.Inventory) {
+			continue
+		}
+		it := &a.Inventory[idx]
+		if it.Name == "" {
+			continue
+		}
+		materialNames = append(materialNames, it.Name)
+		consumeMixMaterialLocked(it)
 	}
 	trimTrailingEmptyBagSlots(a)
 
-	res := rec.Result
+	res := chosen.Result.Clone()
 	_ = res.Compile()
-	if slot := w.addBagItemLocked(a, res); slot > 0 {
-		w.pushLog(id, "loot", fmt.Sprintf("合成成功！获得「%s」放入背包 %d 号位。", res.Name, slot))
+	prefix := "合成成功！"
+	switch chosen.Type {
+	case "synchro":
+		prefix = fmt.Sprintf("同调召唤！[%s] 同调合成", strings.Join(materialNames, " + "))
+	case "overlay":
+		prefix = fmt.Sprintf("超量召唤！[%s] 超量合成", strings.Join(materialNames, " + "))
+	}
+
+	if destKind, slot, merged, totalStk := w.acquireItemLocked(a, res); slot > 0 {
+		if chosen.Type == "normal" {
+			if destKind == "weapon" {
+				w.pushLog(a.ID, "loot", fmt.Sprintf("合成成功！获得「%s」，已自动合并至 [1] 主武器（当前数量 %d）。", res.Name, totalStk))
+			} else if merged {
+				w.pushLog(a.ID, "loot", fmt.Sprintf("合成成功！获得「%s」，已自动合并至背包 %d 号位（当前数量 %d）。", res.Name, slot, totalStk))
+			} else {
+				w.pushLog(a.ID, "loot", fmt.Sprintf("合成成功！获得「%s」放入背包 %d 号位。", res.Name, slot))
+			}
+		} else {
+			if destKind == "weapon" {
+				w.pushLog(a.ID, "loot", fmt.Sprintf("%s「%s」（%s｜效 %d）并合并至 [1] 主武器（当前数量 %d）！", prefix, res.Name, res.Kind, res.Effect, totalStk))
+			} else if merged {
+				w.pushLog(a.ID, "loot", fmt.Sprintf("%s「%s」（%s｜效 %d）并合并至背包 %d 号位（当前数量 %d）！", prefix, res.Name, res.Kind, res.Effect, slot, totalStk))
+			} else {
+				w.pushLog(a.ID, "loot", fmt.Sprintf("%s「%s」（%s｜效 %d）放入背包 %d 号位！", prefix, res.Name, res.Kind, res.Effect, slot))
+			}
+		}
 	} else {
 		if z := w.zones[a.MapID]; z != nil {
 			gid := w.allocID()
 			w.addGroundItemLocked(z, &GroundItem{ID: gid, Item: res, X: a.X, Y: a.Y, Tier: "ground"})
 		}
-		w.pushLog(id, "loot", fmt.Sprintf("合成成功！「%s」因包裹已满掉落在脚下。", res.Name))
+		if chosen.Type == "normal" {
+			w.pushLog(a.ID, "loot", fmt.Sprintf("合成成功！「%s」因包裹已满掉落在脚下。", res.Name))
+		} else {
+			w.pushLog(a.ID, "loot", fmt.Sprintf("%s「%s」（%s｜效 %d）因包裹已满掉落在脚下！", prefix, res.Name, res.Kind, res.Effect))
+		}
 	}
+}
+
+func consumeMixMaterialLocked(it *config.ItemSpec) {
+	if it == nil || it.Name == "" {
+		return
+	}
+	// PHP itemreduce parity: Y|B|C|X|TN|GB|H|P|V|M decrement finite stacks by 1 (∞ or <=1 clears);
+	// other kinds (W*/D*/A*) consume the full slot on craft.
+	k := it.Kind
+	stackConsumable := strings.HasPrefix(k, "TN") || strings.HasPrefix(k, "GB")
+	if !stackConsumable && len(k) > 0 {
+		switch k[0] {
+		case 'Y', 'B', 'C', 'X', 'H', 'P', 'V', 'M':
+			stackConsumable = true
+		}
+	}
+	if stackConsumable && it.Stack > 1 {
+		it.Stack--
+		return
+	}
+	*it = config.ItemSpec{}
 }
 
 // UpgradeSkill is implemented in skills.go alongside UseSkill for the full 6-club skill tree.
@@ -312,7 +468,8 @@ func (w *SimWorld) BuyShopItem(id uint64, itemIdx int) {
 }
 
 // StartLootCorpse starts a 0.8s short channel to take money (itemIdx == -1) or an item from a nearby corpse.
-// targetSlot in 2..7 places/swaps into that exact bag slot on completion; 0 picks the first empty slot.
+// targetSlot == 1 equips weapons (or reloads compatible ammo);
+// targetSlot in 2..7 merges compatible stacks or swaps/replaces that exact bag slot on completion; 0 auto-picks/merges.
 func (w *SimWorld) StartLootCorpse(id uint64, corpseID uint64, itemIdx int, targetSlot ...int) {
 	w.mu.Lock()
 	defer w.mu.Unlock()
@@ -334,13 +491,25 @@ func (w *SimWorld) StartLootCorpse(id uint64, corpseID uint64, itemIdx int, targ
 		return
 	}
 	dest := 0
-	if len(targetSlot) > 0 && targetSlot[0] >= 2 && targetSlot[0] <= 7 {
+	if len(targetSlot) > 0 && (targetSlot[0] == 1 || (targetSlot[0] >= 2 && targetSlot[0] <= 7)) {
 		dest = targetSlot[0]
 	}
 	label := fmt.Sprintf("搜刮「%s」金钱 ￥%d", cp.Name, cp.Money)
 	if itemIdx >= 0 {
 		if itemIdx >= len(cp.Items) {
 			return
+		}
+		targetItem := cp.Items[itemIdx].Clone()
+		_ = targetItem.Compile()
+		if dest == 1 {
+			if isAmmoKind(targetItem.Kind) {
+				if _, valid := w.validateDragReloadToWeaponLocked(a, targetItem); !valid {
+					return
+				}
+			} else if EquipSlotForKind(targetItem.Kind) != "weapon" {
+				w.pushLog(id, "loot", fmt.Sprintf("「%s」不是武器或可用弹药，无法放入 [1] 主武器槽位。", targetItem.Name))
+				return
+			}
 		}
 		if dest > 0 {
 			label = fmt.Sprintf("摸取「%s」→[%d]", cp.Items[itemIdx].Name, dest)
@@ -363,9 +532,9 @@ func (w *SimWorld) StartLootCorpse(id uint64, corpseID uint64, itemIdx int, targ
 }
 
 // PickupGroundItem picks up a specific ground item within ItemPickupRadius.
-// targetSlot == 0 inserts into the lowest empty bag slot (2..7) without overwriting slot 7;
-// targetSlot == 1 equips weapons directly into weapon slot (returning previous weapon to bag/ground);
-// targetSlot in 2..7 puts into that exact slot, dropping any displaced item onto the ground.
+// targetSlot == 0 auto-merges into matching [1] WC/WD/WF or bag [2..7] stacks before using lowest empty slot;
+// targetSlot == 1 equips/merges weapons directly into [1] or loads compatible GB* ammo;
+// targetSlot in 2..7 merges compatible stacks into that slot or replaces, dropping displaced item onto ground.
 func (w *SimWorld) PickupGroundItem(id uint64, itemID uint64, targetSlot int) {
 	w.mu.Lock()
 	defer w.mu.Unlock()
@@ -388,58 +557,52 @@ func (w *SimWorld) PickupGroundItem(id uint64, itemID uint64, targetSlot int) {
 	}
 
 	if targetSlot == 1 {
-		if EquipSlotForKind(gi.Item.Kind) != "weapon" {
-			w.pushLog(id, "loot", fmt.Sprintf("「%s」不是武器，无法直接拖入 [1] 主武器槽位。", gi.Item.Name))
+		displaced, okEquip := w.equipOrMergeToWeaponLocked(a, z, gi.Item.Clone(), "直接拾取")
+		if !okEquip {
 			return
 		}
 		w.removeGroundItemLocked(z, itemID)
-		if a.Equipment == nil {
-			a.Equipment = make(map[string]*config.ItemSpec)
-		}
-		prev := a.Equipment["weapon"]
-		copied := gi.Item
-		a.Equipment["weapon"] = &copied
-		wepKey := w.equippedWeaponKey(a)
-		w.resetWeaponRuntimeLocked(a, wepKey)
-		if prev != nil && prev.Name != "" && prev.Kind != "WN" {
-			if backSlot := w.addBagItemLocked(a, *prev); backSlot > 0 {
-				w.pushLog(id, "loot", fmt.Sprintf("直接装备地面武器「%s」，原武器「%s」收入 %d 号位。", copied.Name, prev.Name, backSlot))
-				return
-			}
+		if displaced != nil {
 			dropID := w.allocID()
-			w.addGroundItemLocked(z, &GroundItem{ID: dropID, Item: *prev, X: a.X, Y: a.Y, Tier: "ground"})
-			w.pushLog(id, "loot", fmt.Sprintf("直接装备地面武器「%s」，原武器「%s」因包裹已满掉落在脚下。", copied.Name, prev.Name))
-			return
+			w.addGroundItemLocked(z, &GroundItem{ID: dropID, Item: *displaced, X: a.X, Y: a.Y, Tier: "ground"})
+			w.pushLog(id, "loot", fmt.Sprintf("原武器「%s」因包裹已满掉落在脚下。", displaced.Name))
 		}
-		w.pushLog(id, "loot", fmt.Sprintf("直接拾取并装备武器「%s」(%s)。", copied.Name, wepKey))
 		return
 	}
 
 	if targetSlot >= 2 && targetSlot <= 7 {
+		picked := gi.Item.Clone()
+		_ = picked.Compile()
 		w.removeGroundItemLocked(z, itemID)
 		if existing, hasOld := w.bagSlotPtrLocked(a, targetSlot); hasOld {
-			oldItem := *existing
-			w.setBagSlotLocked(a, targetSlot, gi.Item)
+			_ = existing.Compile()
+			if okMerge, _ := canMergeItems(existing, &picked, true); okMerge {
+				mergedStk, turnedPoison, anyPoison := mergeIntoItemLocked(existing, &picked)
+				w.pushLog(id, "loot", formatManualMergeLog("拾取", picked.Name, targetSlot, mergedStk, turnedPoison, anyPoison))
+				return
+			}
+			oldItem := existing.Clone()
+			w.setBagSlotLocked(a, targetSlot, picked)
 			dropID := w.allocID()
 			w.addGroundItemLocked(z, &GroundItem{ID: dropID, Item: oldItem, X: a.X, Y: a.Y, Tier: "ground"})
-			w.pushLog(id, "loot", fmt.Sprintf("用「%s」替换 %d 号位并将「%s」丢在脚边。", gi.Item.Name, targetSlot, oldItem.Name))
+			w.pushLog(id, "loot", fmt.Sprintf("用「%s」替换 %d 号位并将「%s」丢在脚边。", picked.Name, targetSlot, oldItem.Name))
 		} else {
-			w.setBagSlotLocked(a, targetSlot, gi.Item)
-			w.pushLog(id, "loot", fmt.Sprintf("拾取「%s」放入背包 %d 号位。", gi.Item.Name, targetSlot))
+			w.setBagSlotLocked(a, targetSlot, picked)
+			w.pushLog(id, "loot", fmt.Sprintf("拾取「%s」放入背包 %d 号位。", picked.Name, targetSlot))
 		}
 		return
 	}
 
-	// Smart auto-pickup (targetSlot == 0): only fill empty slot; never overwrite slot 7 when full.
-	if slot := w.addBagItemLocked(a, gi.Item); slot > 0 {
+	// Smart auto-pickup (targetSlot == 0): auto-merge matching stacks first, else lowest empty slot; never overwrite slot 7 when full.
+	if destKind, slot, merged, totalStk := w.acquireItemLocked(a, gi.Item.Clone()); slot > 0 {
 		w.removeGroundItemLocked(z, itemID)
-		w.pushLog(id, "loot", fmt.Sprintf("拾取「%s」放入背包 %d 号位。", gi.Item.Name, slot))
+		w.pushLog(id, "loot", formatAcquireLog("拾取", gi.Item.Name, destKind, slot, merged, totalStk))
 		return
 	}
 	w.pushLog(id, "loot", fmt.Sprintf("包裹已满，无法自动拾取「%s」（请从黄框/附近栏拖至 2~7 号槽位替换）。", gi.Item.Name))
 }
 
-// SwapBagSlots moves or swaps items between two fixed backpack slots (2..7).
+// SwapBagSlots moves, merges, or swaps items between two fixed backpack slots (2..7).
 func (w *SimWorld) SwapBagSlots(id uint64, fromSlot, toSlot int) {
 	w.mu.Lock()
 	defer w.mu.Unlock()
@@ -458,6 +621,17 @@ func (w *SimWorld) SwapBagSlots(id uint64, fromSlot, toSlot int) {
 	needLen := maxInt(fromIdx, toIdx) + 1
 	for len(a.Inventory) < needLen {
 		a.Inventory = append(a.Inventory, config.ItemSpec{})
+	}
+	_ = a.Inventory[fromIdx].Compile()
+	if a.Inventory[toIdx].Name != "" {
+		_ = a.Inventory[toIdx].Compile()
+		if okMerge, _ := canMergeItems(&a.Inventory[toIdx], &a.Inventory[fromIdx], true); okMerge {
+			srcName := a.Inventory[fromIdx].Name
+			mergedStk, turnedPoison, anyPoison := mergeIntoItemLocked(&a.Inventory[toIdx], &a.Inventory[fromIdx])
+			w.clearBagSlotLocked(a, fromSlot)
+			w.pushLog(id, "loot", formatManualMergeLog(fmt.Sprintf("将 [%d]", fromSlot), srcName, toSlot, mergedStk, turnedPoison, anyPoison))
+			return
+		}
 	}
 	fromName := a.Inventory[fromIdx].Name
 	toName := a.Inventory[toIdx].Name
@@ -482,7 +656,7 @@ func (w *SimWorld) DropBagSlot(id uint64, hotbarSlot int) {
 	if !okSlot {
 		return
 	}
-	dropped := *itemPtr
+	dropped := itemPtr.Clone()
 	w.clearBagSlotLocked(a, hotbarSlot)
 	if z := w.zones[a.MapID]; z != nil {
 		gid := w.allocID()
@@ -554,7 +728,7 @@ func (w *SimWorld) finishChannel(a *Actor) {
 				w.broadcastGlobalLog("broadcast", fmt.Sprintf("【战况快报】「%s」误食剧毒补给「%s」毒发身亡！", a.Name, it.Name))
 				w.recountPlayersLocked()
 			}
-		case strings.HasPrefix(it.Kind, "C") || strings.Contains(it.Name, "绷带"):
+		case it.BehaviorID == config.BehaviorBandage || strings.HasPrefix(it.Kind, "C") || strings.Contains(it.Name, "绷带"):
 			if len(a.Injuries) > 0 {
 				a.Injuries = a.Injuries[1:]
 			} else if len(a.Ailments) > 0 {
@@ -594,10 +768,10 @@ func (w *SimWorld) finishChannel(a *Actor) {
 			return
 		}
 		a.Money -= entry.Price
-		bought := entry.Item
+		bought := entry.Item.Clone()
 		_ = bought.Compile()
-		if slot := w.addBagItemLocked(a, bought); slot > 0 {
-			w.pushLog(a.ID, "loot", fmt.Sprintf("完成购买「%s」(-%d元)，放入背包 %d 号位。", bought.Name, entry.Price, slot))
+		if destKind, slot, merged, totalStk := w.acquireItemLocked(a, bought); slot > 0 {
+			w.pushLog(a.ID, "loot", formatAcquireLog(fmt.Sprintf("完成购买 (-%d元)", entry.Price), bought.Name, destKind, slot, merged, totalStk))
 		} else {
 			gid := w.allocID()
 			w.addGroundItemLocked(z, &GroundItem{ID: gid, Item: bought, X: a.X, Y: a.Y, Tier: "ground"})
@@ -619,22 +793,41 @@ func (w *SimWorld) finishChannel(a *Actor) {
 				cp.Money = 0
 			}
 		} else if ch.ItemIdx >= 0 && ch.ItemIdx < len(cp.Items) {
-			item := cp.Items[ch.ItemIdx]
-			cp.Items = append(cp.Items[:ch.ItemIdx], cp.Items[ch.ItemIdx+1:]...)
-			if ch.TargetSlot >= 2 && ch.TargetSlot <= 7 {
+			item := cp.Items[ch.ItemIdx].Clone()
+			_ = item.Compile()
+			if ch.TargetSlot == 1 {
+				displaced, okEquip := w.equipOrMergeToWeaponLocked(a, z, item, "从尸体摸取")
+				if okEquip {
+					cp.Items = append(cp.Items[:ch.ItemIdx], cp.Items[ch.ItemIdx+1:]...)
+					if displaced != nil {
+						gid := w.allocID()
+						w.addGroundItemLocked(z, &GroundItem{ID: gid, Item: *displaced, X: a.X, Y: a.Y, Tier: "ground"})
+						w.pushLog(a.ID, "loot", fmt.Sprintf("原武器「%s」因包裹已满掉落在脚下。", displaced.Name))
+					}
+				}
+			} else if ch.TargetSlot >= 2 && ch.TargetSlot <= 7 {
+				cp.Items = append(cp.Items[:ch.ItemIdx], cp.Items[ch.ItemIdx+1:]...)
 				if existing, hasOld := w.bagSlotPtrLocked(a, ch.TargetSlot); hasOld {
-					oldItem := *existing
-					w.setBagSlotLocked(a, ch.TargetSlot, item)
-					gid := w.allocID()
-					w.addGroundItemLocked(z, &GroundItem{ID: gid, Item: oldItem, X: a.X, Y: a.Y, Tier: "ground"})
-					w.pushLog(a.ID, "loot", fmt.Sprintf("从尸体摸取「%s」替换 %d 号位，「%s」掉落在脚边。", item.Name, ch.TargetSlot, oldItem.Name))
+					_ = existing.Compile()
+					if okMerge, _ := canMergeItems(existing, &item, true); okMerge {
+						mergedStk, turnedPoison, anyPoison := mergeIntoItemLocked(existing, &item)
+						w.pushLog(a.ID, "loot", formatManualMergeLog("从尸体摸取", item.Name, ch.TargetSlot, mergedStk, turnedPoison, anyPoison))
+					} else {
+						oldItem := existing.Clone()
+						w.setBagSlotLocked(a, ch.TargetSlot, item)
+						gid := w.allocID()
+						w.addGroundItemLocked(z, &GroundItem{ID: gid, Item: oldItem, X: a.X, Y: a.Y, Tier: "ground"})
+						w.pushLog(a.ID, "loot", fmt.Sprintf("从尸体摸取「%s」替换 %d 号位，「%s」掉落在脚边。", item.Name, ch.TargetSlot, oldItem.Name))
+					}
 				} else {
 					w.setBagSlotLocked(a, ch.TargetSlot, item)
 					w.pushLog(a.ID, "loot", fmt.Sprintf("从尸体摸取「%s」放入背包 %d 号位。", item.Name, ch.TargetSlot))
 				}
-			} else if slot := w.addBagItemLocked(a, item); slot > 0 {
-				w.pushLog(a.ID, "loot", fmt.Sprintf("从尸体摸取「%s」放入背包 %d 号位。", item.Name, slot))
+			} else if destKind, slot, merged, totalStk := w.acquireItemLocked(a, item); slot > 0 {
+				cp.Items = append(cp.Items[:ch.ItemIdx], cp.Items[ch.ItemIdx+1:]...)
+				w.pushLog(a.ID, "loot", formatAcquireLog("从尸体摸取", item.Name, destKind, slot, merged, totalStk))
 			} else {
+				cp.Items = append(cp.Items[:ch.ItemIdx], cp.Items[ch.ItemIdx+1:]...)
 				gid := w.allocID()
 				w.addGroundItemLocked(z, &GroundItem{ID: gid, Item: item, X: a.X, Y: a.Y, Tier: "ground"})
 				w.pushLog(a.ID, "loot", fmt.Sprintf("包裹已满，「%s」掉落在地面。", item.Name))
@@ -647,7 +840,7 @@ func (w *SimWorld) finishChannel(a *Actor) {
 }
 
 func (w *SimWorld) channelRuleForItem(it config.ItemSpec) (float64, bool, bool, bool) {
-	if strings.Contains(it.Name, "绷带") {
+	if it.BehaviorID == config.BehaviorBandage || strings.Contains(it.Name, "绷带") {
 		if r, ok := w.gd.Items.Rules["BANDAGE"]; ok && r.ChannelSec > 0 {
 			return r.ChannelSec, r.MoveCancels, r.DamageCancels, true
 		}
@@ -777,18 +970,29 @@ func (w *SimWorld) SwapWeaponMode(id uint64, slot int) {
 	}
 
 	var matched *config.WepChangeRecipe
-	for i := range w.gd.SpecialCraft.WepChange {
-		cand := &w.gd.SpecialCraft.WepChange[i]
-		if cand.From == wep.Name {
-			matched = cand
-			break
+	if wep.TemplateID != "" {
+		for i := range w.gd.SpecialCraft.WepChange {
+			cand := &w.gd.SpecialCraft.WepChange[i]
+			if cand.FromTemplateID == wep.TemplateID {
+				matched = cand
+				break
+			}
 		}
 	}
 	if matched == nil {
-		trimmed := strings.TrimSpace(wep.Name)
 		for i := range w.gd.SpecialCraft.WepChange {
 			cand := &w.gd.SpecialCraft.WepChange[i]
-			if strings.TrimSpace(cand.From) == trimmed {
+			if cand.From == wep.Name {
+				matched = cand
+				break
+			}
+		}
+	}
+	if matched == nil {
+		origin := wep.EffectiveOriginName()
+		for i := range w.gd.SpecialCraft.WepChange {
+			cand := &w.gd.SpecialCraft.WepChange[i]
+			if strings.TrimSpace(cand.From) == origin {
 				matched = cand
 				break
 			}
@@ -800,7 +1004,7 @@ func (w *SimWorld) SwapWeaponMode(id uint64, slot int) {
 	}
 
 	oldName := wep.Name
-	res := matched.Result
+	res := matched.Result.Clone()
 	res.Name = strings.TrimSpace(res.Name)
 	_ = res.Compile()
 	*wep = res
@@ -811,7 +1015,11 @@ func (w *SimWorld) SwapWeaponMode(id uint64, slot int) {
 	if wep.Stack >= 0 {
 		durText = fmt.Sprintf("%d", wep.Stack)
 	}
-	w.pushLog(id, "loot", fmt.Sprintf("多重变换：「%s」切换为「%s」（%s｜效 %d｜耐 %s）！", oldName, wep.Name, wep.Kind, wep.Effect, durText))
+	if matched.Reversible {
+		w.pushLog(id, "loot", fmt.Sprintf("多重变换：「%s」切换为「%s」（%s｜效 %d｜耐 %s）！", oldName, wep.Name, wep.Kind, wep.Effect, durText))
+	} else {
+		w.pushLog(id, "loot", fmt.Sprintf("不可逆素材化：「%s」已转换为「%s」（%s｜效 %d｜耐 %s｜可用于超量/合成素材，不可逆转回原卡）！", oldName, wep.Name, wep.Kind, wep.Effect, durText))
+	}
 }
 
 // Sing performs the currently equipped 'ss' lyric card song using SS (歌魂).
@@ -852,8 +1060,22 @@ func (w *SimWorld) Sing(id uint64) {
 	songName := strings.Trim(strings.TrimSpace(acc.Name), "【】")
 	w.pushLog(id, "combat", fmt.Sprintf("消耗 %d 点歌魂，唱响了「%s」（剩余 %d/%d，已向周围传播声纹）！", cost, songName, a.SS, a.MaxSS))
 
-	switch {
-	case strings.Contains(songName, "Alicemagic"):
+	songKey := ""
+	if acc.Params != nil && acc.Params.SongKey != "" {
+		songKey = acc.Params.SongKey
+	} else {
+		switch {
+		case strings.Contains(songName, "Alicemagic"):
+			songKey = "alicemagic"
+		case strings.Contains(songName, "Crow Song"):
+			songKey = "crow_song"
+		case strings.Contains(songName, "恋歌"):
+			songKey = "koika"
+		}
+	}
+
+	switch songKey {
+	case "alicemagic":
 		w.pushLog(id, "combat", "♪你说过在哭泣之后应该可以破涕而笑♪ 同图友军与自身基础防御 +30！")
 		for _, other := range w.actors {
 			if other.Alive && other.MapID == a.MapID && (!other.IsBot || areTeammates(a, other)) {
@@ -863,7 +1085,7 @@ func (w *SimWorld) Sing(id uint64) {
 				}
 			}
 		}
-	case strings.Contains(songName, "Crow Song"):
+	case "crow_song":
 		w.pushLog(id, "combat", "♪从这里找一条路，找到逃离的生路♪ 同图友军与自身基础攻击 +30！")
 		for _, other := range w.actors {
 			if other.Alive && other.MapID == a.MapID && (!other.IsBot || areTeammates(a, other)) {
@@ -873,7 +1095,7 @@ func (w *SimWorld) Sing(id uint64) {
 				}
 			}
 		}
-	case strings.Contains(songName, "恋歌"):
+	case "koika":
 		a.MaxSS += 20
 		a.SS += 20
 		a.RP = maxInt(0, a.RP-50)

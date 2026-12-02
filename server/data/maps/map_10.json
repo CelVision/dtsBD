@@ -1,179 +1,149 @@
 {
-    "id":  10,
-    "name":  "麦斯克林",
-    "tag":  "growth",
-    "branches":  [
-                     {
-                         "branchId":  0,
-                         "name":  "麦斯克林",
-                         "gridCoord":  "I-8",
-                         "description":  "一踏入这里，身躯就觉得沉重，而且气压也好像陡然增加了许多。\n大概是个不宜久留的地方。",
-                         "bg":  "10",
-                         "isIndoor":  true,
-                         "tag":  "growth",
-                         "itemSpawns":  [
-                                            {
-                                                "areaStage":  0,
-                                                "count":  5,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "长矛",
-                                                             "kind":  "WC",
-                                                             "effect":  50,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  1,
-                                                "count":  3,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "巨大透镜",
-                                                             "kind":  "WP",
-                                                             "effect":  150,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  5,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "手机",
-                                                             "kind":  "X",
-                                                             "effect":  1,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  5,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "笔记本电脑",
-                                                             "kind":  "X",
-                                                             "effect":  1,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  5,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "生命探测器",
-                                                             "kind":  "ER",
-                                                             "effect":  1,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  3,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "甲烷",
-                                                             "kind":  "PB2",
-                                                             "effect":  250,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  3,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "氯化氢",
-                                                             "kind":  "PB2",
-                                                             "effect":  300,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  5,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "一氧化二氢",
-                                                             "kind":  "HS",
-                                                             "effect":  50,
-                                                             "stack":  2
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  10,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "岩石",
-                                                             "kind":  "WC",
-                                                             "effect":  10,
-                                                             "stack":  30
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  2,
-                                                "count":  8,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "岩石",
-                                                             "kind":  "WC",
-                                                             "effect":  10,
-                                                             "stack":  30
-                                                         }
-                                            }
-                                        ],
-                         "spatial":  {
-                                         "width":  90,
-                                         "height":  90,
-                                         "landmarks":  [
-                                                           {
-                                                               "name":  "麦斯克林中心",
-                                                               "kind":  "zone_center",
-                                                               "x":  45,
-                                                               "y":  45
-                                                           }
-                                                       ],
-                                         "chestPoints":  [
-                                                             {
-                                                                 "x":  22,
-                                                                 "y":  22
-                                                             },
-                                                             {
-                                                                 "x":  68,
-                                                                 "y":  68
-                                                             }
-                                                         ]
-                                     }
-                     },
-                     {
-                         "branchId":  1,
-                         "name":  "",
-                         "bg":  "10",
-                         "isIndoor":  false,
-                         "tag":  "growth",
-                         "spatial":  {
-                                         "width":  90,
-                                         "height":  90,
-                                         "landmarks":  [
-                                                           {
-                                                               "name":  "麦斯克林中心",
-                                                               "kind":  "zone_center",
-                                                               "x":  45,
-                                                               "y":  45
-                                                           }
-                                                       ],
-                                         "chestPoints":  [
-                                                             {
-                                                                 "x":  22,
-                                                                 "y":  22
-                                                             },
-                                                             {
-                                                                 "x":  68,
-                                                                 "y":  68
-                                                             }
-                                                         ]
-                                     }
-                     }
-                 ]
+  "id": 10,
+  "name": "麦斯克林",
+  "tag": "growth",
+  "branches": [
+    {
+      "branchId": 0,
+      "name": "麦斯克林",
+      "gridCoord": "I-8",
+      "description": "一踏入这里，身躯就觉得沉重，而且气压也好像陡然增加了许多。\n大概是个不宜久留的地方。",
+      "bg": "10",
+      "isIndoor": true,
+      "tag": "growth",
+      "itemSpawns": [
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "wep_wc_bcff0964"
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "wep_wp_092368a0"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "itm_x_bb7b2b1a"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "itm_x_78e34f26"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "itm_er_b46e76b7"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_pb2_48ed329f"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_pb2_63de7957"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_hs_146f61eb"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "wep_wc_02396b3d"
+          }
+        },
+        {
+          "areaStage": 2,
+          "count": 8,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "wep_wc_02396b3d"
+          }
+        }
+      ],
+      "spatial": {
+        "width": 90,
+        "height": 90,
+        "landmarks": [
+          {
+            "name": "麦斯克林中心",
+            "kind": "zone_center",
+            "x": 45,
+            "y": 45
+          }
+        ],
+        "chestPoints": [
+          {
+            "x": 22,
+            "y": 22
+          },
+          {
+            "x": 68,
+            "y": 68
+          }
+        ]
+      }
+    },
+    {
+      "branchId": 1,
+      "name": "",
+      "bg": "10",
+      "isIndoor": false,
+      "tag": "growth",
+      "spatial": {
+        "width": 90,
+        "height": 90,
+        "landmarks": [
+          {
+            "name": "麦斯克林中心",
+            "kind": "zone_center",
+            "x": 45,
+            "y": 45
+          }
+        ],
+        "chestPoints": [
+          {
+            "x": 22,
+            "y": 22
+          },
+          {
+            "x": 68,
+            "y": 68
+          }
+        ]
+      }
+    }
+  ]
 }

@@ -104,14 +104,18 @@ type MapListEntry struct {
 }
 
 type EquipSlotView struct {
-	Slot       string   `json:"slot"` // weapon/body/head/arm/foot/accessory
-	ItemID     string   `json:"itemId,omitempty"`
-	BehaviorID string   `json:"behaviorId,omitempty"`
-	Name       string   `json:"name"`
-	Kind       string   `json:"kind"`
-	Effect     int      `json:"effect"`
-	Stack      int      `json:"stack"`
-	Flags      []string `json:"flags,omitempty"`
+	Slot        string   `json:"slot"` // weapon/body/head/arm/foot/accessory
+	TemplateID  string   `json:"templateId,omitempty"`
+	ItemID      string   `json:"itemId,omitempty"`
+	OriginName  string   `json:"originName,omitempty"`
+	EnhanceLv   int      `json:"enhanceLv,omitempty"`
+	BehaviorID  string   `json:"behaviorId,omitempty"`
+	WeaponClass string   `json:"weaponClass,omitempty"`
+	Name        string   `json:"name"`
+	Kind        string   `json:"kind"`
+	Effect      int      `json:"effect"`
+	Stack       int      `json:"stack"`
+	Flags       []string `json:"flags,omitempty"`
 }
 
 type ActorView struct {
@@ -129,8 +133,11 @@ type ActorView struct {
 	ClubWeaponKey string `json:"clubWeaponKey"`
 	TeamID        string `json:"teamId,omitempty"`
 	WeaponKey     string   `json:"weaponKey"`
+	WeaponClass   string   `json:"weaponClass,omitempty"`
 	WeaponName    string   `json:"weaponName"`
 	WeaponMatched bool     `json:"weaponMatched"`
+	OrbitVisual   string   `json:"orbitVisual,omitempty"`
+	ScopeFogRadiusM float64 `json:"scopeFogRadiusM,omitempty"`
 	WeaponEffect  int      `json:"weaponEffect,omitempty"`
 	WeaponStack   int      `json:"weaponStack,omitempty"`
 	WeaponFlags   []string `json:"weaponFlags,omitempty"`
@@ -186,11 +193,17 @@ type ActorView struct {
 	ChannelCanMove bool            `json:"channelCanMove,omitempty"`
 	RecoilFXKind   string          `json:"recoilFxKind,omitempty"` // "recoil_heavy" | "recoil_light"
 	RecoilFXLeft   float64         `json:"recoilFxLeft,omitempty"`
+	FireSlowLeft   float64         `json:"fireSlowLeft,omitempty"`
+	GunSpreadDeg   float64         `json:"gunSpreadDeg,omitempty"`
+	GunMaxSpreadDeg float64        `json:"gunMaxSpreadDeg,omitempty"`
 	GunButtReady   bool            `json:"gunButtReady,omitempty"`
 
-	MagAmmo        int     `json:"magAmmo"`
-	MagMax         int     `json:"magMax"`
-	ReloadLeft     float64 `json:"reloadLeft"`
+	MagAmmo           int     `json:"magAmmo"`
+	MagMax            int     `json:"magMax"`
+	ReloadLeft        float64 `json:"reloadLeft"`
+	Unreloadable      bool    `json:"unreloadable,omitempty"`
+	RequiredAmmoKind  string  `json:"requiredAmmoKind,omitempty"`
+	RequiredAmmoLabel string  `json:"requiredAmmoLabel,omitempty"`
 	MobilityCD     float64 `json:"mobilityCd"`
 	ActiveCD       float64 `json:"activeCd"`
 	EnemyVisionM   float64 `json:"enemyVisionM"`
@@ -210,9 +223,12 @@ type ActorView struct {
 	Slowed          bool    `json:"slowed"`
 	ShieldFlashLeft float64 `json:"shieldFlashLeft,omitempty"`
 	UnbrokenTalent  bool    `json:"unbrokenTalent"`
-	AimingThrow    bool    `json:"aimingThrow,omitempty"`
-	AimDistM       float64 `json:"aimDistM,omitempty"`
-	ArmedMines     int     `json:"armedMines"`
+	AimingThrow     bool    `json:"aimingThrow,omitempty"`
+	AimDistM        float64 `json:"aimDistM,omitempty"`
+	AttackCharging  bool    `json:"attackCharging,omitempty"`
+	AttackChargePct float64 `json:"attackChargePct,omitempty"`
+	BrickChaseLeft  float64 `json:"brickChaseLeft,omitempty"`
+	ArmedMines      int     `json:"armedMines"`
 	PendingMines   int     `json:"pendingMines"`
 	MaxMines       int     `json:"maxMines"`
 	Kills          int     `json:"kills"`
@@ -221,17 +237,21 @@ type ActorView struct {
 }
 
 type GroundItemView struct {
-	ID         uint64   `json:"id"`
-	ItemID     string   `json:"itemId,omitempty"`
-	BehaviorID string   `json:"behaviorId,omitempty"`
-	Name       string   `json:"name"`
-	Kind       string   `json:"kind"`
-	Effect     int      `json:"effect"`
-	Stack      int      `json:"stack"`
-	Flags      []string `json:"flags,omitempty"`
-	X          float64  `json:"x"`
-	Y          float64  `json:"y"`
-	Tier       string   `json:"tier"`
+	ID          uint64   `json:"id"`
+	TemplateID  string   `json:"templateId,omitempty"`
+	ItemID      string   `json:"itemId,omitempty"`
+	OriginName  string   `json:"originName,omitempty"`
+	EnhanceLv   int      `json:"enhanceLv,omitempty"`
+	BehaviorID  string   `json:"behaviorId,omitempty"`
+	WeaponClass string   `json:"weaponClass,omitempty"`
+	Name        string   `json:"name"`
+	Kind        string   `json:"kind"`
+	Effect      int      `json:"effect"`
+	Stack       int      `json:"stack"`
+	Flags       []string `json:"flags,omitempty"`
+	X           float64  `json:"x"`
+	Y           float64  `json:"y"`
+	Tier        string   `json:"tier"`
 }
 
 type TrapView struct {
@@ -275,21 +295,27 @@ type ObstacleView struct {
 }
 
 type ProjectileView struct {
-	ID          uint64  `json:"id"`
-	OwnerID     uint64  `json:"ownerId"`
-	Kind        string  `json:"kind"` // "bullet" | "talisman" | "thrown"
-	X           float64 `json:"x"`
-	Y           float64 `json:"y"`
-	VX          float64 `json:"vx"`
-	VY          float64 `json:"vy"`
-	TargetX     float64 `json:"targetX,omitempty"`
-	TargetY     float64 `json:"targetY,omitempty"`
-	LandRadiusM float64 `json:"landRadiusM,omitempty"`
+	ID          uint64   `json:"id"`
+	OwnerID     uint64   `json:"ownerId"`
+	Kind        string   `json:"kind"` // "bullet" | "talisman" | "thrown" | "shotgun" | "gas" | "cannon" | "wf_orb"
+	SubPattern  string   `json:"subPattern,omitempty"`
+	Shape       string   `json:"shape,omitempty"`
+	Color       string   `json:"color,omitempty"`
+	Colors      []string `json:"colors,omitempty"`
+	RadiusM     float64  `json:"radiusM,omitempty"`
+	X           float64  `json:"x"`
+	Y           float64  `json:"y"`
+	VX          float64  `json:"vx"`
+	VY          float64  `json:"vy"`
+	TargetX     float64  `json:"targetX,omitempty"`
+	TargetY     float64  `json:"targetY,omitempty"`
+	LandRadiusM float64  `json:"landRadiusM,omitempty"`
 }
 
 type MineView struct {
 	ID      uint64  `json:"id"`
 	OwnerID uint64  `json:"ownerId"`
+	Elem    string  `json:"elem,omitempty"`
 	X       float64 `json:"x"`
 	Y       float64 `json:"y"`
 	Armed   bool    `json:"armed"`
@@ -298,16 +324,22 @@ type MineView struct {
 }
 
 type SlashView struct {
-	ID      uint64  `json:"id"`
-	OwnerID uint64  `json:"ownerId"`
-	Kind    string  `json:"kind"` // "WK" | "WP" | "WN" | "deflect" | "explosion" | "WF_wave" | "WC_land"
-	X       float64 `json:"x"`
-	Y       float64 `json:"y"`
-	Yaw     float64 `json:"yaw"`
-	RadiusM float64 `json:"radiusM"`
-	WidthM  float64 `json:"widthM,omitempty"`
-	ArcDeg  float64 `json:"arcDeg"`
-	TTL     float64 `json:"ttl"`
+	ID         uint64   `json:"id"`
+	OwnerID    uint64   `json:"ownerId"`
+	Kind       string   `json:"kind"` // "WK" | "WP" | "WN" | "gunbutt" | "deflect" | "explosion" | "mini_explosion" | "beam" | "wf_wave" | "WC_land"
+	SubKind    string   `json:"subKind,omitempty"`
+	ComboStep  int      `json:"comboStep,omitempty"`
+	Elem       string   `json:"elem,omitempty"`
+	Color      string   `json:"color,omitempty"`
+	Colors     []string `json:"colors,omitempty"`
+	X          float64  `json:"x"`
+	Y          float64  `json:"y"`
+	Yaw        float64  `json:"yaw"`
+	MinRadiusM float64  `json:"minRadiusM,omitempty"`
+	RadiusM    float64  `json:"radiusM"`
+	WidthM     float64  `json:"widthM,omitempty"`
+	ArcDeg     float64  `json:"arcDeg"`
+	TTL        float64  `json:"ttl"`
 }
 
 type SmokeView struct {
@@ -338,8 +370,12 @@ type CombatFloatView struct {
 
 type BagItemView struct {
 	Slot        int      `json:"slot"` // 2..7
+	TemplateID  string   `json:"templateId,omitempty"`
 	ItemID      string   `json:"itemId,omitempty"`
+	OriginName  string   `json:"originName,omitempty"`
+	EnhanceLv   int      `json:"enhanceLv,omitempty"`
 	BehaviorID  string   `json:"behaviorId,omitempty"`
+	WeaponClass string   `json:"weaponClass,omitempty"`
 	Name        string   `json:"name"`
 	Kind        string   `json:"kind"`
 	Effect      int      `json:"effect"`

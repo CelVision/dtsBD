@@ -1,261 +1,201 @@
 {
-    "id":  1,
-    "name":  "端点",
-    "tag":  "growth",
-    "branches":  [
-                     {
-                         "branchId":  0,
-                         "name":  "端点",
-                         "gridCoord":  "A-6",
-                         "description":  "蓝白色的大地上仿佛有种令人心悸的波动在回荡。\n还是快离开吧。",
-                         "bg":  "1",
-                         "isIndoor":  true,
-                         "tag":  "growth",
-                         "itemSpawns":  [
-                                            {
-                                                "areaStage":  0,
-                                                "count":  3,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "增幅设备",
-                                                             "kind":  "X",
-                                                             "effect":  1,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  1,
-                                                "count":  3,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "增幅设备",
-                                                             "kind":  "X",
-                                                             "effect":  1,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  6,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "脉冲防线",
-                                                             "kind":  "TN",
-                                                             "effect":  200,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  4,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "脉冲防线",
-                                                             "kind":  "TO",
-                                                             "effect":  200,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  5,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "枪械电池",
-                                                             "kind":  "GBe",
-                                                             "effect":  1,
-                                                             "stack":  20
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  99,
-                                                "count":  5,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "枪械电池",
-                                                             "kind":  "GBe",
-                                                             "effect":  1,
-                                                             "stack":  20
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  5,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "手枪子弹",
-                                                             "kind":  "GB",
-                                                             "effect":  1,
-                                                             "stack":  12
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  99,
-                                                "count":  7,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "精神制剂",
-                                                             "kind":  "HS",
-                                                             "effect":  75,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  7,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "精神制剂",
-                                                             "kind":  "HS",
-                                                             "effect":  75,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  1,
-                                                "count":  0,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "精神制剂",
-                                                             "kind":  "HS",
-                                                             "effect":  75,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  99,
-                                                "count":  3,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "精神制剂",
-                                                             "kind":  "PS",
-                                                             "effect":  75,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  5,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "手榴弹",
-                                                             "kind":  "WC",
-                                                             "effect":  140,
-                                                             "stack":  7,
-                                                             "flags":  [
-                                                                           "d"
-                                                                       ]
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  7,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "电磁IED",
-                                                             "kind":  "WD",
-                                                             "effect":  78,
-                                                             "stack":  16,
-                                                             "flags":  [
-                                                                           "e",
-                                                                           "d"
-                                                                       ]
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  1,
-                                                "count":  3,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "电磁脉冲IED",
-                                                             "kind":  "WD",
-                                                             "effect":  168,
-                                                             "stack":  12,
-                                                             "flags":  [
-                                                                           "e",
-                                                                           "d"
-                                                                       ]
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  1,
-                                                "count":  2,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "精神界面",
-                                                             "kind":  "DH",
-                                                             "effect":  30,
-                                                             "stack":  15,
-                                                             "flags":  [
-                                                                           "F"
-                                                                       ]
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  3,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "某种电子零件",
-                                                             "kind":  "A",
-                                                             "effect":  1,
-                                                             "stack":  1
-                                                         }
-                                            }
-                                        ],
-                         "spatial":  {
-                                         "width":  90,
-                                         "height":  90,
-                                         "landmarks":  [
-                                                           {
-                                                               "name":  "端点中心",
-                                                               "kind":  "zone_center",
-                                                               "x":  45,
-                                                               "y":  45
-                                                           }
-                                                       ],
-                                         "chestPoints":  [
-                                                             {
-                                                                 "x":  22,
-                                                                 "y":  22
-                                                             },
-                                                             {
-                                                                 "x":  68,
-                                                                 "y":  68
-                                                             }
-                                                         ]
-                                     }
-                     },
-                     {
-                         "branchId":  1,
-                         "name":  "川陀",
-                         "gridCoord":  "A-6",
-                         "description":  "整个城市都披着闪闪发光的金属外壳，机器的嗡鸣声萦绕在你耳边。\n天空是一块巨大的穹顶，上面映着人工日光灯。",
-                         "bg":  "1",
-                         "isIndoor":  false,
-                         "tag":  "growth",
-                         "spatial":  {
-                                         "width":  90,
-                                         "height":  90,
-                                         "landmarks":  [
-                                                           {
-                                                               "name":  "川陀中心",
-                                                               "kind":  "zone_center",
-                                                               "x":  45,
-                                                               "y":  45
-                                                           }
-                                                       ],
-                                         "chestPoints":  [
-                                                             {
-                                                                 "x":  22,
-                                                                 "y":  22
-                                                             },
-                                                             {
-                                                                 "x":  68,
-                                                                 "y":  68
-                                                             }
-                                                         ]
-                                     }
-                     }
-                 ]
+  "id": 1,
+  "name": "端点",
+  "tag": "growth",
+  "branches": [
+    {
+      "branchId": 0,
+      "name": "端点",
+      "gridCoord": "A-6",
+      "description": "蓝白色的大地上仿佛有种令人心悸的波动在回荡。\n还是快离开吧。",
+      "bg": "1",
+      "isIndoor": true,
+      "tag": "growth",
+      "itemSpawns": [
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "itm_x_1213d9f8"
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "itm_x_1213d9f8"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 6,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "trp_tn_1f967461"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 4,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "trp_to_b5abdd76"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "amm_gbe_552b3a42",
+            "stack": 20
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "amm_gbe_552b3a42",
+            "stack": 20
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "amm_gb_827ba73e"
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 7,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_hs_46952f73"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 7,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_hs_46952f73"
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 0,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_hs_46952f73"
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_ps_4591cc36"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "wep_wc_061f8658"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 7,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "wep_wd_ied_8d8f2ae0"
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "wep_wd_ied_286ee2e0"
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "arm_dh_21e4b7cd"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "acc_a_f2a25934"
+          }
+        }
+      ],
+      "spatial": {
+        "width": 90,
+        "height": 90,
+        "landmarks": [
+          {
+            "name": "端点中心",
+            "kind": "zone_center",
+            "x": 45,
+            "y": 45
+          }
+        ],
+        "chestPoints": [
+          {
+            "x": 22,
+            "y": 22
+          },
+          {
+            "x": 68,
+            "y": 68
+          }
+        ]
+      }
+    },
+    {
+      "branchId": 1,
+      "name": "川陀",
+      "gridCoord": "A-6",
+      "description": "整个城市都披着闪闪发光的金属外壳，机器的嗡鸣声萦绕在你耳边。\n天空是一块巨大的穹顶，上面映着人工日光灯。",
+      "bg": "1",
+      "isIndoor": false,
+      "tag": "growth",
+      "spatial": {
+        "width": 90,
+        "height": 90,
+        "landmarks": [
+          {
+            "name": "川陀中心",
+            "kind": "zone_center",
+            "x": 45,
+            "y": 45
+          }
+        ],
+        "chestPoints": [
+          {
+            "x": 22,
+            "y": 22
+          },
+          {
+            "x": 68,
+            "y": 68
+          }
+        ]
+      }
+    }
+  ]
 }

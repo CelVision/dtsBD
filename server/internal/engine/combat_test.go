@@ -300,13 +300,13 @@ func TestCombatDurabilityReloadGunButtAndArmor(t *testing.T) {
 		t.Fatalf("expected finite WK durability 3 to break into WN after hits, got %+v", p.Equipment["weapon"])
 	}
 
-	// 2. WG reload consumes GB ammo & slows speed by 30%; zero ammo triggers gun-butt ('gunbutt' slash FX)
+	// 2. WG reload consumes matching GB ammo directly into weapon.Stack (12 cap) & slows speed by 30%; zero ammo triggers gun-butt ('gunbutt' slash FX)
 	wG := NewSimWorldWithSeed(gd, 888)
 	gID := wG.AddPlayer("gunner", "f_4.gif", 4)
 	g := wG.actors[gID]
 	g.Inventory = []config.ItemSpec{{Name: "手枪子弹", Kind: "GB", Effect: 1, Stack: 4}}
-	g.MagMax = 6
-	g.MagAmmo = 1
+	g.Equipment["weapon"] = &config.ItemSpec{Name: "★M92F手枪★", Kind: "WG", Effect: 54, Stack: 1}
+	wG.syncActorGunStateLocked(g)
 	// Click ammo slot 2 (index 0) -> starts reload -> 30% movement slow
 	wG.UseBagSlot(gID, 2)
 	if g.ReloadLeft <= 0 {
@@ -322,12 +322,14 @@ func TestCombatDurabilityReloadGunButtAndArmor(t *testing.T) {
 	for tick := 2; tick <= 70; tick++ {
 		wG.Step(uint64(tick))
 	}
-	if g.MagAmmo != 5 || len(g.Inventory) != 0 {
-		t.Fatalf("expected reloading 1+4 rounds to reach MagAmmo=5 and consume empty GB slot, mag=%d inv=%+v", g.MagAmmo, g.Inventory)
+	if g.MagAmmo != 5 || g.Equipment["weapon"].Stack != 5 || g.MagMax != 12 || len(g.Inventory) != 0 {
+		t.Fatalf("expected reloading 1+4 rounds to reach MagAmmo/Stack=5/12 and consume empty GB slot, mag=%d/%d wepStack=%d inv=%+v",
+			g.MagAmmo, g.MagMax, g.Equipment["weapon"].Stack, g.Inventory)
 	}
 
-	// Empty mag & 0 ammo -> gun-butt strike emits SlashFX Kind="gunbutt"
-	g.MagAmmo = 0
+	// Empty mag (-1/$nosta or 0) & 0 ammo -> gun-butt strike emits SlashFX Kind="gunbutt"
+	g.Equipment["weapon"].Stack = -1
+	wG.syncActorGunStateLocked(g)
 	g.AttackCD = 0
 	wG.SetInput(gID, protocol.InputFrame{AimYaw: 0, ActionBit: protocol.ActionAttack})
 	wG.Step(71)
@@ -875,5 +877,120 @@ func TestQuickModeMapFixedItemsAndStageFiltering(t *testing.T) {
 		t.Fatalf("expected map 21 drawn across seeds, got %d samples", testedMap21)
 	}
 }
+
+func TestNpcAIProfilesAttackRatesAndBushStealth(t *testing.T) {
+	gd := loadCombatTestData(t)
+	w := NewSimWorldWithSeed(gd, 9021)
+
+	// 1. Verify 4 AI archetypes & tier attack speed ratios
+	cases := []struct {
+		npcType  int
+		tier     string
+		wantArch string
+		wantRate float64
+	}{
+		{92, "minion", "guard", 0.20},
+		{90, "minion", "patrol", 0.20},
+		{2, "hologram", "skirmisher", 0.33},
+		{11, "artisan", "skirmisher", 0.33},
+		{5, "artisan", "hunter", 0.40},
+		{6, "boss", "hunter", 0.40},
+		{14, "boss", "hunter", 0.50},
+	}
+	for _, tc := range cases {
+		probe := &Actor{IsBot: true, NpcType: tc.npcType, Tier: tc.tier}
+		if got := npcAIArchetype(probe); got != tc.wantArch {
+			t.Fatalf("npcType=%d tier=%s expected arch %s, got %s", tc.npcType, tc.tier, tc.wantArch, got)
+		}
+		if got := npcAttackSpeedMult(probe); math.Abs(got-tc.wantRate) > 1e-6 {
+			t.Fatalf("npcType=%d tier=%s expected attackRate %v, got %v", tc.npcType, tc.tier, tc.wantRate, got)
+		}
+	}
+
+	// Verify spawned NPCs do not share identical initial patrol angle
+	angles := map[float64]bool{}
+	botCount := 0
+	for _, a := range w.actors {
+		if a.IsBot && a.Alive {
+			botCount++
+			angles[math.Round(a.BotPatrolAngle*1000)] = true
+		}
+	}
+	if botCount < 3 || len(angles) < 3 {
+		t.Fatalf("expected >=3 distinct staggered BotPatrolAngle values across bots, got count=%d distinct=%d", botCount, len(angles))
+	}
+
+	// Verify actual scaled cadence & AttackCD on a 20% minion vs 100% player
+	var sampleMinion *Actor
+	for _, a := range w.actors {
+		if a.IsBot && a.Alive && a.MapID == 0 && a.NpcType == 90 {
+			sampleMinion = a
+			break
+		}
+	}
+	if sampleMinion == nil {
+		t.Fatalf("expected live Type 90 minion on Map 0")
+	}
+	pID := w.AddPlayer("bush_tester", "f_0.gif", 2)
+	p := w.actors[pID]
+	p.MapID = 0
+	// Place player 1.5m from minion and trigger one minion attack
+	sampleMinion.X, sampleMinion.Y = 30.0, 30.0
+	sampleMinion.NPC.HomeX, sampleMinion.NPC.HomeY = 30.0, 30.0
+	sampleMinion.BotThinkTimer = 0
+	sampleMinion.AttackCD = 0
+	p.X, p.Y = 31.5, 30.0
+	w.driveBot(sampleMinion)
+	w.stepActor(sampleMinion)
+	if sampleMinion.BotThinkTimer < 6.5 {
+		t.Fatalf("expected 20%% speed minion BotThinkTimer scaled (~6.75s), got %v", sampleMinion.BotThinkTimer)
+	}
+	if sampleMinion.AttackCD < 1.2 {
+		t.Fatalf("expected 20%% speed minion AttackCD scaled by 5x, got %v", sampleMinion.AttackCD)
+	}
+
+	// 2. Bush stealth hides target from external viewer/NPC, breaks NPC aggro, yet visible in same bush
+	// m0_bush_n is {X: 42, Y: 12, W: 6, H: 4.5}
+	eID := w.AddPlayer("bush_watcher", "f_1.gif", 4)
+	watcher := w.actors[eID]
+	watcher.MapID = 0
+
+	// Put bush_tester inside m0_bush_n; watcher outside m0_bush_n (3.5m away)
+	p.X, p.Y = 44.0, 14.0
+	watcher.X, watcher.Y = 44.0, 17.5
+	snapSelf, _, _ := w.BuildSnapshotFor(10, pID)
+	if !snapSelf.Self.Stealth {
+		t.Fatalf("expected actor inside bush to have Self.Stealth=true")
+	}
+	snapOut, _, _ := w.BuildSnapshotFor(10, eID)
+	for _, av := range snapOut.Actors {
+		if av.ID == pID {
+			t.Fatalf("expected actor inside bush to be invisible to viewer outside bush")
+		}
+	}
+
+	// Move NPC aggro check while player is inside bush and NPC is outside
+	sampleMinion.X, sampleMinion.Y = 44.0, 18.0
+	sampleMinion.NPC.AggroTargetID = pID
+	sampleMinion.NPC.AggroTimer = 5.0
+	w.driveBot(sampleMinion)
+	if sampleMinion.NPC.AggroTargetID != 0 {
+		t.Fatalf("expected external NPC aggro to drop when target hides inside bush, got target=%d", sampleMinion.NPC.AggroTargetID)
+	}
+
+	// Move watcher inside SAME bush -> target becomes visible
+	watcher.X, watcher.Y = 45.0, 14.5
+	snapIn, _, _ := w.BuildSnapshotFor(11, eID)
+	seenInside := false
+	for _, av := range snapIn.Actors {
+		if av.ID == pID {
+			seenInside = true
+		}
+	}
+	if !seenInside {
+		t.Fatalf("expected viewer inside same bush to see actor inside that bush")
+	}
+}
+
 
 

@@ -2,14 +2,18 @@
   <aside
     v-if="open"
     data-ui-panel="true"
-    class="dts-panel fixed top-0 right-0 bottom-0 w-[640px] max-w-[56vw] z-30 flex flex-col border-l border-[#5b657d] bg-[#10131a]/95 text-[13px]"
+    class="dts-panel fixed top-0 right-0 bottom-0 z-30 flex flex-col border-l border-[#5b657d] bg-[#10131a]/95 text-[13px]"
+    :class="isNeoUi ? 'neo-drawer w-[600px] max-w-[48vw]' : 'w-[640px] max-w-[56vw]'"
   >
     <!-- Header + Tabs -->
     <div class="flex items-center justify-between px-3.5 py-2.5 border-b border-[#3b4252] bg-[#161b26]">
-      <div class="flex items-center gap-3">
-        <span class="font-bold text-base text-[#cceafa]">战术终端</span>
-        <span class="text-sm text-amber-300 font-mono">￥{{ snap.self.money ?? 0 }}</span>
-        <span class="text-sm text-[#98fb98] font-mono">技能点 {{ snap.self.skillPoints ?? 0 }}</span>
+      <div>
+        <div v-if="isNeoUi" class="neo-eyebrow text-teal-300/80 mb-0.5">TERMINAL // TACTICAL LOADOUT</div>
+        <div class="flex items-center gap-3">
+          <span class="font-bold text-base text-[#cceafa]">战术终端</span>
+          <span class="text-sm text-amber-300 font-mono">￥{{ snap.self.money ?? 0 }}</span>
+          <span class="text-sm text-[#98fb98] font-mono">技能点 {{ snap.self.skillPoints ?? 0 }}</span>
+        </div>
       </div>
       <button class="dts-btn text-xs" @click="$emit('close')">[M / Esc] 收起</button>
     </div>
@@ -62,12 +66,20 @@
                 </td>
                 <td class="b3 py-1.5 px-2 text-left">
                   <div v-if="eq.name" class="flex items-center gap-1.5 flex-wrap">
-                    <span class="font-bold text-slate-100">{{ eq.name }}</span>
+                    <span
+                      class="font-bold text-slate-100"
+                      :title="eq.originName && eq.originName !== eq.name ? `原名: ${eq.originName}` : undefined"
+                    >{{ eq.name }}</span>
+                    <span
+                      v-if="eq.originName && eq.originName !== eq.name"
+                      class="px-1 py-0.2 text-[10px] bg-slate-800/90 text-slate-300 border border-slate-600/70"
+                      :title="`原名: ${eq.originName}`"
+                    >原:{{ eq.originName }}</span>
                     <span
                       v-if="eq.slot === 'weapon' && !snap.self.weaponMatched"
                       class="px-1 py-0.2 text-[10px] bg-rose-950/90 text-amber-300 border border-amber-500/60"
                     >
-                      非本系(需{{ snap.self.clubWeaponKey }})
+                      非本系(需{{ weaponKeyLabel(snap.self.clubWeaponKey) }})
                     </span>
                   </div>
                   <span v-else class="text-slate-500">无</span>
@@ -76,7 +88,7 @@
                   {{ eq.name ? eq.effect : '-' }}
                 </td>
                 <td class="b3 py-1.5 px-1 text-center font-mono text-amber-200">
-                  {{ eq.name ? formatDurability(eq.stack) : '-' }}
+                  {{ eq.name ? formatDurability(eq.stack, eq.kind) : '-' }}
                 </td>
                 <td class="b3 py-1.5 px-1 text-center">
                   <div v-if="eq.flags?.length" class="flex flex-wrap justify-center gap-0.5">
@@ -93,10 +105,11 @@
                   <div class="inline-flex items-center gap-1">
                     <button
                       v-if="eq.slot === 'weapon' && eq.name && eq.kind !== 'WN' && eq.flags?.includes('j')"
-                      class="dts-btn !py-0.5 !px-1.5 text-xs text-cyan-200"
-                      title="切换多重武器形态"
+                      class="dts-btn !py-0.5 !px-1.5 text-xs"
+                      :class="isIrreversibleSwap(eq) ? 'text-amber-300' : 'text-cyan-200'"
+                      :title="wepSwapTitle(eq)"
                       @click="$emit('cmd', 'weapon_swap', { slot: 1 })"
-                    >切换形态</button>
+                    >{{ isIrreversibleSwap(eq) ? '转为素材' : '切换形态' }}</button>
                     <button
                       v-if="eq.slot === 'accessory' && eq.name && eq.kind.startsWith('ss')"
                       class="dts-btn !py-0.5 !px-1.5 text-xs text-fuchsia-300"
@@ -120,7 +133,7 @@
         <div>
           <div class="flex items-center justify-between mb-1.5">
             <span class="font-bold text-[#cceafa]">随身包裹 (固定 2~7 槽位)</span>
-            <span class="text-[11px] text-slate-400">按住左侧 ⋮⋮ 可拖拽换位、或拖到地图丢弃</span>
+            <span class="text-[11px] text-slate-400">按住左侧 ⋮⋮ 可拖拽合并/换位、或拖到地图丢弃</span>
           </div>
           <table class="dts-table w-full text-xs">
             <thead>
@@ -159,7 +172,7 @@
                     {{ bagItemAt(slotNum)!.effect }}
                   </td>
                   <td class="b3 py-1.5 px-1 text-center font-mono text-amber-200">
-                    {{ formatDurability(bagItemAt(slotNum)!.stack) }}
+                    {{ formatDurability(bagItemAt(slotNum)!.stack, bagItemAt(slotNum)!.kind) }}
                   </td>
                   <td class="b3 py-1.5 px-1 text-center">
                     <div v-if="bagItemAt(slotNum)!.flags?.length" class="flex flex-wrap justify-center gap-0.5">
@@ -181,10 +194,11 @@
                       >装备</button>
                       <button
                         v-if="bagItemAt(slotNum)!.isEquipment && bagItemAt(slotNum)!.kind.startsWith('W') && bagItemAt(slotNum)!.flags?.includes('j')"
-                        class="dts-btn !py-0.5 !px-1.5 text-xs text-cyan-200"
-                        title="切换多重武器形态"
+                        class="dts-btn !py-0.5 !px-1.5 text-xs"
+                        :class="isIrreversibleSwap(bagItemAt(slotNum)) ? 'text-amber-300' : 'text-cyan-200'"
+                        :title="wepSwapTitle(bagItemAt(slotNum))"
                         @click="$emit('cmd', 'weapon_swap', { slot: slotNum })"
-                      >形态</button>
+                      >{{ isIrreversibleSwap(bagItemAt(slotNum)) ? '素材' : '形态' }}</button>
                       <button
                         v-else-if="bagItemAt(slotNum)!.isAmmo"
                         class="dts-btn !py-0.5 !px-1.5 text-xs text-amber-200"
@@ -229,20 +243,111 @@
         </div>
       </template>
 
-      <!-- 2. 自动合成 (实时扫描 1~7) -->
+      <!-- 2. 自动合成 / 同调 / 超量 -->
       <template v-else-if="activeTab === 'craft'">
         <div class="flex items-center gap-2">
           <input
             v-model="craftQuery"
             type="text"
-            placeholder="搜索配方产物或材料..."
+            placeholder="搜索配方、同调、超量产物或材料..."
             class="flex-1 bg-[#0b0e14] border border-[#3b4252] px-2.5 py-1.5 text-sm text-slate-100 outline-none focus:border-[#98fb98]"
           />
-          <span class="text-slate-400">总 {{ recipes.length }} 条</span>
+          <span class="text-slate-400">总 {{ recipes.length }} + 特召 {{ (specialCraft?.synchro?.length ?? 0) + (specialCraft?.overlay?.length ?? 0) }} 条</span>
+        </div>
+
+        <!-- 手选背包素材合成台 (支持同调 / 超量多结果选择) -->
+        <div class="p-2.5 bg-[#0c1018] border border-cyan-700/50 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-cyan-300">自由组合台（手选 2+ 包裹素材：常规 / 同调 / 超量）</span>
+            <button v-if="effectiveMixSlots.length" class="dts-btn !py-0.5 !px-1.5 text-[11px]" @click="selectedMixSlots = []">清空勾选</button>
+          </div>
+          <div v-if="bagMixItems.length" class="grid grid-cols-2 gap-1.5 text-xs">
+            <label
+              v-for="it in bagMixItems"
+              :key="'mix-slot-' + it.slot"
+              class="flex items-center gap-1.5 px-2 py-1 border cursor-pointer select-none"
+              :class="effectiveMixSlots.includes(it.slot) ? 'border-cyan-400 bg-cyan-950/35 text-cyan-100' : 'border-[#2c3342] bg-[#111520] text-slate-300'"
+            >
+              <input
+                type="checkbox"
+                class="accent-cyan-400"
+                :checked="effectiveMixSlots.includes(it.slot)"
+                @change="toggleMixSlot(it.slot)"
+              />
+              <span class="font-mono text-slate-400">[{{ it.slot }}]</span>
+              <span class="truncate font-semibold">{{ it.name }}</span>
+              <span v-if="extractStar(it.kind) > 0" class="shrink-0 text-amber-300 font-mono">★{{ extractStar(it.kind) }}</span>
+              <span v-if="it.flags?.includes('s')" class="shrink-0 px-1 bg-fuchsia-950 border border-fuchsia-500/60 text-fuchsia-300 text-[10px]">调</span>
+              <span v-if="it.flags?.includes('J')" class="shrink-0 px-1 bg-amber-950 border border-amber-500/60 text-amber-300 text-[10px]">材</span>
+            </label>
+          </div>
+          <div v-else class="text-xs text-slate-500">背包暂无可用素材。</div>
+
+          <div v-if="effectiveMixSlots.length >= 2" class="space-y-1.5 pt-1 border-t border-[#263042]">
+            <div v-if="selectedMixCandidates.length" class="text-xs">
+              <div class="font-bold mb-1" :class="selectedMixCandidates.length > 1 ? 'text-amber-300' : 'text-[#98fb98]'">
+                {{ selectedMixCandidates.length > 1 ? `请选择召唤 / 合成结果（共 ${selectedMixCandidates.length} 种可选）：` : '可执行以下合成：' }}
+              </div>
+              <div class="space-y-1">
+                <div
+                  v-for="(cand, cIdx) in selectedMixCandidates"
+                  :key="'cand-' + cand.type + '-' + (cand.result.templateId || cand.result.name) + '-' + cIdx"
+                  class="flex items-center justify-between gap-2 p-2 border bg-[#121c24]"
+                  :class="cand.type === 'synchro' ? 'border-slate-300/60' : cand.type === 'overlay' ? 'border-amber-500/60' : 'border-emerald-500/50'"
+                >
+                  <div class="min-w-0">
+                    <div class="font-bold text-slate-100">
+                      <span
+                        class="inline-block px-1 mr-1 text-[10px] border"
+                        :class="cand.type === 'synchro' ? 'border-white/60 bg-slate-800 text-white' : cand.type === 'overlay' ? 'border-amber-400/70 bg-amber-950 text-amber-200' : 'border-emerald-400/70 bg-emerald-950 text-emerald-200'"
+                      >{{ cand.type === 'synchro' ? '同调' : cand.type === 'overlay' ? '超量' : '通常' }}</span>
+                      {{ cand.result.name }}
+                      <span class="text-xs font-normal text-slate-300">({{ itemKindLabel(cand.result.kind) }} 效{{ cand.result.effect }} 耐{{ formatDurability(cand.result.stack, cand.result.kind) }})</span>
+                    </div>
+                  </div>
+                  <button class="dts-btn active shrink-0 text-xs" @click="executeSelectedMix(cand)">
+                    {{ cand.type === 'synchro' ? '同调召唤' : cand.type === 'overlay' ? '超量召唤' : '合成' }}
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div v-else class="text-xs text-rose-300/90">
+              当前所选素材未匹配任何常规、同调（需全员有星级且恰有 1 名带「调整」属性）或超量（需同星 2+ 张且带「超量素材」属性或真实★卡）公式。
+            </div>
+          </div>
+        </div>
+
+        <!-- 自动检测到的同调 / 超量可召唤组合 -->
+        <div v-if="readySpecialGroups.length">
+          <div class="font-bold text-amber-300 mb-1.5">当前可直接特召（同调 / 超量 {{ readySpecialGroups.length }} 组）</div>
+          <div class="space-y-1.5">
+            <div
+              v-for="grp in readySpecialGroups"
+              :key="grp.key"
+              class="p-2.5 bg-[#171422] border border-amber-500/50 space-y-1.5"
+            >
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-amber-200">
+                  {{ grp.type === 'synchro' ? `同调 ★${grp.star}` : `超量 ☆${grp.star} × ${grp.bagSlots.length}` }}
+                  · {{ grp.candidates.length }} 种结果可选
+                </span>
+                <span class="text-slate-300">{{ grp.materialNames.join(' + ') }}</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button
+                  v-for="(c, ci) in grp.candidates"
+                  :key="grp.key + '-' + ci"
+                  class="dts-btn !py-1 !px-2 text-xs border-amber-400/70 text-amber-100 hover:bg-amber-900/40"
+                  :title="`${itemKindLabel(c.result.kind)} 效${c.result.effect} 耐${formatDurability(c.result.stack, c.result.kind)}`"
+                  @click="executeGroupMix(grp.bagSlots, c)"
+                >{{ c.result.name }} ({{ itemKindLabel(c.result.kind) }} 效{{ c.result.effect }})</button>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div>
-          <div class="font-bold text-[#98fb98] mb-1.5">当前可直接合成 ({{ readyRecipes.length }})</div>
+          <div class="font-bold text-[#98fb98] mb-1.5">当前可直接常规合成 ({{ readyRecipes.length }})</div>
           <div class="space-y-1.5">
             <div
               v-for="r in readyRecipes"
@@ -250,12 +355,12 @@
               class="flex items-center justify-between p-2.5 bg-[#12221a] border border-[#98fb98]/50"
             >
               <div class="min-w-0">
-                <div class="font-bold text-[#98fb98]">{{ r.rec.result.name }} <span class="text-xs font-normal text-slate-300">({{ r.rec.result.kind }} 效{{ r.rec.result.effect }})</span></div>
+                <div class="font-bold text-[#98fb98]">{{ r.rec.result.name }} <span class="text-xs font-normal text-slate-300">({{ itemKindLabel(r.rec.result.kind) }} 效{{ r.rec.result.effect }})</span></div>
                 <div class="text-xs text-emerald-200">{{ r.rec.stuff.join(' + ') }}</div>
               </div>
               <button class="dts-btn active shrink-0" @click="$emit('cmd', 'craft', { recipeIdx: r.idx })">合成</button>
             </div>
-            <div v-if="!readyRecipes.length" class="text-slate-500 py-1">当前背包暂无凑齐材料的配方（可在无月之影中心拾取 杂炊+松茸 或 咖喱+面包 测试）。</div>
+            <div v-if="!readyRecipes.length" class="text-slate-500 py-1">当前背包暂无凑齐材料的常规配方（可在无月之影中心拾取 杂炊+松茸 或 咖喱+面包 测试）。</div>
           </div>
         </div>
 
@@ -267,17 +372,39 @@
               :key="r.idx"
               class="p-2.5 bg-[#0e1118] border border-[#2c3342] opacity-80"
             >
-              <div class="text-slate-200 font-bold">{{ r.rec.result.name }} <span class="font-normal text-slate-400">({{ r.rec.result.kind }})</span></div>
+              <div class="text-slate-200 font-bold">{{ r.rec.result.name }} <span class="font-normal text-slate-400">({{ itemKindLabel(r.rec.result.kind) }})</span></div>
               <div class="flex flex-wrap gap-1 mt-1 text-xs">
                 <span
                   v-for="(m, mi) in r.rec.stuff"
                   :key="mi"
                   class="px-1.5 py-0.5 border"
-                  :class="bagNames.has(m) ? 'border-emerald-500/60 text-emerald-300 bg-emerald-950/40' : 'border-slate-700 text-slate-500'"
+                  :class="bagProcNames.has(processMixName(m)) ? 'border-emerald-500/60 text-emerald-300 bg-emerald-950/40' : 'border-slate-700 text-slate-500'"
                 >{{ m }}</span>
               </div>
             </div>
             <div v-if="!partialRecipes.length" class="text-slate-500 py-1">未匹配到部分材料配方。</div>
+          </div>
+        </div>
+
+        <div v-if="filteredSynchroList.length || filteredOverlayList.length" class="space-y-1.5 pt-1 border-t border-[#2c3342]">
+          <div class="font-bold text-slate-300">游戏王同调 / 超量图鉴 ({{ filteredSynchroList.length + filteredOverlayList.length }})</div>
+          <div class="grid grid-cols-1 gap-1 text-xs">
+            <div
+              v-for="(sr, si) in filteredSynchroList"
+              :key="'syn-' + si"
+              class="flex items-center justify-between px-2 py-1.5 bg-[#0d1017] border border-[#2c3342]"
+            >
+              <span class="text-slate-100 font-semibold">[同调 ★{{ sr.star }}] {{ sr.result.name }} <span class="text-slate-400 font-normal">({{ itemKindLabel(sr.result.kind) }} 效{{ sr.result.effect }})</span></span>
+              <span class="text-cyan-300">{{ sr.reqTuner && sr.reqTuner !== '-1' ? `指定: ${sr.reqTuner}` : '1 调整 + 任意同星差素材' }}</span>
+            </div>
+            <div
+              v-for="(ov, oi) in filteredOverlayList"
+              :key="'ovl-' + oi"
+              class="flex items-center justify-between px-2 py-1.5 bg-[#0d1017] border border-[#2c3342]"
+            >
+              <span class="text-amber-100 font-semibold">[超量 ☆{{ ov.star }}] {{ ov.result.name }} <span class="text-slate-400 font-normal">({{ itemKindLabel(ov.result.kind) }} 效{{ ov.result.effect }})</span></span>
+              <span class="text-amber-300">{{ ov.materialCount }} 张 ★{{ ov.star }} 素材</span>
+            </div>
           </div>
         </div>
       </template>
@@ -303,7 +430,6 @@
             <div class="flex-1 min-w-0">
               <div class="flex items-center gap-1.5 flex-wrap">
                 <span class="font-bold text-[#cceafa]">{{ m.name }}</span>
-                <span v-if="m.tag" class="px-1 py-0.2 text-[11px] bg-slate-800 text-slate-300 border border-slate-600">{{ m.tag }}</span>
                 <span v-if="m.isShop" class="px-1 py-0.2 text-[11px] bg-amber-950 text-amber-300 border border-amber-700">商店</span>
                 <span v-if="m.restricted && !snap.self.hacked" class="px-1 py-0.2 text-[11px] bg-rose-950 text-rose-300 border border-rose-700">已禁区</span>
                 <span v-else-if="m.restricted && snap.self.hacked" class="px-1 py-0.2 text-[11px] bg-cyan-950 text-cyan-300 border border-cyan-600">已黑入解禁</span>
@@ -360,7 +486,7 @@
               <span v-if="equippedSongCard" class="text-[11px] text-cyan-200 truncate">
                 已装备: {{ equippedSongCard.name }} (耗{{ equippedSongCard.effect }}点)
               </span>
-              <span v-else class="text-[11px] text-slate-500">未装备歌词卡片(ss)</span>
+              <span v-else class="text-[11px] text-slate-500">未装备歌词卡片</span>
             </div>
             <button
               class="dts-btn !py-0.5 !px-2 text-xs text-fuchsia-200 shrink-0"
@@ -393,12 +519,12 @@
         </div>
 
         <template v-if="currentClub">
-          <div class="font-bold text-[#cceafa] pt-1">社团技能树 ({{ currentClub.name }} · {{ currentClub.primaryWeaponKey }})</div>
+          <div class="font-bold text-[#cceafa] pt-1">社团技能树 ({{ currentClub.name }} · {{ weaponShortLabel(currentClub.primaryWeaponKey) }})</div>
           <div
             v-if="!snap.self.weaponMatched"
             class="p-2.5 bg-rose-950/60 border border-amber-500/60 text-xs text-amber-200 leading-relaxed"
           >
-            当前装备「{{ snap.self.weaponName }}」({{ snap.self.weaponKey }}) 与社团「{{ currentClub.name }}」({{ currentClub.primaryWeaponKey }}系)不匹配：社团专属效果与战斗技已禁用，切换回匹配武器后恢复。
+            当前装备「{{ snap.self.weaponName }}」（{{ weaponKeyLabel(snap.self.weaponKey) }}）与社团「{{ currentClub.name }}」（需{{ weaponKeyLabel(currentClub.primaryWeaponKey) }}）不匹配：社团专属效果与战斗技已禁用，切换回匹配武器后恢复。
           </div>
 
           <div v-if="currentClub.skillTree?.length" class="space-y-2">
@@ -546,7 +672,7 @@
               <div class="font-bold text-slate-100 flex items-center gap-1.5 flex-wrap">
                 <span class="text-xs px-1 py-0.2 bg-[#14231b] border border-[#3b5244] text-[#98fb98] font-normal">{{ itemKindLabel(entry.it.item.kind) }}</span>
                 <span>{{ entry.it.item.name }}</span>
-                <span class="text-slate-300 font-normal text-xs font-mono">效{{ entry.it.item.effect }}/耐{{ formatDurability(entry.it.item.stack) }}</span>
+                <span class="text-slate-300 font-normal text-xs font-mono">效{{ entry.it.item.effect }}/耐{{ formatDurability(entry.it.item.stack, entry.it.item.kind) }}</span>
                 <span
                   v-for="fl in formatItemFlags(entry.it.item.flags)"
                   :key="'sf-' + fl.code"
@@ -621,7 +747,7 @@
                   <div class="min-w-0 flex items-center gap-1.5 flex-wrap">
                     <span class="px-1 py-0.2 bg-[#14231b] border border-[#3b5244] text-[#98fb98]">{{ itemKindLabel(ci.kind) }}</span>
                     <span class="font-bold text-slate-100">{{ ci.name }}</span>
-                    <span class="text-slate-300 font-mono">效{{ ci.effect }}/耐{{ formatDurability(ci.stack) }}</span>
+                    <span class="text-slate-300 font-mono">效{{ ci.effect }}/耐{{ formatDurability(ci.stack, ci.kind) }}</span>
                     <span
                       v-for="fl in formatItemFlags(ci.flags)"
                       :key="'chf-' + fl.code"
@@ -674,7 +800,7 @@
                   </div>
                 </td>
                 <td class="b3 py-1 px-1 text-center font-mono text-amber-200 whitespace-nowrap">
-                  {{ ng.item.effect }}/{{ formatDurability(ng.item.stack) }}
+                  {{ ng.item.effect }}/{{ formatDurability(ng.item.stack, ng.item.kind) }}
                 </td>
                 <td class="b3 py-1 px-1 text-center font-mono text-slate-300">{{ ng.dist.toFixed(1) }}m</td>
                 <td class="b3 py-1 px-1 text-center">
@@ -735,7 +861,7 @@
                   <div class="min-w-0 flex items-center gap-1.5 flex-wrap">
                     <span class="text-xs px-1 py-0.2 bg-[#14231b] border border-[#3b5244] text-[#98fb98]">{{ itemKindLabel(ci.kind) }}</span>
                     <span class="font-bold text-slate-100">{{ ci.name }}</span>
-                    <span class="text-xs text-slate-300 font-mono">效{{ ci.effect }}/耐{{ formatDurability(ci.stack) }}</span>
+                    <span class="text-xs text-slate-300 font-mono">效{{ ci.effect }}/耐{{ formatDurability(ci.stack, ci.kind) }}</span>
                     <span
                       v-for="fl in formatItemFlags(ci.flags)"
                       :key="'cf-' + fl.code"
@@ -783,7 +909,7 @@
               <img :src="`/img/${tm.avatar}`" alt="mate" class="w-12 h-12 object-cover border border-cyan-500/50 shrink-0" />
               <div class="flex-1 min-w-0">
                 <div class="flex justify-between items-center text-sm">
-                  <span class="font-bold text-cyan-200 truncate">{{ tm.name }} <span class="text-xs text-slate-400">[{{ tm.weaponKey }}]</span></span>
+                  <span class="font-bold text-cyan-200 truncate">{{ tm.name }} <span class="text-xs text-slate-400">[{{ weaponShortLabel(tm.weaponKey) }}]</span></span>
                   <span class="text-xs text-amber-300 shrink-0">{{ tm.mapName }}</span>
                 </div>
                 <div class="w-full h-2 bg-[#080a0f] border border-[#3b4252] mt-1.5">
@@ -837,9 +963,19 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
-import { dragState, startDragImmediate, torusDist, type DragSource, type DropTarget } from '../game/dragDrop';
-import { formatDurability, formatItemFlags, itemKindLabel } from '../game/itemMeta';
-import type { BagItemView, ChestView, ClubInfoSummary, CorpseView, GroundItemView, RecipeDef, ShopCatalog, WorldSnapshot } from '../game/types';
+import {
+  evaluateBagSelection,
+  extractStar,
+  getWepChangeInfo,
+  loadSpecialCraftCatalog,
+  processMixName,
+  scanReadySpecialMixGroups,
+  type MixCandidateView,
+} from '../game/crafting';
+import { canMergeItemsPreview, dragState, startDragImmediate, torusDist, type DragSource, type DropTarget } from '../game/dragDrop';
+import { formatDurability, formatItemFlags, itemKindLabel, weaponKeyLabel, weaponShortLabel } from '../game/itemMeta';
+import { isNeoUi } from '../game/uiTheme';
+import type { BagItemView, ChestView, ClubInfoSummary, CorpseView, EquipSlotView, GroundItemView, RecipeDef, ShopCatalog, SpecialCraftCatalog, WorldSnapshot } from '../game/types';
 
 export type MenuTabId = 'equip' | 'craft' | 'teleport' | 'skills' | 'shop' | 'nearby' | 'team';
 
@@ -869,6 +1005,8 @@ const tabs: Array<{ id: MenuTabId; label: string }> = [
 ];
 
 const recipes = ref<RecipeDef[]>([]);
+const specialCraft = ref<SpecialCraftCatalog | null>(null);
+const selectedMixSlots = ref<number[]>([]);
 const shop = ref<ShopCatalog | null>(null);
 const universalSkills = ref<Array<{ id: string; name: string; description: string; maxLevel: number }>>([]);
 const craftQuery = ref('');
@@ -890,14 +1028,18 @@ function submitJoinTeam(): void {
 
 onMounted(async () => {
   try {
-    const [rRes, sRes, cRes] = await Promise.all([
+    const [rRes, scRes, sRes, cRes] = await Promise.all([
       fetch('/api/config/recipes'),
+      loadSpecialCraftCatalog(),
       fetch('/api/config/shops'),
       fetch('/api/config/clubs'),
     ]);
     if (rRes.ok) {
       const rJson = await rRes.json();
       recipes.value = rJson.recipes ?? [];
+    }
+    if (scRes) {
+      specialCraft.value = scRes;
     }
     if (sRes.ok) {
       shop.value = await sRes.json();
@@ -975,8 +1117,19 @@ function bagRowHighlightClass(slotNum: number): string {
   if (!dragState.active || dragState.target.kind !== 'bag' || dragState.target.slot !== slotNum) {
     return '';
   }
-  const hasItem = Boolean(bagItemAt(slotNum));
-  return hasItem ? 'outline-2 outline-amber-400 bg-amber-950/30' : 'outline-2 outline-[#98fb98] bg-emerald-950/30';
+  const dst = bagItemAt(slotNum);
+  if (!dst) {
+    return 'outline-2 outline-[#98fb98] bg-emerald-950/30';
+  }
+  if (dragState.source) {
+    const m = canMergeItemsPreview(dst, dragState.source.item, true);
+    if (m.canMerge) {
+      return m.willTurnPoison
+        ? 'outline-2 outline-rose-400 bg-rose-950/35'
+        : 'outline-2 outline-[#98fb98] bg-emerald-950/35';
+    }
+  }
+  return 'outline-2 outline-amber-400 bg-amber-950/30';
 }
 
 function onDragBagRow(ev: PointerEvent, slotNum: number, item: BagItemView): void {
@@ -990,12 +1143,18 @@ function onDragGround(ev: PointerEvent, gi: GroundItemView): void {
       sourceKind: 'ground',
       itemId: gi.id,
       item: {
+        templateId: gi.templateId,
+        itemId: gi.itemId,
+        originName: gi.originName,
+        enhanceLv: gi.enhanceLv,
+        behaviorId: gi.behaviorId,
         name: gi.name,
         kind: gi.kind,
         effect: gi.effect,
         stack: gi.stack,
         flags: gi.flags,
         isEquipment: gi.kind.startsWith('W') || gi.kind.startsWith('D') || gi.kind.startsWith('A') || gi.kind.startsWith('ss'),
+        isAmmo: gi.kind.startsWith('GB') || gi.kind === 'GA',
       },
     },
     props.onDragCommit,
@@ -1028,12 +1187,92 @@ function onDragChestItem(ev: PointerEvent, chestId: number, ci: BagItemView): vo
   );
 }
 
-const bagNames = computed(() => new Set((props.snap.inventory ?? []).map((x) => x.name)));
+const bagProcNames = computed(() => new Set((props.snap.inventory ?? []).map((x) => processMixName(x.name))));
+
+const bagMixItems = computed(() => (props.snap.inventory ?? []).filter((x) => x.name.trim() !== '' && x.stack !== 0));
+
+const effectiveMixSlots = computed(() =>
+  selectedMixSlots.value.filter((slotNum) => bagMixItems.value.some((it) => it.slot === slotNum)),
+);
+
+const selectedMixItems = computed(() =>
+  effectiveMixSlots.value
+    .map((slotNum) => bagItemAt(slotNum))
+    .filter((it): it is BagItemView => Boolean(it)),
+);
+
+const selectedMixCandidates = computed(() =>
+  evaluateBagSelection(selectedMixItems.value, recipes.value, specialCraft.value),
+);
+
+const readySpecialGroups = computed(() => {
+  const groups = scanReadySpecialMixGroups(props.snap.inventory ?? [], recipes.value, specialCraft.value);
+  const q = craftQuery.value.trim().toLowerCase();
+  if (!q) return groups;
+  return groups.filter(
+    (g) =>
+      g.materialNames.some((nm) => nm.toLowerCase().includes(q)) ||
+      g.candidates.some((c) => c.result.name.toLowerCase().includes(q)),
+  );
+});
+
+const filteredSynchroList = computed(() => {
+  const list = specialCraft.value?.synchro ?? [];
+  const q = craftQuery.value.trim().toLowerCase();
+  if (!q) return list;
+  return list.filter((s) => s.result.name.toLowerCase().includes(q) || (s.reqTuner ?? '').toLowerCase().includes(q));
+});
+
+const filteredOverlayList = computed(() => {
+  const list = specialCraft.value?.overlay ?? [];
+  const q = craftQuery.value.trim().toLowerCase();
+  if (!q) return list;
+  return list.filter((o) => o.result.name.toLowerCase().includes(q));
+});
+
+function toggleMixSlot(slotNum: number): void {
+  const cur = new Set(effectiveMixSlots.value);
+  if (cur.has(slotNum)) cur.delete(slotNum);
+  else cur.add(slotNum);
+  selectedMixSlots.value = [...cur].sort((a, b) => a - b);
+}
+
+function executeSelectedMix(cand: MixCandidateView): void {
+  emit('cmd', 'craft_mix', {
+    bagSlots: [...effectiveMixSlots.value],
+    mixType: cand.type,
+    resultTemplateId: cand.result.templateId || '',
+  });
+  selectedMixSlots.value = [];
+}
+
+function executeGroupMix(bagSlots: number[], cand: MixCandidateView): void {
+  emit('cmd', 'craft_mix', {
+    bagSlots,
+    mixType: cand.type,
+    resultTemplateId: cand.result.templateId || '',
+  });
+}
+
+function isIrreversibleSwap(item: Pick<BagItemView | EquipSlotView, 'templateId' | 'name' | 'originName'> | undefined): boolean {
+  const wc = getWepChangeInfo(item, specialCraft.value);
+  return Boolean(wc && !wc.reversible);
+}
+
+function wepSwapTitle(item: Pick<BagItemView | EquipSlotView, 'templateId' | 'name' | 'originName'> | undefined): string {
+  const wc = getWepChangeInfo(item, specialCraft.value);
+  if (!wc) return '切换多重武器形态';
+  return wc.reversible
+    ? `切换为「${wc.result.name}」（可循环切换）`
+    : `不可逆素材化：转为「${wc.result.name}」（不可逆转回原卡）`;
+}
 
 const categorizedRecipes = computed(() => {
   const counts = new Map<string, number>();
   for (const it of props.snap.inventory ?? []) {
-    counts.set(it.name, (counts.get(it.name) ?? 0) + 1);
+    const nm = processMixName(it.name);
+    if (!nm) continue;
+    counts.set(nm, (counts.get(nm) ?? 0) + 1);
   }
   const q = craftQuery.value.trim().toLowerCase();
   const ready: Array<{ idx: number; rec: RecipeDef }> = [];
@@ -1046,7 +1285,8 @@ const categorizedRecipes = computed(() => {
     }
     const rem = new Map(counts);
     let matched = 0;
-    for (const s of rec.stuff) {
+    for (const rawS of rec.stuff) {
+      const s = processMixName(rawS);
       const cur = rem.get(s) ?? 0;
       if (cur > 0) {
         rem.set(s, cur - 1);
@@ -1068,12 +1308,12 @@ const partialRecipes = computed(() => categorizedRecipes.value.partial);
 const currentClub = computed(() => props.clubs.find((c) => c.id === props.snap.self.clubId) ?? null);
 
 const profDisplayList = [
-  { key: 'WP', label: 'WP 殴熟' },
-  { key: 'WK', label: 'WK 斩熟' },
-  { key: 'WC', label: 'WC 投熟' },
-  { key: 'WG', label: 'WG 射熟' },
-  { key: 'WD', label: 'WD 爆熟' },
-  { key: 'WF', label: 'WF 灵熟' },
+  { key: 'WP', label: '殴熟' },
+  { key: 'WK', label: '斩熟' },
+  { key: 'WC', label: '投熟' },
+  { key: 'WG', label: '射熟' },
+  { key: 'WD', label: '爆熟' },
+  { key: 'WF', label: '灵熟' },
 ];
 
 const equippedSongCard = computed(() =>
@@ -1105,7 +1345,7 @@ function switchChoiceLabel(skillId: string, choice: string): string {
     if (choice === '2') return '探物模式(+寻宝/降仇)';
     return '中立模式';
   }
-  const mapNames: Record<string, string> = { WP: '殴WP', WK: '斩WK', WC: '投WC', WG: '射WG', WD: '爆WD', WF: '灵WF' };
+  const mapNames: Record<string, string> = { WP: '殴系（钝器）', WK: '斩系（锐器）', WC: '投系（投掷）', WG: '射系（远程）', WD: '爆系（爆炸）', WF: '灵系（灵力）' };
   return mapNames[choice] || choice;
 }
 

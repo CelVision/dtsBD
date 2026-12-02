@@ -1,427 +1,312 @@
 {
-    "id":  16,
-    "name":  "常磐森林",
-    "tag":  "equip",
-    "branches":  [
-                     {
-                         "branchId":  0,
-                         "name":  "常磐森林",
-                         "gridCoord":  "I-2",
-                         "description":  "浓郁的树叶遮住了阳光，是容易被袭击的地方啊……\n林间不时还有奇怪的生物出没……\n听说这附近每隔十年都会有超能力者诞生。",
-                         "bg":  "16",
-                         "events":  [
-                                        "pikachu"
-                                    ],
-                         "isIndoor":  true,
-                         "tag":  "equip",
-                         "itemSpawns":  [
-                                            {
-                                                "areaStage":  99,
-                                                "count":  5,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "毒药",
-                                                             "kind":  "Y",
-                                                             "effect":  1,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  5,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "独角虫角",
-                                                             "kind":  "WK",
-                                                             "effect":  15,
-                                                             "stack":  2,
-                                                             "flags":  [
-                                                                           "p"
-                                                                       ]
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  5,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "铁甲蛹壳",
-                                                             "kind":  "DB",
-                                                             "effect":  30,
-                                                             "stack":  10,
-                                                             "flags":  [
-                                                                           "E"
-                                                                       ]
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  5,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "蝴蝶鳞粉",
-                                                             "kind":  "WC",
-                                                             "effect":  20,
-                                                             "stack":  2,
-                                                             "flags":  [
-                                                                           "p"
-                                                                       ]
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  10,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "精灵球",
-                                                             "kind":  "WC",
-                                                             "effect":  10,
-                                                             "stack":  6
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  1,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "坂木老人的半身像",
-                                                             "kind":  "WP",
-                                                             "effect":  55,
-                                                             "stack":  2,
-                                                             "flags":  [
-                                                                           "r"
-                                                                       ]
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  5,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "树叶",
-                                                             "kind":  "DB",
-                                                             "effect":  1,
-                                                             "stack":  30
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  3,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "蘑菇",
-                                                             "kind":  "HS",
-                                                             "effect":  30,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  3,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "蘑菇",
-                                                             "kind":  "PS",
-                                                             "effect":  30,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  8,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "香菇",
-                                                             "kind":  "HS",
-                                                             "effect":  35,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  2,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "香菇",
-                                                             "kind":  "PS",
-                                                             "effect":  35,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  5,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "松茸",
-                                                             "kind":  "HS",
-                                                             "effect":  50,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  5,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "松茸",
-                                                             "kind":  "PS",
-                                                             "effect":  50,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  5,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "香蕉",
-                                                             "kind":  "HB",
-                                                             "effect":  25,
-                                                             "stack":  1,
-                                                             "meta":  "🍎"
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  5,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "苹果",
-                                                             "kind":  "HB",
-                                                             "effect":  45,
-                                                             "stack":  1,
-                                                             "meta":  "🍎"
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  99,
-                                                "count":  6,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "香蕉",
-                                                             "kind":  "HB",
-                                                             "effect":  25,
-                                                             "stack":  1,
-                                                             "meta":  "🍎"
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  99,
-                                                "count":  6,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "苹果",
-                                                             "kind":  "HB",
-                                                             "effect":  45,
-                                                             "stack":  1,
-                                                             "meta":  "🍎"
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  99,
-                                                "count":  3,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "香蕉",
-                                                             "kind":  "PB",
-                                                             "effect":  25,
-                                                             "stack":  1,
-                                                             "meta":  "🍎"
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  99,
-                                                "count":  3,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "苹果",
-                                                             "kind":  "PB",
-                                                             "effect":  45,
-                                                             "stack":  1,
-                                                             "meta":  "🍎"
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  99,
-                                                "count":  5,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "烂苹果",
-                                                             "kind":  "PB2",
-                                                             "effect":  90,
-                                                             "stack":  1,
-                                                             "meta":  "🍎"
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  99,
-                                                "count":  5,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "捕兽器",
-                                                             "kind":  "TN",
-                                                             "effect":  240,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  99,
-                                                "count":  5,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "捕兽器",
-                                                             "kind":  "TO",
-                                                             "effect":  240,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  5,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "《小黄的草帽》",
-                                                             "kind":  "DH",
-                                                             "effect":  50,
-                                                             "stack":  70
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  5,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "《小黄的背心》",
-                                                             "kind":  "DB",
-                                                             "effect":  60,
-                                                             "stack":  70,
-                                                             "flags":  [
-                                                                           "G"
-                                                                       ]
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  5,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "《小黄的钓鱼竿》",
-                                                             "kind":  "DA",
-                                                             "effect":  50,
-                                                             "stack":  70
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  5,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "《小黄的行军靴》",
-                                                             "kind":  "DF",
-                                                             "effect":  50,
-                                                             "stack":  70
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  1,
-                                                "count":  2,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "《小黄的草帽》",
-                                                             "kind":  "DH",
-                                                             "effect":  70,
-                                                             "stack":  100
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  1,
-                                                "count":  2,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "《小黄的背心》",
-                                                             "kind":  "DB",
-                                                             "effect":  80,
-                                                             "stack":  100,
-                                                             "flags":  [
-                                                                           "G"
-                                                                       ]
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  1,
-                                                "count":  2,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "《小黄的钓鱼竿》",
-                                                             "kind":  "DA",
-                                                             "effect":  70,
-                                                             "stack":  100
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  1,
-                                                "count":  2,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "《小黄的行军靴》",
-                                                             "kind":  "DF",
-                                                             "effect":  70,
-                                                             "stack":  100
-                                                         }
-                                            }
-                                        ],
-                         "spatial":  {
-                                         "width":  90,
-                                         "height":  90,
-                                         "landmarks":  [
-                                                           {
-                                                               "name":  "常磐森林中心",
-                                                               "kind":  "zone_center",
-                                                               "x":  45,
-                                                               "y":  45
-                                                           }
-                                                       ],
-                                         "chestPoints":  [
-                                                             {
-                                                                 "x":  22,
-                                                                 "y":  22
-                                                             },
-                                                             {
-                                                                 "x":  68,
-                                                                 "y":  68
-                                                             }
-                                                         ]
-                                     }
-                     },
-                     {
-                         "branchId":  1,
-                         "name":  "",
-                         "bg":  "16",
-                         "isIndoor":  false,
-                         "tag":  "equip",
-                         "spatial":  {
-                                         "width":  90,
-                                         "height":  90,
-                                         "landmarks":  [
-                                                           {
-                                                               "name":  "常磐森林中心",
-                                                               "kind":  "zone_center",
-                                                               "x":  45,
-                                                               "y":  45
-                                                           }
-                                                       ],
-                                         "chestPoints":  [
-                                                             {
-                                                                 "x":  22,
-                                                                 "y":  22
-                                                             },
-                                                             {
-                                                                 "x":  68,
-                                                                 "y":  68
-                                                             }
-                                                         ]
-                                     }
-                     }
-                 ]
+  "id": 16,
+  "name": "常磐森林",
+  "tag": "equip",
+  "branches": [
+    {
+      "branchId": 0,
+      "name": "常磐森林",
+      "gridCoord": "I-2",
+      "description": "浓郁的树叶遮住了阳光，是容易被袭击的地方啊……\n林间不时还有奇怪的生物出没……\n听说这附近每隔十年都会有超能力者诞生。",
+      "bg": "16",
+      "events": [
+        "pikachu"
+      ],
+      "isIndoor": true,
+      "tag": "equip",
+      "itemSpawns": [
+        {
+          "areaStage": 99,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "itm_y_d9649d4f"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "wep_wk_306fcf9d"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "arm_db_85d30eee"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "wep_wc_24d57500"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "wep_wc_e1537b7a"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "wep_wp_12e1698d"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "arm_db_da1fcb0f"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_hs_bf2a1ab8"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_ps_c5ad9b36"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 8,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_hs_df9e9437"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_ps_1af4b8c0"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_hs_b25d93d8"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_ps_8a37284d"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_hb_a053fcfa"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_hb_ea6f96cd"
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 6,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_hb_a053fcfa"
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 6,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_hb_ea6f96cd"
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_pb_8870d191"
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_pb_19771c2e"
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_pb2_dc81b20a"
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "trp_tn_23e50183"
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "trp_to_96f9be13"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "arm_dh_7745d0aa"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "arm_db_a61af08a"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "arm_da_f75e95ac"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "arm_df_3de942d6"
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "arm_dh_fe57b26a"
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "arm_db_1c9e0cfd"
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "arm_da_d85f5d51"
+          }
+        },
+        {
+          "areaStage": 1,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "arm_df_953c8f8c"
+          }
+        }
+      ],
+      "spatial": {
+        "width": 90,
+        "height": 90,
+        "landmarks": [
+          {
+            "name": "常磐森林中心",
+            "kind": "zone_center",
+            "x": 45,
+            "y": 45
+          }
+        ],
+        "chestPoints": [
+          {
+            "x": 22,
+            "y": 22
+          },
+          {
+            "x": 68,
+            "y": 68
+          }
+        ]
+      }
+    },
+    {
+      "branchId": 1,
+      "name": "",
+      "bg": "16",
+      "isIndoor": false,
+      "tag": "equip",
+      "spatial": {
+        "width": 90,
+        "height": 90,
+        "landmarks": [
+          {
+            "name": "常磐森林中心",
+            "kind": "zone_center",
+            "x": 45,
+            "y": 45
+          }
+        ],
+        "chestPoints": [
+          {
+            "x": 22,
+            "y": 22
+          },
+          {
+            "x": 68,
+            "y": 68
+          }
+        ]
+      }
+    }
+  ]
 }

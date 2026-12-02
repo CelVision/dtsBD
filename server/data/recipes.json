@@ -8,10 +8,7 @@
         "松茸"
       ],
       "result": {
-        "name": "松茸御饭",
-        "kind": "HS",
-        "effect": 120,
-        "stack": 10
+        "templateId": "con_hs_8393c9ff"
       }
     },
     {
@@ -21,10 +18,7 @@
         "面包"
       ],
       "result": {
-        "name": "咖喱面包",
-        "kind": "HH",
-        "effect": 140,
-        "stack": 2
+        "templateId": "con_hh_99e064d2"
       }
     },
     {
@@ -35,10 +29,7 @@
         "糯米丸子"
       ],
       "result": {
-        "name": "珍珠奶茶",
-        "kind": "HB",
-        "effect": 200,
-        "stack": 12
+        "templateId": "con_hb_5a749760"
       }
     },
     {
@@ -50,10 +41,7 @@
         "桔黄色的果酱"
       ],
       "result": {
-        "name": "KEY系儿童套餐",
-        "kind": "HB",
-        "effect": 333,
-        "stack": 33
+        "templateId": "con_hb_key_3606f45f"
       }
     },
     {
@@ -63,10 +51,7 @@
         "疗伤药"
       ],
       "result": {
-        "name": "治疗针",
-        "kind": "HH",
-        "effect": 200,
-        "stack": 5
+        "templateId": "con_hh_61e66fda"
       }
     },
     {
@@ -76,10 +61,7 @@
         "解毒剂"
       ],
       "result": {
-        "name": "体力回复药",
-        "kind": "HS",
-        "effect": 200,
-        "stack": 5
+        "templateId": "con_hs_4ad49f4e"
       }
     },
     {
@@ -90,10 +72,7 @@
         "锅？"
       ],
       "result": {
-        "name": "☆法式长棍面包☆",
-        "kind": "HB",
-        "effect": 100,
-        "stack": 3
+        "templateId": "con_hb_2bb87e44"
       }
     },
     {
@@ -104,10 +83,7 @@
         "蒸馏水"
       ],
       "result": {
-        "name": "特级恢复药",
-        "kind": "HB",
-        "effect": 120,
-        "stack": 2
+        "templateId": "con_hb_86962d67"
       }
     },
     {
@@ -117,10 +93,7 @@
         "地雷酥糖"
       ],
       "result": {
-        "name": "曾经的荣光-橙黄",
-        "kind": "HB",
-        "effect": 50,
-        "stack": 2
+        "templateId": "con_hb_c77d88eb"
       }
     },
     {
@@ -130,11 +103,7 @@
         "面包"
       ],
       "result": {
-        "name": "更改菜谱后的不甜酱包",
-        "kind": "PB",
-        "effect": 300,
-        "stack": 8,
-        "meta": "20"
+        "templateId": "con_pb_6f59f2f5"
       }
     },
     {
@@ -144,14 +113,7 @@
         "空瓶"
       ],
       "result": {
-        "name": "☆火焰瓶☆",
-        "kind": "WC",
-        "effect": 80,
-        "stack": 50,
-        "flags": [
-          "u",
-          "d"
-        ]
+        "templateId": "wep_wc_76fc363a"
       }
     },
     {
@@ -161,14 +123,7 @@
         "毒药"
       ],
       "result": {
-        "name": "☆毒气弹☆",
-        "kind": "WC",
-        "effect": 80,
-        "stack": 50,
-        "flags": [
-          "p",
-          "d"
-        ]
+        "templateId": "wep_wc_35a70dde"
       }
     },
     {
@@ -178,14 +133,7 @@
         "钉"
       ],
       "result": {
-        "name": "☆仙女棒☆",
-        "kind": "WC",
-        "effect": 20,
-        "stack": 60,
-        "flags": [
-          "r",
-          "d"
-        ]
+        "templateId": "wep_wc_00e3187f"
       }
     },
     {
@@ -196,16 +144,7 @@
         "铁甲蛹壳"
       ],
       "result": {
-        "name": "●雄猫红甲虫●",
-        "kind": "WC",
-        "effect": 88,
-        "stack": 600,
-        "flags": [
-          "r",
-          "w",
-          "u",
-          "M"
-        ]
+        "templateId": "wep_wc_9f0f8d9d"
       }
     },
     {
@@ -216,14 +155,7 @@
         "花天牛"
       ],
       "result": {
-        "name": "●驱电马车●",
-        "kind": "WC",
-        "effect": 180,
-        "stack": 300,
-        "flags": [
-          "e",
-          "c"
-        ]
+        "templateId": "wep_wc_0af2bdc0"
       }
     },
     {
@@ -234,10 +166,7 @@
         "独角虫角"
       ],
       "result": {
-        "name": "●好味之键●",
-        "kind": "HB",
-        "effect": 655,
-        "stack": 120
+        "templateId": "con_hb_79359ea1"
       }
     },
     {
@@ -249,14 +178,7 @@
         "『特尔斯的龙旋风型』"
       ],
       "result": {
-        "name": "𖥅圣洁沙鹰𖥅",
-        "kind": "WC",
-        "effect": 180,
-        "stack": 240,
-        "flags": [
-          "r",
-          "n"
-        ]
+        "templateId": "wep_wc_a75db337"
       }
     },
     {
@@ -267,17 +189,7 @@
         "●好味之键●"
       ],
       "result": {
-        "name": "𖥅帝皇凯撒𖥅",
-        "kind": "WC",
-        "effect": 380,
-        "stack": 240,
-        "flags": [
-          "r",
-          "c",
-          "H",
-          "N",
-          "n"
-        ]
+        "templateId": "wep_wc_a6c149c2"
       }
     },
     {
@@ -287,18 +199,7 @@
         "𖥅圣洁沙鹰𖥅"
       ],
       "result": {
-        "name": "⬠白泽甲虫⬠",
-        "kind": "WC",
-        "effect": 500,
-        "stack": -1,
-        "flags": [
-          "r",
-          "c",
-          "n",
-          "A",
-          "a",
-          "Z"
-        ]
+        "templateId": "wep_wc_367bcddd"
       }
     },
     {
@@ -310,18 +211,7 @@
         "☆★☆大打击☆★☆"
       ],
       "result": {
-        "name": "⬢达克赛德总统⬢",
-        "kind": "WC",
-        "effect": 2000,
-        "stack": -1,
-        "flags": [
-          "r",
-          "c",
-          "n",
-          "N",
-          "A",
-          "j"
-        ]
+        "templateId": "wep_wc_df0daa2b"
       }
     },
     {
@@ -331,14 +221,7 @@
         "永恒之桶"
       ],
       "result": {
-        "name": "灵魂的结晶",
-        "kind": "WC",
-        "effect": 180,
-        "stack": 240,
-        "flags": [
-          "r",
-          "n"
-        ]
+        "templateId": "wep_wc_6575553e"
       }
     },
     {
@@ -349,17 +232,7 @@
         "永恒飞刃"
       ],
       "result": {
-        "name": "幻葬『夜雾幻影杀人鬼』",
-        "kind": "WC",
-        "effect": 300,
-        "stack": -1,
-        "flags": [
-          "Z",
-          "k",
-          "r",
-          "n",
-          "y"
-        ]
+        "templateId": "wep_wc_9fbc3be5"
       }
     },
     {
@@ -369,13 +242,7 @@
         "毒药"
       ],
       "result": {
-        "name": "毒针",
-        "kind": "WK",
-        "effect": 32,
-        "stack": 20,
-        "flags": [
-          "p"
-        ]
+        "templateId": "wep_wk_9e5211f4"
       }
     },
     {
@@ -385,13 +252,7 @@
         "毒针"
       ],
       "result": {
-        "name": "D.毒针",
-        "kind": "WK",
-        "effect": 64,
-        "stack": 40,
-        "flags": [
-          "p"
-        ]
+        "templateId": "wep_wk_d_45163243"
       }
     },
     {
@@ -402,14 +263,7 @@
         "D.毒针"
       ],
       "result": {
-        "name": "D.D.D",
-        "kind": "WK",
-        "effect": 192,
-        "stack": 120,
-        "flags": [
-          "p",
-          "N"
-        ]
+        "templateId": "wep_wk_d_d_d_ee05717d"
       }
     },
     {
@@ -420,15 +274,7 @@
         "磨刀石"
       ],
       "result": {
-        "name": "西瓜刀",
-        "kind": "WK",
-        "effect": 99,
-        "stack": -1,
-        "flags": [
-          "N",
-          "n",
-          "c"
-        ]
+        "templateId": "wep_wk_a3749e1b"
       }
     },
     {
@@ -441,14 +287,7 @@
         "白色的羽毛"
       ],
       "result": {
-        "name": "纯白片翼",
-        "kind": "WK",
-        "effect": 300,
-        "stack": 200,
-        "flags": [
-          "i",
-          "a"
-        ]
+        "templateId": "wep_wk_afc2a413"
       }
     },
     {
@@ -460,14 +299,7 @@
         "翼人的羽毛"
       ],
       "result": {
-        "name": "悲叹片翼",
-        "kind": "WK",
-        "effect": 3200,
-        "stack": 200,
-        "flags": [
-          "a",
-          "i"
-        ]
+        "templateId": "wep_wk_89297157"
       }
     },
     {
@@ -479,15 +311,7 @@
         "绿宝石方块"
       ],
       "result": {
-        "name": "精灵片翼",
-        "kind": "WK",
-        "effect": 300,
-        "stack": 200,
-        "flags": [
-          "u",
-          "i",
-          "d"
-        ]
+        "templateId": "wep_wk_f8a7a0c4"
       }
     },
     {
@@ -497,16 +321,7 @@
         "『风魔激光刃』"
       ],
       "result": {
-        "name": "Azurewrath",
-        "kind": "WK",
-        "effect": 50,
-        "stack": 9999,
-        "flags": [
-          "N",
-          "r",
-          "c",
-          "i"
-        ]
+        "templateId": "wep_wk_azurewrath_1b65f27d"
       }
     },
     {
@@ -516,13 +331,7 @@
         "绿色方块"
       ],
       "result": {
-        "name": "沾满绿锈的铜刀",
-        "kind": "WK",
-        "effect": 52,
-        "stack": 52,
-        "flags": [
-          "p"
-        ]
+        "templateId": "wep_wk_7b42a8f3"
       }
     },
     {
@@ -532,15 +341,7 @@
         "『祝福宝石』"
       ],
       "result": {
-        "name": "妖刀【飞叶】",
-        "kind": "WK",
-        "effect": 52,
-        "stack": 52,
-        "flags": [
-          "X",
-          "r",
-          "p"
-        ]
+        "templateId": "wep_wk_c7e18ac9"
       }
     },
     {
@@ -550,17 +351,7 @@
         "★全地图唯一的野生高伤阔剑地雷★"
       ],
       "result": {
-        "name": "影刀【秋岚】",
-        "kind": "WK",
-        "effect": 522,
-        "stack": 522,
-        "flags": [
-          "Z",
-          "r",
-          "p",
-          "y",
-          "n"
-        ]
+        "templateId": "wep_wk_83aaf386"
       }
     },
     {
@@ -570,13 +361,7 @@
         "火把"
       ],
       "result": {
-        "name": "『Oathkeeper』",
-        "kind": "WK",
-        "effect": 300,
-        "stack": 10,
-        "flags": [
-          "u"
-        ]
+        "templateId": "wep_wk_oathkeeper_bf353578"
       }
     },
     {
@@ -586,13 +371,7 @@
         "解冻药水"
       ],
       "result": {
-        "name": "『Oathkeeper』",
-        "kind": "WK",
-        "effect": 300,
-        "stack": 10,
-        "flags": [
-          "u"
-        ]
+        "templateId": "wep_wk_oathkeeper_bf353578"
       }
     },
     {
@@ -602,13 +381,7 @@
         "火把"
       ],
       "result": {
-        "name": "『Oblivion』",
-        "kind": "WK",
-        "effect": 120,
-        "stack": 10,
-        "flags": [
-          "i"
-        ]
+        "templateId": "wep_wk_oblivion_0f910677"
       }
     },
     {
@@ -618,13 +391,7 @@
         "解冻药水"
       ],
       "result": {
-        "name": "『Oblivion』",
-        "kind": "WK",
-        "effect": 120,
-        "stack": 10,
-        "flags": [
-          "i"
-        ]
+        "templateId": "wep_wk_oblivion_0f910677"
       }
     },
     {
@@ -634,14 +401,7 @@
         "『Oblivion』"
       ],
       "result": {
-        "name": "『Two Become One』",
-        "kind": "WK",
-        "effect": 240,
-        "stack": 20,
-        "flags": [
-          "u",
-          "i"
-        ]
+        "templateId": "wep_wk_two_become_one_05220512"
       }
     },
     {
@@ -653,17 +413,7 @@
         "『Two Become One』"
       ],
       "result": {
-        "name": "『Last Remote』",
-        "kind": "WK",
-        "effect": 10000,
-        "stack": 1000,
-        "flags": [
-          "Z",
-          "N",
-          "r",
-          "f",
-          "k"
-        ]
+        "templateId": "wep_wk_last_remote_aa443b3c"
       }
     },
     {
@@ -673,14 +423,7 @@
         "美工刀"
       ],
       "result": {
-        "name": "护手剑",
-        "kind": "WK",
-        "effect": 50,
-        "stack": 45,
-        "flags": [
-          "N",
-          "K"
-        ]
+        "templateId": "wep_wk_75b24a8a"
       }
     },
     {
@@ -690,15 +433,7 @@
         "毒药"
       ],
       "result": {
-        "name": "浸毒刺剑",
-        "kind": "WK",
-        "effect": 50,
-        "stack": 45,
-        "flags": [
-          "N",
-          "K",
-          "p"
-        ]
+        "templateId": "wep_wk_9af3754d"
       }
     },
     {
@@ -709,15 +444,7 @@
         "『祝福宝石』"
       ],
       "result": {
-        "name": "☆公主细剑☆",
-        "kind": "WK",
-        "effect": 225,
-        "stack": 80,
-        "flags": [
-          "N",
-          "n",
-          "p"
-        ]
+        "templateId": "wep_wk_401a41fb"
       }
     },
     {
@@ -728,17 +455,7 @@
         "真 - 幻想戏服"
       ],
       "result": {
-        "name": "★女王细剑★",
-        "kind": "WK",
-        "effect": 655,
-        "stack": 255,
-        "flags": [
-          "H",
-          "N",
-          "n",
-          "p",
-          "c"
-        ]
+        "templateId": "wep_wk_003bb588"
       }
     },
     {
@@ -751,18 +468,7 @@
         "安雅人体冰雕"
       ],
       "result": {
-        "name": "「女王蔷薇」",
-        "kind": "WK",
-        "effect": 1926,
-        "stack": -1,
-        "flags": [
-          "H",
-          "N",
-          "n",
-          "r",
-          "p",
-          "c"
-        ]
+        "templateId": "wep_wk_78510e92"
       }
     },
     {
@@ -774,18 +480,7 @@
         "魔法蜂针"
       ],
       "result": {
-        "name": "「皇家蔷薇」",
-        "kind": "WK",
-        "effect": 17740,
-        "stack": -1,
-        "flags": [
-          "N",
-          "n",
-          "r",
-          "p",
-          "c",
-          "v"
-        ]
+        "templateId": "wep_wk_3d7d10c0"
       }
     },
     {
@@ -796,19 +491,7 @@
         "红（＊）"
       ],
       "result": {
-        "name": "「猩红蔷薇」",
-        "kind": "WK",
-        "effect": 179310,
-        "stack": -1,
-        "flags": [
-          "B",
-          "N",
-          "n",
-          "r",
-          "f",
-          "c",
-          "V"
-        ]
+        "templateId": "wep_wk_9d4e9552"
       }
     },
     {
@@ -819,14 +502,7 @@
         "实验装甲A"
       ],
       "result": {
-        "name": "『T-LINK念动冲拳』",
-        "kind": "WP",
-        "effect": 180,
-        "stack": -1,
-        "flags": [
-          "e",
-          "N"
-        ]
+        "templateId": "wep_wp_t_link_c89b3945"
       }
     },
     {
@@ -837,14 +513,7 @@
         "实验装甲A"
       ],
       "result": {
-        "name": "『T-LINK念动冲拳』",
-        "kind": "WP",
-        "effect": 240,
-        "stack": -1,
-        "flags": [
-          "e",
-          "N"
-        ]
+        "templateId": "wep_wp_t_link_b68e2d1c"
       }
     },
     {
@@ -855,17 +524,7 @@
         "☆爆裂模式☆"
       ],
       "result": {
-        "name": "『T-LINK天上天下念动连击拳』",
-        "kind": "WP",
-        "effect": 450,
-        "stack": -1,
-        "flags": [
-          "Z",
-          "e",
-          "r",
-          "n",
-          "N"
-        ]
+        "templateId": "wep_wp_t_link_7d6bfa78"
       }
     },
     {
@@ -875,16 +534,7 @@
         "《北斗神拳》"
       ],
       "result": {
-        "name": "【北斗有情破颜拳】",
-        "kind": "WP",
-        "effect": 390,
-        "stack": -1,
-        "flags": [
-          "d",
-          "r",
-          "n",
-          "y"
-        ]
+        "templateId": "wep_wp_be49c5a1"
       }
     },
     {
@@ -894,14 +544,7 @@
         "压缩气罐"
       ],
       "result": {
-        "name": "☆简易火箭飞拳☆",
-        "kind": "WP",
-        "effect": 160,
-        "stack": -1,
-        "flags": [
-          "c",
-          "d"
-        ]
+        "templateId": "wep_wp_f386e9f0"
       }
     },
     {
@@ -911,15 +554,7 @@
         "电磁发射装置"
       ],
       "result": {
-        "name": "★火箭飞拳★",
-        "kind": "WP",
-        "effect": 400,
-        "stack": -1,
-        "flags": [
-          "c",
-          "d",
-          "N"
-        ]
+        "templateId": "wep_wp_668272c9"
       }
     },
     {
@@ -930,14 +565,7 @@
         "增幅设备"
       ],
       "result": {
-        "name": "森之妖精的棍棒",
-        "kind": "WP",
-        "effect": 200,
-        "stack": 60,
-        "flags": [
-          "r",
-          "e"
-        ]
+        "templateId": "wep_wp_9499d08f"
       }
     },
     {
@@ -948,14 +576,7 @@
         "御神签"
       ],
       "result": {
-        "name": "冰棍棒",
-        "kind": "WP",
-        "effect": 19,
-        "stack": 39,
-        "flags": [
-          "i",
-          "r"
-        ]
+        "templateId": "wep_wp_8a426991"
       }
     },
     {
@@ -966,16 +587,7 @@
         "☆守矢神签☆"
       ],
       "result": {
-        "name": "☆守矢风祝的御币☆",
-        "kind": "WP",
-        "effect": 128,
-        "stack": 28,
-        "flags": [
-          "y",
-          "r",
-          "e",
-          "w"
-        ]
+        "templateId": "wep_wp_eeb12392"
       }
     },
     {
@@ -988,17 +600,7 @@
         "悲叹之种"
       ],
       "result": {
-        "name": "★悔悟之棍棒★",
-        "kind": "WP",
-        "effect": 777,
-        "stack": -1,
-        "flags": [
-          "Z",
-          "y",
-          "d",
-          "k",
-          "z"
-        ]
+        "templateId": "wep_wp_2e8b12cf"
       }
     },
     {
@@ -1008,15 +610,7 @@
         "水"
       ],
       "result": {
-        "name": "法式面包棍棒",
-        "kind": "WP",
-        "effect": 120,
-        "stack": 25,
-        "flags": [
-          "N",
-          "R",
-          "z"
-        ]
+        "templateId": "wep_wp_35ba35d4"
       }
     },
     {
@@ -1028,14 +622,7 @@
         "毒药"
       ],
       "result": {
-        "name": "绽花毒藤",
-        "kind": "WKP",
-        "effect": 180,
-        "stack": 150,
-        "flags": [
-          "N",
-          "p"
-        ]
+        "templateId": "wep_wkp_48ab8336"
       }
     },
     {
@@ -1047,15 +634,7 @@
         "超级重锤"
       ],
       "result": {
-        "name": "太极",
-        "kind": "WP",
-        "effect": 180,
-        "stack": 150,
-        "flags": [
-          "N",
-          "w",
-          "c"
-        ]
+        "templateId": "wep_wp_1b0d4fbd"
       }
     },
     {
@@ -1067,16 +646,7 @@
         "夜雀歌谱"
       ],
       "result": {
-        "name": "晨星链刃",
-        "kind": "WKP",
-        "effect": 827,
-        "stack": 260,
-        "flags": [
-          "r",
-          "d",
-          "f",
-          "c"
-        ]
+        "templateId": "wep_wkp_80c53c60"
       }
     },
     {
@@ -1087,14 +657,7 @@
         "★阔剑地雷★"
       ],
       "result": {
-        "name": "阳炎之怒",
-        "kind": "WP",
-        "effect": 188,
-        "stack": 30,
-        "flags": [
-          "d",
-          "u"
-        ]
+        "templateId": "wep_wp_110b3f62"
       }
     },
     {
@@ -1105,15 +668,7 @@
         "『祝福宝石』"
       ],
       "result": {
-        "name": "风滚草",
-        "kind": "WP",
-        "effect": 156,
-        "stack": 77,
-        "flags": [
-          "r",
-          "c",
-          "d"
-        ]
+        "templateId": "wep_wp_77cbf5cc"
       }
     },
     {
@@ -1125,17 +680,7 @@
         "海胆链球"
       ],
       "result": {
-        "name": "龙魂破",
-        "kind": "WKP",
-        "effect": 6600,
-        "stack": 2200,
-        "flags": [
-          "Z",
-          "r",
-          "d",
-          "f",
-          "N"
-        ]
+        "templateId": "wep_wkp_fe7acff1"
       }
     },
     {
@@ -1145,10 +690,7 @@
         "红宝石方块"
       ],
       "result": {
-        "name": "『红石电路』",
-        "kind": "X",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_x_88621d61"
       }
     },
     {
@@ -1159,16 +701,7 @@
         "『红石电路』"
       ],
       "result": {
-        "name": "『红石光束炮』",
-        "kind": "WG",
-        "effect": 280,
-        "stack": 280,
-        "flags": [
-          "y",
-          "f",
-          "d",
-          "o"
-        ]
+        "templateId": "wep_wg_7e2e2420"
       }
     },
     {
@@ -1180,13 +713,7 @@
         "某种电子零件"
       ],
       "result": {
-        "name": "★发条式突击步枪★",
-        "kind": "WG",
-        "effect": 150,
-        "stack": 100,
-        "flags": [
-          "r"
-        ]
+        "templateId": "wep_wg_3ef39a42"
       }
     },
     {
@@ -1196,14 +723,7 @@
         "鲨鱼鳍"
       ],
       "result": {
-        "name": "『迷你鲨』",
-        "kind": "WG",
-        "effect": 72,
-        "stack": 120,
-        "flags": [
-          "r",
-          "c"
-        ]
+        "templateId": "wep_wg_71600659"
       }
     },
     {
@@ -1215,14 +735,7 @@
         "触手的力量"
       ],
       "result": {
-        "name": "『巨兽鲨』",
-        "kind": "WG",
-        "effect": 344,
-        "stack": 240,
-        "flags": [
-          "r",
-          "c"
-        ]
+        "templateId": "wep_wg_525755f7"
       }
     },
     {
@@ -1233,17 +746,7 @@
         "礼品盒"
       ],
       "result": {
-        "name": "『链式机枪』",
-        "kind": "WG",
-        "effect": 431,
-        "stack": 175,
-        "flags": [
-          "Z",
-          "N",
-          "n",
-          "r",
-          "c"
-        ]
+        "templateId": "wep_wg_8aefdb6b"
       }
     },
     {
@@ -1253,13 +756,7 @@
         "打火机"
       ],
       "result": {
-        "name": "★简易火焰放射器★",
-        "kind": "WG",
-        "effect": 150,
-        "stack": 80,
-        "flags": [
-          "u"
-        ]
+        "templateId": "wep_wg_5ab5b015"
       }
     },
     {
@@ -1270,16 +767,7 @@
         "某种电子零件"
       ],
       "result": {
-        "name": "【定向阔剑发射器】",
-        "kind": "WG",
-        "effect": 810,
-        "stack": 3,
-        "flags": [
-          "d",
-          "N",
-          "o",
-          "y"
-        ]
+        "templateId": "wep_wg_4eb6d2c8"
       }
     },
     {
@@ -1289,16 +777,7 @@
         "【定向阔剑发射器】"
       ],
       "result": {
-        "name": "【定向阔剑发射器】",
-        "kind": "WG",
-        "effect": 810,
-        "stack": 3,
-        "flags": [
-          "d",
-          "N",
-          "o",
-          "y"
-        ]
+        "templateId": "wep_wg_4eb6d2c8"
       }
     },
     {
@@ -1308,15 +787,7 @@
         "电磁发射装置"
       ],
       "result": {
-        "name": "【磁轨狙击步枪】",
-        "kind": "WJ",
-        "effect": 240,
-        "stack": 12,
-        "flags": [
-          "e",
-          "n",
-          "o"
-        ]
+        "templateId": "wep_wj_ce26e3ca"
       }
     },
     {
@@ -1327,14 +798,7 @@
         "『高性能双重激光』"
       ],
       "result": {
-        "name": "☆金色闪光☆",
-        "kind": "WJ",
-        "effect": 700,
-        "stack": 1,
-        "flags": [
-          "N",
-          "S"
-        ]
+        "templateId": "wep_wj_32b5ef65"
       }
     },
     {
@@ -1345,15 +809,7 @@
         "团子玩偶"
       ],
       "result": {
-        "name": "观铃的嘎哦嘎哦恐龙喷火分队",
-        "kind": "WG",
-        "effect": 333,
-        "stack": 10,
-        "flags": [
-          "u",
-          "f",
-          "r"
-        ]
+        "templateId": "wep_wg_8a8e8be8"
       }
     },
     {
@@ -1364,15 +820,7 @@
         "冷冻光束枪"
       ],
       "result": {
-        "name": "佐佑理学姐的塑料水枪",
-        "kind": "WG",
-        "effect": 333,
-        "stack": 10,
-        "flags": [
-          "i",
-          "k",
-          "r"
-        ]
+        "templateId": "wep_wg_f5858d1b"
       }
     },
     {
@@ -1383,15 +831,7 @@
         "巨大透镜"
       ],
       "result": {
-        "name": "【质子撞击炮】",
-        "kind": "WG",
-        "effect": 450,
-        "stack": 200,
-        "flags": [
-          "u",
-          "d",
-          "o"
-        ]
+        "templateId": "wep_wg_ea13762f"
       }
     },
     {
@@ -1402,15 +842,7 @@
         "巨大透镜"
       ],
       "result": {
-        "name": "【重力冲击炮】",
-        "kind": "WG",
-        "effect": 450,
-        "stack": 200,
-        "flags": [
-          "N",
-          "d",
-          "o"
-        ]
+        "templateId": "wep_wg_9dfaf086"
       }
     },
     {
@@ -1421,16 +853,7 @@
         "巨大透镜"
       ],
       "result": {
-        "name": "【最终鬼畜兵器】",
-        "kind": "WG",
-        "effect": 640,
-        "stack": 200,
-        "flags": [
-          "u",
-          "N",
-          "d",
-          "o"
-        ]
+        "templateId": "wep_wg_6b73726a"
       }
     },
     {
@@ -1441,17 +864,7 @@
         "非法枪械部件"
       ],
       "result": {
-        "name": "【霜火协奏曲】",
-        "kind": "WG",
-        "effect": 1024,
-        "stack": 256,
-        "flags": [
-          "Z",
-          "u",
-          "w",
-          "d",
-          "r"
-        ]
+        "templateId": "wep_wg_eb2f30f1"
       }
     },
     {
@@ -1461,10 +874,7 @@
         "肥料"
       ],
       "result": {
-        "name": "火药",
-        "kind": "X",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_x_9428577d"
       }
     },
     {
@@ -1474,13 +884,7 @@
         "火药"
       ],
       "result": {
-        "name": "★炸药★",
-        "kind": "WD",
-        "effect": 160,
-        "stack": 60,
-        "flags": [
-          "d"
-        ]
+        "templateId": "wep_wd_564390f7"
       }
     },
     {
@@ -1490,13 +894,7 @@
         "火药"
       ],
       "result": {
-        "name": "★炸药★",
-        "kind": "WD",
-        "effect": 160,
-        "stack": 60,
-        "flags": [
-          "d"
-        ]
+        "templateId": "wep_wd_564390f7"
       }
     },
     {
@@ -1506,13 +904,7 @@
         "地雷"
       ],
       "result": {
-        "name": "水鸳鸯",
-        "kind": "WD",
-        "effect": 50,
-        "stack": 36,
-        "flags": [
-          "d"
-        ]
+        "templateId": "wep_wd_063386b1"
       }
     },
     {
@@ -1522,14 +914,7 @@
         "水鸳鸯"
       ],
       "result": {
-        "name": "★C4★",
-        "kind": "WD",
-        "effect": 250,
-        "stack": 60,
-        "flags": [
-          "d",
-          "y"
-        ]
+        "templateId": "wep_wd_c4_5084c2c1"
       }
     },
     {
@@ -1539,13 +924,7 @@
         "打火机"
       ],
       "result": {
-        "name": "☆自爆电池☆",
-        "kind": "WD",
-        "effect": 140,
-        "stack": 32,
-        "flags": [
-          "d"
-        ]
+        "templateId": "wep_wd_bace26af"
       }
     },
     {
@@ -1556,14 +935,7 @@
         "脉冲防线"
       ],
       "result": {
-        "name": "脉冲蓄电池",
-        "kind": "WD",
-        "effect": 140,
-        "stack": 60,
-        "flags": [
-          "e",
-          "d"
-        ]
+        "templateId": "wep_wd_1510d15b"
       }
     },
     {
@@ -1574,14 +946,7 @@
         "『破坏之杖』"
       ],
       "result": {
-        "name": "辐射蓄电池",
-        "kind": "WD",
-        "effect": 178,
-        "stack": 100,
-        "flags": [
-          "p",
-          "d"
-        ]
+        "templateId": "wep_wd_720b3f4c"
       }
     },
     {
@@ -1591,13 +956,7 @@
         "一杯八分满的啤酒"
       ],
       "result": {
-        "name": "深水炸弹『depth charge』",
-        "kind": "WD",
-        "effect": 133,
-        "stack": 45,
-        "flags": [
-          "d"
-        ]
+        "templateId": "wep_wd_depth_charge_5d60e034"
       }
     },
     {
@@ -1607,14 +966,7 @@
         "火药"
       ],
       "result": {
-        "name": "莫洛托夫鸡尾酒",
-        "kind": "WD",
-        "effect": 150,
-        "stack": 40,
-        "flags": [
-          "u",
-          "d"
-        ]
+        "templateId": "wep_wd_211aa86d"
       }
     },
     {
@@ -1625,10 +977,7 @@
         "伏特加"
       ],
       "result": {
-        "name": "奇怪的三色饮料",
-        "kind": "HB",
-        "effect": 133,
-        "stack": 2
+        "templateId": "con_hb_c5f29618"
       }
     },
     {
@@ -1639,14 +988,7 @@
         "杯子"
       ],
       "result": {
-        "name": "B-52轰炸机",
-        "kind": "WD",
-        "effect": 160,
-        "stack": 35,
-        "flags": [
-          "u",
-          "d"
-        ]
+        "templateId": "wep_wd_b_52_f9ce3abd"
       }
     },
     {
@@ -1657,16 +999,8 @@
         "莫洛托夫鸡尾酒"
       ],
       "result": {
-        "name": "烈焰风暴",
-        "kind": "WD",
-        "effect": 92,
-        "stack": 300,
-        "flags": [
-          "u",
-          "r",
-          "d",
-          "Z"
-        ]
+        "templateId": "wep_wd_c199c7b8",
+        "stack": 300
       }
     },
     {
@@ -1677,16 +1011,7 @@
         "B-52轰炸机"
       ],
       "result": {
-        "name": "烈焰风暴",
-        "kind": "WD",
-        "effect": 92,
-        "stack": 250,
-        "flags": [
-          "u",
-          "r",
-          "d",
-          "Z"
-        ]
+        "templateId": "wep_wd_c199c7b8"
       }
     },
     {
@@ -1697,10 +1022,7 @@
         "红石榴汁"
       ],
       "result": {
-        "name": "【烈焰红唇】",
-        "kind": "HB",
-        "effect": 233,
-        "stack": 2
+        "templateId": "con_hb_e6a2a68b"
       }
     },
     {
@@ -1710,14 +1032,7 @@
         "密封的酒瓶"
       ],
       "result": {
-        "name": "★血腥玛丽★Bloody Mary",
-        "kind": "WD",
-        "effect": 310,
-        "stack": 150,
-        "flags": [
-          "d",
-          "w"
-        ]
+        "templateId": "wep_wd_bloody_mary_1a9a2469"
       }
     },
     {
@@ -1728,10 +1043,7 @@
         "バカ⑨制冰块"
       ],
       "result": {
-        "name": "【燃烧的鸡尾酒】",
-        "kind": "HB",
-        "effect": 233,
-        "stack": 2
+        "templateId": "con_hb_a7fee1aa"
       }
     },
     {
@@ -1741,14 +1053,7 @@
         "密封的酒瓶"
       ],
       "result": {
-        "name": "★公牛子弹★Bull Shot",
-        "kind": "WD",
-        "effect": 210,
-        "stack": 300,
-        "flags": [
-          "d",
-          "r"
-        ]
+        "templateId": "wep_wd_bull_shot_11b0763f"
       }
     },
     {
@@ -1759,16 +1064,7 @@
         "密封的酒瓶"
       ],
       "result": {
-        "name": "★血腥公牛★Bloody Bull",
-        "kind": "WD",
-        "effect": 520,
-        "stack": 450,
-        "flags": [
-          "d",
-          "w",
-          "r",
-          "y"
-        ]
+        "templateId": "wep_wd_bloody_bull_db9b8fac"
       }
     },
     {
@@ -1778,13 +1074,7 @@
         "★时停怀表★"
       ],
       "result": {
-        "name": "寒冰炸弹",
-        "kind": "WD",
-        "effect": 260,
-        "stack": 45,
-        "flags": [
-          "i"
-        ]
+        "templateId": "wep_wd_fb336a08"
       }
     },
     {
@@ -1795,14 +1085,7 @@
         "某种电子零件"
       ],
       "result": {
-        "name": "★幽灵冲击★",
-        "kind": "WD",
-        "effect": 320,
-        "stack": 200,
-        "flags": [
-          "N",
-          "n"
-        ]
+        "templateId": "wep_wd_53d40619"
       }
     },
     {
@@ -1813,15 +1096,7 @@
         "笔记本电脑"
       ],
       "result": {
-        "name": "奥术飞弹",
-        "kind": "WD",
-        "effect": 400,
-        "stack": 300,
-        "flags": [
-          "N",
-          "n",
-          "r"
-        ]
+        "templateId": "wep_wd_4bb07be8"
       }
     },
     {
@@ -1832,18 +1107,7 @@
         "烈焰风暴"
       ],
       "result": {
-        "name": "★BIUBIUBIU★",
-        "kind": "WD",
-        "effect": 600,
-        "stack": 400,
-        "flags": [
-          "Z",
-          "n",
-          "N",
-          "d",
-          "r",
-          "y"
-        ]
+        "templateId": "wep_wd_biubiubiu_9f3c7fdb"
       }
     },
     {
@@ -1854,15 +1118,7 @@
         "高压线圈"
       ],
       "result": {
-        "name": "【高斯脉冲】",
-        "kind": "WD",
-        "effect": 160,
-        "stack": 60,
-        "flags": [
-          "e",
-          "d",
-          "N"
-        ]
+        "templateId": "wep_wd_7b2e9d66"
       }
     },
     {
@@ -1873,14 +1129,7 @@
         "某种机械设备"
       ],
       "result": {
-        "name": "【伦琴辐射】",
-        "kind": "WD",
-        "effect": 270,
-        "stack": 60,
-        "flags": [
-          "p",
-          "d"
-        ]
+        "templateId": "wep_wd_bdb92a3c"
       }
     },
     {
@@ -1891,18 +1140,7 @@
         "★C4★"
       ],
       "result": {
-        "name": "【辐能风暴】",
-        "kind": "WD",
-        "effect": 440,
-        "stack": 240,
-        "flags": [
-          "p",
-          "e",
-          "d",
-          "N",
-          "y",
-          "Z"
-        ]
+        "templateId": "wep_wd_7fdef7ab"
       }
     },
     {
@@ -1913,14 +1151,7 @@
         "《初探游戏引擎》"
       ],
       "result": {
-        "name": "《深入游戏引擎》",
-        "kind": "WCP",
-        "effect": 361,
-        "stack": 60,
-        "flags": [
-          "e",
-          "d"
-        ]
+        "templateId": "wep_wcp_9ebd85db"
       }
     },
     {
@@ -1931,15 +1162,7 @@
         "★Eska Sparking Water★"
       ],
       "result": {
-        "name": "★Ultimate Mix★",
-        "kind": "WCF",
-        "effect": 223,
-        "stack": 52,
-        "flags": [
-          "f",
-          "k",
-          "Z"
-        ]
+        "templateId": "wep_wcf_ultimate_mix_7be13a22"
       }
     },
     {
@@ -1950,15 +1173,7 @@
         "天然属性也是很可怕的！"
       ],
       "result": {
-        "name": "黑色夺魂曲",
-        "kind": "DB",
-        "effect": 57,
-        "stack": 77,
-        "flags": [
-          "Z",
-          "B",
-          "b"
-        ]
+        "templateId": "arm_db_fcca13bb"
       }
     },
     {
@@ -1969,13 +1184,7 @@
         "『午夜钟声』"
       ],
       "result": {
-        "name": "电子马克笔",
-        "kind": "DA",
-        "effect": 53,
-        "stack": 75,
-        "flags": [
-          "Z"
-        ]
+        "templateId": "arm_da_07b7f49b"
       }
     },
     {
@@ -1985,11 +1194,7 @@
         "地雷"
       ],
       "result": {
-        "name": "驱云弹（？）",
-        "kind": "EW",
-        "effect": 1,
-        "stack": 1,
-        "meta": "0"
+        "templateId": "itm_ew_ad8f6268"
       }
     },
     {
@@ -1999,11 +1204,7 @@
         "增幅设备"
       ],
       "result": {
-        "name": "广域生命探测器",
-        "kind": "ER",
-        "effect": 1,
-        "stack": 1,
-        "meta": "2"
+        "templateId": "itm_er_f091d091"
       }
     },
     {
@@ -2015,13 +1216,7 @@
         "红豆面包"
       ],
       "result": {
-        "name": "天然呆四面的奖赏",
-        "kind": "Z",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "z"
-        ]
+        "templateId": "itm_z_7cca0255"
       }
     },
     {
@@ -2031,10 +1226,7 @@
         "火把"
       ],
       "result": {
-        "name": "武器师安雅的奖赏",
-        "kind": "Y",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_y_1e713587"
       }
     },
     {
@@ -2044,10 +1236,7 @@
         "解冻药水"
       ],
       "result": {
-        "name": "武器师安雅的奖赏",
-        "kind": "Y",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_y_1e713587"
       }
     },
     {
@@ -2057,10 +1246,7 @@
         "笔记本电脑"
       ],
       "result": {
-        "name": "移动PC",
-        "kind": "EE",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_ee_pc_176bc1a8"
       }
     },
     {
@@ -2072,10 +1258,7 @@
         "某种机械设备"
       ],
       "result": {
-        "name": "电磁发射装置",
-        "kind": "X",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_x_ea229c62"
       }
     },
     {
@@ -2085,10 +1268,7 @@
         "全息幻象的自律回路"
       ],
       "result": {
-        "name": "调制解调器",
-        "kind": "Y",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_y_9f949e0e"
       }
     },
     {
@@ -2099,13 +1279,7 @@
         "社员专用的ID卡"
       ],
       "result": {
-        "name": "游戏解除钥匙",
-        "kind": "Y",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "v"
-        ]
+        "templateId": "itm_y_d4a53988"
       }
     },
     {
@@ -2115,14 +1289,7 @@
         "冰炎钥匙·冰"
       ],
       "result": {
-        "name": "游戏解除钥匙",
-        "kind": "Y",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "Z",
-          "v"
-        ]
+        "templateId": "itm_y_e1a3a5ce"
       }
     },
     {
@@ -2133,13 +1300,7 @@
         "★全图不唯一的野生巨大香蕉★"
       ],
       "result": {
-        "name": "★一发逆转神话★",
-        "kind": "TNc",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "x"
-        ]
+        "templateId": "trp_tnc_f88f430f"
       }
     },
     {
@@ -2150,10 +1311,7 @@
         "白色方块"
       ],
       "result": {
-        "name": "风祭河水",
-        "kind": "Y",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_y_978b24aa"
       }
     },
     {
@@ -2164,10 +1322,7 @@
         "白色雏菊"
       ],
       "result": {
-        "name": "仪水镜",
-        "kind": "Y",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_y_7319e77d"
       }
     },
     {
@@ -2179,13 +1334,7 @@
         "黑色雏菊"
       ],
       "result": {
-        "name": "八咫镜",
-        "kind": "DH",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "b"
-        ]
+        "templateId": "arm_dh_4469640c"
       }
     },
     {
@@ -2198,14 +1347,7 @@
         "乌黑的脸"
       ],
       "result": {
-        "name": "😂我太酷啦！😂",
-        "kind": "Y",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "x",
-          "X"
-        ]
+        "templateId": "itm_y_c3d139df"
       }
     },
     {
@@ -2217,17 +1359,7 @@
         "【我太强啦！】"
       ],
       "result": {
-        "name": "「我头四」",
-        "kind": "TNe",
-        "effect": 300,
-        "stack": 1,
-        "flags": [
-          "e",
-          "i",
-          "p",
-          "u",
-          "z"
-        ]
+        "templateId": "trp_tne_ac9559ca"
       }
     },
     {
@@ -2240,14 +1372,7 @@
         "神秘条件"
       ],
       "result": {
-        "name": "破则战术「我头四」",
-        "kind": "TNd",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "x",
-          "X"
-        ]
+        "templateId": "trp_tnd_09ffc32d"
       }
     },
     {
@@ -2258,10 +1383,7 @@
         "《小黄的行军靴》"
       ],
       "result": {
-        "name": "《小黄的精灵球》",
-        "kind": "WC",
-        "effect": 386,
-        "stack": -1
+        "templateId": "wep_wc_dff42490"
       }
     },
     {
@@ -2271,15 +1393,7 @@
         "《小黄的收服特训》"
       ],
       "result": {
-        "name": "《小黄的超级球》",
-        "kind": "WC",
-        "effect": 386,
-        "stack": -1,
-        "flags": [
-          "Z",
-          "i",
-          "r"
-        ]
+        "templateId": "wep_wc_3f47fd5e"
       }
     },
     {
@@ -2289,13 +1403,7 @@
         "金色方块"
       ],
       "result": {
-        "name": "凤凰之羽",
-        "kind": "WK",
-        "effect": 20,
-        "stack": 200,
-        "flags": [
-          "u"
-        ]
+        "templateId": "wep_wk_e551ad59"
       }
     },
     {
@@ -2305,13 +1413,7 @@
         "银色方块"
       ],
       "result": {
-        "name": "露琪亚之羽",
-        "kind": "WK",
-        "effect": 50,
-        "stack": 200,
-        "flags": [
-          "i"
-        ]
+        "templateId": "wep_wk_11224496"
       }
     },
     {
@@ -2322,15 +1424,7 @@
         "《小黄的常磐之力》"
       ],
       "result": {
-        "name": "《小黄的大师球》",
-        "kind": "WC",
-        "effect": 493,
-        "stack": -1,
-        "flags": [
-          "Z",
-          "r",
-          "d"
-        ]
+        "templateId": "wep_wc_8e2e009b"
       }
     },
     {
@@ -2341,16 +1435,7 @@
         "《小黄的常磐之力》"
       ],
       "result": {
-        "name": "《小黄的大师球》",
-        "kind": "WC",
-        "effect": 493,
-        "stack": -1,
-        "flags": [
-          "u",
-          "c",
-          "r",
-          "d"
-        ]
+        "templateId": "wep_wc_08eaab4d"
       }
     },
     {
@@ -2361,16 +1446,7 @@
         "《小黄的常磐之力》"
       ],
       "result": {
-        "name": "《小黄的大师球》",
-        "kind": "WC",
-        "effect": 493,
-        "stack": -1,
-        "flags": [
-          "i",
-          "c",
-          "r",
-          "d"
-        ]
+        "templateId": "wep_wc_9d21418a"
       }
     },
     {
@@ -2382,16 +1458,7 @@
         "《小黄的常磐之力》"
       ],
       "result": {
-        "name": "《小黄的大师球》",
-        "kind": "WC",
-        "effect": 493,
-        "stack": -1,
-        "flags": [
-          "Z",
-          "c",
-          "r",
-          "d"
-        ]
+        "templateId": "wep_wc_78fbebe4"
       }
     },
     {
@@ -2402,13 +1469,7 @@
         "古河 渚的半身像"
       ],
       "result": {
-        "name": "四季流转的咏叹调",
-        "kind": "WP",
-        "effect": 750,
-        "stack": 1,
-        "flags": [
-          "N"
-        ]
+        "templateId": "wep_wp_f5905c2a"
       }
     },
     {
@@ -2419,13 +1480,7 @@
         "枣 铃的半身像"
       ],
       "result": {
-        "name": "旁观轮回的覆唱诗",
-        "kind": "WK",
-        "effect": 750,
-        "stack": 1,
-        "flags": [
-          "n"
-        ]
+        "templateId": "wep_wk_1835c3cc"
       }
     },
     {
@@ -2436,14 +1491,7 @@
         "SSS团长的半身像"
       ],
       "result": {
-        "name": "天然属性也是很可怕的！",
-        "kind": "WD",
-        "effect": 160,
-        "stack": 46,
-        "flags": [
-          "z",
-          "d"
-        ]
+        "templateId": "wep_wd_0929b4de"
       }
     },
     {
@@ -2453,14 +1501,7 @@
         "篝酱的奇迹☆胶带～刃"
       ],
       "result": {
-        "name": "【KEY系巴嘎弹】",
-        "kind": "WD",
-        "effect": 1800,
-        "stack": 5,
-        "flags": [
-          "R",
-          "z"
-        ]
+        "templateId": "wep_wd_key_f387da54"
       }
     },
     {
@@ -2470,14 +1511,7 @@
         "红色的丝带"
       ],
       "result": {
-        "name": "【KEY系超级巴嘎弹】",
-        "kind": "WD",
-        "effect": 1800,
-        "stack": 5,
-        "flags": [
-          "z",
-          "d"
-        ]
+        "templateId": "wep_wd_key_a986f2f6"
       }
     },
     {
@@ -2487,14 +1521,7 @@
         "旁观轮回的覆唱诗"
       ],
       "result": {
-        "name": "【KEY系催泪弹】",
-        "kind": "WD",
-        "effect": 7200,
-        "stack": 5,
-        "flags": [
-          "z",
-          "d"
-        ]
+        "templateId": "wep_wd_key_b59af52d"
       }
     },
     {
@@ -2506,14 +1533,7 @@
         "『寻星勇者』"
       ],
       "result": {
-        "name": "【KEY系未来弹】",
-        "kind": "WP",
-        "effect": 860,
-        "stack": 5,
-        "flags": [
-          "z",
-          "d"
-        ]
+        "templateId": "wep_wp_key_e1d2a747"
       }
     },
     {
@@ -2525,15 +1545,7 @@
         "提示纸条D"
       ],
       "result": {
-        "name": "【KEY系生命弹】",
-        "kind": "WG",
-        "effect": 860,
-        "stack": 5,
-        "flags": [
-          "z",
-          "d",
-          "r"
-        ]
+        "templateId": "wep_wg_key_054767df"
       }
     },
     {
@@ -2545,15 +1557,7 @@
         "来自未来的奇迹"
       ],
       "result": {
-        "name": "【春雨夏海，秋叶冬雪】",
-        "kind": "DB",
-        "effect": 600,
-        "stack": 600,
-        "flags": [
-          "Z",
-          "B",
-          "b"
-        ]
+        "templateId": "arm_db_85b98067"
       }
     },
     {
@@ -2565,13 +1569,7 @@
         "树叶"
       ],
       "result": {
-        "name": "生命之源",
-        "kind": "Z",
-        "effect": 1200,
-        "stack": 1,
-        "flags": [
-          "z"
-        ]
+        "templateId": "itm_z_57cbb8ae"
       }
     },
     {
@@ -2582,14 +1580,7 @@
         "白色雏菊"
       ],
       "result": {
-        "name": "红色的丝带",
-        "kind": "DB",
-        "effect": 1200,
-        "stack": 1,
-        "flags": [
-          "A",
-          "a"
-        ]
+        "templateId": "arm_db_eba5d957"
       }
     },
     {
@@ -2600,14 +1591,7 @@
         "白色方块"
       ],
       "result": {
-        "name": "红色的丝带",
-        "kind": "DA",
-        "effect": 1200,
-        "stack": 1,
-        "flags": [
-          "A",
-          "a"
-        ]
+        "templateId": "arm_da_2e127b78"
       }
     },
     {
@@ -2618,13 +1602,7 @@
         "白色方块"
       ],
       "result": {
-        "name": "红色的丝带",
-        "kind": "WP",
-        "effect": 1200,
-        "stack": 1,
-        "flags": [
-          "u"
-        ]
+        "templateId": "wep_wp_8b9cb567"
       }
     },
     {
@@ -2635,13 +1613,7 @@
         "白色雏菊"
       ],
       "result": {
-        "name": "红色的丝带",
-        "kind": "WK",
-        "effect": 1200,
-        "stack": 1,
-        "flags": [
-          "N"
-        ]
+        "templateId": "wep_wk_c1feaa0f"
       }
     },
     {
@@ -2652,15 +1624,7 @@
         "生命之源"
       ],
       "result": {
-        "name": "【KEY系燃烧弹】",
-        "kind": "WF",
-        "effect": 4800,
-        "stack": 2,
-        "flags": [
-          "N",
-          "u",
-          "z"
-        ]
+        "templateId": "wep_wf_key_5cd1fcc9"
       }
     },
     {
@@ -2670,13 +1634,7 @@
         "对魔物用卵石"
       ],
       "result": {
-        "name": "舍身成就之羁绊",
-        "kind": "WCF",
-        "effect": 233,
-        "stack": 20,
-        "flags": [
-          "Z"
-        ]
+        "templateId": "wep_wcf_29532406"
       }
     },
     {
@@ -2686,13 +1644,7 @@
         "二重战斗匕首"
       ],
       "result": {
-        "name": "微小日常之爱恋",
-        "kind": "WGK",
-        "effect": 233,
-        "stack": 20,
-        "flags": [
-          "Z"
-        ]
+        "templateId": "wep_wgk_4a61f0eb"
       }
     },
     {
@@ -2702,13 +1654,7 @@
         "巨大路灯柱"
       ],
       "result": {
-        "name": "无尽散花之涅磐",
-        "kind": "WKP",
-        "effect": 233,
-        "stack": 20,
-        "flags": [
-          "Z"
-        ]
+        "templateId": "wep_wkp_6607b4e2"
       }
     },
     {
@@ -2718,13 +1664,7 @@
         "黑魔法-权利"
       ],
       "result": {
-        "name": "无法推卸的命运",
-        "kind": "WDG",
-        "effect": 233,
-        "stack": 20,
-        "flags": [
-          "Z"
-        ]
+        "templateId": "wep_wdg_fa1e95fb"
       }
     },
     {
@@ -2734,13 +1674,7 @@
         "『9mm鲁格枪』"
       ],
       "result": {
-        "name": "破灭未来的残光",
-        "kind": "WFK",
-        "effect": 233,
-        "stack": 20,
-        "flags": [
-          "Z"
-        ]
+        "templateId": "wep_wfk_4af92e9a"
       }
     },
     {
@@ -2750,13 +1684,7 @@
         "红色的丝带"
       ],
       "result": {
-        "name": "来自未来的奇迹",
-        "kind": "WCP",
-        "effect": 233,
-        "stack": 20,
-        "flags": [
-          "Z"
-        ]
+        "templateId": "wep_wcp_db485e46"
       }
     },
     {
@@ -2766,13 +1694,7 @@
         "微小日常之爱恋"
       ],
       "result": {
-        "name": "【恋歌】",
-        "kind": "ss",
-        "effect": 98,
-        "stack": 98,
-        "flags": [
-          "Z"
-        ]
+        "templateId": "acc_ss_eced1a5c"
       }
     },
     {
@@ -2785,15 +1707,7 @@
         "红色的丝带"
       ],
       "result": {
-        "name": "篝酱的奇迹☆丝带～刃",
-        "kind": "WK",
-        "effect": 4200,
-        "stack": 100,
-        "flags": [
-          "c",
-          "j",
-          "N"
-        ]
+        "templateId": "wep_wk_a4869b07"
       }
     },
     {
@@ -2803,15 +1717,7 @@
         "白色雏菊"
       ],
       "result": {
-        "name": "篝酱的奇迹☆胶带～刃",
-        "kind": "WK",
-        "effect": 42,
-        "stack": 100,
-        "flags": [
-          "c",
-          "j",
-          "N"
-        ]
+        "templateId": "wep_wk_945af0d0"
       }
     },
     {
@@ -2821,13 +1727,7 @@
         "移动PC"
       ],
       "result": {
-        "name": "越狱后的银色盒子",
-        "kind": "Z",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "Z"
-        ]
+        "templateId": "itm_z_7ef6c15e"
       }
     },
     {
@@ -2837,13 +1737,7 @@
         "笔记本电脑"
       ],
       "result": {
-        "name": "越狱后的银色盒子",
-        "kind": "Z",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "Z"
-        ]
+        "templateId": "itm_z_7ef6c15e"
       }
     },
     {
@@ -2854,13 +1748,7 @@
         "越狱后的银色盒子"
       ],
       "result": {
-        "name": "群青多面体",
-        "kind": "Z",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "Z"
-        ]
+        "templateId": "itm_z_fc2809a5"
       }
     },
     {
@@ -2871,13 +1759,7 @@
         "越狱后的银色盒子"
       ],
       "result": {
-        "name": "群青多面体",
-        "kind": "Z",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "Z"
-        ]
+        "templateId": "itm_z_fc2809a5"
       }
     },
     {
@@ -2888,13 +1770,7 @@
         "越狱后的银色盒子"
       ],
       "result": {
-        "name": "群青多面体",
-        "kind": "Z",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "Z"
-        ]
+        "templateId": "itm_z_fc2809a5"
       }
     },
     {
@@ -2905,13 +1781,7 @@
         "越狱后的银色盒子"
       ],
       "result": {
-        "name": "群青多面体",
-        "kind": "Z",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "Z"
-        ]
+        "templateId": "itm_z_fc2809a5"
       }
     },
     {
@@ -2921,10 +1791,7 @@
         "银色方块"
       ],
       "result": {
-        "name": "炙热的绶带",
-        "kind": "DH",
-        "effect": 180,
-        "stack": 80
+        "templateId": "arm_dh_b55df13d"
       }
     },
     {
@@ -2934,10 +1801,7 @@
         "黄色方块"
       ],
       "result": {
-        "name": "坚强戒指",
-        "kind": "DA",
-        "effect": 180,
-        "stack": 80
+        "templateId": "arm_da_515189a7"
       }
     },
     {
@@ -2947,10 +1811,7 @@
         "水晶方块"
       ],
       "result": {
-        "name": "活力之靴",
-        "kind": "DF",
-        "effect": 180,
-        "stack": 80
+        "templateId": "arm_df_e1e72b7e"
       }
     },
     {
@@ -2960,10 +1821,7 @@
         "银色方块"
       ],
       "result": {
-        "name": "红宝石方块",
-        "kind": "X",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_x_9480653b"
       }
     },
     {
@@ -2973,10 +1831,7 @@
         "绿色方块"
       ],
       "result": {
-        "name": "蓝宝石方块",
-        "kind": "X",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_x_32011da4"
       }
     },
     {
@@ -2986,10 +1841,7 @@
         "黄色方块"
       ],
       "result": {
-        "name": "绿宝石方块",
-        "kind": "X",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_x_e18301a6"
       }
     },
     {
@@ -2999,9 +1851,7 @@
         "蓝宝石方块"
       ],
       "result": {
-        "name": "绿宝石方块",
-        "kind": "X",
-        "effect": 1,
+        "templateId": "itm_x_e18301a6",
         "stack": 2
       }
     },
@@ -3012,14 +1862,7 @@
         "黄色方块"
       ],
       "result": {
-        "name": "黄色的宝石枪",
-        "kind": "WG",
-        "effect": 240,
-        "stack": 180,
-        "flags": [
-          "e",
-          "z"
-        ]
+        "templateId": "wep_wg_432926ea"
       }
     },
     {
@@ -3029,14 +1872,7 @@
         "红色方块"
       ],
       "result": {
-        "name": "红色的宝石刀",
-        "kind": "WK",
-        "effect": 240,
-        "stack": 180,
-        "flags": [
-          "u",
-          "z"
-        ]
+        "templateId": "wep_wk_666842d9"
       }
     },
     {
@@ -3046,14 +1882,7 @@
         "蓝色方块"
       ],
       "result": {
-        "name": "蓝色的宝石锤",
-        "kind": "WP",
-        "effect": 240,
-        "stack": 180,
-        "flags": [
-          "i",
-          "z"
-        ]
+        "templateId": "wep_wp_3a60351b"
       }
     },
     {
@@ -3063,14 +1892,7 @@
         "绿色方块"
       ],
       "result": {
-        "name": "绿色的宝石镖",
-        "kind": "WC",
-        "effect": 240,
-        "stack": 180,
-        "flags": [
-          "p",
-          "z"
-        ]
+        "templateId": "wep_wc_728f0503"
       }
     },
     {
@@ -3080,14 +1902,7 @@
         "金色方块"
       ],
       "result": {
-        "name": "金色的宝石炸弹",
-        "kind": "WD",
-        "effect": 240,
-        "stack": 180,
-        "flags": [
-          "d",
-          "z"
-        ]
+        "templateId": "wep_wd_98c3808a"
       }
     },
     {
@@ -3097,14 +1912,7 @@
         "银色方块"
       ],
       "result": {
-        "name": "银色的宝石符卡",
-        "kind": "WF",
-        "effect": 240,
-        "stack": 180,
-        "flags": [
-          "w",
-          "z"
-        ]
+        "templateId": "wep_wf_2240f8dc"
       }
     },
     {
@@ -3114,16 +1922,7 @@
         "悲叹之种"
       ],
       "result": {
-        "name": "★恐惧的黑色安息日★",
-        "kind": "WK",
-        "effect": 240,
-        "stack": 320,
-        "flags": [
-          "r",
-          "u",
-          "d",
-          "z"
-        ]
+        "templateId": "wep_wk_0a16c6e9"
       }
     },
     {
@@ -3133,16 +1932,7 @@
         "悲叹之种"
       ],
       "result": {
-        "name": "★失落的银色镇魂歌★",
-        "kind": "WF",
-        "effect": 240,
-        "stack": 320,
-        "flags": [
-          "r",
-          "w",
-          "d",
-          "z"
-        ]
+        "templateId": "wep_wf_ad0e41a0"
       }
     },
     {
@@ -3152,14 +1942,7 @@
         "水晶方块"
       ],
       "result": {
-        "name": "水晶宝石盾",
-        "kind": "DA",
-        "effect": 240,
-        "stack": 180,
-        "flags": [
-          "P",
-          "C"
-        ]
+        "templateId": "arm_da_878cef7a"
       }
     },
     {
@@ -3169,15 +1952,7 @@
         "红宝石方块"
       ],
       "result": {
-        "name": "珍珠头盔",
-        "kind": "DH",
-        "effect": 360,
-        "stack": 180,
-        "flags": [
-          "K",
-          "D",
-          "a"
-        ]
+        "templateId": "arm_dh_930cc588"
       }
     },
     {
@@ -3187,15 +1962,7 @@
         "蓝宝石方块"
       ],
       "result": {
-        "name": "钻石靴子",
-        "kind": "DF",
-        "effect": 360,
-        "stack": 180,
-        "flags": [
-          "G",
-          "F",
-          "a"
-        ]
+        "templateId": "arm_df_307ce96a"
       }
     },
     {
@@ -3205,14 +1972,7 @@
         "红色方块"
       ],
       "result": {
-        "name": "深红色的项链",
-        "kind": "A",
-        "effect": 240,
-        "stack": 180,
-        "flags": [
-          "a",
-          "M"
-        ]
+        "templateId": "acc_a_dbde901d"
       }
     },
     {
@@ -3222,14 +1982,7 @@
         "蓝色方块"
       ],
       "result": {
-        "name": "蔚蓝色的项链",
-        "kind": "A",
-        "effect": 240,
-        "stack": 180,
-        "flags": [
-          "H",
-          "c"
-        ]
+        "templateId": "acc_a_695b5434"
       }
     },
     {
@@ -3239,13 +1992,7 @@
         "黑色方块"
       ],
       "result": {
-        "name": "终极红宝石之秘药",
-        "kind": "HB",
-        "effect": 386,
-        "stack": 76,
-        "flags": [
-          "z"
-        ]
+        "templateId": "con_hb_b80512b1"
       }
     },
     {
@@ -3255,13 +2002,7 @@
         "白色方块"
       ],
       "result": {
-        "name": "始源蓝宝石之秘药",
-        "kind": "MV",
-        "effect": 76,
-        "stack": 2,
-        "flags": [
-          "z"
-        ]
+        "templateId": "con_mv_4f6eb264"
       }
     },
     {
@@ -3272,16 +2013,7 @@
         "黄色方块"
       ],
       "result": {
-        "name": "★高压电击★",
-        "kind": "WD",
-        "effect": 122,
-        "stack": 251,
-        "flags": [
-          "r",
-          "e",
-          "d",
-          "z"
-        ]
+        "templateId": "wep_wd_44d5afb0"
       }
     },
     {
@@ -3292,15 +2024,7 @@
         "红色方块"
       ],
       "result": {
-        "name": "★烈焰冲撞★",
-        "kind": "WP",
-        "effect": 122,
-        "stack": 122,
-        "flags": [
-          "r",
-          "u",
-          "z"
-        ]
+        "templateId": "wep_wp_655949d8"
       }
     },
     {
@@ -3311,16 +2035,7 @@
         "绿色方块"
       ],
       "result": {
-        "name": "★飞叶快刀★",
-        "kind": "WK",
-        "effect": 122,
-        "stack": 122,
-        "flags": [
-          "Z",
-          "r",
-          "p",
-          "z"
-        ]
+        "templateId": "wep_wk_c414c12c"
       }
     },
     {
@@ -3331,16 +2046,7 @@
         "蓝色方块"
       ],
       "result": {
-        "name": "★急冻光线★",
-        "kind": "WG",
-        "effect": 122,
-        "stack": 251,
-        "flags": [
-          "r",
-          "i",
-          "c",
-          "z"
-        ]
+        "templateId": "wep_wg_eebf56d1"
       }
     },
     {
@@ -3351,15 +2057,7 @@
         "金色方块"
       ],
       "result": {
-        "name": "★齿轮飞碟★",
-        "kind": "WC",
-        "effect": 122,
-        "stack": 386,
-        "flags": [
-          "r",
-          "d",
-          "z"
-        ]
+        "templateId": "wep_wc_5b68bba1"
       }
     },
     {
@@ -3370,15 +2068,7 @@
         "银色方块"
       ],
       "result": {
-        "name": "★精神破坏★",
-        "kind": "WF",
-        "effect": 122,
-        "stack": 122,
-        "flags": [
-          "r",
-          "w",
-          "z"
-        ]
+        "templateId": "wep_wf_fb5db013"
       }
     },
     {
@@ -3389,13 +2079,7 @@
         "水晶方块"
       ],
       "result": {
-        "name": "★灭亡之歌★",
-        "kind": "TN",
-        "effect": 960,
-        "stack": 2,
-        "flags": [
-          "z"
-        ]
+        "templateId": "trp_tn_ad6fb827"
       }
     },
     {
@@ -3406,15 +2090,7 @@
         "黑色方块"
       ],
       "result": {
-        "name": "★便当盒★",
-        "kind": "WC",
-        "effect": 99,
-        "stack": -1,
-        "flags": [
-          "i",
-          "p",
-          "r"
-        ]
+        "templateId": "wep_wc_e809d2e1"
       }
     },
     {
@@ -3424,13 +2100,7 @@
         "☆博丽护符☆"
       ],
       "result": {
-        "name": "梦符『梦想妙珠』",
-        "kind": "WF",
-        "effect": 40,
-        "stack": -1,
-        "flags": [
-          "r"
-        ]
+        "templateId": "wep_wf_2973e35c"
       }
     },
     {
@@ -3440,13 +2110,7 @@
         "☆山蘑菇粉☆"
       ],
       "result": {
-        "name": "星符『星尘狂欢』",
-        "kind": "WF",
-        "effect": 60,
-        "stack": -1,
-        "flags": [
-          "u"
-        ]
+        "templateId": "wep_wf_336a3057"
       }
     },
     {
@@ -3456,13 +2120,7 @@
         "☆守矢神签☆"
       ],
       "result": {
-        "name": "秘术『一子单传的弹幕』",
-        "kind": "WF",
-        "effect": 70,
-        "stack": -1,
-        "flags": [
-          "d"
-        ]
+        "templateId": "wep_wf_bbda983d"
       }
     },
     {
@@ -3472,13 +2130,7 @@
         "★时停怀表★"
       ],
       "result": {
-        "name": "时符『Private Square』",
-        "kind": "WF",
-        "effect": 150,
-        "stack": -1,
-        "flags": [
-          "i"
-        ]
+        "templateId": "wep_wf_private_square_69bc32df"
       }
     },
     {
@@ -3488,13 +2140,7 @@
         "★瓶装幽灵★"
       ],
       "result": {
-        "name": "幽鬼剑『妖童饿鬼之断食』",
-        "kind": "WF",
-        "effect": 150,
-        "stack": -1,
-        "flags": [
-          "c"
-        ]
+        "templateId": "wep_wf_1de62474"
       }
     },
     {
@@ -3504,13 +2150,7 @@
         "《文文。新闻》"
       ],
       "result": {
-        "name": "风符『风神一扇』",
-        "kind": "WF",
-        "effect": 200,
-        "stack": -1,
-        "flags": [
-          "d"
-        ]
+        "templateId": "wep_wf_29b43760"
       }
     },
     {
@@ -3521,15 +2161,7 @@
         "向日葵"
       ],
       "result": {
-        "name": "『地狱的人造太阳』",
-        "kind": "WF",
-        "effect": 522,
-        "stack": -1,
-        "flags": [
-          "u",
-          "d",
-          "r"
-        ]
+        "templateId": "wep_wf_e62edf2f"
       }
     },
     {
@@ -3540,14 +2172,7 @@
         "バカ⑨制冰块"
       ],
       "result": {
-        "name": "冰符『Icicle Fall』",
-        "kind": "WF",
-        "effect": 9,
-        "stack": -1,
-        "flags": [
-          "i",
-          "r"
-        ]
+        "templateId": "wep_wf_icicle_fall_171752bb"
       }
     },
     {
@@ -3558,15 +2183,7 @@
         "冰棍棒"
       ],
       "result": {
-        "name": "曾经的荣光-深蓝",
-        "kind": "WF",
-        "effect": 99,
-        "stack": -1,
-        "flags": [
-          "c",
-          "r",
-          "i"
-        ]
+        "templateId": "wep_wf_920dd93b"
       }
     },
     {
@@ -3577,14 +2194,7 @@
         "《东方永夜抄》"
       ],
       "result": {
-        "name": "紫奥义『弹幕结界』",
-        "kind": "WF",
-        "effect": 320,
-        "stack": -1,
-        "flags": [
-          "r",
-          "d"
-        ]
+        "templateId": "wep_wf_4ab64067"
       }
     },
     {
@@ -3596,15 +2206,7 @@
         "银色方块"
       ],
       "result": {
-        "name": "『咲夜的世界』",
-        "kind": "WF",
-        "effect": 350,
-        "stack": -1,
-        "flags": [
-          "i",
-          "r",
-          "c"
-        ]
+        "templateId": "wep_wf_77cc9872"
       }
     },
     {
@@ -3615,15 +2217,7 @@
         "灵魂的结晶"
       ],
       "result": {
-        "name": "『收缩的世界』",
-        "kind": "WF",
-        "effect": 450,
-        "stack": -1,
-        "flags": [
-          "i",
-          "r",
-          "c"
-        ]
+        "templateId": "wep_wf_3ce6a613"
       }
     },
     {
@@ -3634,14 +2228,7 @@
         "☆白楼剑☆"
       ],
       "result": {
-        "name": "空观剑『六根清净斩』",
-        "kind": "WF",
-        "effect": 360,
-        "stack": -1,
-        "flags": [
-          "r",
-          "c"
-        ]
+        "templateId": "wep_wf_7afe5b18"
       }
     },
     {
@@ -3652,14 +2239,7 @@
         "空白符卡"
       ],
       "result": {
-        "name": "水符「Princess Undine」",
-        "kind": "WF",
-        "effect": 30,
-        "stack": -1,
-        "flags": [
-          "i",
-          "I"
-        ]
+        "templateId": "wep_wf_princess_undine_856aedfc"
       }
     },
     {
@@ -3670,14 +2250,7 @@
         "空白符卡"
       ],
       "result": {
-        "name": "火符「Agni Shine」",
-        "kind": "WF",
-        "effect": 40,
-        "stack": -1,
-        "flags": [
-          "u",
-          "U"
-        ]
+        "templateId": "wep_wf_agni_shine_0155fba2"
       }
     },
     {
@@ -3688,15 +2261,7 @@
         "树叶"
       ],
       "result": {
-        "name": "木符『Sylphy Horn』",
-        "kind": "WF",
-        "effect": 50,
-        "stack": -1,
-        "flags": [
-          "w",
-          "W",
-          "c"
-        ]
+        "templateId": "wep_wf_sylphy_horn_bc6d5456"
       }
     },
     {
@@ -3707,15 +2272,7 @@
         "水符「Princess Undine」"
       ],
       "result": {
-        "name": "水符『Jerry Fish Princess』",
-        "kind": "WF",
-        "effect": 70,
-        "stack": -1,
-        "flags": [
-          "r",
-          "i",
-          "I"
-        ]
+        "templateId": "wep_wf_jerry_fish_princes_9c76ceb2"
       }
     },
     {
@@ -3726,14 +2283,7 @@
         "空白符卡"
       ],
       "result": {
-        "name": "土＆水符『Noachian Deluge』",
-        "kind": "WF",
-        "effect": 220,
-        "stack": 50,
-        "flags": [
-          "i",
-          "c"
-        ]
+        "templateId": "wep_wf_noachian_deluge_d908e77a"
       }
     },
     {
@@ -3744,13 +2294,7 @@
         "空白符卡"
       ],
       "result": {
-        "name": "土符「Lazy Trilithon」",
-        "kind": "WF",
-        "effect": 100,
-        "stack": -1,
-        "flags": [
-          "c"
-        ]
+        "templateId": "wep_wf_lazy_trilithon_3b8e7018"
       }
     },
     {
@@ -3761,13 +2305,7 @@
         "岩石"
       ],
       "result": {
-        "name": "火＆土符『Lava Cromlech』",
-        "kind": "WF",
-        "effect": 240,
-        "stack": 180,
-        "flags": [
-          "d"
-        ]
+        "templateId": "wep_wf_lava_cromlech_04ef756f"
       }
     },
     {
@@ -3778,14 +2316,7 @@
         "空白符卡"
       ],
       "result": {
-        "name": "金符「Metal Fatigue」",
-        "kind": "WF",
-        "effect": 130,
-        "stack": -1,
-        "flags": [
-          "e",
-          "E"
-        ]
+        "templateId": "wep_wf_metal_fatigue_e7030a06"
       }
     },
     {
@@ -3795,15 +2326,7 @@
         "金符「Metal Fatigue」"
       ],
       "result": {
-        "name": "金＆水符『Mercury Poison』",
-        "kind": "WF",
-        "effect": 94,
-        "stack": -1,
-        "flags": [
-          "p",
-          "a",
-          "Z"
-        ]
+        "templateId": "wep_wf_mercury_poison_c7862742"
       }
     },
     {
@@ -3814,13 +2337,7 @@
         "造雾设备"
       ],
       "result": {
-        "name": "神枪『Spear The Gungnir』",
-        "kind": "WF",
-        "effect": 5500,
-        "stack": 1,
-        "flags": [
-          "c"
-        ]
+        "templateId": "wep_wf_spear_the_gungnir_89908dad"
       }
     },
     {
@@ -3831,16 +2348,7 @@
         "【触手的萃取液】"
       ],
       "result": {
-        "name": "梦幻『幻月』",
-        "kind": "WF",
-        "effect": 900,
-        "stack": -1,
-        "flags": [
-          "r",
-          "d",
-          "c",
-          "m"
-        ]
+        "templateId": "wep_wf_e58cae7a"
       }
     },
     {
@@ -3850,10 +2358,7 @@
         "《魔女的魔导书》"
       ],
       "result": {
-        "name": "《魔导师速成攻略》",
-        "kind": "VF",
-        "effect": 233,
-        "stack": 1
+        "templateId": "itm_vf_426b9cd3"
       }
     },
     {
@@ -3864,14 +2369,7 @@
         "空白符卡"
       ],
       "result": {
-        "name": "日符「Royal Flare」-劣",
-        "kind": "WF",
-        "effect": 80,
-        "stack": -1,
-        "flags": [
-          "d",
-          "c"
-        ]
+        "templateId": "wep_wf_royal_flare_ac20b566"
       }
     },
     {
@@ -3882,14 +2380,7 @@
         "空白符卡"
       ],
       "result": {
-        "name": "月符「Silent Serena」-劣",
-        "kind": "WF",
-        "effect": 40,
-        "stack": -1,
-        "flags": [
-          "r",
-          "c"
-        ]
+        "templateId": "wep_wf_silent_serena_f25744b6"
       }
     },
     {
@@ -3899,15 +2390,7 @@
         "《魔女的魔导书》"
       ],
       "result": {
-        "name": "日符「Royal Flare」",
-        "kind": "WF",
-        "effect": 260,
-        "stack": -1,
-        "flags": [
-          "u",
-          "d",
-          "c"
-        ]
+        "templateId": "wep_wf_royal_flare_9eb97dd9"
       }
     },
     {
@@ -3917,15 +2400,7 @@
         "《魔女的魔导书》"
       ],
       "result": {
-        "name": "月符「Silent Serena」",
-        "kind": "WF",
-        "effect": 120,
-        "stack": -1,
-        "flags": [
-          "i",
-          "r",
-          "c"
-        ]
+        "templateId": "wep_wf_silent_serena_c430e688"
       }
     },
     {
@@ -3935,13 +2410,7 @@
         "日符「Royal Flare」-劣"
       ],
       "result": {
-        "name": "日\u0026月符『Royal Diamond Ring』-劣",
-        "kind": "WF",
-        "effect": 99,
-        "stack": 999,
-        "flags": [
-          "z"
-        ]
+        "templateId": "wep_wf_royal_diamond_ring_03d5eb49"
       }
     },
     {
@@ -3951,16 +2420,7 @@
         "日符「Royal Flare」"
       ],
       "result": {
-        "name": "日＆月符『Royal Diamond Ring』",
-        "kind": "WF",
-        "effect": 432,
-        "stack": -1,
-        "flags": [
-          "r",
-          "i",
-          "u",
-          "d"
-        ]
+        "templateId": "wep_wf_royal_diamond_ring_8d64bab1"
       }
     },
     {
@@ -3971,16 +2431,7 @@
         "《魔女的魔导书》"
       ],
       "result": {
-        "name": "火＆金符『St. Elmo Pillar』",
-        "kind": "WF",
-        "effect": 330,
-        "stack": -1,
-        "flags": [
-          "n",
-          "d",
-          "f",
-          "c"
-        ]
+        "templateId": "wep_wf_st_elmo_pillar_73ad7eb1"
       }
     },
     {
@@ -3992,15 +2443,7 @@
         "天然水"
       ],
       "result": {
-        "name": "水＆月符『Silent Deluge』",
-        "kind": "WF",
-        "effect": 233,
-        "stack": -1,
-        "flags": [
-          "k",
-          "Z",
-          "z"
-        ]
+        "templateId": "wep_wf_silent_deluge_b9242a47"
       }
     },
     {
@@ -4013,17 +2456,7 @@
         "土符「Lazy Trilithon」"
       ],
       "result": {
-        "name": "火水木金土符『贤者之石』",
-        "kind": "WF",
-        "effect": 5000,
-        "stack": -1,
-        "flags": [
-          "u",
-          "i",
-          "p",
-          "w",
-          "e"
-        ]
+        "templateId": "wep_wf_ba3ae52f"
       }
     },
     {
@@ -4035,14 +2468,7 @@
         "金符「Metal Fatigue」"
       ],
       "result": {
-        "name": "月月火水木金金符『年中无休』（笑）",
-        "kind": "WF",
-        "effect": 65500,
-        "stack": -1,
-        "flags": [
-          "r",
-          "d"
-        ]
+        "templateId": "wep_wf_fbf13cea"
       }
     },
     {
@@ -4054,16 +2480,7 @@
         "紫奥义『弹幕结界』"
       ],
       "result": {
-        "name": "模式『EX』",
-        "kind": "WF",
-        "effect": 72000,
-        "stack": -1,
-        "flags": [
-          "c",
-          "r",
-          "d",
-          "Z"
-        ]
+        "templateId": "wep_wf_ex_201bc157"
       }
     },
     {
@@ -4073,10 +2490,7 @@
         "◆焰火"
       ],
       "result": {
-        "name": "◆◆◆愈合数据",
-        "kind": "🎆H",
-        "effect": 60,
-        "stack": -1
+        "templateId": "itm_fwh_a41bc090"
       }
     },
     {
@@ -4086,10 +2500,7 @@
         "◆焰火"
       ],
       "result": {
-        "name": "◆◆◆熟练数据",
-        "kind": "🎆V",
-        "effect": 100,
-        "stack": 1
+        "templateId": "itm_fwv_39440e9a"
       }
     },
     {
@@ -4099,10 +2510,7 @@
         "◆焰火"
       ],
       "result": {
-        "name": "◆◆◆生命数据",
-        "kind": "🎆O",
-        "effect": 50,
-        "stack": 1
+        "templateId": "itm_fwo_9a7d777a"
       }
     },
     {
@@ -4112,10 +2520,7 @@
         "◆焰火"
       ],
       "result": {
-        "name": "◆◆◆意念数据",
-        "kind": "🎆D",
-        "effect": 250,
-        "stack": 1
+        "templateId": "itm_fwd_7f6bbe72"
       }
     },
     {
@@ -4126,13 +2531,7 @@
         "◆火之碎片"
       ],
       "result": {
-        "name": "✦烈焰火",
-        "kind": "A",
-        "effect": 50,
-        "stack": 50,
-        "flags": [
-          "x"
-        ]
+        "templateId": "acc_a_b53acdcc"
       }
     },
     {
@@ -4142,10 +2541,7 @@
         "✦烈焰火"
       ],
       "result": {
-        "name": "✦愈合数据",
-        "kind": "🎆H",
-        "effect": 120,
-        "stack": -1
+        "templateId": "itm_fwh_426e4649"
       }
     },
     {
@@ -4155,10 +2551,7 @@
         "✦烈焰火"
       ],
       "result": {
-        "name": "✦熟练数据",
-        "kind": "🎆V",
-        "effect": 75,
-        "stack": 1
+        "templateId": "itm_fwv_15c16acf"
       }
     },
     {
@@ -4168,10 +2561,7 @@
         "✦烈焰火"
       ],
       "result": {
-        "name": "✦生命数据",
-        "kind": "🎆O",
-        "effect": 100,
-        "stack": 1
+        "templateId": "itm_fwo_85a6019d"
       }
     },
     {
@@ -4181,10 +2571,7 @@
         "✦烈焰火"
       ],
       "result": {
-        "name": "✦意念数据",
-        "kind": "🎆D",
-        "effect": 500,
-        "stack": 1
+        "templateId": "itm_fwd_b6c17df9"
       }
     },
     {
@@ -4197,14 +2584,7 @@
         "◆火之碎片"
       ],
       "result": {
-        "name": "★华焰火★",
-        "kind": "A",
-        "effect": 200,
-        "stack": 100,
-        "flags": [
-          "x",
-          "Z"
-        ]
+        "templateId": "acc_a_f83127b6"
       }
     },
     {
@@ -4214,10 +2594,7 @@
         "★华焰火★"
       ],
       "result": {
-        "name": "★愈合数据★",
-        "kind": "🎆H",
-        "effect": 350,
-        "stack": -1
+        "templateId": "itm_fwh_1dbe8646"
       }
     },
     {
@@ -4227,10 +2604,7 @@
         "★华焰火★"
       ],
       "result": {
-        "name": "★熟练数据★",
-        "kind": "🎆V",
-        "effect": 400,
-        "stack": 1
+        "templateId": "itm_fwv_2fafb9ec"
       }
     },
     {
@@ -4240,10 +2614,7 @@
         "★华焰火★"
       ],
       "result": {
-        "name": "★生命数据★",
-        "kind": "🎆O",
-        "effect": 250,
-        "stack": 1
+        "templateId": "itm_fwo_9ac100ff"
       }
     },
     {
@@ -4253,10 +2624,7 @@
         "★华焰火★"
       ],
       "result": {
-        "name": "★意念数据★",
-        "kind": "🎆D",
-        "effect": 1000,
-        "stack": 1
+        "templateId": "itm_fwd_c03faf5f"
       }
     },
     {
@@ -4266,10 +2634,7 @@
         "☾真焰火☽"
       ],
       "result": {
-        "name": "☾愈合数据☽",
-        "kind": "🎆H",
-        "effect": 500,
-        "stack": -1
+        "templateId": "itm_fwh_eaa6bef3"
       }
     },
     {
@@ -4279,10 +2644,7 @@
         "☾真焰火☽"
       ],
       "result": {
-        "name": "☾熟练数据☽",
-        "kind": "🎆V",
-        "effect": 1000,
-        "stack": 1
+        "templateId": "itm_fwv_b11121f1"
       }
     },
     {
@@ -4292,10 +2654,7 @@
         "☾真焰火☽"
       ],
       "result": {
-        "name": "☾生命数据☽",
-        "kind": "🎆O",
-        "effect": 500,
-        "stack": 1
+        "templateId": "itm_fwo_a5e05d7e"
       }
     },
     {
@@ -4305,10 +2664,7 @@
         "☾真焰火☽"
       ],
       "result": {
-        "name": "☾意念数据☽",
-        "kind": "🎆D",
-        "effect": 2000,
-        "stack": 1
+        "templateId": "itm_fwd_4f906e25"
       }
     },
     {
@@ -4319,13 +2675,7 @@
         "◆篝火"
       ],
       "result": {
-        "name": "◆◆◆篝火",
-        "kind": "DB",
-        "effect": 50,
-        "stack": 1,
-        "flags": [
-          "H"
-        ]
+        "templateId": "arm_db_bd29fe8d"
       }
     },
     {
@@ -4336,13 +2686,7 @@
         "◆埋火"
       ],
       "result": {
-        "name": "◆◆◆埋火",
-        "kind": "DH",
-        "effect": 50,
-        "stack": 1,
-        "flags": [
-          "A"
-        ]
+        "templateId": "arm_dh_15d3ad91"
       }
     },
     {
@@ -4353,13 +2697,7 @@
         "◆永火"
       ],
       "result": {
-        "name": "◆◆◆永火",
-        "kind": "DF",
-        "effect": 50,
-        "stack": 1,
-        "flags": [
-          "M"
-        ]
+        "templateId": "arm_df_e929eb78"
       }
     },
     {
@@ -4370,13 +2708,7 @@
         "◆残火"
       ],
       "result": {
-        "name": "◆◆◆残火",
-        "kind": "DA",
-        "effect": 50,
-        "stack": 1,
-        "flags": [
-          "a"
-        ]
+        "templateId": "arm_da_bb4950b0"
       }
     },
     {
@@ -4386,13 +2718,7 @@
         "✦烈焰火"
       ],
       "result": {
-        "name": "✦烈篝火",
-        "kind": "DB",
-        "effect": 50,
-        "stack": 5,
-        "flags": [
-          "H"
-        ]
+        "templateId": "arm_db_e0c6b641"
       }
     },
     {
@@ -4402,13 +2728,7 @@
         "✦烈焰火"
       ],
       "result": {
-        "name": "✦烈埋火",
-        "kind": "DH",
-        "effect": 50,
-        "stack": 5,
-        "flags": [
-          "A"
-        ]
+        "templateId": "arm_dh_30bc2c1f"
       }
     },
     {
@@ -4418,13 +2738,7 @@
         "✦烈焰火"
       ],
       "result": {
-        "name": "✦烈永火",
-        "kind": "DF",
-        "effect": 50,
-        "stack": 5,
-        "flags": [
-          "M"
-        ]
+        "templateId": "arm_df_2c12f564"
       }
     },
     {
@@ -4434,13 +2748,7 @@
         "✦烈焰火"
       ],
       "result": {
-        "name": "✦烈残火",
-        "kind": "DA",
-        "effect": 50,
-        "stack": 5,
-        "flags": [
-          "a"
-        ]
+        "templateId": "arm_da_d1c1ef13"
       }
     },
     {
@@ -4451,13 +2759,7 @@
         "✦烈篝火"
       ],
       "result": {
-        "name": "✦✦✦烈篝火",
-        "kind": "DB",
-        "effect": 200,
-        "stack": 50,
-        "flags": [
-          "H"
-        ]
+        "templateId": "arm_db_d18451b1"
       }
     },
     {
@@ -4468,13 +2770,7 @@
         "✦烈埋火"
       ],
       "result": {
-        "name": "✦✦✦烈埋火",
-        "kind": "DH",
-        "effect": 200,
-        "stack": 50,
-        "flags": [
-          "A"
-        ]
+        "templateId": "arm_dh_e0032423"
       }
     },
     {
@@ -4485,13 +2781,7 @@
         "✦烈永火"
       ],
       "result": {
-        "name": "✦✦✦烈永火",
-        "kind": "DF",
-        "effect": 200,
-        "stack": 50,
-        "flags": [
-          "M"
-        ]
+        "templateId": "arm_df_7351d097"
       }
     },
     {
@@ -4502,13 +2792,7 @@
         "✦烈残火"
       ],
       "result": {
-        "name": "✦✦✦烈残火",
-        "kind": "DA",
-        "effect": 200,
-        "stack": 50,
-        "flags": [
-          "a"
-        ]
+        "templateId": "arm_da_afebe15d"
       }
     },
     {
@@ -4518,14 +2802,7 @@
         "★华焰火★"
       ],
       "result": {
-        "name": "★华篝火★",
-        "kind": "DB",
-        "effect": 200,
-        "stack": 100,
-        "flags": [
-          "a",
-          "Z"
-        ]
+        "templateId": "arm_db_b22ac039"
       }
     },
     {
@@ -4535,14 +2812,7 @@
         "★华焰火★"
       ],
       "result": {
-        "name": "★华埋火★",
-        "kind": "DH",
-        "effect": 200,
-        "stack": 100,
-        "flags": [
-          "B",
-          "Z"
-        ]
+        "templateId": "arm_dh_4e936371"
       }
     },
     {
@@ -4552,14 +2822,7 @@
         "★华焰火★"
       ],
       "result": {
-        "name": "★华永火★",
-        "kind": "DF",
-        "effect": 200,
-        "stack": 100,
-        "flags": [
-          "M",
-          "Z"
-        ]
+        "templateId": "arm_df_78b99e44"
       }
     },
     {
@@ -4569,14 +2832,7 @@
         "★华焰火★"
       ],
       "result": {
-        "name": "★华残火★",
-        "kind": "DA",
-        "effect": 200,
-        "stack": 100,
-        "flags": [
-          "b",
-          "Z"
-        ]
+        "templateId": "arm_da_140a81d2"
       }
     },
     {
@@ -4586,14 +2842,7 @@
         "◆火之碎片"
       ],
       "result": {
-        "name": "☾真焰火☽",
-        "kind": "A",
-        "effect": 500,
-        "stack": 500,
-        "flags": [
-          "x",
-          "Z"
-        ]
+        "templateId": "acc_a_5960ddea"
       }
     },
     {
@@ -4603,14 +2852,7 @@
         "☾真焰火☽"
       ],
       "result": {
-        "name": "☾真篝火☽",
-        "kind": "DB",
-        "effect": 500,
-        "stack": 500,
-        "flags": [
-          "a",
-          "Z"
-        ]
+        "templateId": "arm_db_ae88344b"
       }
     },
     {
@@ -4620,14 +2862,7 @@
         "☾真焰火☽"
       ],
       "result": {
-        "name": "☾真埋火☽",
-        "kind": "DH",
-        "effect": 500,
-        "stack": 500,
-        "flags": [
-          "B",
-          "Z"
-        ]
+        "templateId": "arm_dh_f2132541"
       }
     },
     {
@@ -4637,14 +2872,7 @@
         "☾真焰火☽"
       ],
       "result": {
-        "name": "☾真永火☽",
-        "kind": "DF",
-        "effect": 500,
-        "stack": 500,
-        "flags": [
-          "M",
-          "Z"
-        ]
+        "templateId": "arm_df_c6ef9174"
       }
     },
     {
@@ -4654,14 +2882,7 @@
         "☾真焰火☽"
       ],
       "result": {
-        "name": "☾真残火☽",
-        "kind": "DA",
-        "effect": 500,
-        "stack": 500,
-        "flags": [
-          "b",
-          "Z"
-        ]
+        "templateId": "arm_da_ac85a494"
       }
     },
     {
@@ -4671,14 +2892,7 @@
         "☾真焰火☽"
       ],
       "result": {
-        "name": "☼焰火☼",
-        "kind": "A",
-        "effect": 3000,
-        "stack": 3000,
-        "flags": [
-          "x",
-          "Z"
-        ]
+        "templateId": "acc_a_870789ae"
       }
     },
     {
@@ -4688,14 +2902,7 @@
         "☼焰火☼"
       ],
       "result": {
-        "name": "☼篝火☼",
-        "kind": "DB",
-        "effect": 3000,
-        "stack": 3000,
-        "flags": [
-          "a",
-          "Z"
-        ]
+        "templateId": "arm_db_bc58cf69"
       }
     },
     {
@@ -4705,14 +2912,7 @@
         "☼焰火☼"
       ],
       "result": {
-        "name": "☼埋火☼",
-        "kind": "DH",
-        "effect": 3000,
-        "stack": 3000,
-        "flags": [
-          "B",
-          "Z"
-        ]
+        "templateId": "arm_dh_744739c5"
       }
     },
     {
@@ -4722,14 +2922,7 @@
         "☼焰火☼"
       ],
       "result": {
-        "name": "☼永火☼",
-        "kind": "DF",
-        "effect": 3000,
-        "stack": 3000,
-        "flags": [
-          "M",
-          "Z"
-        ]
+        "templateId": "arm_df_0764df16"
       }
     },
     {
@@ -4739,14 +2932,7 @@
         "☼焰火☼"
       ],
       "result": {
-        "name": "☼残火☼",
-        "kind": "DA",
-        "effect": 3000,
-        "stack": 3000,
-        "flags": [
-          "b",
-          "Z"
-        ]
+        "templateId": "arm_da_c2f377e3"
       }
     },
     {
@@ -4756,10 +2942,7 @@
         "✦烈焰火"
       ],
       "result": {
-        "name": "✦种火钥匙",
-        "kind": "Z",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_z_6c54f6ca"
       }
     },
     {
@@ -4770,10 +2953,7 @@
         "◆焰火"
       ],
       "result": {
-        "name": "电掣召唤仪",
-        "kind": "Z",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_z_e706399a"
       }
     },
     {
@@ -4783,10 +2963,7 @@
         "★华焰火★"
       ],
       "result": {
-        "name": "✦NPC钥匙·一阶段",
-        "kind": "Z",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_z_npc_a62c3171"
       }
     },
     {
@@ -4796,10 +2973,7 @@
         "☾真焰火☽"
       ],
       "result": {
-        "name": "✦✦NPC钥匙·二阶段",
-        "kind": "Z",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_z_npc_5ecb08e3"
       }
     },
     {
@@ -4812,10 +2986,7 @@
         "「被封印者的右足」"
       ],
       "result": {
-        "name": "「被封印的黑暗大法师」",
-        "kind": "WC",
-        "effect": 8192,
-        "stack": 1
+        "templateId": "wep_wc_1dfe03b1"
       }
     },
     {
@@ -4825,14 +2996,7 @@
         "★神卡认证★"
       ],
       "result": {
-        "name": "『黑暗大法师』",
-        "kind": "WC12",
-        "effect": 8192,
-        "stack": -1,
-        "flags": [
-          "R",
-          "x"
-        ]
+        "templateId": "wep_wc12_19988c00"
       }
     },
     {
@@ -4842,14 +3006,7 @@
         "☆四星认证☆"
       ],
       "result": {
-        "name": "「隼骑士」",
-        "kind": "WC03",
-        "effect": 100,
-        "stack": -1,
-        "flags": [
-          "r",
-          "j"
-        ]
+        "templateId": "wep_wc03_e44019c2"
       }
     },
     {
@@ -4859,13 +3016,7 @@
         "☆四星认证☆"
       ],
       "result": {
-        "name": "「V-喷气虎」",
-        "kind": "WC04",
-        "effect": 160,
-        "stack": 180,
-        "flags": [
-          "p"
-        ]
+        "templateId": "wep_wc04_v_1fe8a863"
       }
     },
     {
@@ -4875,13 +3026,7 @@
         "☆四星认证☆"
       ],
       "result": {
-        "name": "「W-弹射飞翼」",
-        "kind": "WC04",
-        "effect": 130,
-        "stack": 150,
-        "flags": [
-          "u"
-        ]
+        "templateId": "wep_wc04_w_38bb7bf1"
       }
     },
     {
@@ -4891,13 +3036,7 @@
         "☆四星认证☆"
       ],
       "result": {
-        "name": "「X-首领加农」",
-        "kind": "WC04",
-        "effect": 180,
-        "stack": 150,
-        "flags": [
-          "i"
-        ]
+        "templateId": "wep_wc04_x_e5f4d507"
       }
     },
     {
@@ -4907,13 +3046,7 @@
         "☆四星认证☆"
       ],
       "result": {
-        "name": "「Y-龙头」",
-        "kind": "WC04",
-        "effect": 150,
-        "stack": 160,
-        "flags": [
-          "e"
-        ]
+        "templateId": "wep_wc04_y_83e4b48b"
       }
     },
     {
@@ -4923,13 +3056,7 @@
         "☆四星认证☆"
       ],
       "result": {
-        "name": "「Z-金属履带」",
-        "kind": "WC04",
-        "effect": 150,
-        "stack": 130,
-        "flags": [
-          "w"
-        ]
+        "templateId": "wep_wc04_z_e04e27a0"
       }
     },
     {
@@ -4939,14 +3066,7 @@
         "「W-弹射飞翼」"
       ],
       "result": {
-        "name": "「VW-强击虎」",
-        "kind": "WC06",
-        "effect": 200,
-        "stack": -1,
-        "flags": [
-          "p",
-          "u"
-        ]
+        "templateId": "wep_wc06_vw_899588f8"
       }
     },
     {
@@ -4957,15 +3077,7 @@
         "「Z-金属履带」"
       ],
       "result": {
-        "name": "「XYZ-神龙炮」",
-        "kind": "WC08",
-        "effect": 280,
-        "stack": -1,
-        "flags": [
-          "i",
-          "e",
-          "w"
-        ]
+        "templateId": "wep_wc08_xyz_57a1a22a"
       }
     },
     {
@@ -4975,17 +3087,7 @@
         "「XYZ-神龙炮」"
       ],
       "result": {
-        "name": "「VWXYZ-神龙强击炮」",
-        "kind": "WC08",
-        "effect": 320,
-        "stack": -1,
-        "flags": [
-          "p",
-          "u",
-          "i",
-          "e",
-          "w"
-        ]
+        "templateId": "wep_wc08_vwxyz_29e4dc42"
       }
     },
     {
@@ -4998,17 +3100,7 @@
         "「Z-金属履带」"
       ],
       "result": {
-        "name": "「VWXYZ-神龙强击炮」",
-        "kind": "WC08",
-        "effect": 450,
-        "stack": -1,
-        "flags": [
-          "p",
-          "u",
-          "i",
-          "e",
-          "w"
-        ]
+        "templateId": "wep_wc08_vwxyz_95624298"
       }
     },
     {
@@ -5018,13 +3110,7 @@
         "☆六星认证☆"
       ],
       "result": {
-        "name": "「绝对防御将军」",
-        "kind": "WC06",
-        "effect": 250,
-        "stack": -1,
-        "flags": [
-          "A"
-        ]
+        "templateId": "wep_wc06_e6b571ec"
       }
     },
     {
@@ -5034,14 +3120,7 @@
         "☆六星认证☆"
       ],
       "result": {
-        "name": "「人造人-念力震慑者」",
-        "kind": "WC06",
-        "effect": 240,
-        "stack": -1,
-        "flags": [
-          "N",
-          "M"
-        ]
+        "templateId": "wep_wc06_0d2bdb8f"
       }
     },
     {
@@ -5051,13 +3130,7 @@
         "☆六星认证☆"
       ],
       "result": {
-        "name": "「恶魔召唤」",
-        "kind": "WC06",
-        "effect": 250,
-        "stack": -1,
-        "flags": [
-          "c"
-        ]
+        "templateId": "wep_wc06_132b887e"
       }
     },
     {
@@ -5067,13 +3140,7 @@
         "☆八星认证☆"
       ],
       "result": {
-        "name": "「真紅眼黑龍」",
-        "kind": "WC07",
-        "effect": 240,
-        "stack": -1,
-        "flags": [
-          "u"
-        ]
+        "templateId": "wep_wc07_f5427732"
       }
     },
     {
@@ -5083,16 +3150,7 @@
         "★神卡认证★"
       ],
       "result": {
-        "name": "「真紅眼闇龍」",
-        "kind": "WC09",
-        "effect": 2400,
-        "stack": -1,
-        "flags": [
-          "c",
-          "r",
-          "u",
-          "Z"
-        ]
+        "templateId": "wep_wc09_6e9ee2a5"
       }
     },
     {
@@ -5102,14 +3160,7 @@
         "「金属化·魔法反射装甲」"
       ],
       "result": {
-        "name": "「真紅眼黑龍鐵龍」",
-        "kind": "WC08",
-        "effect": 280,
-        "stack": -1,
-        "flags": [
-          "u",
-          "A"
-        ]
+        "templateId": "wep_wc08_2aa4d328"
       }
     },
     {
@@ -5119,15 +3170,7 @@
         "「真紅眼黑龍」"
       ],
       "result": {
-        "name": "「暗黑魔龙」",
-        "kind": "WC09",
-        "effect": 320,
-        "stack": -1,
-        "flags": [
-          "c",
-          "r",
-          "u"
-        ]
+        "templateId": "wep_wc09_019456e2"
       }
     },
     {
@@ -5137,13 +3180,7 @@
         "☆八星认证☆"
       ],
       "result": {
-        "name": "「左轮手枪龙」",
-        "kind": "WC07",
-        "effect": 260,
-        "stack": -1,
-        "flags": [
-          "r"
-        ]
+        "templateId": "wep_wc07_d603ee02"
       }
     },
     {
@@ -5153,14 +3190,7 @@
         "☆八星认证☆"
       ],
       "result": {
-        "name": "「破龙剑士」",
-        "kind": "WC07",
-        "effect": 260,
-        "stack": -1,
-        "flags": [
-          "c",
-          "C"
-        ]
+        "templateId": "wep_wc07_f177fd7c"
       }
     },
     {
@@ -5170,14 +3200,7 @@
         "☆八星认证☆"
       ],
       "result": {
-        "name": "「黑魔术师」",
-        "kind": "WC07",
-        "effect": 250,
-        "stack": -1,
-        "flags": [
-          "c",
-          "C"
-        ]
+        "templateId": "wep_wc07_b59a090f"
       }
     },
     {
@@ -5187,16 +3210,7 @@
         "「破龙剑士」"
       ],
       "result": {
-        "name": "「超魔导剑士-黑暗帕拉丁」",
-        "kind": "WC08",
-        "effect": 300,
-        "stack": -1,
-        "flags": [
-          "c",
-          "r",
-          "d",
-          "Z"
-        ]
+        "templateId": "wep_wc08_43dbf9aa"
       }
     },
     {
@@ -5206,13 +3220,7 @@
         "☆八星认证☆"
       ],
       "result": {
-        "name": "「青眼白龙」",
-        "kind": "WC08",
-        "effect": 300,
-        "stack": -1,
-        "flags": [
-          "d"
-        ]
+        "templateId": "wep_wc08_16e06bc4"
       }
     },
     {
@@ -5223,16 +3231,7 @@
         "【逆转的女神】"
       ],
       "result": {
-        "name": "「青眼究极龙」",
-        "kind": "WC10",
-        "effect": 450,
-        "stack": -1,
-        "flags": [
-          "c",
-          "r",
-          "u",
-          "d"
-        ]
+        "templateId": "wep_wc10_0ffa1fd0"
       }
     },
     {
@@ -5242,17 +3241,7 @@
         "★神卡认证★"
       ],
       "result": {
-        "name": "『奥西里斯之天空龙』",
-        "kind": "WC10",
-        "effect": 4000,
-        "stack": -1,
-        "flags": [
-          "A",
-          "c",
-          "r",
-          "e",
-          "Z"
-        ]
+        "templateId": "wep_wc10_d3a0e30e"
       }
     },
     {
@@ -5262,17 +3251,7 @@
         "★神卡认证★"
       ],
       "result": {
-        "name": "『欧贝利斯克之巨神兵』",
-        "kind": "WC10",
-        "effect": 4000,
-        "stack": -1,
-        "flags": [
-          "A",
-          "c",
-          "r",
-          "i",
-          "Z"
-        ]
+        "templateId": "wep_wc10_f0225139"
       }
     },
     {
@@ -5282,17 +3261,7 @@
         "★神卡认证★"
       ],
       "result": {
-        "name": "『太阳神之翼神龙』",
-        "kind": "WC10",
-        "effect": 4000,
-        "stack": -1,
-        "flags": [
-          "A",
-          "c",
-          "r",
-          "u",
-          "Z"
-        ]
+        "templateId": "wep_wc10_e738b497"
       }
     },
     {
@@ -5303,17 +3272,7 @@
         "『太阳神之翼神龙』"
       ],
       "result": {
-        "name": "◎光之创造神◎",
-        "kind": "WC12",
-        "effect": 65535,
-        "stack": -1,
-        "flags": [
-          "A",
-          "c",
-          "r",
-          "d",
-          "Z"
-        ]
+        "templateId": "wep_wc12_9f9d8bd5"
       }
     },
     {
@@ -5323,14 +3282,7 @@
         "☆五星认证☆"
       ],
       "result": {
-        "name": "「电子龙」 ★5",
-        "kind": "WC05",
-        "effect": 200,
-        "stack": -1,
-        "flags": [
-          "e",
-          "j"
-        ]
+        "templateId": "wep_wc05_5_f9af5477"
       }
     },
     {
@@ -5341,16 +3293,7 @@
         "「电子龙」 ★5"
       ],
       "result": {
-        "name": "「电子终结龙」",
-        "kind": "WC10",
-        "effect": 256,
-        "stack": -1,
-        "flags": [
-          "N",
-          "n",
-          "r",
-          "c"
-        ]
+        "templateId": "wep_wc10_f7221415"
       }
     },
     {
@@ -5360,14 +3303,7 @@
         "☆四星认证☆"
       ],
       "result": {
-        "name": "「骷髅指挥」 ★4",
-        "kind": "WC04",
-        "effect": 100,
-        "stack": -1,
-        "flags": [
-          "r",
-          "j"
-        ]
+        "templateId": "wep_wc04_4_0d58d249"
       }
     },
     {
@@ -5377,14 +3313,7 @@
         "☆四星认证☆"
       ],
       "result": {
-        "name": "「僵尸之主」 ★4",
-        "kind": "WC04",
-        "effect": 170,
-        "stack": 90,
-        "flags": [
-          "p",
-          "j"
-        ]
+        "templateId": "wep_wc04_4_5b11f98d"
       }
     },
     {
@@ -5394,14 +3323,7 @@
         "☆四星认证☆"
       ],
       "result": {
-        "name": "「死灵之颜」 ★4",
-        "kind": "WC04",
-        "effect": 170,
-        "stack": -1,
-        "flags": [
-          "e",
-          "j"
-        ]
+        "templateId": "wep_wc04_4_2e16e30f"
       }
     },
     {
@@ -5411,15 +3333,7 @@
         "☆五星认证☆"
       ],
       "result": {
-        "name": "「吸血鬼领主」 ★5",
-        "kind": "WC05",
-        "effect": 200,
-        "stack": -1,
-        "flags": [
-          "A",
-          "a",
-          "j"
-        ]
+        "templateId": "wep_wc05_5_9994299f"
       }
     },
     {
@@ -5429,14 +3343,7 @@
         "☆四星认证☆"
       ],
       "result": {
-        "name": "凭依装着-艾莉娅 ★4",
-        "kind": "WC04",
-        "effect": 160,
-        "stack": 60,
-        "flags": [
-          "i",
-          "j"
-        ]
+        "templateId": "wep_wc04_4_39fef7a5"
       }
     },
     {
@@ -5446,14 +3353,7 @@
         "☆四星认证☆"
       ],
       "result": {
-        "name": "凭依装着-希塔 ★4",
-        "kind": "WC04",
-        "effect": 160,
-        "stack": 80,
-        "flags": [
-          "u",
-          "j"
-        ]
+        "templateId": "wep_wc04_4_600d7100"
       }
     },
     {
@@ -5463,14 +3363,7 @@
         "☆四星认证☆"
       ],
       "result": {
-        "name": "凭依装着-薇茵 ★4",
-        "kind": "WC04",
-        "effect": 160,
-        "stack": 80,
-        "flags": [
-          "c",
-          "j"
-        ]
+        "templateId": "wep_wc04_4_d9677fd8"
       }
     },
     {
@@ -5480,14 +3373,7 @@
         "☆四星认证☆"
       ],
       "result": {
-        "name": "凭依装着-达克 ★4",
-        "kind": "WC04",
-        "effect": 160,
-        "stack": 80,
-        "flags": [
-          "p",
-          "j"
-        ]
+        "templateId": "wep_wc04_4_46050ad7"
       }
     },
     {
@@ -5497,14 +3383,7 @@
         "☆四星认证☆"
       ],
       "result": {
-        "name": "凭依装着-奥丝 ★4",
-        "kind": "WC04",
-        "effect": 160,
-        "stack": 80,
-        "flags": [
-          "w",
-          "j"
-        ]
+        "templateId": "wep_wc04_4_b2080555"
       }
     },
     {
@@ -5514,14 +3393,7 @@
         "☆四星认证☆"
       ],
       "result": {
-        "name": "凭依装着-莱娜 ★4",
-        "kind": "WC04",
-        "effect": 160,
-        "stack": 80,
-        "flags": [
-          "e",
-          "j"
-        ]
+        "templateId": "wep_wc04_4_a434b8cd"
       }
     },
     {
@@ -5531,15 +3403,7 @@
         "《寻星流奥义书》"
       ],
       "result": {
-        "name": "英♂豪冠军 断♂肛♂剑♂王",
-        "kind": "WK",
-        "effect": 444,
-        "stack": -1,
-        "flags": [
-          "Z",
-          "n",
-          "d"
-        ]
+        "templateId": "wep_wk_449174cf"
       }
     },
     {
@@ -5549,17 +3413,7 @@
         "☆五星认证☆"
       ],
       "result": {
-        "name": "始祖守护者 提拉斯 ☆5",
-        "kind": "WC",
-        "effect": 240,
-        "stack": -1,
-        "flags": [
-          "u",
-          "e",
-          "p",
-          "w",
-          "i"
-        ]
+        "templateId": "wep_wc_5_bb84420d"
       }
     },
     {
@@ -5569,15 +3423,7 @@
         "☆十星认证☆"
       ],
       "result": {
-        "name": "流星龙 ★10",
-        "kind": "WC10",
-        "effect": 700,
-        "stack": -1,
-        "flags": [
-          "c",
-          "r",
-          "j"
-        ]
+        "templateId": "wep_wc10_10_4713b713"
       }
     },
     {
@@ -5587,15 +3433,7 @@
         "☆八星认证☆"
       ],
       "result": {
-        "name": "红莲魔龙 ★8",
-        "kind": "WC08",
-        "effect": 500,
-        "stack": 25,
-        "flags": [
-          "c",
-          "d",
-          "u"
-        ]
+        "templateId": "wep_wc08_8_02b4527f"
       }
     },
     {
@@ -5605,15 +3443,7 @@
         "☆爆裂模式☆"
       ],
       "result": {
-        "name": "真红魔龙/爆裂体 ★10",
-        "kind": "WC10",
-        "effect": 250,
-        "stack": -1,
-        "flags": [
-          "c",
-          "d",
-          "Z"
-        ]
+        "templateId": "wep_wc10_10_30afc898"
       }
     },
     {
@@ -5623,14 +3453,7 @@
         "☆爆裂模式☆"
       ],
       "result": {
-        "name": "星尘龙/爆裂体 ★10",
-        "kind": "WC10",
-        "effect": 627,
-        "stack": -1,
-        "flags": [
-          "m",
-          "r"
-        ]
+        "templateId": "wep_wc10_10_4aa98a4d"
       }
     },
     {
@@ -5640,14 +3463,7 @@
         "☆八星认证☆"
       ],
       "result": {
-        "name": "正义盟军 光明守望者 ★8",
-        "kind": "WC08",
-        "effect": 260,
-        "stack": -1,
-        "flags": [
-          "r",
-          "Z"
-        ]
+        "templateId": "wep_wc08_8_8dc18a39"
       }
     },
     {
@@ -5657,14 +3473,7 @@
         "☆十星认证☆"
       ],
       "result": {
-        "name": "「救世魔龙」 ★10",
-        "kind": "WC10",
-        "effect": 950,
-        "stack": -1,
-        "flags": [
-          "u",
-          "f"
-        ]
+        "templateId": "wep_wc10_10_13a94a83"
       }
     },
     {
@@ -5675,17 +3484,7 @@
         "★神卡认证★"
       ],
       "result": {
-        "name": "『流天类星龙』 ★12",
-        "kind": "WC12",
-        "effect": 4000,
-        "stack": -1,
-        "flags": [
-          "m",
-          "c",
-          "r",
-          "w",
-          "Z"
-        ]
+        "templateId": "wep_wc12_12_723e6437"
       }
     },
     {
@@ -5696,17 +3495,7 @@
         "★神卡认证★"
       ],
       "result": {
-        "name": "键 希望弹",
-        "kind": "WC",
-        "effect": 5000,
-        "stack": 998,
-        "flags": [
-          "z",
-          "d",
-          "f",
-          "k",
-          "c"
-        ]
+        "templateId": "wep_wc_06960c72"
       }
     },
     {
@@ -5717,16 +3506,7 @@
         "★神卡认证★"
       ],
       "result": {
-        "name": "键 燃烧弹",
-        "kind": "WF",
-        "effect": 4800,
-        "stack": -1,
-        "flags": [
-          "N",
-          "f",
-          "z",
-          "r"
-        ]
+        "templateId": "wep_wf_90caffec"
       }
     },
     {
@@ -5737,17 +3517,7 @@
         "★神卡认证★"
       ],
       "result": {
-        "name": "键 生命弹",
-        "kind": "WG",
-        "effect": 5000,
-        "stack": 998,
-        "flags": [
-          "z",
-          "d",
-          "r",
-          "f",
-          "k"
-        ]
+        "templateId": "wep_wg_3c25fd4a"
       }
     },
     {
@@ -5758,17 +3528,7 @@
         "★神卡认证★"
       ],
       "result": {
-        "name": "键 未来弹",
-        "kind": "WP",
-        "effect": 5000,
-        "stack": -1,
-        "flags": [
-          "r",
-          "c",
-          "d",
-          "f",
-          "N"
-        ]
+        "templateId": "wep_wp_96b95cb7"
       }
     },
     {
@@ -5779,16 +3539,7 @@
         "★神卡认证★"
       ],
       "result": {
-        "name": "键 约定弹",
-        "kind": "WD",
-        "effect": 5000,
-        "stack": 998,
-        "flags": [
-          "r",
-          "k",
-          "d",
-          "z"
-        ]
+        "templateId": "wep_wd_f1604af4"
       }
     },
     {
@@ -5799,17 +3550,7 @@
         "★神卡认证★"
       ],
       "result": {
-        "name": "键 旅途弹",
-        "kind": "WK",
-        "effect": 5000,
-        "stack": 998,
-        "flags": [
-          "z",
-          "d",
-          "N",
-          "k",
-          "c"
-        ]
+        "templateId": "wep_wk_4aeb6041"
       }
     },
     {
@@ -5820,16 +3561,7 @@
         "★神卡认证★"
       ],
       "result": {
-        "name": "『AZURE RONDO · AQUAMARINE』Mk-II",
-        "kind": "WFK",
-        "effect": 1999,
-        "stack": 9999,
-        "flags": [
-          "r",
-          "k",
-          "n",
-          "v"
-        ]
+        "templateId": "wep_wfk_azure_rondo_aquama_b894b366"
       }
     },
     {
@@ -5840,16 +3572,7 @@
         "造雾设备"
       ],
       "result": {
-        "name": "喷气式红杀铁剑",
-        "kind": "WGK",
-        "effect": 368,
-        "stack": 102,
-        "flags": [
-          "j",
-          "d",
-          "N",
-          "u"
-        ]
+        "templateId": "wep_wgk_d566ca6c"
       }
     },
     {
@@ -5861,15 +3584,7 @@
         "非法枪械部件"
       ],
       "result": {
-        "name": "『宝石光束炮-试作型』",
-        "kind": "WG",
-        "effect": 1800,
-        "stack": 144,
-        "flags": [
-          "n",
-          "d",
-          "o"
-        ]
+        "templateId": "wep_wg_4de7ada4"
       }
     },
     {
@@ -5880,11 +3595,7 @@
         "歌词卡片【星空】"
       ],
       "result": {
-        "name": "破灭之诗",
-        "kind": "Y",
-        "effect": 1,
-        "stack": 1,
-        "meta": "95"
+        "templateId": "itm_y_4a9ab916"
       }
     },
     {
@@ -5895,13 +3606,7 @@
         "女生校服"
       ],
       "result": {
-        "name": "Untainted Glory",
-        "kind": "A",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "Z"
-        ]
+        "templateId": "acc_a_untainted_glory_722dc5c8"
       }
     },
     {
@@ -5912,13 +3617,7 @@
         "男生校服"
       ],
       "result": {
-        "name": "Untainted Glory",
-        "kind": "A",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "Z"
-        ]
+        "templateId": "acc_a_untainted_glory_722dc5c8"
       }
     },
     {
@@ -5929,17 +3628,7 @@
         "鼓舞士气的头带"
       ],
       "result": {
-        "name": "FFF团集体出动",
-        "kind": "WG",
-        "effect": 233,
-        "stack": 998,
-        "flags": [
-          "B",
-          "b",
-          "d",
-          "c",
-          "N"
-        ]
+        "templateId": "wep_wg_fff_6224cb6e"
       }
     },
     {
@@ -5949,10 +3638,7 @@
         "琉璃血"
       ],
       "result": {
-        "name": "『C.H.A.O.S』",
-        "kind": "Y",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_y_c_h_a_o_s_e52fb214"
       },
       "karma1": "-500",
       "karma2": "2000"
@@ -5964,10 +3650,7 @@
         "琉璃血"
       ],
       "result": {
-        "name": "『C.H.A.O.S』",
-        "kind": "Y",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_y_c_h_a_o_s_e52fb214"
       },
       "karma1": "-500",
       "karma2": "2000"
@@ -5979,10 +3662,7 @@
         "琉璃血"
       ],
       "result": {
-        "name": "『C.H.A.O.S』",
-        "kind": "Y",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_y_c_h_a_o_s_e52fb214"
       },
       "karma1": "-500",
       "karma2": "2000"
@@ -5994,10 +3674,7 @@
         "十字发卡"
       ],
       "result": {
-        "name": "黑色发卡",
-        "kind": "X",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_x_de47e189"
       }
     },
     {
@@ -6008,13 +3685,7 @@
         "『V.E.N.T.U.S』"
       ],
       "result": {
-        "name": "『G.A.M.E.O.V.E.R』",
-        "kind": "Y",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "v"
-        ]
+        "templateId": "itm_y_g_a_m_e_o_v_e_r_8609dba7"
       }
     },
     {
@@ -6024,14 +3695,7 @@
         "提示纸条E"
       ],
       "result": {
-        "name": "提示纸条Y",
-        "kind": "WC",
-        "effect": 1,
-        "stack": 1,
-        "flags": [
-          "z",
-          "d"
-        ]
+        "templateId": "wep_wc_y_b6262072"
       }
     },
     {
@@ -6042,10 +3706,7 @@
         "［ＣＯＮＳＣＩＥＮＣＥ］"
       ],
       "result": {
-        "name": "【E.S.C.A.P.E】",
-        "kind": "Y",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_y_e_s_c_a_p_e_e2acf4d7"
       }
     },
     {
@@ -6056,10 +3717,7 @@
         "［ΩЙΑТΨ］"
       ],
       "result": {
-        "name": "【E.S.C.A.P.E】",
-        "kind": "Y",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_y_e_s_c_a_p_e_e2acf4d7"
       }
     },
     {
@@ -6070,10 +3728,7 @@
         "［－ｆ］"
       ],
       "result": {
-        "name": "【E.S.C.A.P.E】",
-        "kind": "Y",
-        "effect": 1,
-        "stack": 1
+        "templateId": "itm_y_e_s_c_a_p_e_e2acf4d7"
       }
     }
   ]

@@ -70,8 +70,7 @@ func RollEntryStarterLoadout(gd *config.GameData, rng *mrand.Rand, roomID string
 	if gender == "m" {
 		uniformName = "男生校服"
 	}
-	body := config.ItemSpec{Name: uniformName, Kind: "DB", Effect: 5, Stack: 15}
-	_ = body.Compile()
+	body := gd.NewItemBySpec(config.ItemSpec{Name: uniformName, Kind: "DB", Effect: 5, Stack: 15})
 
 	var weapon config.ItemSpec
 	if tp, ok := gd.LootPools.TieredPools["randomequip"]; ok {
@@ -79,37 +78,41 @@ func RollEntryStarterLoadout(gd *config.GameData, rng *mrand.Rand, roomID string
 			for try := 0; try < 10; try++ {
 				cand := pool[rng.Intn(len(pool))]
 				if cand.Kind != "" && cand.Name != "" {
-					weapon = cand
+					weapon = cand.Clone()
 					break
 				}
 			}
 		}
 	}
 	if weapon.Name == "" {
-		weapon = config.ItemSpec{Name: "练习用木刀", Kind: "WK", Effect: 55, Stack: 15}
+		weapon = gd.NewItemBySpec(config.ItemSpec{Name: "练习用木刀", Kind: "WK", Effect: 55, Stack: 15})
 	}
 	_ = weapon.Compile()
 
-	extraFood := config.ItemSpec{Name: "杂炊", Kind: "HH", Effect: 100, Stack: 8}
+	var extraFood config.ItemSpec
 	if tp, ok := gd.LootPools.TieredPools["randomequip"]; ok {
 		if fpool := tp.Tiers["food"]; len(fpool) > 0 {
 			for try := 0; try < 10; try++ {
 				cand := fpool[rng.Intn(len(fpool))]
 				if cand.Kind != "" && cand.Name != "" {
-					extraFood = cand
+					extraFood = cand.Clone()
 					break
 				}
 			}
 		}
 	}
+	if extraFood.Name == "" {
+		extraFood = gd.NewItemBySpec(config.ItemSpec{Name: "杂炊", Kind: "HH", Effect: 100, Stack: 8})
+	}
+	_ = extraFood.Compile()
 
 	bag := []config.ItemSpec{
-		{Name: "面包", Kind: "HH", Effect: 120, Stack: 15},
-		{Name: "矿泉水", Kind: "HS", Effect: 140, Stack: 15},
+		gd.NewItemBySpec(config.ItemSpec{Name: "面包", Kind: "HH", Effect: 120, Stack: 15}),
+		gd.NewItemBySpec(config.ItemSpec{Name: "矿泉水", Kind: "HS", Effect: 140, Stack: 15}),
 		extraFood,
-		{Name: "武器补给包", Kind: "p1W", Effect: 1, Stack: 1},
-		{Name: "防具补给包", Kind: "p1E", Effect: 1, Stack: 3},
-		{Name: "道具补给包", Kind: "p1I", Effect: 1, Stack: 1},
+		gd.NewItemBySpec(config.ItemSpec{Name: "武器补给包", Kind: "p1W", Effect: 1, Stack: 1}),
+		gd.NewItemBySpec(config.ItemSpec{Name: "防具补给包", Kind: "p1E", Effect: 1, Stack: 3}),
+		gd.NewItemBySpec(config.ItemSpec{Name: "道具补给包", Kind: "p1I", Effect: 1, Stack: 1}),
 	}
 	for i := range bag {
 		_ = bag[i].Compile()
@@ -259,6 +262,7 @@ func addStackedChestItem(ch *Chest, it config.ItemSpec) {
 	if ch == nil {
 		return
 	}
+	it = it.Clone()
 	_ = it.Compile()
 	if !IsEquipmentKind(it.Kind) && it.Stack > 0 && it.Meta == "" {
 		for i := range ch.Items {
@@ -308,9 +312,9 @@ func (w *SimWorld) spawnStageLootAndTrapsLocked(stage int) {
 			return
 		}
 		for j := 0; j < cnt; j++ {
-			itCopy := sp.Item
+			itCopy := sp.Item.Clone()
 			_ = itCopy.Compile()
-			if mid == 0 && itCopy.Name == "煤气罐" {
+			if mid == 0 && itCopy.EffectiveOriginName() == "煤气罐" {
 				groundAnchorByMap[mid] = append(groundAnchorByMap[mid], itCopy)
 				continue
 			}
@@ -340,7 +344,7 @@ func (w *SimWorld) spawnStageLootAndTrapsLocked(stage int) {
 			if sp.AreaStage != stage && sp.AreaStage != 99 {
 				continue
 			}
-			if mid == 0 && sp.Item.Name == "煤气罐" && noCoal {
+			if mid == 0 && sp.Item.EffectiveOriginName() == "煤气罐" && noCoal {
 				continue
 			}
 			enqueueMapFixedItem(mid, sp)
@@ -470,7 +474,7 @@ func (w *SimWorld) spawnStageLootAndTrapsLocked(stage int) {
 				for j := 0; j < cnt; j++ {
 					rz := dropPool[w.rng.Intn(len(dropPool))]
 					lx, ly := w.findSafeLootSpawn(rz)
-					itCopy := sp.Item
+					itCopy := sp.Item.Clone()
 					_ = itCopy.Compile()
 					w.addGroundItemLocked(rz, &GroundItem{
 						ID:   w.allocID(),

@@ -8,9 +8,11 @@
     <div
       data-ui-panel="true"
       class="dts-panel w-full max-w-[500px] max-h-[92vh] overflow-y-auto p-5 space-y-3.5 border-[#6b768f] bg-[#10141d]/98 shadow-2xl"
+      :class="isNeoUi ? 'neo-hud-frame neo-modal' : ''"
     >
       <div class="flex items-center justify-between border-b border-[#3b4252] pb-2.5">
         <div>
+          <div v-if="isNeoUi" class="neo-eyebrow text-teal-300/80 mb-0.5">SYSTEM // CONSOLE</div>
           <div class="text-lg font-bold text-[#cceafa]">系统菜单</div>
           <div class="text-xs text-slate-400">{{ roomName }} · {{ playerName }}</div>
         </div>
@@ -37,6 +39,40 @@
         >
           返回主界面大厅（进入挂机状态 · 15分钟内可随时回到游戏）
         </button>
+      </div>
+
+      <!-- UI Style / Preset Switcher (Instant live switch without disconnect) -->
+      <div class="p-3 bg-[#0b0e15] border border-[#2c3342] space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold text-[#cceafa]">界面风格与布局方案</span>
+          <span class="text-[11px] text-slate-400">实时切换 · 不断线</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <button
+            type="button"
+            class="dts-btn p-2 text-left space-y-0.5"
+            :class="{ active: uiTheme === 'neo' }"
+            @click="setUiTheme('neo')"
+          >
+            <div class="font-bold flex items-center justify-between">
+              <span>✦ 新版战术终端 UI</span>
+              <span v-if="uiTheme === 'neo'" class="text-[10px] text-[#98fb98]">当前</span>
+            </div>
+            <div class="text-[10px] text-slate-400 font-normal">实验性布局 · 底部横排 1~7 槽位</div>
+          </button>
+          <button
+            type="button"
+            class="dts-btn p-2 text-left space-y-0.5"
+            :class="{ active: uiTheme === 'classic' }"
+            @click="setUiTheme('classic')"
+          >
+            <div class="font-bold flex items-center justify-between">
+              <span>▤ 经典旧版 UI（默认）</span>
+              <span v-if="uiTheme === 'classic'" class="text-[10px] text-[#98fb98]">当前</span>
+            </div>
+            <div class="text-[10px] text-slate-400 font-normal">经典稳定布局 · 左侧竖排 1~7 槽位</div>
+          </button>
+        </div>
       </div>
 
       <!-- Audio & Dynamic Event BGM Controls -->
@@ -131,7 +167,7 @@
           <div><b class="text-[#98fb98]">Shift / Space</b> 社团位移 · <b class="text-[#98fb98]">右键 / K</b> 社团主动 · <b class="text-[#98fb98]">Z / X / C</b> 怒气技</div>
           <div><b class="text-[#98fb98]">Ctrl</b> 切换姿态 · <b class="text-[#98fb98]">F</b> 开箱/拾取/附近 · <b class="text-[#98fb98]">E</b> 手动引爆地雷</div>
           <div><b class="text-[#98fb98]">Tab / M</b> 战术背包/商店/合成 · <b class="text-[#98fb98]">2~7</b> 使用/装弹 · <b class="text-[#98fb98]">- / +</b> 镜头缩放</div>
-          <div><b class="text-[#98fb98]">左侧拖动条 ⋮⋮</b> 可拖入指定 `[2~7]` 槽位替换，或直接拖到地图空白处丢弃</div>
+          <div><b class="text-[#98fb98]">槽位拖动条 ⋮⋮</b> 可拖入指定 `[2~7]` 槽位合并/替换，或直接拖到地图空白处丢弃</div>
         </div>
       </div>
 
@@ -166,6 +202,7 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue';
 import type { AudioStateView } from '../game/audio';
+import { isNeoUi, setUiTheme, uiTheme } from '../game/uiTheme';
 
 const props = defineProps<{
   open: boolean;

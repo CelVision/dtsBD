@@ -2,8 +2,17 @@
   <div
     v-if="enemy"
     class="dts-panel fixed pointer-events-none z-40 w-[380px] p-3 rounded-sm text-[13px] shadow-2xl border-[#6b768f]"
+    :class="isNeoUi ? 'neo-hud-frame neo-intel-card overflow-hidden' : ''"
     :style="{ left: `${clampedX}px`, top: `${clampedY}px` }"
   >
+    <div
+      v-if="isNeoUi"
+      class="-mx-3 -mt-3 mb-2 px-3 py-1 border-b border-slate-700/70 flex items-center justify-between text-[10px] font-mono"
+      :class="tierRibbonClass(enemy.tier)"
+    >
+      <span class="tracking-widest uppercase">TARGET INTEL // 敌情侦察</span>
+      <span>{{ enemy.isBot ? (enemy.npcTypeName || 'NPC') : 'OPERATOR' }}</span>
+    </div>
     <!-- Header row matching classic battle_rev.htm -->
     <div class="flex gap-3 items-center border-b border-[#3b4252] pb-2 mb-2">
       <img
@@ -49,7 +58,7 @@
       </div>
       <div class="col-span-2 truncate">
         <span class="text-slate-400">装备武器: </span>
-        <span class="text-slate-100">{{ enemy.weaponName }} [{{ enemy.weaponKey }}]</span>
+        <span class="text-slate-100">{{ enemy.weaponName }} [{{ weaponShortLabel(enemy.weaponKey) }}]</span>
         <span v-if="!enemy.weaponMatched" class="ml-1.5 text-xs text-amber-300">(非本系)</span>
       </div>
       <div class="col-span-2 flex flex-wrap items-center gap-1">
@@ -70,7 +79,9 @@
 
 <script setup lang="ts">
 import { computed } from 'vue';
+import { itemKindLabel, weaponShortLabel } from '../game/itemMeta';
 import type { ActorView } from '../game/types';
+import { isNeoUi } from '../game/uiTheme';
 
 const props = defineProps<{
   enemy: ActorView | null;
@@ -99,6 +110,13 @@ function tierClass(tier: string): string {
   if (tier === 'artisan') return 'text-amber-300';
   if (tier === 'hologram') return 'text-sky-300';
   return 'text-slate-200';
+}
+
+function tierRibbonClass(tier: string): string {
+  if (tier === 'boss') return 'bg-rose-950/75 text-rose-200 border-rose-500/40';
+  if (tier === 'artisan') return 'bg-amber-950/75 text-amber-200 border-amber-500/40';
+  if (tier === 'hologram') return 'bg-sky-950/75 text-sky-200 border-sky-500/40';
+  return 'bg-teal-950/70 text-teal-200 border-teal-500/35';
 }
 
 function stanceText(s: string): string {

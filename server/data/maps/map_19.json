@@ -1,335 +1,264 @@
 {
-    "id":  19,
-    "name":  "精灵中心",
-    "tag":  "growth",
-    "branches":  [
-                     {
-                         "branchId":  0,
-                         "name":  "精灵中心",
-                         "gridCoord":  "D-4",
-                         "description":  "巨大的建筑物内，不知名的设备依然在运转。\n根据残缺不全的说明，也许这些机器可以为人治疗伤口和恢复精力？",
-                         "bg":  "19",
-                         "isIndoor":  false,
-                         "tag":  "growth",
-                         "itemSpawns":  [
-                                            {
-                                                "areaStage":  0,
-                                                "count":  5,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "疗伤药",
-                                                             "kind":  "HH",
-                                                             "effect":  40,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  99,
-                                                "count":  3,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "疗伤药",
-                                                             "kind":  "HH",
-                                                             "effect":  40,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  2,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "疗伤药",
-                                                             "kind":  "PH",
-                                                             "effect":  40,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  99,
-                                                "count":  2,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "疗伤药",
-                                                             "kind":  "PH",
-                                                             "effect":  40,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  10,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "伤药",
-                                                             "kind":  "HH",
-                                                             "effect":  60,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  1,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "伤药",
-                                                             "kind":  "PH",
-                                                             "effect":  60,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  5,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "好伤药",
-                                                             "kind":  "HH",
-                                                             "effect":  120,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  1,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "好伤药",
-                                                             "kind":  "PH",
-                                                             "effect":  120,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  15,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "针筒",
-                                                             "kind":  "WK",
-                                                             "effect":  10,
-                                                             "stack":  2
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  99,
-                                                "count":  5,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "针筒",
-                                                             "kind":  "WK",
-                                                             "effect":  10,
-                                                             "stack":  2
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  5,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "护士帽",
-                                                             "kind":  "DH",
-                                                             "effect":  30,
-                                                             "stack":  8
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  5,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "营养饮料",
-                                                             "kind":  "HS",
-                                                             "effect":  75,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  2,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "营养饮料",
-                                                             "kind":  "PS",
-                                                             "effect":  75,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  5,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "全恢复药剂",
-                                                             "kind":  "Ca",
-                                                             "effect":  1,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  99,
-                                                "count":  6,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "解毒剂",
-                                                             "kind":  "Cp",
-                                                             "effect":  1,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  99,
-                                                "count":  4,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "烧伤药剂",
-                                                             "kind":  "Cu",
-                                                             "effect":  1,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  99,
-                                                "count":  4,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "解冻药水",
-                                                             "kind":  "Ci",
-                                                             "effect":  1,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  99,
-                                                "count":  4,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "麻痹药剂",
-                                                             "kind":  "Ce",
-                                                             "effect":  1,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  99,
-                                                "count":  4,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "清醒药剂",
-                                                             "kind":  "Cw",
-                                                             "effect":  1,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  3,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "白衣",
-                                                             "kind":  "DB",
-                                                             "effect":  100,
-                                                             "stack":  20
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  99,
-                                                "count":  10,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "毒药",
-                                                             "kind":  "Y",
-                                                             "effect":  1,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  99,
-                                                "count":  2,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "装有H173的注射器",
-                                                             "kind":  "Y",
-                                                             "effect":  1,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  3,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "雾岛 圣的手术刀",
-                                                             "kind":  "WC",
-                                                             "effect":  72,
-                                                             "stack":  1
-                                                         }
-                                            },
-                                            {
-                                                "areaStage":  0,
-                                                "count":  3,
-                                                "spawnTier":  "ground",
-                                                "item":  {
-                                                             "name":  "雾岛 圣的手术刀",
-                                                             "kind":  "WK",
-                                                             "effect":  72,
-                                                             "stack":  1
-                                                         }
-                                            }
-                                        ],
-                         "spatial":  {
-                                         "width":  90,
-                                         "height":  90,
-                                         "landmarks":  [
-                                                           {
-                                                               "name":  "精灵中心中心",
-                                                               "kind":  "zone_center",
-                                                               "x":  45,
-                                                               "y":  45
-                                                           }
-                                                       ],
-                                         "chestPoints":  [
-                                                             {
-                                                                 "x":  22,
-                                                                 "y":  22
-                                                             },
-                                                             {
-                                                                 "x":  68,
-                                                                 "y":  68
-                                                             }
-                                                         ]
-                                     }
-                     },
-                     {
-                         "branchId":  1,
-                         "name":  "雪町",
-                         "gridCoord":  "D-4",
-                         "description":  "白雪覆盖的村庄，到处都有居住过的痕迹。旅馆仍然亮着温暖的灯光，睡一觉就可以恢复了吧。/span\u003e",
-                         "bg":  "19",
-                         "isIndoor":  true,
-                         "tag":  "growth",
-                         "spatial":  {
-                                         "width":  90,
-                                         "height":  90,
-                                         "landmarks":  [
-                                                           {
-                                                               "name":  "雪町中心",
-                                                               "kind":  "zone_center",
-                                                               "x":  45,
-                                                               "y":  45
-                                                           }
-                                                       ],
-                                         "chestPoints":  [
-                                                             {
-                                                                 "x":  22,
-                                                                 "y":  22
-                                                             },
-                                                             {
-                                                                 "x":  68,
-                                                                 "y":  68
-                                                             }
-                                                         ]
-                                     }
-                     }
-                 ]
+  "id": 19,
+  "name": "精灵中心",
+  "tag": "growth",
+  "branches": [
+    {
+      "branchId": 0,
+      "name": "精灵中心",
+      "gridCoord": "D-4",
+      "description": "巨大的建筑物内，不知名的设备依然在运转。\n根据残缺不全的说明，也许这些机器可以为人治疗伤口和恢复精力？",
+      "bg": "19",
+      "isIndoor": false,
+      "tag": "growth",
+      "itemSpawns": [
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_hh_7e53c0ad"
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_hh_7e53c0ad"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_ph_f17db061"
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_ph_f17db061"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_hh_278ea488"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_ph_6f3e2971"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_hh_1c06253f"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 1,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_ph_7bd81b79"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 15,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "wep_wk_1f2264b9"
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "wep_wk_1f2264b9"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "arm_dh_f43bcfbe"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_hs_1fd1165f"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_ps_280c0f0f"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 5,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_ca_4a05a074",
+            "stack": 1
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 6,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_cp_c9e72855"
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 4,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_cu_eb43c4e7"
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 4,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_ci_668ff0c6"
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 4,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_ce_68b43316"
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 4,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "con_cw_c2d594e7"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "arm_db_158bd80e"
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 10,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "itm_y_d9649d4f"
+          }
+        },
+        {
+          "areaStage": 99,
+          "count": 2,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "itm_y_h173_1766490a"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "wep_wc_11836b02"
+          }
+        },
+        {
+          "areaStage": 0,
+          "count": 3,
+          "spawnTier": "ground",
+          "item": {
+            "templateId": "wep_wk_e90b1847"
+          }
+        }
+      ],
+      "spatial": {
+        "width": 90,
+        "height": 90,
+        "landmarks": [
+          {
+            "name": "精灵中心中心",
+            "kind": "zone_center",
+            "x": 45,
+            "y": 45
+          }
+        ],
+        "chestPoints": [
+          {
+            "x": 22,
+            "y": 22
+          },
+          {
+            "x": 68,
+            "y": 68
+          }
+        ]
+      }
+    },
+    {
+      "branchId": 1,
+      "name": "雪町",
+      "gridCoord": "D-4",
+      "description": "白雪覆盖的村庄，到处都有居住过的痕迹。旅馆仍然亮着温暖的灯光，睡一觉就可以恢复了吧。/span>",
+      "bg": "19",
+      "isIndoor": true,
+      "tag": "growth",
+      "spatial": {
+        "width": 90,
+        "height": 90,
+        "landmarks": [
+          {
+            "name": "雪町中心",
+            "kind": "zone_center",
+            "x": 45,
+            "y": 45
+          }
+        ],
+        "chestPoints": [
+          {
+            "x": 22,
+            "y": 22
+          },
+          {
+            "x": 68,
+            "y": 68
+          }
+        ]
+      }
+    }
+  ]
 }

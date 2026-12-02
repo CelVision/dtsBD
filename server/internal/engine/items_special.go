@@ -48,9 +48,13 @@ func consumeOneItemStack(w *SimWorld, a *Actor, hotbarSlot int, it *config.ItemS
 
 func (w *SimWorld) giveItemOrDropLocked(a *Actor, item config.ItemSpec, sourceDesc string) {
 	_ = item.Compile()
-	if slot := w.addBagItemLocked(a, item); slot > 0 {
-		w.pushLog(a.ID, "loot", fmt.Sprintf("%s获得「%s」(%s 效%d/耐%d)，放入 %d 号位。",
-			sourceDesc, item.Name, item.Kind, item.Effect, item.Stack, slot))
+	if destKind, slot, merged, totalStk := w.acquireItemLocked(a, item); slot > 0 {
+		if destKind == "weapon" || merged {
+			w.pushLog(a.ID, "loot", formatAcquireLog(sourceDesc+"获得", item.Name, destKind, slot, merged, totalStk))
+		} else {
+			w.pushLog(a.ID, "loot", fmt.Sprintf("%s获得「%s」(%s 效%d/耐%d)，放入 %d 号位。",
+				sourceDesc, item.Name, item.Kind, item.Effect, item.Stack, slot))
+		}
 		return
 	}
 	if z := w.zones[a.MapID]; z != nil {
@@ -67,12 +71,12 @@ func (w *SimWorld) drawFromPoolLocked(items []config.ItemSpec) (config.ItemSpec,
 	for try := 0; try < 12; try++ {
 		cand := items[w.rng.Intn(len(items))]
 		if cand.Name != "" && cand.Kind != "" {
-			cp := cand
+			cp := cand.Clone()
 			_ = cp.Compile()
 			return cp, true
 		}
 	}
-	cp := items[0]
+	cp := items[0].Clone()
 	_ = cp.Compile()
 	return cp, cp.Name != ""
 }
@@ -91,17 +95,13 @@ func (w *SimWorld) UseBagSlotWithTarget(id uint64, hotbarSlot int, targetSlot in
 		return
 	}
 	_ = itemPtr.Compile()
-	it := *itemPtr
+	it := itemPtr.Clone()
 	idx := hotbarSlot - 2
 
 	if it.BehaviorID == config.BehaviorAmmo || isAmmoKind(it.Kind) {
 		wepKey := w.equippedWeaponKey(a)
 		if wepKey != "WG" && wepKey != "WJ" {
-			w.pushLog(id, "loot", fmt.Sprintf("「%s」为弹药，需装备射系(WG/WJ)武器方可使用装填。", it.Name))
-			return
-		}
-		if a.MagAmmo >= a.MagMax {
-			w.pushLog(id, "combat", fmt.Sprintf("当前弹匣已满 (%d/%d)，无需装填。", a.MagAmmo, a.MagMax))
+			w.pushLog(id, "loot", fmt.Sprintf("「%s」为弹药，需装备射系或重型射系武器方可使用装填。", it.Name))
 			return
 		}
 		w.startReloadLocked(a, idx)
@@ -262,7 +262,7 @@ func (w *SimWorld) openGiftPackLocked(a *Actor, hotbarSlot int, it *config.ItemS
 	case config.BehaviorPackVol1:
 		if a.Player != nil && a.Player.OpenedVol1Pack {
 			consumeOneItemStack(w, a, hotbarSlot, it)
-			w.giveItemOrDropLocked(a, config.ItemSpec{Name: "乌黑的脸", Kind: "X", Effect: 1, Stack: 1}, fmt.Sprintf("重复开启百宝箱「%s」只开出了", origName))
+			w.giveItemOrDropLocked(a, w.gd.NewItemBySpec(config.ItemSpec{Name: "乌黑的脸", Kind: "X", Effect: 1, Stack: 1}), fmt.Sprintf("重复开启百宝箱「%s」只开出了", origName))
 			return
 		}
 		packMap := map[string]string{
@@ -306,7 +306,7 @@ func (w *SimWorld) openGiftPackLocked(a *Actor, hotbarSlot int, it *config.ItemS
 func (w *SimWorld) useWhetstoneLocked(a *Actor, hotbarSlot int, stone *config.ItemSpec) {
 	wep := a.Equipment["weapon"]
 	if wep == nil || !strings.HasPrefix(wep.Kind, "WK") {
-		w.pushLog(a.ID, "loot", "你未装备锐器 (WK)，无法使用磨刀石。")
+		w.pushLog(a.ID, "loot", "你未装备锐器（斩系武器），无法使用磨刀石。")
 		return
 	}
 	if hasFlagToken(wep.Flags, "Z") || hasFlagToken(wep.Flags, "j") {
@@ -324,10 +324,10 @@ func (w *SimWorld) useWhetstoneLocked(a *Actor, hotbarSlot int, stone *config.It
 			wep.Name = "锋利的" + wep.Name
 		}
 		if beh == config.BehaviorModWhetSilence && !hasFlagToken(wep.Flags, "S") {
-			wep.Flags = append(wep.Flags, "S")
+			wep.Flags = append(append([]string(nil), wep.Flags...), "S")
 		}
 		if (beh == config.BehaviorModWhetDark || strings.Contains(stoneName, "黑磨刀石")) && !hasFlagToken(wep.Flags, "N") {
-			wep.Flags = append(wep.Flags, "N")
+			wep.Flags = append(append([]string(nil), wep.Flags...), "N")
 		}
 		_ = wep.Compile()
 		w.pushLog(a.ID, "loot", fmt.Sprintf("使用「%s」成功打磨，「%s」攻击力提升至 %d！", stoneName, wep.Name, wep.Effect))
@@ -338,8 +338,7 @@ func (w *SimWorld) useWhetstoneLocked(a *Actor, hotbarSlot int, stone *config.It
 	wep.Effect -= loss
 	if wep.Effect <= 0 {
 		broken := wep.Name
-		a.Equipment["weapon"] = &config.ItemSpec{Name: "空手", Kind: "WN", Effect: 0, Stack: -1}
-		_ = a.Equipment["weapon"].Compile()
+		a.Equipment["weapon"] = w.gd.NewUnarmedWeapon()
 		w.resetWeaponRuntimeLocked(a, "WN")
 		w.pushLog(a.ID, "combat", fmt.Sprintf("「%s」打磨失败，锐器「%s」不堪重负崩坏了！", stoneName, broken))
 	} else {
@@ -350,7 +349,7 @@ func (w *SimWorld) useWhetstoneLocked(a *Actor, hotbarSlot int, stone *config.It
 func (w *SimWorld) useNailLocked(a *Actor, hotbarSlot int, nail *config.ItemSpec) {
 	wep := a.Equipment["weapon"]
 	if wep == nil || !strings.HasPrefix(wep.Kind, "WP") {
-		w.pushLog(a.ID, "loot", "你未装备殴系武器 (WP)，无法安装钉类改造。")
+		w.pushLog(a.ID, "loot", "你未装备钝器（殴系武器），无法安装钉类改造。")
 		return
 	}
 	if hasFlagToken(wep.Flags, "j") {
@@ -377,8 +376,7 @@ func (w *SimWorld) useNailLocked(a *Actor, hotbarSlot int, nail *config.ItemSpec
 	wep.Effect -= loss
 	if wep.Effect <= 0 {
 		broken := wep.Name
-		a.Equipment["weapon"] = &config.ItemSpec{Name: "空手", Kind: "WN", Effect: 0, Stack: -1}
-		_ = a.Equipment["weapon"].Compile()
+		a.Equipment["weapon"] = w.gd.NewUnarmedWeapon()
 		w.resetWeaponRuntimeLocked(a, "WN")
 		w.pushLog(a.ID, "combat", fmt.Sprintf("「%s」安装失败，「%s」损坏了！", nailName, broken))
 	} else {
@@ -417,7 +415,7 @@ func (w *SimWorld) useSilencerLocked(a *Actor, hotbarSlot int, sil *config.ItemS
 		w.pushLog(a.ID, "loot", fmt.Sprintf("「%s」已经安装消音器，无需重复安装。", wep.Name))
 		return
 	}
-	wep.Flags = append(wep.Flags, "S")
+	wep.Flags = append(append([]string(nil), wep.Flags...), "S")
 	_ = wep.Compile()
 	sName := sil.Name
 	consumeOneItemStack(w, a, hotbarSlot, sil)
@@ -454,7 +452,7 @@ func (w *SimWorld) useGemEnhanceLocked(a *Actor, hotbarSlot int, gem *config.Ite
 		w.pushLog(a.ID, "loot", "请在目标列表选定要强化的可强化装备（需含 Z/菁英词条）。")
 		return
 	}
-	if !hasFlagToken(targetPtr.Flags, "Z") || strings.Contains(targetPtr.Name, "宝石』") {
+	if !hasFlagToken(targetPtr.Flags, "Z") || strings.HasPrefix(targetPtr.BehaviorID, "mod_gem") || strings.Contains(targetPtr.Name, "宝石』") {
 		w.pushLog(a.ID, "loot", fmt.Sprintf("「%s」缺少精炼词条 (Z)，无法使用「%s」强化。", targetPtr.Name, gem.Name))
 		return
 	}
@@ -507,26 +505,27 @@ func (w *SimWorld) useGemEnhanceLocked(a *Actor, hotbarSlot int, gem *config.Ite
 		} else {
 			targetPtr.Name = fmt.Sprintf("%s[+%d]", targetPtr.Name, nextLv)
 		}
+		targetPtr.EnhanceLv = nextLv
 		targetPtr.Effect = maxInt(1, int(math.Round(float64(targetPtr.Effect)*(1.5+0.1*float64(curLv)))))
 		_ = targetPtr.Compile()
+		if eqSlot == "weapon" {
+			w.syncActorGunStateLocked(a)
+		}
 		w.pushLog(a.ID, "loot", fmt.Sprintf("『神圣的闪光照耀着眼睛』「%s」强化成功变为「%s」（效 %d）！", oldName, targetPtr.Name, targetPtr.Effect))
 		return
 	}
 
 	if eqSlot != "" {
 		if eqSlot == "weapon" {
-			a.Equipment["weapon"] = &config.ItemSpec{Name: "空手", Kind: "WN", Effect: 0, Stack: -1}
-			_ = a.Equipment["weapon"].Compile()
+			a.Equipment["weapon"] = w.gd.NewUnarmedWeapon()
 			w.resetWeaponRuntimeLocked(a, "WN")
 		} else {
 			delete(a.Equipment, eqSlot)
 		}
-		seed := config.ItemSpec{Name: "悲叹之种", Kind: "X", Effect: 1, Stack: 1}
-		_ = seed.Compile()
+		seed := w.gd.NewGriefSeed()
 		w.giveItemOrDropLocked(a, seed, fmt.Sprintf("强化「%s」碎裂", oldName))
 	} else {
-		*targetPtr = config.ItemSpec{Name: "悲叹之种", Kind: "X", Effect: 1, Stack: 1}
-		_ = targetPtr.Compile()
+		*targetPtr = w.gd.NewGriefSeed()
 	}
 	w.pushLog(a.ID, "combat", fmt.Sprintf("强化碎裂！「%s」在「%s」的光芒中化作了「悲叹之种」。", oldName, gemName))
 }
@@ -610,6 +609,8 @@ func (w *SimWorld) useAnyaRewardLocked(a *Actor, hotbarSlot int, anya *config.It
 	_ = wep.Compile()
 	if kindChanged {
 		w.resetWeaponRuntimeLocked(a, w.equippedWeaponKey(a))
+	} else {
+		w.syncActorGunStateLocked(a)
 	}
 	w.pushLog(a.ID, "loot", fmt.Sprintf("使用了「%s」，%s", itemName, desc))
 }
@@ -640,6 +641,7 @@ func (w *SimWorld) useSimianRewardLocked(a *Actor, hotbarSlot int, sim *config.I
 	if wep.Stack > 0 {
 		wep.Stack += delta
 		_ = wep.Compile()
+		w.syncActorGunStateLocked(a)
 		w.pushLog(a.ID, "loot", fmt.Sprintf("召唤天然呆四面把玩「%s」，耐久 +%d（变为 %d）！", wep.Name, delta, wep.Stack))
 	} else {
 		wep.Effect += delta
@@ -702,7 +704,7 @@ func (w *SimWorld) useRadarLocked(a *Actor, hotbarSlot int, radar *config.ItemSp
 	}
 
 	radar.Effect--
-	isWide := strings.Contains(radar.Name, "广域") || hasFlagToken(radar.Flags, "2")
+	isWide := (radar.Params != nil && radar.Params.ScanWide) || radar.Meta == "2" || hasFlagToken(radar.Flags, "2") || strings.Contains(radar.Name, "广域")
 	var markers []protocol.RadarMarkerView
 	mapPlayerCounts := make(map[int]int)
 	mapNpcCounts := make(map[int]int)
@@ -782,7 +784,7 @@ func (w *SimWorld) useBatteryLocked(a *Actor, hotbarSlot int, bat *config.ItemSp
 			continue
 		}
 		dev := &a.Inventory[i]
-		if dev.Name == "" || !strings.HasPrefix(dev.Kind, "E") || dev.Name == "七彩水晶球" {
+		if dev.Name == "" || !strings.HasPrefix(dev.Kind, "E") || dev.BehaviorID == config.BehaviorDeferredStory || dev.EffectiveOriginName() == "七彩水晶球" {
 			continue
 		}
 		if bat.Kind == "BR" && !strings.HasPrefix(dev.Kind, "ER") {
@@ -885,7 +887,7 @@ func (w *SimWorld) useSkillBookVSLocked(a *Actor, hotbarSlot int, it *config.Ite
 }
 
 func (w *SimWorld) useMirrorLocked(a *Actor, it *config.ItemSpec) {
-	if it.Name == "人品探测器" {
+	if it.EffectiveOriginName() == "人品探测器" {
 		w.pushLog(a.ID, "system", fmt.Sprintf("滴滴~「你的 RP 值为 %d，总之祝你好运。」", a.RP))
 		return
 	}
@@ -932,15 +934,20 @@ func (w *SimWorld) useFruitKnifeLocked(a *Actor, hotbarSlot int, knife *config.I
 			continue
 		}
 		cand := &a.Inventory[i]
-		if cand.Name == "" || !hasFlagToken(cand.Flags, "🍎") {
+		if !cand.IsFruitItem() {
 			continue
 		}
 		oldFruit := cand.Name
 		if a.Proficiencies != nil && a.Proficiencies["WK"] >= 120 {
 			cand.Name = "★残骸★"
+			cand.OriginName = "★残骸★"
 			cand.Effect = maxInt(1, cand.Effect*(2+w.rng.Intn(3)))
 			cand.Stack = maxInt(1, cand.Stack*(3+w.rng.Intn(3)))
 			cand.Flags = nil
+			cand.Meta = ""
+			if cand.Params != nil {
+				cand.Params.IsFruit = false
+			}
 			_ = cand.Compile()
 			w.pushLog(a.ID, "loot", fmt.Sprintf("你用「水果刀」娴熟地削皮，「%s」竟变成了「★残骸★」(%s 效%d/耐%d)！", oldFruit, cand.Kind, cand.Effect, cand.Stack))
 		} else {
@@ -948,6 +955,11 @@ func (w *SimWorld) useFruitKnifeLocked(a *Actor, hotbarSlot int, knife *config.I
 			cand.Kind = "TN"
 			cand.Stack = maxInt(1, cand.Stack*(2+w.rng.Intn(3)))
 			cand.Flags = nil
+			cand.Meta = ""
+			cand.BehaviorID = config.BehaviorUtilTrapDeploy
+			if cand.Params != nil {
+				cand.Params.IsFruit = false
+			}
 			_ = cand.Compile()
 			w.pushLog(a.ID, "loot", fmt.Sprintf("想给「%s」削皮却太笨拙，只剩一堆「%s」(陷阱)！", oldFruit, cand.Name))
 		}
@@ -974,21 +986,37 @@ func (w *SimWorld) useWeatherControllerLocked(a *Actor, hotbarSlot int, dev *con
 		return
 	}
 	nextW := w.rng.Intn(14)
-	switch {
-	case devName == "天候棒":
-		nextW = 10 + w.rng.Intn(4)
-	case strings.Contains(devName, "驱云"):
-		nextW = 0
-	case strings.Contains(devName, "造雾"):
-		nextW = 8 + w.rng.Intn(2)
-	case strings.Contains(devName, "冰雹"):
-		nextW = 13
-	case strings.Contains(devName, "暴风雪"):
-		nextW = 12
-	case strings.Contains(devName, "瘴气"):
-		nextW = 10
-	case strings.Contains(devName, "龙卷风"):
-		nextW = 11
+	if dev.Params != nil && dev.Params.WeatherID != nil {
+		wid := *dev.Params.WeatherID
+		switch {
+		case wid == 98:
+			nextW = 10 + w.rng.Intn(4)
+		case wid == 96:
+			nextW = 8 + w.rng.Intn(2)
+		case wid == 97 || wid == 99:
+			nextW = w.rng.Intn(14)
+		case wid == 0 || wid == 1:
+			nextW = 0
+		case wid >= 2 && wid <= 13:
+			nextW = wid
+		}
+	} else {
+		switch {
+		case devName == "天候棒":
+			nextW = 10 + w.rng.Intn(4)
+		case strings.Contains(devName, "驱云"):
+			nextW = 0
+		case strings.Contains(devName, "造雾"):
+			nextW = 8 + w.rng.Intn(2)
+		case strings.Contains(devName, "冰雹"):
+			nextW = 13
+		case strings.Contains(devName, "暴风雪"):
+			nextW = 12
+		case strings.Contains(devName, "瘴气"):
+			nextW = 10
+		case strings.Contains(devName, "龙卷风"):
+			nextW = 11
+		}
 	}
 	w.Match.WeatherID = nextW
 	consumeOneItemStack(w, a, hotbarSlot, dev)

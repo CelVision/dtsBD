@@ -27,9 +27,9 @@
             <td class="b2" style="width: 140px;">账号角色</td>
             <td class="b3 text-left">
               <span :class="user.role === 'admin' ? 'yellow b' : 'evergreen b'">
-                {{ user.role === 'admin' ? '管理员 (admin)' : '参展者 (player)' }}
+                {{ user.role === 'admin' ? '管理员' : '参战者' }}
               </span>
-              <span class="grey ml-3 text-xs">UID #{{ user.id }}</span>
+              <span class="grey ml-3 text-xs">通行编号 #{{ user.id }}</span>
             </td>
           </tr>
           <tr>
@@ -92,17 +92,53 @@
           </tr>
           <tr>
             <td class="b2">已解锁成就</td>
-            <td class="b3 grey" colspan="3">待补充成就展示网格 (.ach_box)</td>
+            <td class="b3 grey" colspan="3">成就展示模块即将开放</td>
           </tr>
         </tbody>
       </table>
     </template>
+
+    <!-- UI Style Preference Switch -->
+    <table class="dts-table w-full">
+      <tbody>
+        <tr>
+          <td class="b1" colspan="2">界面偏好设置（本地浏览器生效）</td>
+        </tr>
+        <tr>
+          <td class="b2" style="width: 140px;">界面视觉风格</td>
+          <td class="b3 text-left space-y-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                class="dts-classic-btn"
+                :class="{ '!border-[#98fb98] !text-[#98fb98] b': uiTheme === 'classic' }"
+                @click="setUiTheme('classic')"
+              >
+                {{ uiTheme === 'classic' ? '✓ ' : '' }}经典旧版界面（默认）
+              </button>
+              <button
+                type="button"
+                class="dts-classic-btn"
+                :class="{ '!border-[#98fb98] !text-[#98fb98] b': uiTheme === 'neo' }"
+                @click="setUiTheme('neo')"
+              >
+                {{ uiTheme === 'neo' ? '✓ ' : '' }}新版战术终端界面（实验性）
+              </button>
+            </div>
+            <div class="grey text-xs leading-relaxed">
+              默认推荐使用经典旧版界面；新版战术终端目前处于实验性调整期（Edge 等宽屏下战场排版仍在进行专项调优），可在此随时自由切换。
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
   </div>
 </template>
 
 <script setup lang="ts">
 import { ref, watch } from 'vue';
 import { apiUpdateProfile } from '../game/api';
+import { setUiTheme, uiTheme } from '../game/uiTheme';
 import type { AuthUser } from '../game/types';
 import { navigateTo, type AppRoutePath } from '../router';
 
