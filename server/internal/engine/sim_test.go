@@ -817,6 +817,10 @@ func TestM2NpcStageSpawningAndEvolution(t *testing.T) {
 	evolvedObserved := false
 	lastSelfX, lastSelfY := 0.0, 0.0
 	stuckTicks := 0
+	lastHeroineHP := -1
+	noDamageTicks := 0
+	strafeTicks := 0
+	strafeSign := 1.0
 	for step := 0; step < 2400; step++ {
 		tickNum++
 		curSnap, _, _ := w.BuildSnapshotFor(tickNum, p)
@@ -836,30 +840,49 @@ func TestM2NpcStageSpawningAndEvolution(t *testing.T) {
 			evolvedObserved = true
 			break
 		}
+		if lastHeroineHP >= 0 && hCur.HP < lastHeroineHP {
+			noDamageTicks = 0
+		} else {
+			noDamageTicks++
+		}
+		lastHeroineHP = hCur.HP
+
+		heroineVisible := false
+		for _, vis := range curSnap.Actors {
+			if vis.ID == heroineID {
+				heroineVisible = true
+				break
+			}
+		}
 		dx := engine.WrapDelta(heroineX-curSnap.Self.X, engine.MapSize)
 		dy := engine.WrapDelta(heroineY-curSnap.Self.Y, engine.MapSize)
 		dist := math.Hypot(dx, dy)
 		in := protocol.InputFrame{AimYaw: math.Atan2(dy, dx)}
-		if dist > 1.8 {
-			if math.Hypot(engine.WrapDelta(curSnap.Self.X-lastSelfX, engine.MapSize), engine.WrapDelta(curSnap.Self.Y-lastSelfY, engine.MapSize)) < 0.02 {
-				stuckTicks++
-			} else {
-				stuckTicks = 0
-			}
-			lastSelfX, lastSelfY = curSnap.Self.X, curSnap.Self.Y
-			if stuckTicks > 15 {
-				// Strafe perpendicular to bypass obstacle crate
-				in.MoveX = -dy / dist
-				in.MoveY = dx / dist
-			} else {
-				in.MoveX = dx / dist
-				in.MoveY = dy / dist
-			}
+		if math.Hypot(engine.WrapDelta(curSnap.Self.X-lastSelfX, engine.MapSize), engine.WrapDelta(curSnap.Self.Y-lastSelfY, engine.MapSize)) < 0.02 {
+			stuckTicks++
+		} else {
+			stuckTicks = 0
+		}
+		lastSelfX, lastSelfY = curSnap.Self.X, curSnap.Self.Y
+
+		if strafeTicks == 0 && (stuckTicks > 10 || (dist <= 4.5 && noDamageTicks > 45) || (!heroineVisible && dist <= 5.5)) {
+			strafeTicks = 35
+			strafeSign = -strafeSign
+			stuckTicks = 0
+			noDamageTicks = 0
+		}
+		if strafeTicks > 0 && dist > 1e-4 {
+			strafeTicks--
+			in.MoveX = strafeSign*(-dy/dist) + 0.25*(dx/dist)
+			in.MoveY = strafeSign*(dx/dist) + 0.25*(dy/dist)
+		} else if dist > 1.8 || !heroineVisible {
+			in.MoveX = dx / dist
+			in.MoveY = dy / dist
 		}
 		if dist > 5.5 && curSnap.Self.MobilityCD == 0 {
 			in.ActionBit |= protocol.ActionMobilityTap
 		}
-		if dist <= 4.4 {
+		if dist <= 4.4 && heroineVisible {
 			in.ActionBit |= protocol.ActionAttack | protocol.ActionActive
 		}
 		w.SetInput(p, in)

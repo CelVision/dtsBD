@@ -20,7 +20,8 @@ export type AppRoutePath =
   | '/help/calculator'
   | '/vnworld'
   | '/record'
-  | '/admin';
+  | '/admin'
+  | '/dev';
 
 const VALID_ROUTES = new Set<string>([
   '/',
@@ -43,6 +44,7 @@ const VALID_ROUTES = new Set<string>([
   '/vnworld',
   '/record',
   '/admin',
+  '/dev',
 ]);
 
 function normalizePath(raw: string): AppRoutePath {

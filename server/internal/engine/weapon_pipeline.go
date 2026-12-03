@@ -250,7 +250,7 @@ func (w *SimWorld) executeBlastWaveLocked(z *MapZone, owner *Actor, ownerID uint
 			if tr <= 0 {
 				tr = ActorRadius
 			}
-			if TorusDistSq(dm.X, dm.Y, target.X, target.Y, MapSize) <= (dm.Rad+tr)*(dm.Rad+tr) {
+			if TorusDistSq(dm.X, dm.Y, target.X, target.Y, MapSize) <= (dm.Rad+tr)*(dm.Rad+tr) && !segmentBlockedByBlastWall(z, dm.X, dm.Y, target.X, target.Y) {
 				hitIDs[cid] = true
 				hits++
 				w.ResolveCombatHit(owner, target, CombatOpts{
@@ -625,7 +625,7 @@ func (w *SimWorld) fireBeamStrikeLocked(z *MapZone, att *Actor, ox, oy, yaw, ran
 		dy := WrapDelta(target.Y-oy, MapSize)
 		fwd := dx*fx + dy*fy
 		side := math.Abs(dx*rx + dy*ry)
-		if fwd >= -0.2 && fwd <= hitLen+tr && side <= halfW+tr {
+		if fwd >= -0.2 && fwd <= hitLen+tr && side <= halfW+tr && !segmentBlockedByBlastWall(z, ox, oy, target.X, target.Y) {
 			if sharedHit != nil {
 				sharedHit[cid] = true
 			}
@@ -674,7 +674,7 @@ func (w *SimWorld) detonateBarragePointLocked(z *MapZone, att *Actor, px, py, bl
 		if tr <= 0 {
 			tr = ActorRadius
 		}
-		if TorusDistSq(px, py, target.X, target.Y, MapSize) <= (blastR+tr)*(blastR+tr) {
+		if TorusDistSq(px, py, target.X, target.Y, MapSize) <= (blastR+tr)*(blastR+tr) && !segmentBlockedByBlastWall(z, px, py, target.X, target.Y) {
 			if sharedHit != nil {
 				sharedHit[cid] = true
 			}
@@ -888,6 +888,8 @@ func (w *SimWorld) deliverGunSubclassLocked(z *MapZone, a *Actor, prof config.We
 			SkipMiniBlastFX: true,
 			X:               sx,
 			Y:               sy,
+			StartX:          sx,
+			StartY:          sy,
 			VX:              math.Cos(a.AimYaw) * spd,
 			VY:              math.Sin(a.AimYaw) * spd,
 			TargetX:         tx,
@@ -897,6 +899,7 @@ func (w *SimWorld) deliverGunSubclassLocked(z *MapZone, a *Actor, prof config.We
 			Damage:          w.effectiveAtt(a),
 			DistLeft:        dist,
 			DistM:           dist,
+			MaxRangeM:       dist,
 			ArmedSkill:      armedSkill,
 			HitIDs:          make(map[uint64]bool),
 		}
@@ -1297,9 +1300,9 @@ func (w *SimWorld) deliverWFAttackLocked(z *MapZone, a *Actor, prof config.Weapo
 			z.Projectiles[pid] = &Projectile{
 				ID: pid, OwnerID: a.ID, Kind: "wf_orb", WeaponKey: "WF",
 				DmgMult: dmgMult, WfSpFactor: wfFactor, Shape: spec.Shape, Color: primaryCol, Colors: spec.Colors, RadiusM: rad,
-				X: sx, Y: sy, VX: math.Cos(yaw) * spd, VY: math.Sin(yaw) * spd,
+				X: sx, Y: sy, StartX: sx, StartY: sy, VX: math.Cos(yaw) * spd, VY: math.Sin(yaw) * spd,
 				TargetX: tx, TargetY: ty, LandRadiusM: blastR, Lobbed: true,
-				TrueDamage: trueDmg, DistLeft: dist, DistM: dist, ArmedSkill: armedSkill,
+				TrueDamage: trueDmg, DistLeft: dist, DistM: dist, MaxRangeM: dist, ArmedSkill: armedSkill,
 				SharedHitIDs: sharedHit, HitIDs: make(map[uint64]bool),
 			}
 		}

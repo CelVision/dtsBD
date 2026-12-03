@@ -74,6 +74,12 @@
       :user="user"
     />
 
+    <DevStudioView
+      v-else-if="currentPath === '/dev'"
+      :token="token"
+      :user="user"
+    />
+
     <StatusPagesView
       v-else-if="currentPath === '/map'"
       mode="map"
@@ -152,6 +158,7 @@ import {
 import type { AuthUser } from './game/types';
 import { currentPath, navigateTo } from './router';
 import EntryView from './views/EntryView.vue';
+import DevStudioView from './views/DevStudioView.vue';
 import ExtraView from './views/ExtraView.vue';
 import HelpView from './views/HelpView.vue';
 import ProfileView from './views/ProfileView.vue';

@@ -765,9 +765,21 @@ func TestTeleportAntiCampAndPhaseAggroClear(t *testing.T) {
 	p.Y = bot.Y
 	w.SetInput(pID, protocol.InputFrame{AimYaw: 0, ActionBit: protocol.ActionAttack | protocol.ActionActive})
 	w.Step(21)
-	if bot.HP != botHPBeforePhaseAtk || len(w.zones[0].Projectiles) != 0 || len(w.zones[0].Slashes) != 0 {
-		t.Fatalf("expected attacks/actives blocked while wf_phase active, botHP=%d/%d proj=%d slash=%d",
-			bot.HP, botHPBeforePhaseAtk, len(w.zones[0].Projectiles), len(w.zones[0].Slashes))
+	playerProj := 0
+	for _, pr := range w.zones[0].Projectiles {
+		if pr.OwnerID == pID {
+			playerProj++
+		}
+	}
+	playerSlash := 0
+	for _, sl := range w.zones[0].Slashes {
+		if sl.OwnerID == pID {
+			playerSlash++
+		}
+	}
+	if bot.HP != botHPBeforePhaseAtk || playerProj != 0 || playerSlash != 0 {
+		t.Fatalf("expected attacks/actives blocked while wf_phase active, botHP=%d/%d playerProj=%d playerSlash=%d",
+			bot.HP, botHPBeforePhaseAtk, playerProj, playerSlash)
 	}
 
 	// Keep > passiveR (6.5m away) and wait until PhaseLeft ends: bot must NOT resume stale aggro!

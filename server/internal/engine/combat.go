@@ -260,7 +260,8 @@ func (w *SimWorld) computeBaseAttackForCombat(att *Actor, wepe int, wepKey strin
 	wepeT := wepe * 2
 	switch {
 	case isGunButt:
-		wepeT = maxInt(1, wepe/5)
+		// 2D Gun-butt rule: treated as a 0-effect blunt WP melee (no firearm panel stats)
+		wepeT = 0
 	case wepKey == "WN":
 		wepeT = int(math.Round(float64(skill) * 2.0 / 3.0))
 	case wepKey == "WG", wepKey == "WJ":
@@ -547,6 +548,8 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 		}
 	}
 	if opts.IsGunButt {
+		wepe = 0
+		wepInfinite = false
 		wepKey = "WP"
 		mk = "P"
 		pk = "WP"
@@ -556,7 +559,12 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 	// Stage 1: Collect flags & apply Three Drains (+ / * / -)
 	var attWepFlags, attArmorFlags []string
 	if att != nil {
-		attWepFlags = collectFlagsFromSlots(att.Equipment, []string{"weapon", "accessory"})
+		if opts.IsGunButt {
+			// Gun-butt strips all firearm weapon attributes/flags; only accessory attributes apply
+			attWepFlags = collectFlagsFromSlots(att.Equipment, []string{"accessory"})
+		} else {
+			attWepFlags = collectFlagsFromSlots(att.Equipment, []string{"weapon", "accessory"})
+		}
 		attArmorFlags = collectFlagsFromSlots(att.Equipment, []string{"body", "head", "arm", "foot"})
 	}
 	defWepFlags := collectFlagsFromSlots(target.Equipment, []string{"weapon", "accessory"})
@@ -1328,6 +1336,7 @@ func (w *SimWorld) spawnCorpseLocked(target *Actor) {
 			drops = append(drops, *cp)
 		}
 	}
+	const CorpseTTLSec = 180.0
 	if money > 0 || len(drops) > 0 {
 		z.Corpses[cid] = &Corpse{
 			ID:     cid,
@@ -1335,7 +1344,7 @@ func (w *SimWorld) spawnCorpseLocked(target *Actor) {
 			Avatar: target.Avatar,
 			X:      target.X,
 			Y:      target.Y,
-			TTL:    45.0,
+			TTL:    CorpseTTLSec,
 			Money:  money,
 			Items:  drops,
 		}

@@ -161,6 +161,7 @@ type Actor struct {
 	RollVX, RollVY float64
 	IsStealthing   bool
 	RevealedTimer  float64
+	BushRevealLeft float64
 	DeflectLeft    float64
 	StunLeft       float64
 	SlowLeft       float64
@@ -180,8 +181,11 @@ type Actor struct {
 	TeleportMoved    bool
 	Channel          ChannelState
 
-	LastInput protocol.InputFrame
-	Inventory []config.ItemSpec
+	LastInput         protocol.InputFrame
+	InputQueue        []protocol.InputFrame
+	LastQueuedSeq     uint32
+	ProcessedInputSeq uint32
+	Inventory         []config.ItemSpec
 }
 
 type GroundItem struct {
@@ -233,6 +237,7 @@ type Projectile struct {
 	DmgMult         float64
 	WfSpFactor      float64
 	X, Y            float64
+	StartX, StartY  float64
 	VX, VY          float64
 	TargetX         float64
 	TargetY         float64
@@ -319,12 +324,14 @@ type SoundPing struct {
 
 // MapZone isolates physics, chests, ground loot, traps, projectiles, mines, and grid per map ID.
 type MapZone struct {
-	Meta        ActiveMapMeta
-	Grid        SpatialGrid
-	ItemGrid    SpatialGrid
-	Obstacles   []config.RectObstacle
-	Bushes      []config.RectObstacle
-	Chests      []*Chest
+	Meta         ActiveMapMeta
+	Grid         SpatialGrid
+	ItemGrid     SpatialGrid
+	Obstacles    []config.RectObstacle
+	Bushes       []config.RectObstacle
+	Scenery      []config.SceneryProp
+	ChestAnchors []config.Vec2
+	Chests       []*Chest
 	Corpses     map[uint64]*Corpse
 	Items       map[uint64]*GroundItem
 	Traps       map[uint64]*Trap
@@ -428,27 +435,26 @@ func (w *SimWorld) ZoneChestCount(mapID int) int {
 func (w *SimWorld) seedUniverse() {
 	metas := DrawQuickModeMaps(w.gd, w.rng)
 	for _, meta := range metas {
+		sp := BuildDefaultMapSpatial(meta)
+		if mDef := w.gd.MapsByID[meta.ID]; mDef != nil && meta.BranchIdx >= 0 && meta.BranchIdx < len(mDef.Branches) {
+			saved := mDef.Branches[meta.BranchIdx].Spatial
+			if len(saved.Obstacles) > 0 || len(saved.Scenery) > 0 || len(saved.Bushes) > 0 {
+				sp = saved
+			} else if len(saved.ChestPoints) > 0 {
+				sp.ChestPoints = append([]config.Vec2(nil), saved.ChestPoints...)
+			}
+		}
 		z := &MapZone{
-			Meta:        meta,
-			Corpses:     make(map[uint64]*Corpse),
-			Items:       make(map[uint64]*GroundItem),
-			Traps:       make(map[uint64]*Trap),
-			Projectiles: make(map[uint64]*Projectile),
-			Mines:       make(map[uint64]*Mine),
-			Obstacles: []config.RectObstacle{
-				{ID: fmt.Sprintf("m%d_cov_nw", meta.ID), Kind: "cover", X: 20, Y: 20, W: 3.6, H: 3.6},
-				{ID: fmt.Sprintf("m%d_cov_ne", meta.ID), Kind: "cover", X: 66.4, Y: 20, W: 3.6, H: 3.6},
-				{ID: fmt.Sprintf("m%d_cov_sw", meta.ID), Kind: "cover", X: 20, Y: 66.4, W: 3.6, H: 3.6},
-				{ID: fmt.Sprintf("m%d_cov_se", meta.ID), Kind: "cover", X: 66.4, Y: 66.4, W: 3.6, H: 3.6},
-				{ID: fmt.Sprintf("m%d_cov_nmid", meta.ID), Kind: "cover", X: 43.3, Y: 25, W: 3.4, H: 3.4},
-				{ID: fmt.Sprintf("m%d_cov_smid", meta.ID), Kind: "cover", X: 43.3, Y: 61.6, W: 3.4, H: 3.4},
-			},
-			Bushes: []config.RectObstacle{
-				{ID: fmt.Sprintf("m%d_bush_n", meta.ID), Kind: "bush", X: 42, Y: 12, W: 6, H: 4.5},
-				{ID: fmt.Sprintf("m%d_bush_s", meta.ID), Kind: "bush", X: 42, Y: 73.5, W: 6, H: 4.5},
-				{ID: fmt.Sprintf("m%d_bush_w", meta.ID), Kind: "bush", X: 12, Y: 42.75, W: 4.5, H: 6},
-				{ID: fmt.Sprintf("m%d_bush_e", meta.ID), Kind: "bush", X: 73.5, Y: 42.75, W: 4.5, H: 6},
-			},
+			Meta:         meta,
+			Corpses:      make(map[uint64]*Corpse),
+			Items:        make(map[uint64]*GroundItem),
+			Traps:        make(map[uint64]*Trap),
+			Projectiles:  make(map[uint64]*Projectile),
+			Mines:        make(map[uint64]*Mine),
+			Obstacles:    append([]config.RectObstacle(nil), sp.Obstacles...),
+			Bushes:       append([]config.RectObstacle(nil), sp.Bushes...),
+			Scenery:      append([]config.SceneryProp(nil), sp.Scenery...),
+			ChestAnchors: append([]config.Vec2(nil), sp.ChestPoints...),
 		}
 		w.stockZoneChestsLocked(z)
 		w.zones[meta.ID] = z
@@ -463,7 +469,27 @@ func (w *SimWorld) stockZoneChestsLocked(z *MapZone) {
 	if z == nil {
 		return
 	}
-	largePts := [][2]float64{{22, 22}, {68, 68}}
+	var largePts [][2]float64
+	for _, cp := range z.ChestAnchors {
+		if !circleHitsAnyObstacle(z, cp.X, cp.Y, 1.3) {
+			largePts = append(largePts, [2]float64{cp.X, cp.Y})
+			if len(largePts) >= 3 {
+				break
+			}
+		}
+	}
+	if len(largePts) < 2 {
+		for _, pt := range [][2]float64{{22, 22}, {68, 68}} {
+			if len(largePts) >= 2 {
+				break
+			}
+			px, py := pt[0], pt[1]
+			if circleHitsAnyObstacle(z, px, py, 1.3) {
+				px, py = w.findSafeSmallChestPos(z)
+			}
+			largePts = append(largePts, [2]float64{px, py})
+		}
+	}
 	z.Chests = z.Chests[:0]
 	if w.Mode == "quick" {
 		// In quick mode, spawnStageLootAndTrapsLocked(0) packs authentic Stage-0/99 exclusives & high-tier loot cleanly.
@@ -506,6 +532,10 @@ func (w *SimWorld) stockZoneChestsLocked(z *MapZone) {
 	}
 	smallPts := [][2]float64{{33, 33}, {57, 33}, {33, 57}, {57, 57}}
 	for ci, pt := range smallPts {
+		sx, sy := pt[0], pt[1]
+		if circleHitsAnyObstacle(z, sx, sy, 1.2) {
+			sx, sy = w.findSafeSmallChestPos(z)
+		}
 		var cacheItems []config.ItemSpec
 		for k := 0; k < 4 && len(groundPool) > 0; k++ {
 			it := groundPool[(ci*4+k)%len(groundPool)].Clone()
@@ -515,8 +545,8 @@ func (w *SimWorld) stockZoneChestsLocked(z *MapZone) {
 		z.Chests = append(z.Chests, &Chest{
 			ID:    w.allocID(),
 			Tier:  "small",
-			X:     pt[0],
-			Y:     pt[1],
+			X:     sx,
+			Y:     sy,
 			Items: cacheItems,
 		})
 	}
@@ -558,8 +588,12 @@ func (w *SimWorld) seedMapPoolsLocked(stage int) {
 				} else {
 					it = w.gd.NewItemBySpec(config.ItemSpec{Name: "矿泉水", Kind: "HS", Effect: 120, Stack: 2})
 				}
+				lx, ly := pt[0], pt[1]
+				if circleHitsAnyObstacle(z, lx, ly, 0.7) {
+					lx, ly = w.findSafeLootSpawn(z)
+				}
 				iid := w.allocID()
-				w.addGroundItemLocked(z, &GroundItem{ID: iid, Item: it, X: pt[0], Y: pt[1], Tier: "ground"})
+				w.addGroundItemLocked(z, &GroundItem{ID: iid, Item: it, X: lx, Y: ly, Tier: "ground"})
 			}
 		} else {
 			for i, pt := range coords {
@@ -569,8 +603,12 @@ func (w *SimWorld) seedMapPoolsLocked(stage int) {
 				} else {
 					it = w.gd.NewItemBySpec(config.ItemSpec{Name: "矿泉水", Kind: "HS", Effect: 120, Stack: 2})
 				}
+				lx, ly := pt[0], pt[1]
+				if circleHitsAnyObstacle(z, lx, ly, 0.7) {
+					lx, ly = w.findSafeLootSpawn(z)
+				}
 				iid := w.allocID()
-				w.addGroundItemLocked(z, &GroundItem{ID: iid, Item: it, X: pt[0], Y: pt[1], Tier: "ground"})
+				w.addGroundItemLocked(z, &GroundItem{ID: iid, Item: it, X: lx, Y: ly, Tier: "ground"})
 			}
 		}
 	}
@@ -900,11 +938,12 @@ func (w *SimWorld) MarkPlayerDisconnected(id uint64) {
 	a.Player.Disconnected = true
 	a.Player.AwayInLobby = false
 	a.Player.DisconnectLeftSec = DisconnectGraceSec
-	a.LastInput = protocol.InputFrame{}
+	resetActorInputLocked(a)
 	a.Channel = ChannelState{}
 	a.IsCharging = false
 	a.IsAimingThrow = false
 	a.WasHoldingAttack = false
+	a.BushRevealLeft = 0
 	if a.TeamID != "" {
 		for _, other := range w.actors {
 			if other.ID != a.ID && !other.IsBot && other.TeamID == a.TeamID {
@@ -925,11 +964,12 @@ func (w *SimWorld) MarkPlayerAwayInLobby(id uint64) {
 	a.Player.Disconnected = true
 	a.Player.AwayInLobby = true
 	a.Player.DisconnectLeftSec = LobbyAfkKillSec
-	a.LastInput = protocol.InputFrame{}
+	resetActorInputLocked(a)
 	a.Channel = ChannelState{}
 	a.IsCharging = false
 	a.IsAimingThrow = false
 	a.WasHoldingAttack = false
+	a.BushRevealLeft = 0
 	if a.TeamID != "" {
 		for _, other := range w.actors {
 			if other.ID != a.ID && !other.IsBot && other.TeamID == a.TeamID {
@@ -979,6 +1019,7 @@ func (w *SimWorld) MarkPlayerReconnected(id uint64) {
 		a.Player.AwayInLobby = false
 		a.Player.DisconnectLeftSec = 0
 	}
+	resetActorInputLocked(a)
 	if wasAway {
 		w.pushLog(id, "system", "已返回战场，解除挂机状态并恢复角色控制权！")
 	} else {
@@ -1034,6 +1075,18 @@ func (w *SimWorld) GetActorCopy(id uint64) (Actor, bool) {
 	return cp, true
 }
 
+const maxInputQueueLen = 12
+
+func resetActorInputLocked(a *Actor) {
+	if a == nil {
+		return
+	}
+	a.LastInput = protocol.InputFrame{}
+	a.InputQueue = nil
+	a.LastQueuedSeq = 0
+	a.ProcessedInputSeq = 0
+}
+
 func (w *SimWorld) SetInput(id uint64, in protocol.InputFrame) {
 	w.mu.Lock()
 	defer w.mu.Unlock()
@@ -1041,10 +1094,27 @@ func (w *SimWorld) SetInput(id uint64, in protocol.InputFrame) {
 	if !ok {
 		return
 	}
-	prevBits := a.LastInput.ActionBit
-	edgeBits := (prevBits | in.ActionBit) & (protocol.ActionAttack | protocol.ActionActive | protocol.ActionMobilityTap)
-	a.LastInput = in
-	a.LastInput.ActionBit = (in.ActionBit & (protocol.ActionHoldMobility | protocol.ActionHoldAttack)) | edgeBits
+	if in.Seq == 0 {
+		a.InputQueue = a.InputQueue[:0]
+		prevBits := a.LastInput.ActionBit
+		edgeBits := (prevBits | in.ActionBit) & (protocol.ActionAttack | protocol.ActionActive | protocol.ActionMobilityTap)
+		a.LastInput = in
+		a.LastInput.ActionBit = (in.ActionBit & (protocol.ActionHoldMobility | protocol.ActionHoldAttack)) | edgeBits
+		return
+	}
+	if a.LastQueuedSeq > 10 && in.Seq < 5 {
+		resetActorInputLocked(a)
+	}
+	if in.Seq <= a.LastQueuedSeq {
+		return
+	}
+	a.LastQueuedSeq = in.Seq
+	a.InputQueue = append(a.InputQueue, in)
+	if len(a.InputQueue) > maxInputQueueLen {
+		droppedEdge := a.InputQueue[0].ActionBit & (protocol.ActionAttack | protocol.ActionActive | protocol.ActionMobilityTap)
+		a.InputQueue[1].ActionBit |= droppedEdge
+		a.InputQueue = a.InputQueue[1:]
+	}
 }
 
 func (w *SimWorld) SwitchClub(id uint64, clubID int) {
@@ -1080,6 +1150,8 @@ func (w *SimWorld) SwitchClub(id uint64, clubID int) {
 	a.SprintAccel = 0
 	a.IsSprinting = false
 	a.IsStealthing = false
+	a.RevealedTimer = 0
+	a.BushRevealLeft = 0
 	a.StaggerLeft = 0
 	a.DeflectLeft = 0
 	a.ReloadLeft = 0
@@ -1150,7 +1222,7 @@ func (w *SimWorld) Interact(id uint64) {
 	var bestUnopened *Chest
 	bestChestD2 := ChestOpenRadius * ChestOpenRadius
 	for _, ch := range z.Chests {
-		if ch.Opened {
+		if ch.Opened || segmentBlockedByVisionWall(z, a.X, a.Y, ch.X, ch.Y) {
 			continue
 		}
 		d2 := TorusDistSq(a.X, a.Y, ch.X, ch.Y, MapSize)
@@ -1189,7 +1261,7 @@ func (w *SimWorld) Interact(id uint64) {
 			continue
 		}
 		d2 := TorusDistSq(a.X, a.Y, gi.X, gi.Y, MapSize)
-		if d2 <= bestDist {
+		if d2 <= bestDist && !segmentBlockedByVisionWall(z, a.X, a.Y, gi.X, gi.Y) {
 			bestDist = d2
 			best = gi
 		}
@@ -1206,7 +1278,7 @@ func (w *SimWorld) Interact(id uint64) {
 
 	// 3. Fallback: if standing beside an already-opened non-empty chest, grab its first item.
 	for _, ch := range z.Chests {
-		if ch.Opened && len(ch.Items) > 0 && TorusDistSq(a.X, a.Y, ch.X, ch.Y, MapSize) <= ChestOpenRadius*ChestOpenRadius {
+		if ch.Opened && len(ch.Items) > 0 && TorusDistSq(a.X, a.Y, ch.X, ch.Y, MapSize) <= ChestOpenRadius*ChestOpenRadius && !segmentBlockedByVisionWall(z, a.X, a.Y, ch.X, ch.Y) {
 			w.lootChestItemLocked(a, z, ch, 0, 0)
 			return
 		}
@@ -1240,8 +1312,8 @@ func (w *SimWorld) LootChestItem(id uint64, chestID uint64, itemIdx int, targetS
 		w.pushLog(id, "loot", "宝箱尚未开启，请先按 [F] 打开宝箱。")
 		return
 	}
-	if TorusDistSq(a.X, a.Y, target.X, target.Y, MapSize) > ChestOpenRadius*ChestOpenRadius {
-		w.pushLog(id, "loot", "距离宝箱过远，请靠近后再拿取。")
+	if TorusDistSq(a.X, a.Y, target.X, target.Y, MapSize) > ChestOpenRadius*ChestOpenRadius || segmentBlockedByVisionWall(z, a.X, a.Y, target.X, target.Y) {
+		w.pushLog(id, "loot", "距离宝箱过远或视线受墙体阻挡，请走近无遮挡位置后再拿取。")
 		return
 	}
 	w.lootChestItemLocked(a, z, target, itemIdx, targetSlot)
@@ -1894,6 +1966,37 @@ func (w *SimWorld) Step(tickNum uint64) {
 		if !a.Alive {
 			continue
 		}
+		if !a.IsBot && (len(a.InputQueue) > 0 || a.LastQueuedSeq > 0) {
+			if len(a.InputQueue) > 0 {
+				in := a.InputQueue[0]
+				a.InputQueue = a.InputQueue[1:]
+				in.ActionBit |= a.LastInput.ActionBit & (protocol.ActionAttack | protocol.ActionActive | protocol.ActionMobilityTap)
+				a.LastInput = in
+				w.stepActor(a)
+				a.ProcessedInputSeq = in.Seq
+				a.LastInput.ActionBit &= protocol.ActionHoldMobility | protocol.ActionHoldAttack
+
+				// Controlled catch-up when a >133ms TCP burst leaves >=4 queued ticks:
+				// apply 1 extra movement step without double-ticking cooldowns/DoTs.
+				if len(a.InputQueue) >= 4 {
+					in2 := a.InputQueue[0]
+					a.InputQueue = a.InputQueue[1:]
+					w.stepCatchupMoveLocked(a, in2)
+				}
+			} else {
+				holdIn := protocol.InputFrame{
+					Seq:        a.LastInput.Seq,
+					ClientTick: a.LastInput.ClientTick,
+					AimYaw:     a.LastInput.AimYaw,
+					AimDistM:   a.LastInput.AimDistM,
+					ActionBit:  a.LastInput.ActionBit & (protocol.ActionHoldMobility | protocol.ActionHoldAttack),
+				}
+				a.LastInput = holdIn
+				w.stepActor(a)
+				a.LastInput.ActionBit &= protocol.ActionHoldMobility | protocol.ActionHoldAttack
+			}
+			continue
+		}
 		w.stepActor(a)
 		a.LastInput.ActionBit &= protocol.ActionHoldMobility | protocol.ActionHoldAttack
 	}
@@ -1941,6 +2044,7 @@ func (w *SimWorld) tickCooldowns(a *Actor) {
 		a.ComboStep = 0
 	}
 	dec(&a.RevealedTimer)
+	dec(&a.BushRevealLeft)
 	dec(&a.DeflectLeft)
 	dec(&a.StunLeft)
 	dec(&a.SlowLeft)
@@ -2010,6 +2114,81 @@ func (w *SimWorld) tickCooldowns(a *Actor) {
 			}
 		}
 	}
+}
+
+func (w *SimWorld) stepCatchupMoveLocked(a *Actor, in protocol.InputFrame) {
+	if a == nil || !a.Alive {
+		return
+	}
+	z := w.zones[a.MapID]
+	edgeBits := (a.LastInput.ActionBit | in.ActionBit) & (protocol.ActionAttack | protocol.ActionActive | protocol.ActionMobilityTap)
+	a.LastInput.Seq = in.Seq
+	a.LastInput.ClientTick = in.ClientTick
+	a.LastInput.AimYaw = in.AimYaw
+	a.LastInput.AimDistM = in.AimDistM
+	a.LastInput.MoveX = in.MoveX
+	a.LastInput.MoveY = in.MoveY
+	a.LastInput.ActionBit = (in.ActionBit & (protocol.ActionHoldMobility | protocol.ActionHoldAttack)) | edgeBits
+	a.ProcessedInputSeq = in.Seq
+
+	if z == nil || a.StunLeft > 0 || a.StaggerLeft > 0 || (a.TeleportActive && a.TeleportLeft > 1.0) {
+		return
+	}
+	if !a.IsCharging {
+		a.AimYaw = in.AimYaw
+	}
+	if a.DashLeft > 0 || a.RollLeft > 0 || a.IsCharging {
+		return
+	}
+
+	mx, my := normalizeVec(in.MoveX, in.MoveY)
+	if mx == 0 && my == 0 {
+		return
+	}
+	club := w.gd.ClubsByID[a.ClubID]
+	stance := w.gd.CombatMath.Stances[stanceOrder[a.StanceIdx]]
+	speedScale := a.SpeedMult
+	if speedScale <= 0 {
+		speedScale = 1.0
+	}
+	baseSpeed := w.gd.Clubs.BaseMoveSpeedMps * speedScale
+	atkSpeedProf := w.weaponProfileForActor(a)
+	if atkSpeedProf.MoveSpeedAdd != 0 {
+		baseSpeed += atkSpeedProf.MoveSpeedAdd
+	}
+	if atkSpeedProf.MoveSpeedMult > 0 {
+		baseSpeed *= atkSpeedProf.MoveSpeedMult
+	}
+	if strings.Contains(a.Injuries, "f") {
+		baseSpeed *= 0.8
+	}
+	if a.SlowLeft > 0 || strings.Contains(a.Ailments, "i") {
+		baseSpeed *= 0.65
+	}
+	if a.ReloadLeft > 0 {
+		baseSpeed *= 0.70
+	}
+	if a.FireSlowLeft > 0 {
+		baseSpeed *= 1.0 - 0.30*clampFloat(a.FireSlowLeft/0.50, 0, 1)
+	}
+
+	var spd float64
+	switch {
+	case a.PhaseWindup > 0:
+		spd = baseSpeed * 0.45
+	case a.PhaseLeft > 0 && club != nil:
+		spd = club.Mobility.SpeedMps
+	case a.IsSprinting && a.CurrentSpeed > 0.1:
+		spd = a.CurrentSpeed
+	case a.IsStealthing && club != nil:
+		spd = club.Mobility.SpeedMps
+	default:
+		spd = baseSpeed * stance.MoveSpeedMult
+		if a.AttackWindup > 0 {
+			spd *= 0.45
+		}
+	}
+	w.moveActorWithSlide(z, a, mx*spd*Dt, my*spd*Dt)
 }
 
 func (w *SimWorld) stepActor(a *Actor) {
@@ -2207,6 +2386,7 @@ func (w *SimWorld) stepActor(a *Actor) {
 					a.IsStealthing = false
 					a.RevealedTimer = 1.0
 				}
+				w.markBushAttackRevealLocked(z, a)
 				w.releaseGuidedThrow(z, a, dist)
 			} else if !holdingAtk {
 				a.IsAimingThrow = false
@@ -2228,6 +2408,7 @@ func (w *SimWorld) stepActor(a *Actor) {
 					a.IsStealthing = false
 					a.RevealedTimer = 1.0
 				}
+				w.markBushAttackRevealLocked(z, a)
 				w.triggerWPChargeAttackLocked(z, a, atkProf, ratio, false)
 			} else if !holdingAtk || a.AttackCD > 0 || a.IsCharging {
 				a.IsAtkCharging = false
@@ -2269,6 +2450,7 @@ func (w *SimWorld) stepActor(a *Actor) {
 				a.IsStealthing = false
 				a.RevealedTimer = 1.0
 			}
+			w.markBushAttackRevealLocked(z, a)
 			w.triggerAttack(z, a)
 			if a.IsBot && a.AttackCD > 0 {
 				a.AttackCD /= npcAttackSpeedMult(a)
@@ -2288,6 +2470,7 @@ func (w *SimWorld) stepActor(a *Actor) {
 					a.IsStealthing = false
 					a.RevealedTimer = 1.0
 				}
+				w.markBushAttackRevealLocked(z, a)
 				w.triggerActive(z, a, club)
 			}
 		}
@@ -2302,6 +2485,11 @@ func (w *SimWorld) stepActor(a *Actor) {
 
 	var vx, vy float64
 	mx, my := normalizeVec(in.MoveX, in.MoveY)
+	if a.IsBot {
+		if mag := math.Hypot(in.MoveX, in.MoveY); mag > 1e-6 && mag < 1.0 {
+			mx, my = in.MoveX, in.MoveY
+		}
+	}
 
 	switch {
 	case a.DashLeft > 0:
@@ -2334,7 +2522,7 @@ func (w *SimWorld) stepActor(a *Actor) {
 		vx = math.Cos(a.AimYaw) * curSpeed
 		vy = math.Sin(a.AimYaw) * curSpeed
 		for _, target := range w.actors {
-			if target.ID == a.ID || !target.Alive || target.MapID != a.MapID || areTeammates(a, target) {
+			if target.ID == a.ID || !target.Alive || target.MapID != a.MapID || target.PhaseLeft > 0 || isTeleportInvuln(target) || areTeammates(a, target) {
 				continue
 			}
 			if TorusDistSq(a.X, a.Y, target.X, target.Y, MapSize) <= (ActorRadius*2.2)*(ActorRadius*2.2) {
@@ -2343,6 +2531,15 @@ func (w *SimWorld) stepActor(a *Actor) {
 					DmgMult:     1.25,
 					SourceLabel: "冲撞",
 				})
+				if target.Alive {
+					target.StunLeft = math.Max(target.StunLeft, 1.0)
+					if !target.IsBot {
+						w.pushLog(target.ID, "combat", fmt.Sprintf("被「%s」的冲撞撞个正着，陷入眩晕 1.0s！", a.Name))
+					}
+					if !a.IsBot {
+						w.pushLog(a.ID, "combat", fmt.Sprintf("冲撞命中「%s」并造成眩晕 1.0s！", target.Name))
+					}
+				}
 				a.IsCharging = false
 				a.ChargeElapsed = 0
 				a.StaggerLeft = club.Mobility.StaggerSec
@@ -2737,10 +2934,12 @@ func (w *SimWorld) fireBurstFollowupLocked(z *MapZone, a *Actor) {
 				scale = 2.0
 			}
 			scaled := clampFloat(dist*scale, 1.8, prof.RangeM)
+			w.markBushAttackRevealLocked(z, a)
 			w.spawnLobbedProjectileEx(z, a, throwYaw, prof.ProjectileMps, scaled, rad, "WC", 0.75, homing, a.BurstArmedSkill)
 		} else {
 			sx := WrapCoord(a.X+math.Cos(throwYaw)*(ActorRadius+0.25), MapSize)
 			sy := WrapCoord(a.Y+math.Sin(throwYaw)*(ActorRadius+0.25), MapSize)
+			w.markBushAttackRevealLocked(z, a)
 			w.spawnStyledProjectileLocked(z, a, "thrown", sx, sy, throwYaw, prof.ProjectileMps, prof.RangeM, math.Max(0.40, prof.WidthM*0.5), "WC", 0.75, 0, 1.0, a.BurstArmedSkill, "thrown", "", "", "#fde047", nil, true, 0, nil)
 		}
 		w.consumeWeaponStackOnAttackLocked(a)
@@ -3072,7 +3271,17 @@ func (w *SimWorld) triggerActive(z *MapZone, a *Actor, club *config.ClubSpec) {
 	}
 }
 
+func (w *SimWorld) markBushAttackRevealLocked(z *MapZone, a *Actor) {
+	if a == nil || z == nil {
+		return
+	}
+	if actorInBush(z, a) {
+		a.BushRevealLeft = math.Max(a.BushRevealLeft, 1.35)
+	}
+}
+
 func (w *SimWorld) finishDelayedAttack(z *MapZone, a *Actor) {
+	w.markBushAttackRevealLocked(z, a)
 	a.FireSlowLeft = 0.50
 	wepKey := w.equippedWeaponKey(a)
 	if wepKey != "WN" {
@@ -3249,7 +3458,7 @@ func (w *SimWorld) evalMeleeSweepTickLocked(z *MapZone, att *Actor, sw *ActiveMe
 				hitNow = w.sweepHitsTarget(att, sw, rx, ry, tr)
 			}
 		}
-		if hitNow {
+		if hitNow && !segmentBlockedByBlastWall(z, att.X, att.Y, target.X, target.Y) {
 			sw.HitIDs[cid] = true
 			callOpts := sw.Opts
 			if wearApplied {
@@ -3298,7 +3507,7 @@ func (w *SimWorld) performMagicWave(z *MapZone, att *Actor, lengthM, widthM floa
 			return fwd >= -0.25 && fwd <= lengthM+tr && side <= halfW+tr
 		}
 		rtx, rty := w.resolveTargetPosForAttacker(z, att, target)
-		if checkStrip(target.X, target.Y) || ((rtx != target.X || rty != target.Y) && checkStrip(rtx, rty)) {
+		if (checkStrip(target.X, target.Y) || ((rtx != target.X || rty != target.Y) && checkStrip(rtx, rty))) && !segmentBlockedByBlastWall(z, att.X, att.Y, target.X, target.Y) {
 			callOpts := opts
 			callOpts.TrueDmg = trueDmg
 			callOpts.ExtraEx = ailment
@@ -3399,6 +3608,8 @@ func (w *SimWorld) spawnLobbedProjectileEx(z *MapZone, att *Actor, yaw, speed, d
 		DmgMult:     dmgMult,
 		X:           sx,
 		Y:           sy,
+		StartX:      sx,
+		StartY:      sy,
 		VX:          math.Cos(yaw) * speed,
 		VY:          math.Sin(yaw) * speed,
 		TargetX:     tx,
@@ -3408,6 +3619,7 @@ func (w *SimWorld) spawnLobbedProjectileEx(z *MapZone, att *Actor, yaw, speed, d
 		Damage:      100,
 		HomingDeg:   homingDeg,
 		DistLeft:    flight,
+		MaxRangeM:   flight,
 		DistM:       distM,
 		ArmedSkill:  armedSkill,
 	}
@@ -3471,7 +3683,7 @@ func (w *SimWorld) detonateLobImpact(z *MapZone, p *Projectile) {
 		if p.SharedHitIDs != nil && p.SharedHitIDs[target.ID] {
 			continue
 		}
-		if TorusDistSq(p.X, p.Y, target.X, target.Y, MapSize) <= r*r {
+		if TorusDistSq(p.X, p.Y, target.X, target.Y, MapSize) <= r*r && !segmentBlockedByBlastWall(z, p.X, p.Y, target.X, target.Y) {
 			if p.SharedHitIDs != nil {
 				p.SharedHitIDs[target.ID] = true
 			}
@@ -3554,6 +3766,7 @@ func (w *SimWorld) stepProjectiles(z *MapZone) {
 		}
 
 		w.stepProjectileMotionLocked(z, p)
+		prevX, prevY := p.X, p.Y
 		stepDist := math.Hypot(p.VX, p.VY) * Dt
 		p.X = WrapCoord(p.X+p.VX*Dt, MapSize)
 		p.Y = WrapCoord(p.Y+p.VY*Dt, MapSize)
@@ -3562,6 +3775,7 @@ func (w *SimWorld) stepProjectiles(z *MapZone) {
 		overheadLob := p.Lobbed && p.Kind != "cannon"
 		if !p.PierceObstacles && !overheadLob && pointInsideObstacle(z, p.X, p.Y) {
 			if p.Kind == "cannon" {
+				p.X, p.Y = prevX, prevY
 				w.detonateLobImpact(z, p)
 			}
 			delete(z.Projectiles, pid)
@@ -3960,7 +4174,13 @@ func (w *SimWorld) isHiddenFrom(target, viewer *Actor, d2 float64) bool {
 		return false
 	}
 	if target.PhaseLeft > 0 {
-		return true
+		if viewer != nil && viewer.IsBot {
+			return true
+		}
+		// Completely invisible to enemy players until the final 0.5s pre-reveal spectral ghost window.
+		if target.PhaseLeft > 0.5 {
+			return true
+		}
 	}
 	if viewer != nil && viewer.IsBot && isTeleportInvuln(target) {
 		return true
@@ -3976,10 +4196,12 @@ func (w *SimWorld) isHiddenFrom(target, viewer *Actor, d2 float64) bool {
 	}
 	z := w.zones[viewer.MapID]
 	if z != nil {
-		tb := bushIndexAt(z, target.X, target.Y)
-		vb := bushIndexAt(z, viewer.X, viewer.Y)
-		if tb >= 0 && tb != vb {
-			return true
+		if target.BushRevealLeft <= 0 {
+			tb := bushIndexAt(z, target.X, target.Y)
+			vb := bushIndexAt(z, viewer.X, viewer.Y)
+			if tb >= 0 && tb != vb {
+				return true
+			}
 		}
 		for _, sm := range z.Smokes {
 			targetInSmoke := TorusDistSq(target.X, target.Y, sm.X, sm.Y, MapSize) <= sm.RadiusM*sm.RadiusM
@@ -3987,6 +4209,9 @@ func (w *SimWorld) isHiddenFrom(target, viewer *Actor, d2 float64) bool {
 			if targetInSmoke && !viewerInSmoke {
 				return true
 			}
+		}
+		if segmentBlockedByVisionWall(z, viewer.X, viewer.Y, target.X, target.Y) {
+			return true
 		}
 	}
 	return false
@@ -4080,6 +4305,10 @@ func (w *SimWorld) BuildSnapshotFor(tickNum, viewerID uint64) (protocol.WorldSna
 		nextSet[nid] = true
 	}
 
+	ackSeq := viewer.LastInput.Seq
+	if viewer.LastQueuedSeq > 0 {
+		ackSeq = viewer.ProcessedInputSeq
+	}
 	snap := protocol.WorldSnapshot{
 		Tick:               tickNum,
 		RoomMode:           w.Mode,
@@ -4095,7 +4324,7 @@ func (w *SimWorld) BuildSnapshotFor(tickNum, viewerID uint64) (protocol.WorldSna
 		NextRestrictMapIDs: nextMapIDs,
 		EndingType:         w.Match.EndingType,
 		EndingReason:       w.Match.EndingReason,
-		LastInputSq:        viewer.LastInput.Seq,
+		LastInputSq:        ackSeq,
 		ServerTimeMs:       time.Now().UnixMilli(),
 	}
 	if viewer.Player != nil && viewer.Player.RadarLeftSec > 0 && len(viewer.Player.RadarMarkers) > 0 {
@@ -4121,7 +4350,7 @@ func (w *SimWorld) BuildSnapshotFor(tickNum, viewerID uint64) (protocol.WorldSna
 		if gi == nil {
 			continue
 		}
-		if TorusDistSq(viewer.X, viewer.Y, gi.X, gi.Y, MapSize) <= senseR2 {
+		if TorusDistSq(viewer.X, viewer.Y, gi.X, gi.Y, MapSize) <= senseR2 && !segmentBlockedByVisionWall(z, viewer.X, viewer.Y, gi.X, gi.Y) {
 			snap.Items = append(snap.Items, protocol.GroundItemView{
 				ID:          gi.ID,
 				TemplateID:  gi.Item.TemplateID,
@@ -4147,7 +4376,7 @@ func (w *SimWorld) BuildSnapshotFor(tickNum, viewerID uint64) (protocol.WorldSna
 	trapDiscR2 := trapDiscR * trapDiscR
 	for _, tr := range z.Traps {
 		sameTeam := viewer.TeamID != "" && tr.OwnerID != 0 && w.actors[tr.OwnerID] != nil && w.actors[tr.OwnerID].TeamID == viewer.TeamID
-		if tr.OwnerID == viewer.ID || sameTeam || TorusDistSq(viewer.X, viewer.Y, tr.X, tr.Y, MapSize) <= trapDiscR2 {
+		if tr.OwnerID == viewer.ID || sameTeam || (TorusDistSq(viewer.X, viewer.Y, tr.X, tr.Y, MapSize) <= trapDiscR2 && !segmentBlockedByVisionWall(z, viewer.X, viewer.Y, tr.X, tr.Y)) {
 			snap.Traps = append(snap.Traps, protocol.TrapView{
 				ID:              tr.ID,
 				OwnerID:         tr.OwnerID,
@@ -4164,6 +4393,9 @@ func (w *SimWorld) BuildSnapshotFor(tickNum, viewerID uint64) (protocol.WorldSna
 
 	nearChestD2 := ChestOpenRadius * ChestOpenRadius
 	for _, ch := range z.Chests {
+		if segmentBlockedByVisionWall(z, viewer.X, viewer.Y, ch.X, ch.Y) {
+			continue
+		}
 		tier := ch.Tier
 		if tier == "" {
 			tier = "large"
@@ -4192,7 +4424,7 @@ func (w *SimWorld) BuildSnapshotFor(tickNum, viewerID uint64) (protocol.WorldSna
 	corpseVisR := math.Max(stance.EnemyVisionM, stance.ItemSenseM)
 	for _, cp := range z.Corpses {
 		d2 := TorusDistSq(viewer.X, viewer.Y, cp.X, cp.Y, MapSize)
-		if d2 <= corpseVisR*corpseVisR {
+		if d2 <= corpseVisR*corpseVisR && !segmentBlockedByVisionWall(z, viewer.X, viewer.Y, cp.X, cp.Y) {
 			cv := protocol.CorpseView{
 				ID:     cp.ID,
 				Name:   cp.Name,
@@ -4214,10 +4446,13 @@ func (w *SimWorld) BuildSnapshotFor(tickNum, viewerID uint64) (protocol.WorldSna
 	}
 	sort.Slice(snap.Corpses, func(i, j int) bool { return snap.Corpses[i].ID < snap.Corpses[j].ID })
 	for _, ob := range z.Obstacles {
-		snap.Obstacles = append(snap.Obstacles, protocol.ObstacleView{ID: ob.ID, X: ob.X, Y: ob.Y, W: ob.W, H: ob.H})
+		snap.Obstacles = append(snap.Obstacles, protocol.ObstacleView{ID: ob.ID, Kind: ob.Kind, Style: ob.Style, X: ob.X, Y: ob.Y, W: ob.W, H: ob.H})
 	}
 	for _, bu := range z.Bushes {
-		snap.Bushes = append(snap.Bushes, protocol.ObstacleView{ID: bu.ID, X: bu.X, Y: bu.Y, W: bu.W, H: bu.H})
+		snap.Bushes = append(snap.Bushes, protocol.ObstacleView{ID: bu.ID, Kind: bu.Kind, Style: bu.Style, X: bu.X, Y: bu.Y, W: bu.W, H: bu.H})
+	}
+	for _, sc := range z.Scenery {
+		snap.Scenery = append(snap.Scenery, protocol.SceneryView{ID: sc.ID, Kind: sc.Kind, Style: sc.Style, Label: sc.Label, X: sc.X, Y: sc.Y, W: sc.W, H: sc.H})
 	}
 
 	maxVisR := stance.EnemyVisionM*WeatherVisionMult(w.Match.WeatherID) + w.actorVisionBonusM(viewer)
@@ -4225,17 +4460,40 @@ func (w *SimWorld) BuildSnapshotFor(tickNum, viewerID uint64) (protocol.WorldSna
 		maxVisR += 7.5
 	}
 	for _, p := range z.Projectiles {
-		if p.OwnerID == viewer.ID || TorusDistSq(viewer.X, viewer.Y, p.X, p.Y, MapSize) <= maxVisR*maxVisR {
-			snap.Projectiles = append(snap.Projectiles, protocol.ProjectileView{
+		isOverheadLob := p.Lobbed && p.Kind != "cannon"
+		visible := p.OwnerID == viewer.ID
+		if !visible {
+			if isOverheadLob {
+				visible = TorusDistSq(viewer.X, viewer.Y, p.X, p.Y, MapSize) <= maxVisR*maxVisR ||
+					TorusDistSq(viewer.X, viewer.Y, p.TargetX, p.TargetY, MapSize) <= maxVisR*maxVisR
+			} else {
+				visible = TorusDistSq(viewer.X, viewer.Y, p.X, p.Y, MapSize) <= maxVisR*maxVisR && !segmentBlockedByVisionWall(z, viewer.X, viewer.Y, p.X, p.Y)
+			}
+		}
+		if visible {
+			pv := protocol.ProjectileView{
 				ID: p.ID, OwnerID: p.OwnerID, Kind: p.Kind, SubPattern: p.SubPattern,
 				Shape: p.Shape, Color: p.Color, Colors: p.Colors, RadiusM: p.RadiusM,
 				X: p.X, Y: p.Y, VX: p.VX, VY: p.VY,
 				TargetX: p.TargetX, TargetY: p.TargetY, LandRadiusM: p.LandRadiusM,
-			})
+			}
+			if isOverheadLob {
+				pv.Lobbed = true
+				pv.StartX = p.StartX
+				pv.StartY = p.StartY
+				maxFlight := p.MaxRangeM
+				if maxFlight <= 0 {
+					maxFlight = p.DistM
+				}
+				if maxFlight > 0 {
+					pv.ArcProgress = clampFloat(1.0-p.DistLeft/maxFlight, 0, 1)
+				}
+			}
+			snap.Projectiles = append(snap.Projectiles, pv)
 		}
 	}
 	for _, m := range z.Mines {
-		if m.OwnerID == viewer.ID || TorusDistSq(viewer.X, viewer.Y, m.X, m.Y, MapSize) <= senseR2 {
+		if m.OwnerID == viewer.ID || (TorusDistSq(viewer.X, viewer.Y, m.X, m.Y, MapSize) <= senseR2 && !segmentBlockedByVisionWall(z, viewer.X, viewer.Y, m.X, m.Y)) {
 			pct := 1.0
 			if m.ArmTotal > 0 {
 				pct = 1.0 - m.ArmLeft/m.ArmTotal
@@ -4386,6 +4644,15 @@ func (w *SimWorld) toActorView(a *Actor, isSelf bool) protocol.ActorView {
 		radius = ActorRadius
 	}
 
+	inBushNow := actorInBush(w.zones[a.MapID], a)
+	phaseWindupPct := 0.0
+	if a.PhaseWindup > 0 {
+		tot := club.Mobility.WindupSec
+		if tot <= 0 {
+			tot = 0.35
+		}
+		phaseWindupPct = clampFloat(1.0-a.PhaseWindup/tot, 0.05, 1.0)
+	}
 	view := protocol.ActorView{
 		ID:            a.ID,
 		Name:          a.Name,
@@ -4426,9 +4693,15 @@ func (w *SimWorld) toActorView(a *Actor, isSelf bool) protocol.ActorView {
 		DetectRadiusM:     detRadius,
 		TrapDetectRadiusM: w.actorTrapDiscoverRadius(a),
 		SuperArmor:        a.IsCharging || (matched && a.ClubID == 1 && a.AttackWindup > 0) || (a.AttackWindup > 0 && a.PendingAtkSkill == "c1_stalk"),
-		Invulnerable:  a.PhaseLeft > 0 || isTeleportInvuln(a),
-		Stealth:       a.IsStealthing || a.PhaseLeft > 0 || actorInBush(w.zones[a.MapID], a),
-		Sprinting:     a.IsSprinting,
+		Invulnerable:   a.PhaseLeft > 0 || isTeleportInvuln(a),
+		Stealth:        a.IsStealthing || a.PhaseLeft > 0 || (inBushNow && a.BushRevealLeft <= 0),
+		BushRevealed:   inBushNow && a.BushRevealLeft > 0,
+		Sprinting:      a.IsSprinting,
+		Dashing:        a.DashLeft > 0,
+		Rolling:        a.RollLeft > 0,
+		Charging:       a.IsCharging,
+		PhaseWindupPct: phaseWindupPct,
+		PhaseLeft:      a.PhaseLeft,
 		SpeedMps:      a.CurrentSpeed,
 		Deflecting:    a.DeflectLeft > 0,
 		Staggered:       a.StaggerLeft > 0,

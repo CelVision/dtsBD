@@ -174,8 +174,11 @@ func SplitMapLoot(gd *config.GameData, m *config.MapDef, branchIdx int) (chestLo
 }
 
 func isRareChestItem(sp config.MapItemSpawn) bool {
-	if sp.SpawnTier == "chest" {
+	if sp.SpawnTier == "chest" || sp.SpawnTier == "large_chest" {
 		return true
+	}
+	if sp.SpawnTier == "small_chest" || sp.SpawnTier == "ground_forced" {
+		return false
 	}
 	if strings.HasPrefix(sp.Item.Kind, "W") || strings.HasPrefix(sp.Item.Kind, "D") {
 		if sp.Count <= 2 || sp.Item.Effect >= 120 {
@@ -183,6 +186,22 @@ func isRareChestItem(sp config.MapItemSpawn) bool {
 		}
 	}
 	return false
+}
+
+func classifyMapSpawnTier(sp config.MapItemSpawn) string {
+	switch sp.SpawnTier {
+	case "large_chest", "chest":
+		return "large_chest"
+	case "small_chest":
+		return "small_chest"
+	case "ground_forced":
+		return "ground_forced"
+	default:
+		if isRareChestItem(sp) {
+			return "large_chest"
+		}
+		return "small_chest"
+	}
 }
 
 // --- Authentic PHPDTS Qualitative Intel Helpers (hide exact numbers from enemies) ---

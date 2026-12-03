@@ -71,10 +71,12 @@ func TestHitExpThrottleAndClubSkillTrees(t *testing.T) {
 	w := NewSimWorld(gd)
 
 	// 1. Club 1 (WP): c1_def, c1_crit (cost [10,11]), c1_stalk (Z, Lv3, 25 rage), c1_burnsp (Lv6), c1_bjack (X, Lv11, 85 rage), c1_veteran (Lv18)
+	w.Match.WeatherID = 2 // weatherDefendModifier[2] == 0 (neutral 1.0x defense multiplier)
 	p1 := w.AddPlayer("wpTester", "m_0.gif", 1)
 	a1 := w.actors[p1]
+	a1.Equipment["weapon"] = nil
+	baseDefNoWep := w.effectiveDef(a1)
 	a1.Equipment["weapon"] = &config.ItemSpec{Name: "铁拳套", Kind: "WP", Effect: 100, Stack: -1}
-	baseDefNoWep := a1.BaseDef
 	if gotDef := w.effectiveDef(a1); gotDef != baseDefNoWep+40 {
 		t.Fatalf("expected c1_def +40 def from Effect=100 WP, got %d (base %d)", gotDef, baseDefNoWep)
 	}

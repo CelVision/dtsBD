@@ -1,0 +1,22 @@
+[Unit]
+Description=PHPDTS-2D Authoritative 30Hz Game Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=dts2d
+Group=dts2d
+WorkingDirectory=/opt/dts2d
+Environment=DTS2D_ADDR=127.0.0.1:8080
+EnvironmentFile=-/opt/dts2d/dts2d.env
+ExecStart=/opt/dts2d/dts2d-server -addr ${DTS2D_ADDR} -data /opt/dts2d/data -db /opt/dts2d/dts2d.db -web-dir /opt/dts2d/web -img-dir /opt/dts2d/web/img
+Restart=always
+RestartSec=3
+LimitNOFILE=65535
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

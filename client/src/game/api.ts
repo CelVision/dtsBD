@@ -4,8 +4,16 @@ import type {
   AuthUser,
   CatalogHealthReport,
   ClubInfoSummary,
+  DevLootRebalanceRequest,
+  DevLootRebalanceResult,
+  DevMapDetail,
+  DevMapItemSpawn,
+  DevMapSpatial,
+  DevMapSummary,
+  DevNpcDef,
   EntryRoomPreviewResponse,
   ItemSpec,
+  ItemTemplate,
   LobbyOverview,
   RoomSummary,
   SessionStatusResponse,
@@ -205,4 +213,141 @@ export function apiSessionLeave(roomId: string, sessionToken: string): Promise<{
     method: 'POST',
     body: JSON.stringify({ roomId, sessionToken }),
   });
+}
+
+// --- Developer Studio APIs (/api/dev/*) ---
+
+export function apiDevListMaps(token: string): Promise<{ maps: DevMapSummary[] }> {
+  return requestJSON('/api/dev/maps', {}, token);
+}
+
+export function apiDevGetMap(token: string, mapId: number, branchIdx = 0): Promise<DevMapDetail> {
+  return requestJSON(`/api/dev/maps/${mapId}?branch=${branchIdx}`, {}, token);
+}
+
+export function apiDevSaveMapSpatial(
+  token: string,
+  mapId: number,
+  branchIdx: number,
+  spatial: DevMapSpatial,
+): Promise<{ saved: boolean; hasCustomSpatial: boolean; effectiveSpatial: DevMapSpatial }> {
+  return requestJSON(`/api/dev/maps/${mapId}/spatial`, {
+    method: 'PUT',
+    body: JSON.stringify({ branchIdx, spatial }),
+  }, token);
+}
+
+export function apiDevApplyMapPreset(
+  token: string,
+  mapId: number,
+  branchIdx: number,
+  clear = false,
+): Promise<{ saved: boolean; hasCustomSpatial: boolean; effectiveSpatial: DevMapSpatial }> {
+  return requestJSON(`/api/dev/maps/${mapId}/spatial/apply-preset`, {
+    method: 'POST',
+    body: JSON.stringify({ branchIdx, clear }),
+  }, token);
+}
+
+export function apiDevSaveMapSpawns(
+  token: string,
+  mapId: number,
+  payload: {
+    branchIdx: number;
+    itemSpawns: Array<{
+      areaStage: number;
+      count: number;
+      spawnTier: string;
+      templateId: string;
+      flags?: string[];
+      effect?: number;
+      stack?: number;
+    }>;
+    npcSpawns?: Record<number, number>;
+  },
+): Promise<{ saved: boolean; resolvedSpawns: DevMapItemSpawn[]; npcSpawns: Record<string, number> }> {
+  return requestJSON(`/api/dev/maps/${mapId}/spawns`, {
+    method: 'PUT',
+    body: JSON.stringify(payload),
+  }, token);
+}
+
+export function apiDevRebalanceMapLoot(
+  token: string,
+  mapId: number,
+  payload: DevLootRebalanceRequest,
+): Promise<DevLootRebalanceResult> {
+  return requestJSON(`/api/dev/maps/${mapId}/rebalance-loot`, {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  }, token);
+}
+
+export function apiDevListNpcs(
+  token: string,
+  params: { q?: string; tier?: string } = {},
+): Promise<{ npcs: DevNpcDef[]; total: number }> {
+  const qs = new URLSearchParams();
+  if (params.q) qs.set('q', params.q);
+  if (params.tier) qs.set('tier', params.tier);
+  const qStr = qs.toString();
+  return requestJSON(`/api/dev/npcs${qStr ? `?${qStr}` : ''}`, {}, token);
+}
+
+export function apiDevCreateNpc(
+  token: string,
+  npc: Omit<DevNpcDef, 'id'> & { id?: number },
+): Promise<{ npc: DevNpcDef; saved: boolean }> {
+  return requestJSON('/api/dev/npcs', {
+    method: 'POST',
+    body: JSON.stringify(npc),
+  }, token);
+}
+
+export function apiDevUpdateNpc(
+  token: string,
+  npcId: number,
+  npc: DevNpcDef,
+): Promise<{ npc: DevNpcDef; saved: boolean }> {
+  return requestJSON(`/api/dev/npcs/${npcId}`, {
+    method: 'PUT',
+    body: JSON.stringify(npc),
+  }, token);
+}
+
+export function apiDevDeleteNpc(token: string, npcId: number): Promise<{ deleted: number }> {
+  return requestJSON(`/api/dev/npcs/${npcId}`, { method: 'DELETE' }, token);
+}
+
+export function apiDevCreateItem(
+  token: string,
+  tmpl: Partial<ItemTemplate> & { name: string; kind: string; effect: number; stack: number },
+): Promise<{ template: ItemTemplate; category: string; saved: boolean }> {
+  return requestJSON('/api/dev/items', {
+    method: 'POST',
+    body: JSON.stringify(tmpl),
+  }, token);
+}
+
+export function apiDevUpdateItem(
+  token: string,
+  templateId: string,
+  tmpl: ItemTemplate,
+): Promise<{ template: ItemTemplate; category: string; saved: boolean }> {
+  return requestJSON(`/api/dev/items/${encodeURIComponent(templateId)}`, {
+    method: 'PUT',
+    body: JSON.stringify(tmpl),
+  }, token);
+}
+
+export function apiDevDeleteItem(
+  token: string,
+  templateId: string,
+  force = false,
+): Promise<{ deleted: string }> {
+  return requestJSON(
+    `/api/dev/items/${encodeURIComponent(templateId)}${force ? '?force=true' : ''}`,
+    { method: 'DELETE' },
+    token,
+  );
 }

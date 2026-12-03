@@ -1,8 +1,8 @@
-import type { ObstacleView, WorldSnapshot } from './types';
+import type { ActorView, ObstacleView, WorldSnapshot } from './types';
 
 const MAP_SIZE = 90.0;
 const ACTOR_RADIUS = 0.45;
-const BASE_MOVE_SPEED = 4.6;
+const BASE_MOVE_SPEED = 3.0;
 const FIXED_DT = 1 / 30;
 const MAX_PENDING_INPUTS = 90;
 
@@ -23,6 +23,11 @@ interface PendingInput {
   slowed: boolean;
   reloading: boolean;
   fireSlowLeft: number;
+  stealth: boolean;
+  sprinting: boolean;
+  phaseLeft: number;
+  phaseWindupPct: number;
+  speedMps: number;
   canPredictMove: boolean;
 }
 
@@ -40,14 +45,14 @@ function wrapDelta(delta: number): number {
 
 function circleHitsObstacle(cx: number, cy: number, r: number, obstacles: ObstacleView[]): boolean {
   for (const ob of obstacles) {
-    const minX = ob.x;
-    const maxX = ob.x + ob.w;
-    const minY = ob.y;
-    const maxY = ob.y + ob.h;
-    const nearX = Math.max(minX, Math.min(cx, maxX));
-    const nearY = Math.max(minY, Math.min(cy, maxY));
-    const dx = cx - nearX;
-    const dy = cy - nearY;
+    const ox = ob.x + ob.w * 0.5;
+    const oy = ob.y + ob.h * 0.5;
+    const rx = ox + wrapDelta(cx - ox);
+    const ry = oy + wrapDelta(cy - oy);
+    const nearX = Math.max(ob.x, Math.min(rx, ob.x + ob.w));
+    const nearY = Math.max(ob.y, Math.min(ry, ob.y + ob.h));
+    const dx = rx - nearX;
+    const dy = ry - nearY;
     if (dx * dx + dy * dy < r * r) {
       return true;
     }
@@ -83,15 +88,14 @@ function stepPhysics(
   return { x: nextX, y: nextY };
 }
 
-function computePredictSpeed(
-  stance: string,
+function computeBaseSpeed(
   weaponKey: string,
   injuries: string,
   slowed: boolean,
   reloading: boolean,
   fireSlowLeft = 0,
 ): number {
-  let spd = BASE_MOVE_SPEED * (STANCE_SPEED_MULT[stance] ?? 1.0);
+  let spd = BASE_MOVE_SPEED;
   if (weaponKey === 'WN') spd += 0.3;
   else if (weaponKey === 'WJ') spd *= 0.7;
   if (injuries.includes('f')) spd *= 0.8;
@@ -104,9 +108,37 @@ function computePredictSpeed(
   return spd;
 }
 
-function canPredictSelfMove(snap: WorldSnapshot): boolean {
-  const s = snap.self;
-  if (!s.alive || s.stunned || s.staggered || s.sprinting || s.stealth) {
+function computePredictSpeedFromFlags(
+  stance: string,
+  weaponKey: string,
+  injuries: string,
+  slowed: boolean,
+  reloading: boolean,
+  fireSlowLeft: number,
+  stealth: boolean,
+  sprinting: boolean,
+  phaseLeft: number,
+  phaseWindupPct: number,
+  speedMps: number,
+): number {
+  const baseSpeed = computeBaseSpeed(weaponKey, injuries, slowed, reloading, fireSlowLeft);
+  if (phaseWindupPct > 0) {
+    return baseSpeed * 0.45;
+  }
+  if (phaseLeft > 0) {
+    return 3.7;
+  }
+  if (sprinting) {
+    return speedMps > 0.1 ? speedMps : 4.2;
+  }
+  if (stealth) {
+    return 0.8;
+  }
+  return baseSpeed * (STANCE_SPEED_MULT[stance] ?? 1.0);
+}
+
+function canPredictSelfMove(s: ActorView): boolean {
+  if (!s.alive || s.stunned || s.staggered || s.dashing || s.rolling || s.charging) {
     return false;
   }
   if (s.teleportPhase && s.teleportPhase !== 'ghost') {
@@ -116,15 +148,20 @@ function canPredictSelfMove(snap: WorldSnapshot): boolean {
 }
 
 /**
- * ClientPredictor maintains client-predicted local player coordinates and reconciles
- * them against authoritative WorldSnapshots via input replay + smooth visual rollback.
+ * ClientPredictor maintains client-predicted local player coordinates with sub-tick
+ * interpolation and reconciles against authoritative WorldSnapshots via smooth rollback.
  */
 export class ClientPredictor {
   private pending: PendingInput[] = [];
+  private prevPredX = 30;
+  private prevPredY = 30;
   private predX = 30;
   private predY = 30;
   private visualErrX = 0;
   private visualErrY = 0;
+  private lastSampledX = 30;
+  private lastSampledY = 30;
+  private lastAlpha = 1;
   private lastMapId = -1;
   private initialized = false;
 
@@ -135,6 +172,7 @@ export class ClientPredictor {
     this.pending = [];
     this.visualErrX = 0;
     this.visualErrY = 0;
+    this.lastAlpha = 1;
     this.lastMapId = -1;
     this.initialized = false;
     this.rollbackCount = 0;
@@ -144,17 +182,26 @@ export class ClientPredictor {
   predictStep(seq: number, moveX: number, moveY: number, snap: WorldSnapshot | null): void {
     if (!this.initialized || !snap) return;
 
-    const movable = canPredictSelfMove(snap);
+    this.prevPredX = this.predX;
+    this.prevPredY = this.predY;
+
+    const s = snap.self;
+    const movable = canPredictSelfMove(s);
     const entry: PendingInput = {
       seq,
       moveX,
       moveY,
-      stance: snap.self.stance,
-      weaponKey: snap.self.weaponKey,
-      injuries: snap.self.injuries || '',
-      slowed: snap.self.slowed,
-      reloading: snap.self.reloadLeft > 0,
-      fireSlowLeft: snap.self.fireSlowLeft ?? 0,
+      stance: s.stance,
+      weaponKey: s.weaponKey,
+      injuries: s.injuries || '',
+      slowed: s.slowed,
+      reloading: s.reloadLeft > 0,
+      fireSlowLeft: s.fireSlowLeft ?? 0,
+      stealth: s.stealth,
+      sprinting: s.sprinting,
+      phaseLeft: s.phaseLeft ?? 0,
+      phaseWindupPct: s.phaseWindupPct ?? 0,
+      speedMps: s.speedMps ?? 0,
       canPredictMove: movable,
     };
     this.pending.push(entry);
@@ -163,7 +210,19 @@ export class ClientPredictor {
     }
 
     if (!movable) return;
-    const spd = computePredictSpeed(entry.stance, entry.weaponKey, entry.injuries, entry.slowed, entry.reloading, entry.fireSlowLeft);
+    const spd = computePredictSpeedFromFlags(
+      entry.stance,
+      entry.weaponKey,
+      entry.injuries,
+      entry.slowed,
+      entry.reloading,
+      entry.fireSlowLeft,
+      entry.stealth,
+      entry.sprinting,
+      entry.phaseLeft,
+      entry.phaseWindupPct,
+      entry.speedMps,
+    );
     const next = stepPhysics(this.predX, this.predY, moveX, moveY, spd, snap.obstacles ?? []);
     this.predX = next.x;
     this.predY = next.y;
@@ -173,26 +232,59 @@ export class ClientPredictor {
     if (!this.initialized || snap.mapId !== this.lastMapId) {
       this.initialized = true;
       this.lastMapId = snap.mapId;
+      this.prevPredX = snap.self.x;
+      this.prevPredY = snap.self.y;
       this.predX = snap.self.x;
       this.predY = snap.self.y;
+      this.lastSampledX = snap.self.x;
+      this.lastSampledY = snap.self.y;
       this.visualErrX = 0;
       this.visualErrY = 0;
       this.pending = this.pending.filter((p) => p.seq > snap.lastInputSeq);
       return;
     }
 
-    const prevVisualX = wrapCoord(this.predX + this.visualErrX);
-    const prevVisualY = wrapCoord(this.predY + this.visualErrY);
+    const prevVisualX = this.lastSampledX;
+    const prevVisualY = this.lastSampledY;
 
-    // Discard acknowledged inputs and replay remaining unacknowledged steps on server state.
+    // Discard acknowledged inputs up to server's processed input sequence.
     this.pending = this.pending.filter((p) => p.seq > snap.lastInputSeq);
+
+    if (!canPredictSelfMove(snap.self)) {
+      const jumpDist = Math.hypot(wrapDelta(snap.self.x - this.predX), wrapDelta(snap.self.y - this.predY));
+      if (jumpDist > 3.5) {
+        this.prevPredX = snap.self.x;
+        this.prevPredY = snap.self.y;
+        this.visualErrX = 0;
+        this.visualErrY = 0;
+      } else {
+        this.prevPredX = this.predX;
+        this.prevPredY = this.predY;
+      }
+      this.predX = snap.self.x;
+      this.predY = snap.self.y;
+      return;
+    }
+
     let rx = snap.self.x;
     let ry = snap.self.y;
     let remFireSlow = snap.self.fireSlowLeft ?? 0;
     const obstacles = snap.obstacles ?? [];
     for (const p of this.pending) {
       if (!p.canPredictMove) continue;
-      const spd = computePredictSpeed(p.stance, p.weaponKey, p.injuries, p.slowed, p.reloading, remFireSlow);
+      const spd = computePredictSpeedFromFlags(
+        p.stance,
+        p.weaponKey,
+        p.injuries,
+        p.slowed,
+        p.reloading,
+        remFireSlow,
+        p.stealth,
+        p.sprinting,
+        p.phaseLeft,
+        p.phaseWindupPct,
+        p.speedMps,
+      );
       const next = stepPhysics(rx, ry, p.moveX, p.moveY, spd, obstacles);
       rx = next.x;
       ry = next.y;
@@ -203,34 +295,65 @@ export class ClientPredictor {
     const diffY = wrapDelta(ry - this.predY);
     const errDist = Math.hypot(diffX, diffY);
 
-    if (errDist > 0.08) {
+    if (errDist > 0.12) {
       this.rollbackCount += 1;
       this.lastErrorM = errDist;
     }
 
+    if (errDist > 3.5) {
+      // Major teleport / evacuation jump: snap immediately without smoothing residual.
+      this.prevPredX = rx;
+      this.prevPredY = ry;
+      this.predX = rx;
+      this.predY = ry;
+      this.visualErrX = 0;
+      this.visualErrY = 0;
+      this.lastSampledX = rx;
+      this.lastSampledY = ry;
+      return;
+    }
+
+    // Shift prevPred by the same correction so sub-tick interpolation remains continuous.
+    this.prevPredX = wrapCoord(this.prevPredX + diffX);
+    this.prevPredY = wrapCoord(this.prevPredY + diffY);
     this.predX = rx;
     this.predY = ry;
 
-    if (errDist > 3.5) {
-      // Major teleport / evacuation jump: snap immediately without smoothing residual.
-      this.visualErrX = 0;
-      this.visualErrY = 0;
-    } else if (errDist > 0.04) {
-      this.visualErrX = wrapDelta(prevVisualX - rx);
-      this.visualErrY = wrapDelta(prevVisualY - ry);
+    if (errDist > 0.015) {
+      const a = Math.max(0, Math.min(1, this.lastAlpha));
+      const newInterpX = wrapCoord(this.prevPredX + wrapDelta(this.predX - this.prevPredX) * a);
+      const newInterpY = wrapCoord(this.prevPredY + wrapDelta(this.predY - this.prevPredY) * a);
+      let errX = wrapDelta(prevVisualX - newInterpX);
+      let errY = wrapDelta(prevVisualY - newInterpY);
+      const mag = Math.hypot(errX, errY);
+      if (mag > 2.0) {
+        const s = 2.0 / mag;
+        errX *= s;
+        errY *= s;
+      }
+      this.visualErrX = errX;
+      this.visualErrY = errY;
     }
   }
 
-  sampleVisualPos(dtSec: number): { x: number; y: number } | undefined {
+  sampleVisualPos(dtSec: number, alpha = 1): { x: number; y: number } | undefined {
     if (!this.initialized) return undefined;
-    const decay = Math.exp(-18 * Math.max(0, Math.min(0.1, dtSec)));
+    const clampedDt = Math.max(0, Math.min(0.1, dtSec));
+    const a = Math.max(0, Math.min(1, alpha));
+    this.lastAlpha = a;
+
+    const decay = Math.exp(-14 * clampedDt);
     this.visualErrX *= decay;
     this.visualErrY *= decay;
     if (Math.abs(this.visualErrX) < 1e-4) this.visualErrX = 0;
     if (Math.abs(this.visualErrY) < 1e-4) this.visualErrY = 0;
-    return {
-      x: wrapCoord(this.predX + this.visualErrX),
-      y: wrapCoord(this.predY + this.visualErrY),
-    };
+
+    const interpX = wrapCoord(this.prevPredX + wrapDelta(this.predX - this.prevPredX) * a);
+    const interpY = wrapCoord(this.prevPredY + wrapDelta(this.predY - this.prevPredY) * a);
+    const vx = wrapCoord(interpX + this.visualErrX);
+    const vy = wrapCoord(interpY + this.visualErrY);
+    this.lastSampledX = vx;
+    this.lastSampledY = vy;
+    return { x: vx, y: vy };
   }
 }

@@ -11,8 +11,7 @@
       :style="{ opacity: Math.min(1, (snap.self.recoilFxLeft ?? 0) * 2.2) }"
     ></div>
 
-    <!-- Hover Enemy Qualitative Intel Card -->
-    <EnemyIntelCard :enemy="hoveredEnemy" :x="mouseX" :y="mouseY" />
+    <!-- Hover Enemy Qualitative Intel Card now docks beside player self card in Neo/Classic top-left bars -->
 
     <!-- Auto-Reconnect Banner -->
     <div
@@ -159,11 +158,12 @@
         </div>
       </div>
 
-      <!-- Left-Edge Pointer-Safe Column: Pilot Core + Collapsible Demo Sandbox + Dynamic Nearby Loot -->
+      <!-- Left-Edge Pointer-Safe Row: Pilot Column + Docked Aim Target Intel Card -->
       <div
         v-if="snap"
-        class="fixed top-3 left-3 z-20 flex flex-col gap-2 w-[372px] max-w-[calc(100vw-24px)] pointer-events-none"
+        class="fixed top-3 left-3 z-20 flex items-start gap-2.5 max-w-[calc(100vw-24px)] pointer-events-none"
       >
+        <div class="flex flex-col gap-2 w-[372px] max-w-[calc(100vw-24px)] shrink-0">
         <!-- Card A: Compact Pilot & Vital Core -->
         <div data-ui-panel="true" class="pointer-events-auto neo-hud-frame p-3 space-y-2">
           <div class="flex gap-3 items-start">
@@ -437,6 +437,9 @@
             + 打开「附近」栏查看全部 ({{ nearbyOpenedChestItems.length + nearbyGroundItems.length }} 件)
           </button>
         </div>
+        </div>
+
+        <EnemyIntelCard v-if="hoveredEnemy" :enemy="hoveredEnemy" docked />
       </div>
 
       <!-- Top-Right: Framed Tactical Radar & Zoom Controls -->
@@ -449,7 +452,7 @@
         <div class="flex items-center gap-2.5">
           <img :src="`/img/location/${snap.mapId}.jpg`" alt="map" class="w-11 h-8 object-cover rounded-xs border border-teal-400/40 shrink-0" />
           <div class="min-w-0 flex-1">
-            <div class="neo-eyebrow text-[9px]">RADAR // 60M</div>
+            <div class="neo-eyebrow text-[9px]">TACTICAL RADAR // 90M</div>
             <div class="text-slate-100 font-bold text-xs truncate">{{ snap.mapName }}</div>
             <div class="text-[10px] font-mono neo-tabular text-amber-300">
               {{ snap.restrictStage }}/{{ snap.maxRestrictStages }}禁 · {{ snap.matchPhase === 'ended' ? '结束' : `${Math.max(0, Math.ceil(snap.nextRestrictSec))}s` }}
@@ -457,42 +460,7 @@
           </div>
         </div>
 
-        <div class="relative w-full aspect-square bg-[#050810] border border-teal-400/30 rounded-xs overflow-hidden">
-          <div class="neo-radar-grid absolute inset-0 z-0"></div>
-          <div
-            v-for="ch in snap.chests"
-            :key="'nrc' + ch.id"
-            class="absolute -translate-x-1/2 -translate-y-1/2 z-10"
-            :class="(ch.tier || 'large') === 'large'
-              ? (ch.opened ? 'w-2 h-2 bg-slate-600' : 'w-2.5 h-2.5 bg-amber-400 shadow-[0_0_6px_rgba(251,191,36,0.75)]')
-              : (ch.opened && (ch.itemCount ?? 0) === 0 ? 'w-1.5 h-1.5 bg-slate-700' : 'w-1.5 h-1.5 bg-cyan-300/90')"
-            :style="{ left: `${(ch.x / MAP_SIZE) * 100}%`, top: `${(ch.y / MAP_SIZE) * 100}%` }"
-          ></div>
-          <div
-            v-for="sp in snap.soundPings"
-            :key="'nsp' + sp.id"
-            class="absolute w-4 h-4 -translate-x-1/2 -translate-y-1/2 rounded-full border border-rose-400 bg-rose-500/35 animate-ping z-10"
-            :style="{ left: `${(sp.x / MAP_SIZE) * 100}%`, top: `${(sp.y / MAP_SIZE) * 100}%` }"
-          ></div>
-          <div
-            v-for="tm in sameMapTeammates"
-            :key="'ntm' + tm.id"
-            class="absolute w-2.5 h-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-300 border border-black z-10"
-            :style="{ left: `${(tm.x / MAP_SIZE) * 100}%`, top: `${(tm.y / MAP_SIZE) * 100}%` }"
-          ></div>
-          <div
-            v-for="rm in currentMapRadarMarkers"
-            :key="'nrd' + rm.id"
-            class="absolute w-2.5 h-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-black animate-pulse z-10"
-            :class="rm.isBoss ? 'bg-rose-500' : rm.kind === 'player' ? 'bg-lime-300' : 'bg-amber-300'"
-            :title="`${rm.name} (${rm.isBoss ? '首领' : rm.kind === 'player' ? '参赛者' : 'NPC'})`"
-            :style="{ left: `${(rm.x / MAP_SIZE) * 100}%`, top: `${(rm.y / MAP_SIZE) * 100}%` }"
-          ></div>
-          <div
-            class="absolute w-3 h-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#98fb98] border border-black shadow-[0_0_8px_rgba(152,251,152,0.9)] z-20"
-            :style="{ left: `${(snap.self.x / MAP_SIZE) * 100}%`, top: `${(snap.self.y / MAP_SIZE) * 100}%` }"
-          ></div>
-        </div>
+        <TacticalRadar ref="neoRadarRef" neo :size="198" />
 
         <div class="text-[11px] text-slate-300 flex justify-between items-center">
           <span class="font-mono text-slate-400">镜头 [-/+]</span>
@@ -817,8 +785,9 @@
       </div>
     </div>
 
-    <!-- Top-Left: Enlarged Legacy Portrait + Status Bars -->
-    <div v-if="snap" data-ui-panel="true" class="dts-panel absolute top-3.5 left-3.5 p-3.5 flex gap-4 items-center rounded-sm min-w-[440px]">
+    <!-- Top-Left: Enlarged Legacy Portrait + Status Bars + Docked Target Intel Card -->
+    <div v-if="snap" class="absolute top-3.5 left-3.5 z-20 flex items-start gap-3 pointer-events-none">
+      <div data-ui-panel="true" class="dts-panel pointer-events-auto p-3.5 flex gap-4 items-center rounded-sm min-w-[440px]">
       <div class="relative shrink-0 p-0.5 border border-[#606c82] bg-[#0b0d12] transition-all" :class="ailmentBorderClass">
         <img
           :src="`/img/${snap.self.avatar}`"
@@ -968,6 +937,9 @@
           </span>
         </div>
       </div>
+      </div>
+
+      <EnemyIntelCard v-if="hoveredEnemy" :enemy="hoveredEnemy" docked />
     </div>
 
     <!-- Left-Middle Vertical Hotbar (1: Equipped Weapon, 2~7: 6 Bag Slots + Yellow Ground Extension Slots) -->
@@ -1113,41 +1085,7 @@
           </div>
         </div>
       </div>
-      <div class="relative w-full aspect-square bg-[#070a10] border border-[#3b4252] overflow-hidden">
-        <div
-          v-for="ch in snap.chests"
-          :key="'rc' + ch.id"
-          class="absolute -translate-x-1/2 -translate-y-1/2"
-          :class="(ch.tier || 'large') === 'large'
-            ? (ch.opened ? 'w-2 h-2 bg-slate-600' : 'w-2.5 h-2.5 bg-amber-400')
-            : (ch.opened && (ch.itemCount ?? 0) === 0 ? 'w-1.5 h-1.5 bg-slate-700' : 'w-1.5 h-1.5 bg-cyan-300/85')"
-          :style="{ left: `${(ch.x / MAP_SIZE) * 100}%`, top: `${(ch.y / MAP_SIZE) * 100}%` }"
-        ></div>
-        <div
-          v-for="sp in snap.soundPings"
-          :key="'sp' + sp.id"
-          class="absolute w-4 h-4 -translate-x-1/2 -translate-y-1/2 rounded-full border border-rose-400 bg-rose-500/35 animate-ping"
-          :style="{ left: `${(sp.x / MAP_SIZE) * 100}%`, top: `${(sp.y / MAP_SIZE) * 100}%` }"
-        ></div>
-        <div
-          v-for="tm in sameMapTeammates"
-          :key="'tm' + tm.id"
-          class="absolute w-2.5 h-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-300 border border-black"
-          :style="{ left: `${(tm.x / MAP_SIZE) * 100}%`, top: `${(tm.y / MAP_SIZE) * 100}%` }"
-        ></div>
-        <div
-          v-for="rm in currentMapRadarMarkers"
-          :key="'rd' + rm.id"
-          class="absolute w-2.5 h-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-black animate-pulse"
-          :class="rm.isBoss ? 'bg-rose-500' : rm.kind === 'player' ? 'bg-lime-300' : 'bg-amber-300'"
-          :title="`${rm.name} (${rm.isBoss ? '首领' : rm.kind === 'player' ? '参赛者' : 'NPC'})`"
-          :style="{ left: `${(rm.x / MAP_SIZE) * 100}%`, top: `${(rm.y / MAP_SIZE) * 100}%` }"
-        ></div>
-        <div
-          class="absolute w-3 h-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#98fb98] border border-black"
-          :style="{ left: `${(snap.self.x / MAP_SIZE) * 100}%`, top: `${(snap.self.y / MAP_SIZE) * 100}%` }"
-        ></div>
-      </div>
+      <TacticalRadar ref="classicRadarRef" :neo="false" :size="244" />
       <div class="text-xs text-slate-300 flex justify-between items-center">
         <span>画面缩放 [ - / + ]</span>
         <div class="flex items-center gap-1">
@@ -1463,6 +1401,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
 import EnemyIntelCard from './EnemyIntelCard.vue';
 import RightMenu, { type MenuTabId } from './RightMenu.vue';
 import SystemMenuModal from './SystemMenuModal.vue';
+import TacticalRadar from './TacticalRadar.vue';
 import {
   canMergeItemsPreview,
   dragState,
@@ -1527,6 +1466,8 @@ const emit = defineEmits<{
 }>();
 
 const canvasHost = ref<HTMLElement | null>(null);
+const neoRadarRef = ref<InstanceType<typeof TacticalRadar> | null>(null);
+const classicRadarRef = ref<InstanceType<typeof TacticalRadar> | null>(null);
 const logListRef = ref<HTMLElement | null>(null);
 const connected = ref(false);
 const reconnecting = ref(false);
@@ -1558,8 +1499,6 @@ const systemMenuOpen = ref(false);
 const menuOpen = ref(false);
 const menuTab = ref<MenuTabId>('equip');
 const hoveredEnemy = ref<ActorView | null>(null);
-const mouseX = ref(0);
-const mouseY = ref(0);
 const canvasHovered = ref(false);
 const hideSystemCursorForReticle = computed(() => {
   const wk = snap.value?.self.weaponKey;
@@ -2097,7 +2036,6 @@ function updateAimFromPointer(clientX: number, clientY: number): void {
 let pendingAttack = false;
 let pendingActive = false;
 let pendingMobTap = false;
-let inputTimer: number | null = null;
 let rafId: number | null = null;
 
 function pct(cur: number, max: number): number {
@@ -2532,12 +2470,14 @@ function onWindowBlur(): void {
   clearHeldControls();
   hoveredEnemy.value = null;
   canvasHovered.value = false;
+  if (connected.value && snap.value) {
+    const seq = net.sendInput(0, 0, aimYaw, 0, aimDistM);
+    predictor.predictStep(seq, 0, 0, snap.value);
+  }
 }
 
 function onMouseMove(e: MouseEvent): void {
   shiftHeld = e.shiftKey;
-  mouseX.value = e.clientX;
-  mouseY.value = e.clientY;
   canvasHovered.value = (e.target as HTMLElement)?.tagName === 'CANVAS';
   updateAimFromPointer(e.clientX, e.clientY);
   if (!systemMenuOpen.value && !dragState.active && canvasHovered.value) {
@@ -2720,7 +2660,10 @@ onMounted(async () => {
     },
   );
 
-  inputTimer = window.setInterval(() => {
+  const FIXED_DT = 1 / 30;
+  let simAccum = 0;
+
+  const emitFixedInputStep = () => {
     if (systemMenuOpen.value || dragState.active || Boolean(pendingTargetItem.value)) {
       pendingAttack = false;
       pendingActive = false;
@@ -2755,15 +2698,33 @@ onMounted(async () => {
       if (hasLastMouse) updateAimFromPointer(lastMouseX, lastMouseY);
     }
     predictor.predictStep(seq, mx, my, snap.value);
-  }, 33);
+  };
 
   let lastFrameMs = performance.now();
   const frame = (now: number) => {
     const dtSec = Math.min(0.1, Math.max(0.001, (now - lastFrameMs) / 1000));
     lastFrameMs = now;
+    simAccum += dtSec;
+    let steps = 0;
+    while (simAccum >= FIXED_DT && steps < 3) {
+      emitFixedInputStep();
+      simAccum -= FIXED_DT;
+      steps += 1;
+    }
+    if (simAccum >= FIXED_DT) {
+      simAccum = simAccum % FIXED_DT;
+    }
+    const alpha = simAccum / FIXED_DT;
+
     if (snap.value) {
-      const predPos = predictor.sampleVisualPos(dtSec);
+      const predPos = predictor.sampleVisualPos(dtSec, alpha);
       renderer.render(snap.value, predPos, dtSec);
+      (isNeoUi.value ? neoRadarRef.value : classicRadarRef.value)?.draw(
+        snap.value,
+        predPos?.x ?? snap.value.self.x,
+        predPos?.y ?? snap.value.self.y,
+        now,
+      );
     }
     rafId = requestAnimationFrame(frame);
   };
@@ -2778,7 +2739,6 @@ onBeforeUnmount(() => {
   window.removeEventListener('mousedown', onMouseDown);
   window.removeEventListener('mouseup', onMouseUp);
   window.removeEventListener('contextmenu', onContextMenu);
-  if (inputTimer !== null) clearInterval(inputTimer);
   if (rafId !== null) cancelAnimationFrame(rafId);
   net.disconnect();
   audioMgr.destroy();

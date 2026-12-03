@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"log"
 	"net/http"
+	"os"
 	"strconv"
 	"strings"
 	"time"
@@ -14,6 +15,94 @@ import (
 	"dts2d/internal/engine"
 	"dts2d/internal/protocol"
 )
+
+const defaultWSWriteTimeout = 5 * time.Second
+
+type WSConfig struct {
+	CompressionMode    websocket.CompressionMode
+	CompressionName    string
+	InsecureSkipVerify bool
+	OriginPatterns     []string
+	WriteTimeout       time.Duration
+}
+
+func LoadWSConfigFromEnv() WSConfig {
+	cfg := WSConfig{
+		CompressionMode:    websocket.CompressionContextTakeover,
+		CompressionName:    "context",
+		InsecureSkipVerify: true,
+		WriteTimeout:       defaultWSWriteTimeout,
+	}
+
+	switch strings.ToLower(strings.TrimSpace(os.Getenv("DTS2D_WS_COMPRESSION"))) {
+	case "", "context":
+		cfg.CompressionMode = websocket.CompressionContextTakeover
+		cfg.CompressionName = "context"
+	case "nocontext":
+		cfg.CompressionMode = websocket.CompressionNoContextTakeover
+		cfg.CompressionName = "nocontext"
+	case "off", "none", "disabled":
+		cfg.CompressionMode = websocket.CompressionDisabled
+		cfg.CompressionName = "off"
+	}
+
+	originsRaw := strings.TrimSpace(os.Getenv("DTS2D_WS_ORIGINS"))
+	if originsRaw != "" {
+		lower := strings.ToLower(originsRaw)
+		if lower == "same-origin" || lower == "strict" {
+			cfg.InsecureSkipVerify = false
+			cfg.OriginPatterns = nil
+		} else {
+			var patterns []string
+			for _, part := range strings.Split(originsRaw, ",") {
+				p := strings.TrimSpace(part)
+				p = strings.TrimPrefix(p, "https://")
+				p = strings.TrimPrefix(p, "http://")
+				p = strings.TrimSuffix(p, "/")
+				if p != "" {
+					patterns = append(patterns, p)
+				}
+			}
+			if len(patterns) > 0 {
+				cfg.InsecureSkipVerify = false
+				cfg.OriginPatterns = patterns
+			}
+		}
+	}
+
+	if msRaw := strings.TrimSpace(os.Getenv("DTS2D_WS_WRITE_TIMEOUT_MS")); msRaw != "" {
+		if ms, err := strconv.Atoi(msRaw); err == nil && ms >= 1000 && ms <= 30000 {
+			cfg.WriteTimeout = time.Duration(ms) * time.Millisecond
+		}
+	}
+
+	return cfg
+}
+
+func (s *Server) effectiveWSConfig() WSConfig {
+	cfg := s.WS
+	if cfg.WriteTimeout <= 0 {
+		cfg.WriteTimeout = defaultWSWriteTimeout
+	}
+	if cfg.CompressionName == "" {
+		switch cfg.CompressionMode {
+		case websocket.CompressionDisabled:
+			if !cfg.InsecureSkipVerify || len(cfg.OriginPatterns) > 0 {
+				cfg.CompressionName = "off"
+			} else {
+				cfg.CompressionMode = websocket.CompressionContextTakeover
+				cfg.CompressionName = "context"
+				cfg.InsecureSkipVerify = true
+			}
+		case websocket.CompressionNoContextTakeover:
+			cfg.CompressionName = "nocontext"
+		default:
+			cfg.CompressionMode = websocket.CompressionContextTakeover
+			cfg.CompressionName = "context"
+		}
+	}
+	return cfg
+}
 
 func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 	if s.Rooms == nil {
@@ -75,8 +164,12 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 		spawnMapID = sm
 	}
 
+	wsCfg := s.effectiveWSConfig()
 	conn, err := websocket.Accept(w, r, &websocket.AcceptOptions{
-		InsecureSkipVerify: true,
+		InsecureSkipVerify:   wsCfg.InsecureSkipVerify,
+		OriginPatterns:       wsCfg.OriginPatterns,
+		CompressionMode:      wsCfg.CompressionMode,
+		CompressionThreshold: 256,
 	})
 	if err != nil {
 		log.Printf("ws accept error: %v", err)
@@ -115,7 +208,7 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 		"clubs":        gd.Clubs,
 		"audio":        gd.Audio,
 	})
-	if err := writeEnvelope(ctx, conn, protocol.EventEnvelope{
+	if err := writeEnvelope(ctx, conn, wsCfg.WriteTimeout, protocol.EventEnvelope{
 		Type:    "welcome",
 		Payload: welcomeBytes,
 	}); err != nil {
@@ -134,19 +227,19 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 			case <-sub.Closed:
 				return
 			case pb := <-pongCh:
-				if err := writeEnvelope(ctx, conn, protocol.EventEnvelope{Type: "pong", Payload: pb}); err != nil {
+				if err := writeEnvelope(ctx, conn, wsCfg.WriteTimeout, protocol.EventEnvelope{Type: "pong", Payload: pb}); err != nil {
 					errCh <- err
 					return
 				}
 			case lg := <-sub.Logs:
 				b, _ := json.Marshal(lg)
-				if err := writeEnvelope(ctx, conn, protocol.EventEnvelope{Type: "log", Payload: b}); err != nil {
+				if err := writeEnvelope(ctx, conn, wsCfg.WriteTimeout, protocol.EventEnvelope{Type: "log", Payload: b}); err != nil {
 					errCh <- err
 					return
 				}
 			case snap := <-sub.Out:
 				b, _ := json.Marshal(snap)
-				if err := writeEnvelope(ctx, conn, protocol.EventEnvelope{Type: "snapshot", Seq: snap.Tick, Payload: b}); err != nil {
+				if err := writeEnvelope(ctx, conn, wsCfg.WriteTimeout, protocol.EventEnvelope{Type: "snapshot", Seq: snap.Tick, Payload: b}); err != nil {
 					errCh <- err
 					return
 				}
@@ -406,8 +499,11 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-func writeEnvelope(ctx context.Context, conn *websocket.Conn, env protocol.EventEnvelope) error {
-	wCtx, cancel := context.WithTimeout(ctx, 2*time.Second)
+func writeEnvelope(ctx context.Context, conn *websocket.Conn, timeout time.Duration, env protocol.EventEnvelope) error {
+	if timeout <= 0 {
+		timeout = defaultWSWriteTimeout
+	}
+	wCtx, cancel := context.WithTimeout(ctx, timeout)
 	defer cancel()
 	data, err := json.Marshal(env)
 	if err != nil {

@@ -7,6 +7,7 @@ import (
 	"log"
 	"net/http"
 	"os/signal"
+	"strings"
 	"syscall"
 	"time"
 
@@ -44,10 +45,25 @@ func main() {
 
 	rooms := engine.NewRoomManager(ctx, gd, repo)
 	defaultRoom := rooms.DefaultRoom()
+	lobbySrv := lobby.NewServer(gd, repo, rooms, *imgDir, *webDir)
+
+	originPolicy := "any (InsecureSkipVerify)"
+	if !lobbySrv.WS.InsecureSkipVerify {
+		if len(lobbySrv.WS.OriginPatterns) == 0 {
+			originPolicy = "same-origin"
+		} else {
+			originPolicy = strings.Join(lobbySrv.WS.OriginPatterns, ",")
+		}
+	}
+	log.Printf("WS config: compression=%s writeTimeout=%s originPolicy=%s",
+		lobbySrv.WS.CompressionName, lobbySrv.WS.WriteTimeout, originPolicy)
+	if lobbySrv.Auth.IsEphemeralSecret() {
+		log.Printf("WARNING: DTS2D_AUTH_SECRET is not set; using ephemeral secret (player login sessions invalidate on restart)")
+	}
 
 	srv := &http.Server{
 		Addr:              *addr,
-		Handler:           lobby.NewServer(gd, repo, rooms, *imgDir, *webDir).Routes(),
+		Handler:           lobbySrv.Routes(),
 		ReadHeaderTimeout: 10 * time.Second,
 	}
 

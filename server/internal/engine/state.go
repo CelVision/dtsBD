@@ -180,14 +180,28 @@ type EntryRoomPreviewDTO struct {
 
 // NPCRuntime isolates AI/aggro/boss-choreography state from base Actor combat structs.
 type NPCRuntime struct {
-	TypeID        int
-	DefID         int
-	Evolved       bool
-	BossPhase     int
-	AggroTargetID uint64
-	AggroTimer    float64
-	HomeX, HomeY  float64
-	CustomVars    map[string]any
+	TypeID         int
+	DefID          int
+	Evolved        bool
+	BossPhase      int
+	AggroTargetID  uint64
+	AggroTimer     float64
+	HomeX, HomeY   float64
+	HasIdleTarget  bool
+	IdleTargetX    float64
+	IdleTargetY    float64
+	IdleTargetTTL  float64
+	IdlePauseLeft  float64
+	IdleScanYaw    float64
+	CombatMoveMode int // -1=retreat, 0=hold, 1=advance
+	SmoothMoveX    float64
+	SmoothMoveY    float64
+	SteerAvoidDir  float64
+	SteerAvoidLeft float64
+	LastX, LastY   float64
+	StuckSec       float64
+	HasLastPos     bool
+	CustomVars     map[string]any
 }
 
 var starterWeatherPool = []int{0, 2, 3, 4, 7}

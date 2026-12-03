@@ -187,14 +187,6 @@
       "spatial": {
         "width": 90,
         "height": 90,
-        "landmarks": [
-          {
-            "name": "清水池中心",
-            "kind": "zone_center",
-            "x": 45,
-            "y": 45
-          }
-        ],
         "chestPoints": [
           {
             "x": 22,
@@ -203,6 +195,316 @@
           {
             "x": 68,
             "y": 68
+          }
+        ],
+        "obstacles": [
+          {
+            "id": "m7_nw_hall_n",
+            "kind": "wall",
+            "style": "urban_wall",
+            "x": 11,
+            "y": 63,
+            "w": 1,
+            "h": 16
+          },
+          {
+            "id": "m7_nw_hall_sw",
+            "kind": "wall",
+            "style": "urban_wall",
+            "x": 23,
+            "y": 72.8,
+            "w": 1,
+            "h": 6.2
+          },
+          {
+            "id": "m7_nw_hall_se",
+            "kind": "wall",
+            "style": "urban_wall",
+            "x": 23,
+            "y": 63,
+            "w": 1,
+            "h": 6.2
+          },
+          {
+            "id": "m7_nw_hall_w",
+            "kind": "wall",
+            "style": "urban_wall",
+            "x": 12,
+            "y": 78,
+            "w": 11,
+            "h": 1
+          },
+          {
+            "id": "m7_nw_hall_en",
+            "kind": "wall",
+            "style": "urban_wall",
+            "x": 12,
+            "y": 63,
+            "w": 3.7,
+            "h": 1
+          },
+          {
+            "id": "m7_nw_hall_es",
+            "kind": "wall",
+            "style": "urban_wall",
+            "x": 19.3,
+            "y": 63,
+            "w": 3.7,
+            "h": 1
+          },
+          {
+            "id": "m7_nw_desk1",
+            "kind": "cover",
+            "style": "school_desk",
+            "x": 15,
+            "y": 73.2,
+            "w": 1.8,
+            "h": 2.8
+          },
+          {
+            "id": "m7_nw_desk2",
+            "kind": "cover",
+            "style": "school_desk",
+            "x": 15,
+            "y": 66.2,
+            "w": 1.8,
+            "h": 2.8
+          },
+          {
+            "id": "m7_se_annex_nw",
+            "kind": "wall",
+            "style": "urban_wall",
+            "x": 64,
+            "y": 21.3,
+            "w": 1,
+            "h": 5.7
+          },
+          {
+            "id": "m7_se_annex_ne",
+            "kind": "wall",
+            "style": "urban_wall",
+            "x": 64,
+            "y": 12,
+            "w": 1,
+            "h": 5.7
+          },
+          {
+            "id": "m7_se_annex_s",
+            "kind": "wall",
+            "style": "urban_wall",
+            "x": 76,
+            "y": 12,
+            "w": 1,
+            "h": 15
+          },
+          {
+            "id": "m7_se_annex_wn",
+            "kind": "wall",
+            "style": "urban_wall",
+            "x": 65,
+            "y": 26,
+            "w": 3.7,
+            "h": 1
+          },
+          {
+            "id": "m7_se_annex_ws",
+            "kind": "wall",
+            "style": "urban_wall",
+            "x": 72.3,
+            "y": 26,
+            "w": 3.7,
+            "h": 1
+          },
+          {
+            "id": "m7_se_annex_e",
+            "kind": "wall",
+            "style": "urban_wall",
+            "x": 65,
+            "y": 12,
+            "w": 11,
+            "h": 1
+          },
+          {
+            "id": "m7_se_desk1",
+            "kind": "cover",
+            "style": "school_desk",
+            "x": 67.5,
+            "y": 21.2,
+            "w": 1.8,
+            "h": 2.8
+          },
+          {
+            "id": "m7_se_desk2",
+            "kind": "cover",
+            "style": "school_desk",
+            "x": 72.5,
+            "y": 15.2,
+            "w": 1.8,
+            "h": 2.8
+          },
+          {
+            "id": "m7_ne_pav1",
+            "kind": "pillar",
+            "style": "stone",
+            "x": 12,
+            "y": 28,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "id": "m7_ne_pav2",
+            "kind": "pillar",
+            "style": "stone",
+            "x": 25,
+            "y": 11,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "id": "m7_sw_wall1",
+            "kind": "wall",
+            "style": "urban_wall",
+            "x": 65,
+            "y": 66,
+            "w": 1.1,
+            "h": 10
+          },
+          {
+            "id": "m7_sw_wall2",
+            "kind": "wall",
+            "style": "urban_wall",
+            "x": 66.1,
+            "y": 74.9,
+            "w": 8.5,
+            "h": 1.1
+          },
+          {
+            "id": "m7_sw_bench",
+            "kind": "cover",
+            "style": "school_desk",
+            "x": 71,
+            "y": 66,
+            "w": 2,
+            "h": 3
+          },
+          {
+            "id": "obs_fountain_xmsq",
+            "kind": "fountain",
+            "style": "school_urban",
+            "x": 43,
+            "y": 43,
+            "w": 4.5,
+            "h": 4.5
+          }
+        ],
+        "bushes": [
+          {
+            "id": "m7_bush_n",
+            "kind": "bush",
+            "x": 12,
+            "y": 42,
+            "w": 4.5,
+            "h": 6
+          },
+          {
+            "id": "m7_bush_s",
+            "kind": "bush",
+            "x": 73.5,
+            "y": 42,
+            "w": 4.5,
+            "h": 6
+          },
+          {
+            "id": "m7_bush_w",
+            "kind": "bush",
+            "x": 42.5,
+            "y": 73.5,
+            "w": 6,
+            "h": 4.5
+          },
+          {
+            "id": "m7_bush_e",
+            "kind": "bush",
+            "x": 42.5,
+            "y": 12,
+            "w": 6,
+            "h": 4.5
+          },
+          {
+            "id": "m7_bush_ne",
+            "kind": "bush",
+            "x": 16,
+            "y": 28.5,
+            "w": 4.5,
+            "h": 4.5
+          },
+          {
+            "id": "m7_bush_sw",
+            "kind": "bush",
+            "x": 70,
+            "y": 57,
+            "w": 4.2,
+            "h": 5
+          }
+        ],
+        "scenery": [
+          {
+            "id": "m7_road_ns",
+            "kind": "road",
+            "style": "asphalt",
+            "x": 4,
+            "y": 41,
+            "w": 82,
+            "h": 8
+          },
+          {
+            "id": "m7_road_ew",
+            "kind": "road",
+            "style": "asphalt",
+            "x": 41,
+            "y": 4,
+            "w": 8,
+            "h": 82
+          },
+          {
+            "id": "m7_plaza",
+            "kind": "plaza",
+            "style": "urban",
+            "label": "中庭广场",
+            "x": 35,
+            "y": 35,
+            "w": 20,
+            "h": 20
+          },
+          {
+            "id": "m7_nw_hall_floor",
+            "kind": "floor_tile",
+            "style": "urban",
+            "label": "教学楼",
+            "x": 11,
+            "y": 63,
+            "w": 13,
+            "h": 16
+          },
+          {
+            "id": "m7_se_annex_floor",
+            "kind": "floor_wood",
+            "style": "urban",
+            "label": "社团活动室",
+            "x": 64,
+            "y": 12,
+            "w": 13,
+            "h": 15
+          },
+          {
+            "id": "m7_pond_ne",
+            "kind": "water_pond",
+            "style": "clear",
+            "label": "清水池",
+            "x": 13,
+            "y": 13,
+            "w": 11,
+            "h": 15
           }
         ]
       }

@@ -16,10 +16,12 @@ import (
 
 type Server struct {
 	dataMu   sync.RWMutex
+	devMu    sync.Mutex
 	GameData *config.GameData
 	Store    store.Repository
 	Rooms    *engine.RoomManager
 	Auth     *AuthService
+	WS       WSConfig
 	ImgDir   string
 	WebDir   string
 }
@@ -45,6 +47,7 @@ func NewServer(gd *config.GameData, repo store.Repository, rooms *engine.RoomMan
 		Store:    repo,
 		Rooms:    rooms,
 		Auth:     NewAuthService(repo, nil),
+		WS:       LoadWSConfigFromEnv(),
 		ImgDir:   imgDir,
 		WebDir:   webDir,
 	}
@@ -77,11 +80,21 @@ func (s *Server) Routes() http.Handler {
 	mux.HandleFunc("/api/admin/users/", s.handleAdminUserDispatch)
 	mux.HandleFunc("/api/admin/catalog/", s.handleAdminCatalogDispatch)
 
+	mux.HandleFunc("/api/dev/maps", s.handleDevMaps)
+	mux.HandleFunc("/api/dev/maps/", s.handleDevMapDispatch)
+	mux.HandleFunc("/api/dev/npcs", s.handleDevNpcs)
+	mux.HandleFunc("/api/dev/npcs/", s.handleDevNpcDispatch)
+	mux.HandleFunc("/api/dev/items", s.handleDevItems)
+	mux.HandleFunc("/api/dev/items/", s.handleDevItemDispatch)
+
 	mux.HandleFunc("/ws", s.handleWS)
 
 	if s.ImgDir != "" {
 		if info, err := os.Stat(s.ImgDir); err == nil && info.IsDir() {
-			mux.Handle("/img/", http.StripPrefix("/img/", http.FileServer(http.Dir(s.ImgDir))))
+			mux.Handle("/img/", withCacheControl(
+				http.StripPrefix("/img/", http.FileServer(http.Dir(s.ImgDir))),
+				"public, max-age=604800",
+			))
 		}
 	}
 
@@ -91,7 +104,7 @@ func (s *Server) Routes() http.Handler {
 		}
 	}
 
-	return mux
+	return withGzip(mux)
 }
 
 func (s *Server) handleSPA(w http.ResponseWriter, r *http.Request) {
@@ -101,14 +114,19 @@ func (s *Server) handleSPA(w http.ResponseWriter, r *http.Request) {
 	}
 	cleanPath := filepath.Clean(strings.TrimPrefix(r.URL.Path, "/"))
 	if cleanPath == "." || cleanPath == "" {
+		w.Header().Set("Cache-Control", "no-cache")
 		http.ServeFile(w, r, filepath.Join(s.WebDir, "index.html"))
 		return
 	}
 	full := filepath.Join(s.WebDir, cleanPath)
 	if info, err := os.Stat(full); err == nil && !info.IsDir() {
+		if r.Method == http.MethodGet || r.Method == http.MethodHead {
+			w.Header().Set("Cache-Control", cacheControlForWebPath(cleanPath))
+		}
 		http.ServeFile(w, r, full)
 		return
 	}
+	w.Header().Set("Cache-Control", "no-cache")
 	http.ServeFile(w, r, filepath.Join(s.WebDir, "index.html"))
 }
 
@@ -143,7 +161,7 @@ func (s *Server) handleLobbyOverview(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	writeJSON(w, http.StatusOK, map[string]any{
-		"version":       "PHPDTS-2D v0.2.0-beta.2",
+		"version":       "PHPDTS-2D v0.2.0-beta.4",
 		"adminNotice":   s.Rooms.AdminNotice(),
 		"rooms":         s.Rooms.ListRooms(),
 		"recentMatches": recent,

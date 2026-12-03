@@ -192,3 +192,9 @@ server/data/runtime/
 client/node_modules/
 client/dist/
 client/.vite/
+
+# GCP / Linux deployment artifacts
+deploy/dist/
+deploy/*.env
+deploy/Caddyfile
+deploy/vmsetting*.json

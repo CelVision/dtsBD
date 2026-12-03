@@ -290,6 +290,9 @@ export interface SpriteRegistry {
   itemIcons: Partial<Record<ItemIconKey, Texture>>;
   biomeGrounds: Partial<Record<BiomeId, Texture>>;
   biomeCovers: Partial<Record<BiomeId, Texture>>;
+  archWalls: Partial<Record<'urban' | 'shrine' | 'scifi' | 'ruin', Texture>>;
+  archFloors: Partial<Record<'wood' | 'tile' | 'metal', Texture>>;
+  archProps: Partial<Record<'torii' | 'fountain' | 'tree_forest' | 'tree_sakura' | 'tree_snow' | 'runic_circle', Texture>>;
   portraits: Map<string, Texture>;
 }
 
@@ -310,6 +313,9 @@ export async function loadArenaTextures(): Promise<SpriteRegistry> {
     itemIcons: {},
     biomeGrounds: {},
     biomeCovers: {},
+    archWalls: {},
+    archFloors: {},
+    archProps: {},
     portraits: new Map(),
   };
 
@@ -348,6 +354,19 @@ export async function loadArenaTextures(): Promise<SpriteRegistry> {
     cScifi,
     cSnow,
     cGrave,
+    wUrban,
+    wShrine,
+    wScifi,
+    wRuin,
+    fWood,
+    fTile,
+    fMetal,
+    pTorii,
+    pFountain,
+    pTreeForest,
+    pTreeSakura,
+    pTreeSnow,
+    pRunic,
     ...iconTexList
   ] = await Promise.all([
     tryLoad('/assets/ground_moonless.png'),
@@ -372,6 +391,19 @@ export async function loadArenaTextures(): Promise<SpriteRegistry> {
     tryLoad('/assets/props/cover_scifi_unit.png'),
     tryLoad('/assets/props/cover_snow_bench.png'),
     tryLoad('/assets/props/cover_grave_monolith.png'),
+    tryLoad('/assets/props/wall_urban.png'),
+    tryLoad('/assets/props/wall_shrine.png'),
+    tryLoad('/assets/props/wall_scifi.png'),
+    tryLoad('/assets/props/wall_ruin.png'),
+    tryLoad('/assets/tiles/floor_wood_interior.png'),
+    tryLoad('/assets/tiles/floor_tile_interior.png'),
+    tryLoad('/assets/tiles/floor_metal_interior.png'),
+    tryLoad('/assets/props/prop_torii_gate.png'),
+    tryLoad('/assets/props/prop_fountain_plaza.png'),
+    tryLoad('/assets/props/prop_tree_canopy.png'),
+    tryLoad('/assets/props/prop_tree_sakura.png'),
+    tryLoad('/assets/props/prop_tree_snow_pine.png'),
+    tryLoad('/assets/props/prop_runic_circle.png'),
     ...ITEM_ICON_KEYS.map((k) => tryLoad(`/assets/items/${k}.png`, true)),
   ]);
 
@@ -405,6 +437,22 @@ export async function loadArenaTextures(): Promise<SpriteRegistry> {
   if (cScifi) reg.biomeCovers.scifi_facility = cScifi;
   if (cSnow) reg.biomeCovers.snow_frost = cSnow;
   if (cGrave) reg.biomeCovers.wasteland_grave = cGrave;
+
+  if (wUrban) reg.archWalls.urban = wUrban;
+  if (wShrine) reg.archWalls.shrine = wShrine;
+  if (wScifi) reg.archWalls.scifi = wScifi;
+  if (wRuin) reg.archWalls.ruin = wRuin;
+
+  if (fWood) reg.archFloors.wood = fWood;
+  if (fTile) reg.archFloors.tile = fTile;
+  if (fMetal) reg.archFloors.metal = fMetal;
+
+  if (pTorii) reg.archProps.torii = pTorii;
+  if (pFountain) reg.archProps.fountain = pFountain;
+  if (pTreeForest) reg.archProps.tree_forest = pTreeForest;
+  if (pTreeSakura) reg.archProps.tree_sakura = pTreeSakura;
+  if (pTreeSnow) reg.archProps.tree_snow = pTreeSnow;
+  if (pRunic) reg.archProps.runic_circle = pRunic;
 
   return reg;
 }

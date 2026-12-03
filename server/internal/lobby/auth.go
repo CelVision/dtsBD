@@ -35,23 +35,34 @@ type TokenClaims struct {
 }
 
 type AuthService struct {
-	repo   store.Repository
-	secret []byte
+	repo      store.Repository
+	secret    []byte
+	ephemeral bool
 }
 
 func NewAuthService(repo store.Repository, secret []byte) *AuthService {
+	ephemeral := false
 	if len(secret) == 0 {
 		if env := strings.TrimSpace(os.Getenv("DTS2D_AUTH_SECRET")); env != "" {
 			secret = []byte(env)
 		} else {
 			secret = make([]byte, 32)
 			_, _ = rand.Read(secret)
+			ephemeral = true
 		}
 	}
 	return &AuthService{
-		repo:   repo,
-		secret: append([]byte(nil), secret...),
+		repo:      repo,
+		secret:    append([]byte(nil), secret...),
+		ephemeral: ephemeral,
 	}
+}
+
+func (a *AuthService) IsEphemeralSecret() bool {
+	if a == nil {
+		return true
+	}
+	return a.ephemeral
 }
 
 func HashPassword(password string) (string, error) {

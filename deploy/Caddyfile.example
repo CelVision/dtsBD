@@ -1,0 +1,13 @@
+# Example Caddy v2 configuration for automatic HTTPS + WSS reverse proxy.
+# Replace play.example.com with your domain pointing to the GCE VM external IP.
+
+play.example.com {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:8080
+}
+
+# If testing without a domain via Caddy on port 80, use :80 instead of a domain name:
+# :80 {
+# 	encode zstd gzip
+# 	reverse_proxy 127.0.0.1:8080
+# }

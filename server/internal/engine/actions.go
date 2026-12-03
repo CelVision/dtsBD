@@ -74,6 +74,8 @@ func (w *SimWorld) resetWeaponRuntimeLocked(a *Actor, wepKey string) {
 	a.SprintAccel = 0
 	a.IsSprinting = false
 	a.IsStealthing = false
+	a.RevealedTimer = 0
+	a.BushRevealLeft = 0
 	a.DeflectLeft = 0
 	a.IsAimingThrow = false
 	a.WasHoldingAttack = false
@@ -486,8 +488,8 @@ func (w *SimWorld) StartLootCorpse(id uint64, corpseID uint64, itemIdx int, targ
 		w.pushLog(id, "loot", "尸体已经消失或已被清理。")
 		return
 	}
-	if TorusDistSq(a.X, a.Y, cp.X, cp.Y, MapSize) > CorpseInteractRadius*CorpseInteractRadius {
-		w.pushLog(id, "loot", "距离尸体过远，请靠近后再摸取。")
+	if TorusDistSq(a.X, a.Y, cp.X, cp.Y, MapSize) > CorpseInteractRadius*CorpseInteractRadius || segmentBlockedByVisionWall(z, a.X, a.Y, cp.X, cp.Y) {
+		w.pushLog(id, "loot", "距离尸体过远或隔墙遮挡，请走近后再摸取。")
 		return
 	}
 	dest := 0
@@ -551,8 +553,8 @@ func (w *SimWorld) PickupGroundItem(id uint64, itemID uint64, targetSlot int) {
 		w.pushLog(id, "loot", "该地面物品已被其他人拾走。")
 		return
 	}
-	if TorusDistSq(a.X, a.Y, gi.X, gi.Y, MapSize) > ItemPickupRadius*ItemPickupRadius {
-		w.pushLog(id, "loot", fmt.Sprintf("距离「%s」过远，请靠近至 %.1fm 内再拾取。", gi.Item.Name, ItemPickupRadius))
+	if TorusDistSq(a.X, a.Y, gi.X, gi.Y, MapSize) > ItemPickupRadius*ItemPickupRadius || segmentBlockedByVisionWall(z, a.X, a.Y, gi.X, gi.Y) {
+		w.pushLog(id, "loot", fmt.Sprintf("距离「%s」过远或隔墙遮挡，请靠近至 %.1fm 内无遮挡再拾取。", gi.Item.Name, ItemPickupRadius))
 		return
 	}
 

@@ -53,9 +53,10 @@ type WorldSnapshot struct {
 	NearChestID     uint64           `json:"nearChestId,omitempty"`
 	Corpses         []CorpseView     `json:"corpses"`
 	NearCorpseID    uint64           `json:"nearCorpseId,omitempty"`
-	Obstacles       []ObstacleView   `json:"obstacles"`
-	Bushes          []ObstacleView   `json:"bushes"`
-	Projectiles     []ProjectileView `json:"projectiles"`
+	Obstacles          []ObstacleView    `json:"obstacles"`
+	Bushes             []ObstacleView    `json:"bushes"`
+	Scenery            []SceneryView     `json:"scenery,omitempty"`
+	Projectiles        []ProjectileView  `json:"projectiles"`
 	Mines           []MineView       `json:"mines"`
 	Slashes            []SlashView       `json:"slashes"`
 	Smokes             []SmokeView       `json:"smokes"`
@@ -213,10 +214,16 @@ type ActorView struct {
 	DetectRadiusM     float64 `json:"detectRadiusM"`
 	TrapDetectRadiusM float64 `json:"trapDetectRadiusM"`
 	SuperArmor        bool    `json:"superArmor"`
-	Invulnerable   bool    `json:"invulnerable"`
-	Stealth        bool    `json:"stealth"`
-	Sprinting      bool    `json:"sprinting"`
-	SpeedMps       float64 `json:"speedMps"`
+	Invulnerable      bool    `json:"invulnerable"`
+	Stealth           bool    `json:"stealth"`
+	BushRevealed      bool    `json:"bushRevealed,omitempty"`
+	Sprinting         bool    `json:"sprinting"`
+	Dashing           bool    `json:"dashing,omitempty"`
+	Rolling           bool    `json:"rolling,omitempty"`
+	Charging          bool    `json:"charging,omitempty"`
+	PhaseWindupPct    float64 `json:"phaseWindupPct,omitempty"`
+	PhaseLeft         float64 `json:"phaseLeft,omitempty"`
+	SpeedMps          float64 `json:"speedMps"`
 	Deflecting     bool    `json:"deflecting"`
 	Staggered      bool    `json:"staggered"`
 	Stunned         bool    `json:"stunned"`
@@ -287,11 +294,24 @@ type ChestView struct {
 }
 
 type ObstacleView struct {
-	ID string  `json:"id"`
-	X  float64 `json:"x"`
-	Y  float64 `json:"y"`
-	W  float64 `json:"w"`
-	H  float64 `json:"h"`
+	ID    string  `json:"id"`
+	Kind  string  `json:"kind,omitempty"`
+	Style string  `json:"style,omitempty"`
+	X     float64 `json:"x"`
+	Y     float64 `json:"y"`
+	W     float64 `json:"w"`
+	H     float64 `json:"h"`
+}
+
+type SceneryView struct {
+	ID    string  `json:"id"`
+	Kind  string  `json:"kind"`
+	Style string  `json:"style,omitempty"`
+	Label string  `json:"label,omitempty"`
+	X     float64 `json:"x"`
+	Y     float64 `json:"y"`
+	W     float64 `json:"w"`
+	H     float64 `json:"h"`
 }
 
 type ProjectileView struct {
@@ -307,9 +327,13 @@ type ProjectileView struct {
 	Y           float64  `json:"y"`
 	VX          float64  `json:"vx"`
 	VY          float64  `json:"vy"`
+	StartX      float64  `json:"startX,omitempty"`
+	StartY      float64  `json:"startY,omitempty"`
 	TargetX     float64  `json:"targetX,omitempty"`
 	TargetY     float64  `json:"targetY,omitempty"`
 	LandRadiusM float64  `json:"landRadiusM,omitempty"`
+	Lobbed      bool     `json:"lobbed,omitempty"`
+	ArcProgress float64  `json:"arcProgress,omitempty"`
 }
 
 type MineView struct {

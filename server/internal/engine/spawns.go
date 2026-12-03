@@ -4,7 +4,9 @@ import (
 	"crypto/rand"
 	"encoding/hex"
 	"fmt"
+	"math"
 	mrand "math/rand"
+	"sort"
 	"strings"
 	"time"
 
@@ -15,7 +17,10 @@ import (
 const (
 	MaxNaturalTrapsPerSpawn = 16
 	MinTrapLootClearanceM   = 3.2
-	MinSmallChestSpacingM   = 7.5
+	MinSmallChestSpacingM   = 10.0
+	MinGroundLootSpacingM   = 4.2
+	LootGridDivs            = 6
+	ChestGridDivs           = 4
 )
 
 func (w *SimWorld) addGroundItemLocked(z *MapZone, gi *GroundItem) {
@@ -140,23 +145,113 @@ func (w *SimWorld) findSafeLootSpawn(z *MapZone) (float64, float64) {
 	if z == nil {
 		return MapCenter, MapCenter
 	}
-	for attempt := 0; attempt < 36; attempt++ {
-		x := 3.5 + w.rng.Float64()*(MapSize-7.0)
-		y := 3.5 + w.rng.Float64()*(MapSize-7.0)
-		if circleHitsAnyObstacle(z, x, y, 0.7) {
-			continue
+	const margin = 4.0
+	span := MapSize - margin*2.0
+	cellSize := span / float64(LootGridDivs)
+	counts := make([]int, LootGridDivs*LootGridDivs)
+	for _, gi := range z.Items {
+		sx := int(math.Floor((gi.X - margin) / cellSize))
+		sy := int(math.Floor((gi.Y - margin) / cellSize))
+		if sx < 0 {
+			sx = 0
+		} else if sx >= LootGridDivs {
+			sx = LootGridDivs - 1
 		}
-		nearTrap := false
+		if sy < 0 {
+			sy = 0
+		} else if sy >= LootGridDivs {
+			sy = LootGridDivs - 1
+		}
+		counts[sy*LootGridDivs+sx]++
+	}
+
+	minSpace := MinGroundLootSpacingM
+	if len(z.Items) > 150 {
+		minSpace = 2.2
+	} else if len(z.Items) > 90 {
+		minSpace = 3.0
+	}
+	minSpaceSq := minSpace * minSpace
+
+	type sectorSlot struct {
+		sx, sy int
+		cnt    int
+		tie    int
+	}
+	sectors := make([]sectorSlot, 0, LootGridDivs*LootGridDivs)
+	for sy := 0; sy < LootGridDivs; sy++ {
+		for sx := 0; sx < LootGridDivs; sx++ {
+			sectors = append(sectors, sectorSlot{sx: sx, sy: sy, cnt: counts[sy*LootGridDivs+sx], tie: w.rng.Int()})
+		}
+	}
+	sort.Slice(sectors, func(i, j int) bool {
+		if sectors[i].cnt != sectors[j].cnt {
+			return sectors[i].cnt < sectors[j].cnt
+		}
+		return sectors[i].tie < sectors[j].tie
+	})
+
+	isValidSpot := func(x, y float64) (bool, float64) {
+		if circleHitsAnyObstacle(z, x, y, 0.75) {
+			return false, 0
+		}
 		for _, tr := range z.Traps {
 			if TorusDistSq(x, y, tr.X, tr.Y, MapSize) < MinTrapLootClearanceM*MinTrapLootClearanceM {
-				nearTrap = true
-				break
+				return false, 0
 			}
 		}
-		if nearTrap {
-			continue
+		for _, ch := range z.Chests {
+			if TorusDistSq(x, y, ch.X, ch.Y, MapSize) < 2.2*2.2 {
+				return false, 0
+			}
 		}
-		return x, y
+		nearestSq := 1e12
+		nearby := z.ItemGrid.QueryRadius(x, y, minSpace)
+		for _, iid := range nearby {
+			if gi := z.Items[iid]; gi != nil {
+				if d2 := TorusDistSq(x, y, gi.X, gi.Y, MapSize); d2 < nearestSq {
+					nearestSq = d2
+				}
+			}
+		}
+		return true, nearestSq
+	}
+
+	bestX, bestY := 0.0, 0.0
+	bestDistSq := -1.0
+	maxSectors := 6
+	if len(sectors) < maxSectors {
+		maxSectors = len(sectors)
+	}
+	for si := 0; si < maxSectors; si++ {
+		sec := sectors[si]
+		x0 := margin + float64(sec.sx)*cellSize
+		y0 := margin + float64(sec.sy)*cellSize
+		for attempt := 0; attempt < 16; attempt++ {
+			x := x0 + w.rng.Float64()*cellSize
+			y := y0 + w.rng.Float64()*cellSize
+			ok, d2 := isValidSpot(x, y)
+			if !ok {
+				continue
+			}
+			if d2 >= minSpaceSq {
+				return x, y
+			}
+			if d2 > bestDistSq {
+				bestDistSq = d2
+				bestX, bestY = x, y
+			}
+		}
+	}
+	if bestDistSq >= 0 {
+		return bestX, bestY
+	}
+	for attempt := 0; attempt < 24; attempt++ {
+		x := 6.0 + w.rng.Float64()*(MapSize-12.0)
+		y := 6.0 + w.rng.Float64()*(MapSize-12.0)
+		if !circleHitsAnyObstacle(z, x, y, 0.75) {
+			return x, y
+		}
 	}
 	return 12 + w.rng.Float64()*(MapSize-24), 12 + w.rng.Float64()*(MapSize-24)
 }
@@ -165,36 +260,84 @@ func (w *SimWorld) findSafeSmallChestPos(z *MapZone) (float64, float64) {
 	if z == nil {
 		return MapCenter, MapCenter
 	}
+	const margin = 6.0
+	span := MapSize - margin*2.0
+	cellSize := span / float64(ChestGridDivs)
+	counts := make([]int, ChestGridDivs*ChestGridDivs)
+	for _, ch := range z.Chests {
+		sx := int(math.Floor((ch.X - margin) / cellSize))
+		sy := int(math.Floor((ch.Y - margin) / cellSize))
+		if sx < 0 {
+			sx = 0
+		} else if sx >= ChestGridDivs {
+			sx = ChestGridDivs - 1
+		}
+		if sy < 0 {
+			sy = 0
+		} else if sy >= ChestGridDivs {
+			sy = ChestGridDivs - 1
+		}
+		counts[sy*ChestGridDivs+sx]++
+	}
+	type cSlot struct {
+		sx, sy int
+		cnt    int
+		tie    int
+	}
+	sectors := make([]cSlot, 0, ChestGridDivs*ChestGridDivs)
+	for sy := 0; sy < ChestGridDivs; sy++ {
+		for sx := 0; sx < ChestGridDivs; sx++ {
+			sectors = append(sectors, cSlot{sx: sx, sy: sy, cnt: counts[sy*ChestGridDivs+sx], tie: w.rng.Int()})
+		}
+	}
+	sort.Slice(sectors, func(i, j int) bool {
+		if sectors[i].cnt != sectors[j].cnt {
+			return sectors[i].cnt < sectors[j].cnt
+		}
+		return sectors[i].tie < sectors[j].tie
+	})
+
 	chestClearSq := MinSmallChestSpacingM * MinSmallChestSpacingM
-	for attempt := 0; attempt < 64; attempt++ {
-		x := 6.0 + w.rng.Float64()*(MapSize-12.0)
-		y := 6.0 + w.rng.Float64()*(MapSize-12.0)
-		if circleHitsAnyObstacle(z, x, y, 1.4) {
-			continue
-		}
-		// Keep center spawn open
-		if TorusDistSq(x, y, MapCenter, MapCenter, MapSize) < 5.0*5.0 {
-			continue
-		}
-		tooClose := false
-		for _, ch := range z.Chests {
-			if TorusDistSq(x, y, ch.X, ch.Y, MapSize) < chestClearSq {
-				tooClose = true
-				break
+	bestX, bestY := 0.0, 0.0
+	bestMinSq := -1.0
+	for si := 0; si < len(sectors) && si < 8; si++ {
+		sec := sectors[si]
+		x0 := margin + float64(sec.sx)*cellSize
+		y0 := margin + float64(sec.sy)*cellSize
+		for attempt := 0; attempt < 12; attempt++ {
+			x := x0 + w.rng.Float64()*cellSize
+			y := y0 + w.rng.Float64()*cellSize
+			if circleHitsAnyObstacle(z, x, y, 1.4) || TorusDistSq(x, y, MapCenter, MapCenter, MapSize) < 5.5*5.5 {
+				continue
+			}
+			minSq := 1e12
+			for _, ch := range z.Chests {
+				if d2 := TorusDistSq(x, y, ch.X, ch.Y, MapSize); d2 < minSq {
+					minSq = d2
+				}
+			}
+			if minSq >= chestClearSq {
+				return x, y
+			}
+			if minSq > bestMinSq {
+				bestMinSq = minSq
+				bestX, bestY = x, y
 			}
 		}
-		if tooClose {
-			continue
-		}
-		return x, y
 	}
-	// Fallback relaxed clearance (4.0m)
+	if bestMinSq >= 6.5*6.5 {
+		return bestX, bestY
+	}
+	// Fallback relaxed clearance (5.5m)
 	for attempt := 0; attempt < 24; attempt++ {
 		x := 6.0 + w.rng.Float64()*(MapSize-12.0)
 		y := 6.0 + w.rng.Float64()*(MapSize-12.0)
-		if !circleHitsAnyObstacle(z, x, y, 1.2) {
+		if !circleHitsAnyObstacle(z, x, y, 1.2) && TorusDistSq(x, y, MapCenter, MapCenter, MapSize) >= 5.0*5.0 {
 			return x, y
 		}
+	}
+	if bestMinSq >= 0 {
+		return bestX, bestY
 	}
 	return 15 + w.rng.Float64()*(MapSize-30), 15 + w.rng.Float64()*(MapSize-30)
 }
@@ -318,9 +461,12 @@ func (w *SimWorld) spawnStageLootAndTrapsLocked(stage int) {
 				groundAnchorByMap[mid] = append(groundAnchorByMap[mid], itCopy)
 				continue
 			}
-			if isRareChestItem(sp) {
+			switch classifyMapSpawnTier(sp) {
+			case "ground_forced":
+				groundAnchorByMap[mid] = append(groundAnchorByMap[mid], itCopy)
+			case "large_chest":
 				mapRareByMap[mid] = append(mapRareByMap[mid], itCopy)
-			} else {
+			default:
 				mapRegularByMap[mid] = append(mapRegularByMap[mid], itCopy)
 			}
 		}
@@ -443,7 +589,7 @@ func (w *SimWorld) spawnStageLootAndTrapsLocked(stage int) {
 		}
 	}
 
-	// 3. Scatter map_99 global random pool directly on open ground across non-norandom_drop maps.
+	// 3. Scatter map_99 global random pool evenly across non-norandom_drop maps via stratified round-robin.
 	var dropPool []*MapZone
 	for _, mid := range w.zoneOrder {
 		z := w.zones[mid]
@@ -452,7 +598,24 @@ func (w *SimWorld) spawnStageLootAndTrapsLocked(stage int) {
 		}
 	}
 	if len(dropPool) > 0 {
+		w.rng.Shuffle(len(dropPool), func(i, j int) { dropPool[i], dropPool[j] = dropPool[j], dropPool[i] })
 		if m99 := w.gd.MapsByID[99]; m99 != nil && len(m99.Branches) > 0 {
+			buckets := make([][]config.ItemSpec, 5) // weapon, armor, heal, ammo, other
+			bucketFor := func(kind string) int {
+				switch {
+				case strings.HasPrefix(kind, "W"):
+					return 0
+				case strings.HasPrefix(kind, "D") || strings.HasPrefix(kind, "A") || strings.HasPrefix(kind, "ss"):
+					return 1
+				case strings.HasPrefix(kind, "H") || strings.HasPrefix(kind, "P"):
+					return 2
+				case strings.HasPrefix(kind, "G"):
+					return 3
+				default:
+					return 4
+				}
+			}
+			trapCursor := 0
 			for _, sp := range m99.Branches[0].ItemSpawns {
 				if sp.AreaStage != stage && sp.AreaStage != 99 {
 					continue
@@ -466,24 +629,48 @@ func (w *SimWorld) spawnStageLootAndTrapsLocked(stage int) {
 						cnt = len(dropPool)
 					}
 					for j := 0; j < cnt; j++ {
-						rz := dropPool[w.rng.Intn(len(dropPool))]
+						rz := dropPool[trapCursor%len(dropPool)]
+						trapCursor++
 						pendingTraps = append(pendingTraps, trapOrder{zone: rz, item: sp.Item})
 					}
 					continue
 				}
+				bi := bucketFor(sp.Item.Kind)
 				for j := 0; j < cnt; j++ {
-					rz := dropPool[w.rng.Intn(len(dropPool))]
-					lx, ly := w.findSafeLootSpawn(rz)
 					itCopy := sp.Item.Clone()
 					_ = itCopy.Compile()
-					w.addGroundItemLocked(rz, &GroundItem{
-						ID:   w.allocID(),
-						Item: itCopy,
-						X:    lx,
-						Y:    ly,
-						Tier: "ground",
-					})
+					buckets[bi] = append(buckets[bi], itCopy)
 				}
+			}
+			for bi := range buckets {
+				b := buckets[bi]
+				w.rng.Shuffle(len(b), func(i, j int) { b[i], b[j] = b[j], b[i] })
+			}
+			var allGlobal []config.ItemSpec
+			idx := make([]int, len(buckets))
+			for {
+				progressed := false
+				for bi := range buckets {
+					if idx[bi] < len(buckets[bi]) {
+						allGlobal = append(allGlobal, buckets[bi][idx[bi]])
+						idx[bi]++
+						progressed = true
+					}
+				}
+				if !progressed {
+					break
+				}
+			}
+			for i, itCopy := range allGlobal {
+				rz := dropPool[i%len(dropPool)]
+				lx, ly := w.findSafeLootSpawn(rz)
+				w.addGroundItemLocked(rz, &GroundItem{
+					ID:   w.allocID(),
+					Item: itCopy,
+					X:    lx,
+					Y:    ly,
+					Tier: "ground",
+				})
 			}
 		}
 	}

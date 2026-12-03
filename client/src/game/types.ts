@@ -108,7 +108,13 @@ export interface ActorView {
   superArmor: boolean;
   invulnerable: boolean;
   stealth: boolean;
+  bushRevealed?: boolean;
   sprinting: boolean;
+  dashing?: boolean;
+  rolling?: boolean;
+  charging?: boolean;
+  phaseWindupPct?: number;
+  phaseLeft?: number;
   speedMps: number;
   deflecting: boolean;
   staggered: boolean;
@@ -205,6 +211,19 @@ export interface CorpseView {
 
 export interface ObstacleView {
   id: string;
+  kind?: string;
+  style?: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+export interface SceneryView {
+  id: string;
+  kind: string;
+  style?: string;
+  label?: string;
   x: number;
   y: number;
   w: number;
@@ -224,9 +243,13 @@ export interface ProjectileView {
   y: number;
   vx: number;
   vy: number;
+  startX?: number;
+  startY?: number;
   targetX?: number;
   targetY?: number;
   landRadiusM?: number;
+  lobbed?: boolean;
+  arcProgress?: number;
 }
 
 export interface MineView {
@@ -320,6 +343,7 @@ export interface WorldSnapshot {
   nearCorpseId?: number;
   obstacles?: ObstacleView[];
   bushes?: ObstacleView[];
+  scenery?: SceneryView[];
   projectiles?: ProjectileView[];
   mines?: MineView[];
   slashes?: SlashView[];
@@ -620,4 +644,146 @@ export interface AudioCatalog {
   regularBgm: string[];
   bgmBook: Record<string, number[]>;
   bgmList: AudioTrack[];
+}
+
+export interface DevMapSpatial {
+  width: number;
+  height: number;
+  landmarks?: Array<{ name: string; kind: string; x: number; y: number }>;
+  chestPoints?: Array<{ x: number; y: number }>;
+  obstacles?: ObstacleView[];
+  bushes?: ObstacleView[];
+  scenery?: SceneryView[];
+}
+
+export interface DevMapItemSpawn {
+  areaStage: number;
+  count: number;
+  spawnTier: 'ground' | 'chest' | 'large_chest' | 'small_chest' | 'ground_forced' | string;
+  item: ItemSpec;
+  computedTier?: string;
+}
+
+export interface DevMapBranch {
+  branchId: number;
+  name: string;
+  gridCoord?: string;
+  description?: string;
+  bg?: string;
+  events?: string[];
+  isIndoor: boolean;
+  flags?: string[];
+  tag?: string;
+  itemSpawns?: DevMapItemSpawn[];
+  npcSpawns?: Record<string, number>;
+  spatial: DevMapSpatial;
+}
+
+export interface DevMapSummary {
+  id: number;
+  name: string;
+  tag?: string;
+  biome: string;
+  branchesCount: number;
+  obstacleCount: number;
+  bushCount: number;
+  sceneryCount: number;
+  chestPointCount: number;
+  itemSpawnCount: number;
+  npcSpawnCount: number;
+  hasCustomSpatial: boolean;
+}
+
+export interface DevMapDetail {
+  map: {
+    id: number;
+    name: string;
+    tag?: string;
+    branches: DevMapBranch[];
+  };
+  branchIdx: number;
+  biome: string;
+  hasCustomSpatial: boolean;
+  effectiveSpatial: DevMapSpatial;
+  defaultSpatial: DevMapSpatial;
+  resolvedSpawns: DevMapItemSpawn[];
+}
+
+export interface DevLootRebalanceStats {
+  entries: number;
+  totalCount: number;
+  largeChestEntries: number;
+  largeChestCount: number;
+  smallChestEntries: number;
+  smallChestCount: number;
+  groundForcedEntries: number;
+  groundForcedCount: number;
+  avgEffect: number;
+}
+
+export interface DevLootRebalanceRequest {
+  branchIdx: number;
+  rareEffectMin: number;
+  smallChestEffectMin: number;
+  rareMaxCount: number;
+  countScale: number;
+  dryRun: boolean;
+}
+
+export interface DevLootRebalanceResult {
+  beforeStats: DevLootRebalanceStats;
+  afterStats: DevLootRebalanceStats;
+  previewSpawns: DevMapItemSpawn[];
+  saved: boolean;
+}
+
+export interface DevNpcDef {
+  id: number;
+  typeId: number;
+  name: string;
+  gender?: string;
+  avatar: number;
+  club: number;
+  stats: {
+    hp: number;
+    maxHp: number;
+    maxSp: number;
+    att: number;
+    def: number;
+    level: number;
+    skill: number;
+    money: number;
+    rage: number;
+    rp: number;
+    inf?: string;
+    horizon?: number;
+  };
+  proficiencies: {
+    wp: number;
+    wk: number;
+    wc: number;
+    wg: number;
+    wd: number;
+    wf: number;
+  };
+  aiProfile: {
+    tier: 'boss' | 'artisan' | 'hologram' | 'minion' | 'special' | string;
+    pose: number;
+    tactic: number;
+    mode: number;
+    helpCount?: number;
+    description?: string;
+  };
+  equipment: {
+    weapon?: ItemSpec;
+    body?: ItemSpec;
+    head?: ItemSpec;
+    arm?: ItemSpec;
+    foot?: ItemSpec;
+    accessory?: ItemSpec;
+  };
+  inventory?: ItemSpec[];
+  drops?: ItemSpec[];
+  evolveTo?: string;
+  probability?: number;
 }

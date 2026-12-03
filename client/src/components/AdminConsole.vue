@@ -24,11 +24,33 @@
         <div class="text-xs grey">
           当前管理员: <span class="yellow b">{{ user.displayName }}</span> ({{ user.username }})
         </div>
-        <div class="flex gap-2">
+        <div class="flex flex-wrap gap-2">
           <button type="button" class="dts-classic-btn" @click="loadOverview">刷新数据</button>
+          <button type="button" class="dts-classic-btn yellow" @click="openDevStudio('map')">进入开发者工坊 (/dev)</button>
           <button type="button" class="dts-classic-btn evergreen" @click="go('/')">返回大厅</button>
         </div>
       </div>
+
+      <!-- Developer Studio Quick Portal -->
+      <table class="dts-table w-full max-w-[880px]">
+        <tbody>
+          <tr>
+            <td class="b1" colspan="2">开发者工坊快捷入口 (Developer Studio · /api/dev/*)</td>
+          </tr>
+          <tr>
+            <td class="b2" style="width: 140px;">可视化编辑模块</td>
+            <td class="b3 text-left text-xs space-y-1.5">
+              <div class="flex flex-wrap gap-2">
+                <button type="button" class="dts-classic-btn evergreen" @click="openDevStudio('map')">🗺 地图建筑与布景编辑器</button>
+                <button type="button" class="dts-classic-btn yellow" @click="openDevStudio('loot')">📦 掉落物/箱子配置与价值重分配</button>
+                <button type="button" class="dts-classic-btn clan" @click="openDevStudio('npc')">👤 NPC 模板增删改</button>
+                <button type="button" class="dts-classic-btn" @click="openDevStudio('item')">🗡 物品图鉴模板增删改</button>
+              </div>
+              <div class="grey">支持直接编辑保存至 server/data/*.json 并自动执行严格完整性校验与服务热重载（失败自动回滚）。</div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
 
       <div v-if="statusMsg" class="evergreen b text-xs">{{ statusMsg }}</div>
       <div v-if="errorMsg" class="red b text-xs">{{ errorMsg }}</div>
@@ -322,6 +344,15 @@ const selectedGrantRoom = computed(() => (data.value?.rooms ?? []).find((r) => r
 
 function go(path: AppRoutePath): void {
   navigateTo(path);
+}
+
+function openDevStudio(tab: 'map' | 'loot' | 'npc' | 'item'): void {
+  try {
+    sessionStorage.setItem('dts2d_dev_tab', tab);
+  } catch {
+    // ignore storage restriction
+  }
+  navigateTo('/dev');
 }
 
 async function loadOverview(): Promise<void> {

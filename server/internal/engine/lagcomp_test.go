@@ -80,10 +80,10 @@ func TestServerLagCompensationRewind(t *testing.T) {
 	// Verify position moved >2.2m away on current tick vs tick-5:
 	w2 := engine.NewSimWorld(gd)
 	att2 := w2.AddPlayer("att2", "f_0.gif", 2)
-	tgt2 := w2.AddPlayer("tgt2", "m_0.gif", 1)
-	// First record 4 ticks where both start right next to each other (30,30) -> tgt2 steps +1.8m east then dashes to 34.5,30
+	tgt2 := w2.AddPlayer("tgt2", "m_0.gif", 2)
+	// First record 4 ticks walking east within WK reach (~45.8m), then dash far outside WK reach (>48m) on ticks 5..9
 	for i := uint64(1); i <= 4; i++ {
-		w2.SetInput(tgt2, protocol.InputFrame{MoveX: 1, ActionBit: protocol.ActionMobilityTap})
+		w2.SetInput(tgt2, protocol.InputFrame{MoveX: 1})
 		w2.Step(i)
 	}
 	for i := uint64(5); i <= 9; i++ {

@@ -145,6 +145,14 @@
               @click.prevent="go('/admin')"
             >管理</a>
 
+            <a
+              v-if="user?.role === 'admin'"
+              href="/dev"
+              class="px-2.5 py-1 rounded-xs font-medium transition-colors"
+              :class="path === '/dev' ? 'bg-amber-500/20 text-amber-200 border border-amber-400/50' : 'text-amber-300/90 hover:text-amber-200 hover:bg-white/5'"
+              @click.prevent="go('/dev')"
+            >开发工坊</a>
+
             <div class="drop">
               <a
                 href="https://bbs.brdts.online/"
@@ -333,6 +341,16 @@
 
           <a href="/admin" :class="{ 'is-active': path === '/admin' }" @click.prevent="go('/admin')">
             &gt;&gt;游戏管理
+          </a>
+
+          <a
+            v-if="user?.role === 'admin'"
+            href="/dev"
+            class="text-amber-300"
+            :class="{ 'is-active': path === '/dev' }"
+            @click.prevent="go('/dev')"
+          >
+            &gt;&gt;开发工坊
           </a>
 
           <a href="https://bbs.brdts.online/" target="_blank" rel="noopener">&gt;&gt;官方讨论区</a>

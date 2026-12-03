@@ -55,6 +55,24 @@
 | `prop_chest_open.png` | `client/public/assets/props/chest_open.png` | `256×256` 透明 PNG | 宝箱开启后的空箱盖表现 | 变暗半透明 `prop_chest_supply.png` | P2 |
 | `prop_obstacle_wall.png` | `client/public/assets/props/wall_tile.png` | `256×256` 可平铺 PNG | 室内墙壁/高校墙体九宫格拉伸贴图 | 复用对应 Biome 掩体 | P2 |
 
+### 3.4 Phase 8 建筑墙体、室内地板与场景装饰素材（已实装）
+
+| 素材 ID | 文件路径 | 规格 | 生成方式 | 游戏中对应规则 |
+| :--- | :--- | :--- | :--- | :--- |
+| `wall_urban.png` | `client/public/assets/props/wall_urban.png` | `256×256` 平铺 PNG | AI 无缝贴图缩放 | `wall`（`urban_wall` / 默认与雪地墙着色） |
+| `wall_shrine.png` | `client/public/assets/props/wall_shrine.png` | `256×256` 平铺 PNG | AI 无缝贴图缩放 | `wall`（`shrine_wall` / `wood_wall`） |
+| `wall_scifi.png` | `client/public/assets/props/wall_scifi.png` | `256×256` 平铺 PNG | AI 无缝贴图缩放 | `wall`（`scifi_bulkhead`） |
+| `wall_ruin.png` | `client/public/assets/props/wall_ruin.png` | `256×256` 平铺 PNG | AI 无缝贴图缩放 | `wall`（`ruin_wall` / `moonless_wall`） |
+| `floor_wood_interior.png` | `client/public/assets/tiles/floor_wood_interior.png` | `256×256` 平铺 PNG | AI 无缝贴图缩放 | `scenery`（`floor_wood` / `floor_shrine`） |
+| `floor_tile_interior.png` | `client/public/assets/tiles/floor_tile_interior.png` | `256×256` 平铺 PNG | AI 无缝贴图缩放 | `scenery`（`floor_tile` / `floor_stone`） |
+| `floor_metal_interior.png` | `client/public/assets/tiles/floor_metal_interior.png` | `256×256` 平铺 PNG | AI 无缝贴图缩放 | `scenery`（`floor_metal`） |
+| `prop_torii_gate.png` | `client/public/assets/props/prop_torii_gate.png` | `256×256` 透明 RGBA | 2x 超采样合成 | `scenery`（`torii_gate` / `torii`） |
+| `prop_fountain_plaza.png` | `client/public/assets/props/prop_fountain_plaza.png` | `256×256` 透明 RGBA | 2x 超采样合成 | `obstacle`（`kind: "fountain"`） |
+| `prop_tree_canopy.png` | `client/public/assets/props/prop_tree_canopy.png` | `256×256` 透明 RGBA | 2x 超采样合成 | `obstacle`（`kind: "tree"` 默认林地树） |
+| `prop_tree_sakura.png` | `client/public/assets/props/prop_tree_sakura.png` | `256×256` 透明 RGBA | 2x 超采样合成 | `obstacle`（`kind: "tree"`, `style: "sakura"`） |
+| `prop_tree_snow_pine.png` | `client/public/assets/props/prop_tree_snow_pine.png` | `256×256` 透明 RGBA | 2x 超采样合成 | `obstacle`（`kind: "tree"`, `style: "snow_pine"`） |
+| `prop_runic_circle.png` | `client/public/assets/props/prop_runic_circle.png` | `256×256` 透明 RGBA | 2x 超采样合成 | `scenery`（`runic_circle` 旋转法阵） |
+
 ### 3.2 角色俯视身姿与六系武器动作表现（M1~M2）
 
 > **M1 策略**：角色圆盘内部直接裁剪显示旧版 `f_*.gif` / `m_*.gif` 头像，外圈以高对比度社团色环 + 朝向指针 + 武器挥砍/弹道/爆炸物 VFX 区分，兼具高辨识度与极低工作量；M2/M3 可逐步替换为俯视角纸娃娃或序列帧。

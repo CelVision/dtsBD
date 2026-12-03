@@ -1,9 +1,12 @@
 <template>
   <div
     v-if="enemy"
-    class="dts-panel fixed pointer-events-none z-40 w-[380px] p-3 rounded-sm text-[13px] shadow-2xl border-[#6b768f]"
-    :class="isNeoUi ? 'neo-hud-frame neo-intel-card overflow-hidden' : ''"
-    :style="{ left: `${clampedX}px`, top: `${clampedY}px` }"
+    class="dts-panel pointer-events-none z-40 p-3 rounded-sm text-[13px] shadow-2xl border-[#6b768f]"
+    :class="[
+      docked ? 'relative w-[336px] max-w-[36vw] shrink-0' : 'fixed w-[380px]',
+      isNeoUi ? 'neo-hud-frame neo-intel-card overflow-hidden' : '',
+    ]"
+    :style="docked ? undefined : { left: `${clampedX}px`, top: `${clampedY}px` }"
   >
     <div
       v-if="isNeoUi"
@@ -85,18 +88,19 @@ import { isNeoUi } from '../game/uiTheme';
 
 const props = defineProps<{
   enemy: ActorView | null;
-  x: number;
-  y: number;
+  x?: number;
+  y?: number;
+  docked?: boolean;
 }>();
 
 const clampedX = computed(() => {
   const maxX = typeof window !== 'undefined' ? window.innerWidth - 360 : 900;
-  return Math.max(12, Math.min(props.x + 18, maxX));
+  return Math.max(12, Math.min((props.x ?? 0) + 18, maxX));
 });
 
 const clampedY = computed(() => {
   const maxY = typeof window !== 'undefined' ? window.innerHeight - 230 : 600;
-  return Math.max(12, Math.min(props.y + 18, maxY));
+  return Math.max(12, Math.min((props.y ?? 0) + 18, maxY));
 });
 
 function hpClass(st: string): string {

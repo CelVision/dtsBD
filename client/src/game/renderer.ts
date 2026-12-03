@@ -19,7 +19,7 @@ import {
   type SpriteRegistry,
 } from './assets';
 import { weaponShortLabel } from './itemMeta';
-import type { ActorView, CombatFloatView, GroundItemView, ProjectileView, SlashView, WorldSnapshot } from './types';
+import type { ActorView, CombatFloatView, GroundItemView, ObstacleView, ProjectileView, SlashView, WorldSnapshot } from './types';
 
 export const MAP_SIZE = 90.0;
 const BASE_PPM = 28;
@@ -42,6 +42,48 @@ function parseHexColor(hex: string | undefined, fallback: number): number {
   const clean = hex.startsWith('#') ? hex.slice(1) : hex;
   const parsed = Number.parseInt(clean, 16);
   return Number.isFinite(parsed) ? parsed : fallback;
+}
+
+function clientSegmentBlockedByWall(obstacles: ObstacleView[], x1: number, y1: number, x2: number, y2: number): boolean {
+  const dx = wrapDelta(x2 - x1, MAP_SIZE);
+  const dy = wrapDelta(y2 - y1, MAP_SIZE);
+  if (dx * dx + dy * dy < 1e-6) return false;
+  for (const ob of obstacles) {
+    if (ob.kind !== 'wall' && ob.kind !== 'pillar') continue;
+    if (ob.w <= 0 || ob.h <= 0) continue;
+    const cx = wrapDelta(ob.x + ob.w * 0.5 - x1, MAP_SIZE);
+    const cy = wrapDelta(ob.y + ob.h * 0.5 - y1, MAP_SIZE);
+    const rx0 = cx - ob.w * 0.5;
+    const rx1 = cx + ob.w * 0.5;
+    const ry0 = cy - ob.h * 0.5;
+    const ry1 = cy + ob.h * 0.5;
+    let tMin = 0.01;
+    let tMax = 0.99;
+    if (Math.abs(dx) < 1e-9) {
+      if (0 < rx0 || 0 > rx1) continue;
+    } else {
+      const invX = 1 / dx;
+      let tx0 = rx0 * invX;
+      let tx1 = rx1 * invX;
+      if (tx0 > tx1) [tx0, tx1] = [tx1, tx0];
+      if (tx0 > tMin) tMin = tx0;
+      if (tx1 < tMax) tMax = tx1;
+      if (tMin > tMax) continue;
+    }
+    if (Math.abs(dy) < 1e-9) {
+      if (0 < ry0 || 0 > ry1) continue;
+    } else {
+      const invY = 1 / dy;
+      let ty0 = ry0 * invY;
+      let ty1 = ry1 * invY;
+      if (ty0 > ty1) [ty0, ty1] = [ty1, ty0];
+      if (ty0 > tMin) tMin = ty0;
+      if (ty1 < tMax) tMax = ty1;
+      if (tMin > tMax) continue;
+    }
+    if (tMin <= tMax) return true;
+  }
+  return false;
 }
 
 function drawRotatedPoly(gfx: Graphics, cx: number, cy: number, pts: Array<[number, number]>, ang: number): void {
@@ -575,6 +617,20 @@ interface BurstVfxAnim {
   ring?: Sprite;
 }
 
+interface MobilityParticle {
+  kind: 'wind' | 'dust';
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  yaw: number;
+  lenM: number;
+  radM: number;
+  life: number;
+  maxLife: number;
+  alpha: number;
+}
+
 function renderBurstVfxAnim(
   anim: BurstVfxAnim,
   p: number,
@@ -639,6 +695,9 @@ function formatShortStatus(a: ActorView): string {
   let out = '';
   for (const ch of a.injuries || '') out += map[ch] || '';
   for (const ch of a.ailments || '') out += map[ch] || '';
+  if (a.bushRevealed) {
+    out = out ? `${out}·现形` : '现形';
+  }
   return out;
 }
 
@@ -658,15 +717,22 @@ export class ArenaRenderer {
     itemIcons: {},
     biomeGrounds: {},
     biomeCovers: {},
+    archWalls: {},
+    archFloors: {},
+    archProps: {},
     portraits: new Map(),
   };
 
   private worldLayer = new Container();
   private groundTiling: TilingSprite | null = null;
   private gridGfx = new Graphics();
+  private sceneryLayer = new Container();
+  private sceneryGfx = new Graphics();
+  private obstacleGfx = new Graphics();
   private propLayer = new Container();
   private smokeGfx = new Graphics();
   private mineGfx = new Graphics();
+  private mobilityGfx = new Graphics();
   private corpseLayer = new Container();
   private actorLayer = new Container();
   private bushLayer = new Container();
@@ -678,10 +744,15 @@ export class ArenaRenderer {
   private fogTex: Texture | null = null;
   private fogSprite: Sprite | null = null;
   private fogGfx = new Graphics();
+  private wallCapGfx = new Graphics();
   private itemSenseLayer = new Container();
   private ringGfx = new Graphics();
 
   private crateSprites = new Map<string, Sprite>();
+  private wallSprites = new Map<string, TilingSprite>();
+  private obstacleDecorSprites = new Map<string, Sprite>();
+  private sceneryTileSprites = new Map<string, TilingSprite>();
+  private sceneryDecorSprites = new Map<string, Sprite>();
   private bushSprites = new Map<string, Sprite>();
   private chestNodes = new Map<number, {
     root: Container;
@@ -697,6 +768,7 @@ export class ArenaRenderer {
   }>();
   private slashAnims = new Map<number, MeleeSwingAnim>();
   private burstAnims = new Map<number, BurstVfxAnim>();
+  private mobilityParticles: MobilityParticle[] = [];
   private floatNodes = new Map<number, {
     root: Container;
     dmg: Text;
@@ -711,6 +783,8 @@ export class ArenaRenderer {
     label: Text;
     statusLabel: Text;
     smoothed: SmoothedPos;
+    history: Array<{ tick: number; x: number; y: number }>;
+    lastSampleTick: number;
   }>();
   private itemNodes = new Map<number, {
     root: Container;
@@ -727,6 +801,8 @@ export class ArenaRenderer {
   private unwrappedCamX = 30;
   private unwrappedCamY = 30;
   private lastMapId = -1;
+  private interpTick = 0;
+  private interpInitialized = false;
   private currentBiomeId: BiomeId = 'moonless';
   private lastScreenActors: Array<{ actor: ActorView; sx: number; sy: number; r: number }> = [];
   private fogLastBaseR = -1;
@@ -737,6 +813,10 @@ export class ArenaRenderer {
   private fogLastScopeR = -1;
   private fogLastScopeRelX = -9999;
   private fogLastScopeRelY = -9999;
+  private fogLastSelfX = -9999;
+  private fogLastSelfY = -9999;
+  private fogLastMapId = -1;
+  private fogLastObstacleCount = -1;
   private cursorPxX = -999;
   private cursorPxY = -999;
   private cursorHasPos = false;
@@ -778,9 +858,13 @@ export class ArenaRenderer {
 
     this.worldLayer.addChild(
       this.gridGfx,
+      this.sceneryLayer,
+      this.sceneryGfx,
+      this.obstacleGfx,
       this.propLayer,
       this.corpseLayer,
       this.mineGfx,
+      this.mobilityGfx,
       this.actorLayer,
       this.bushLayer,
       this.swingLayer,
@@ -790,6 +874,7 @@ export class ArenaRenderer {
       this.smokeGfx,
       this.fogSprite,
       this.fogGfx,
+      this.wallCapGfx,
       this.itemSenseLayer,
       this.ringGfx,
       this.reticleGfx,
@@ -801,7 +886,13 @@ export class ArenaRenderer {
   destroy(): void {
     this.slashAnims.clear();
     this.burstAnims.clear();
+    this.mobilityParticles = [];
     this.bushSprites.clear();
+    this.crateSprites.clear();
+    this.wallSprites.clear();
+    this.obstacleDecorSprites.clear();
+    this.sceneryTileSprites.clear();
+    this.sceneryDecorSprites.clear();
     this.fogTex?.destroy(true);
     this.fogTex = null;
     this.fogCanvas = null;
@@ -897,13 +988,30 @@ export class ArenaRenderer {
       this.camY = selfY;
       this.unwrappedCamX = selfX;
       this.unwrappedCamY = selfY;
+      this.interpInitialized = false;
+      for (const node of this.actorNodes.values()) {
+        node.history.length = 0;
+        node.lastSampleTick = -1;
+      }
     } else {
-      const dxCam = wrapDelta(selfX - this.camX, MAP_SIZE) * 0.55;
-      const dyCam = wrapDelta(selfY - this.camY, MAP_SIZE) * 0.55;
+      const camAlpha = 1 - Math.exp(-22 * Math.max(0.001, Math.min(0.1, dtSec)));
+      const dxCam = wrapDelta(selfX - this.camX, MAP_SIZE) * camAlpha;
+      const dyCam = wrapDelta(selfY - this.camY, MAP_SIZE) * camAlpha;
       this.unwrappedCamX += dxCam;
       this.unwrappedCamY += dyCam;
       this.camX = wrapCoord(this.camX + dxCam, MAP_SIZE);
       this.camY = wrapCoord(this.camY + dyCam, MAP_SIZE);
+    }
+
+    const INTERP_DELAY_TICKS = 2.4;
+    const targetTick = snap.tick - INTERP_DELAY_TICKS;
+    const clampedDt = Math.max(0.001, Math.min(0.1, dtSec));
+    if (!this.interpInitialized || Math.abs(targetTick - this.interpTick) > 6) {
+      this.interpTick = targetTick;
+      this.interpInitialized = true;
+    } else {
+      this.interpTick += clampedDt * 30;
+      this.interpTick += (targetTick - this.interpTick) * Math.min(1, clampedDt * 6.0);
     }
 
     const toScreenX = (wx: number) => sw * 0.5 + wrapDelta(wx - this.camX, MAP_SIZE) * ppm;
@@ -922,6 +1030,9 @@ export class ArenaRenderer {
       this.gridGfx.moveTo(0, gy).lineTo(sw, gy).stroke({ color: biome.gridColor, width: m === 0 ? 2 : 1, alpha: m === 0 ? 0.48 : 0.24 });
     }
 
+    const nowMs = performance.now();
+    const nowSec = nowMs * 0.001;
+    this.renderScenery(snap, toScreenX, toScreenY, ppm, nowSec);
     this.syncObstacles(snap, toScreenX, toScreenY, ppm);
     this.syncBushes(snap, selfX, selfY, toScreenX, toScreenY, ppm);
     this.syncChests(snap, toScreenX, toScreenY, ppm);
@@ -960,11 +1071,10 @@ export class ArenaRenderer {
 
     const renderSelf = { ...snap.self, x: selfX, y: selfY };
     const visibleActors = [renderSelf, ...(snap.actors ?? [])];
-    this.syncActors(visibleActors, snap.self.id, snap.self.teamId ?? '', toScreenX, toScreenY, ppm);
+    this.syncMobilityFX(visibleActors, dtSec, toScreenX, toScreenY, ppm);
+    this.syncActors(visibleActors, snap.tick, snap.self.id, snap.self.teamId ?? '', toScreenX, toScreenY, ppm);
 
     this.vfxGfx.clear();
-    const nowMs = performance.now();
-    const nowSec = nowMs * 0.001;
     const sxSelf = toScreenX(selfX);
     const sySelf = toScreenY(selfY);
 
@@ -1038,7 +1148,22 @@ export class ArenaRenderer {
       const ex = toScreenX(tx);
       const ey = toScreenY(ty);
       if (isLob) {
-        this.vfxGfx.moveTo(sxSelf, sySelf).lineTo(ex, ey).stroke({ color: 0xf97316, width: 2, alpha: 0.65 });
+        // Linear ground track shadow + overhead parabolic throw arc into landing zone
+        const distWorld = Math.max(1.8, targetDist);
+        const peakHPx = Math.max(1.5, Math.min(3.8, distWorld * 0.30)) * ppm;
+        const dx = ex - sxSelf;
+        const dy = ey - sySelf;
+        this.vfxGfx.moveTo(sxSelf, sySelf).lineTo(ex, ey).stroke({ color: 0x020617, width: 4.5, alpha: 0.42 });
+        this.vfxGfx.moveTo(sxSelf, sySelf).lineTo(ex, ey).stroke({ color: 0xfb923c, width: 1.4, alpha: 0.42 });
+        const segs = 16;
+        for (let si = 0; si <= segs; si++) {
+          const u = si / segs;
+          const ax = sxSelf + dx * u;
+          const ay = sySelf + dy * u - 4 * u * (1 - u) * peakHPx;
+          if (si === 0) this.vfxGfx.moveTo(ax, ay);
+          else this.vfxGfx.lineTo(ax, ay);
+        }
+        this.vfxGfx.stroke({ color: 0xfde047, width: 2.2, alpha: 0.85 });
         this.vfxGfx.circle(ex, ey, 1.8 * ppm).fill({ color: 0xf97316, alpha: 0.16 }).stroke({ color: 0xfb923c, width: 2, alpha: 0.9 });
         this.vfxGfx.circle(ex, ey, 4).fill({ color: 0xfef08a });
       } else {
@@ -1072,10 +1197,49 @@ export class ArenaRenderer {
     for (const p of snap.projectiles ?? []) {
       const px = toScreenX(p.x);
       const py = toScreenY(p.y);
-      drawStyledProjectileFX(this.vfxGfx, p, px, py, ppm, nowSec);
-      if ((p.kind === 'thrown' || p.kind === 'cannon' || p.kind === 'wf_orb') && p.targetX !== undefined && p.targetY !== undefined && p.landRadiusM) {
-        const ringCol = p.kind === 'cannon' ? 0xef4444 : 0xfb923c;
-        this.vfxGfx.circle(toScreenX(p.targetX), toScreenY(p.targetY), p.landRadiusM * ppm).stroke({ color: ringCol, width: 1.6, alpha: 0.5 });
+      if (p.lobbed && p.targetX !== undefined && p.targetY !== undefined) {
+        const sx0 = toScreenX(p.startX ?? p.x);
+        const sy0 = toScreenY(p.startY ?? p.y);
+        const tx = toScreenX(p.targetX);
+        const ty = toScreenY(p.targetY);
+        const prog = Math.max(0, Math.min(1, p.arcProgress ?? 0.5));
+        const groundSpanM = Math.max(1.8, Math.hypot(wrapDelta(p.targetX - (p.startX ?? p.x), MAP_SIZE), wrapDelta(p.targetY - (p.startY ?? p.y), MAP_SIZE)));
+        const peakHPx = Math.max(1.5, Math.min(3.8, groundSpanM * 0.30)) * ppm;
+        const heightFrac = 4 * prog * (1 - prog);
+        const elevPx = heightFrac * peakHPx;
+
+        // 1. Linear ground path shadow indicating true ground track
+        this.vfxGfx.moveTo(sx0, sy0).lineTo(tx, ty).stroke({ color: 0x020617, width: 4.0, alpha: 0.36 });
+        this.vfxGfx.moveTo(sx0, sy0).lineTo(tx, ty).stroke({ color: 0xfb923c, width: 1.2, alpha: 0.35 });
+
+        // 2. Parabolic trajectory curve arching over ground shadow
+        const segs = 14;
+        const dx = tx - sx0;
+        const dy = ty - sy0;
+        for (let si = 0; si <= segs; si++) {
+          const u = si / segs;
+          const ax = sx0 + dx * u;
+          const ay = sy0 + dy * u - 4 * u * (1 - u) * peakHPx;
+          if (si === 0) this.vfxGfx.moveTo(ax, ay);
+          else this.vfxGfx.lineTo(ax, ay);
+        }
+        this.vfxGfx.stroke({ color: 0xfde047, width: 1.8, alpha: 0.52 });
+
+        // 3. Moving ground shadow directly below the elevated projectile
+        const shadowRx = Math.max(4, (7.5 - 3.0 * heightFrac) * (ppm / BASE_PPM));
+        this.vfxGfx.ellipse(px, py, shadowRx, shadowRx * 0.52).fill({ color: 0x020617, alpha: 0.55 });
+
+        // 4. Landing splash zone indicator + elevated projectile sprite
+        if (p.landRadiusM) {
+          this.vfxGfx.circle(tx, ty, p.landRadiusM * ppm).fill({ color: 0xf97316, alpha: 0.10 }).stroke({ color: 0xfb923c, width: 1.6, alpha: 0.65 });
+        }
+        drawStyledProjectileFX(this.vfxGfx, p, px, py - elevPx, ppm, nowSec);
+      } else {
+        drawStyledProjectileFX(this.vfxGfx, p, px, py, ppm, nowSec);
+        if ((p.kind === 'thrown' || p.kind === 'cannon' || p.kind === 'wf_orb') && p.targetX !== undefined && p.targetY !== undefined && p.landRadiusM) {
+          const ringCol = p.kind === 'cannon' ? 0xef4444 : 0xfb923c;
+          this.vfxGfx.circle(toScreenX(p.targetX), toScreenY(p.targetY), p.landRadiusM * ppm).stroke({ color: ringCol, width: 1.6, alpha: 0.5 });
+        }
       }
     }
 
@@ -1224,7 +1388,7 @@ export class ArenaRenderer {
       this.smokeGfx.circle(sx, sy, sm.radiusM * ppm).fill({ color: 0x64748b, alpha: 0.65 }).stroke({ color: 0xcbd5e1, width: 1.5, alpha: 0.5 });
     }
 
-    this.renderFog(renderSelf, sw, sh, toScreenX(selfX), toScreenY(selfY), ppm);
+    this.renderFog(snap, renderSelf, selfX, selfY, sw, sh, toScreenX(selfX), toScreenY(selfY), toScreenX, toScreenY, ppm);
     this.syncItemSense(snap.items ?? [], toScreenX, toScreenY);
 
     this.ringGfx.clear();
@@ -1250,8 +1414,22 @@ export class ArenaRenderer {
     this.drawReticle(snap, dtSec);
   }
 
-  private renderFog(self: ActorView, sw: number, sh: number, cx: number, cy: number, ppm: number): void {
+  private renderFog(
+    snap: WorldSnapshot,
+    self: ActorView,
+    selfX: number,
+    selfY: number,
+    sw: number,
+    sh: number,
+    cx: number,
+    cy: number,
+    toScreenX: (x: number) => number,
+    toScreenY: (y: number) => number,
+    ppm: number,
+  ): void {
     this.fogGfx.clear();
+    this.wallCapGfx.clear();
+    const obstacles = snap.obstacles ?? [];
     const baseR = Math.max(24, self.enemyVisionM * ppm);
     const hasSector = self.sectorBonusM > 0.01 && self.sectorHalfDeg > 0.5;
     const bonusR = hasSector ? (self.enemyVisionM + self.sectorBonusM) * ppm : baseR;
@@ -1271,6 +1449,10 @@ export class ArenaRenderer {
       extent = Math.max(extent, Math.ceil(Math.max(Math.abs(scopeRelX), Math.abs(scopeRelY)) + scopeR + 16));
     }
 
+    const playerMoved =
+      this.fogLastMapId !== snap.mapId ||
+      Math.hypot(wrapDelta(selfX - this.fogLastSelfX, MAP_SIZE), wrapDelta(selfY - this.fogLastSelfY, MAP_SIZE)) > 0.03;
+
     if (this.fogCanvas && this.fogTex && this.fogSprite) {
       const size = this.fogCanvas.width;
       const half = size * 0.5;
@@ -1280,6 +1462,8 @@ export class ArenaRenderer {
         scopeR > 0 &&
         Math.hypot(scopeRelX - this.fogLastScopeRelX, scopeRelY - this.fogLastScopeRelY) > 2.0;
       const needsRedraw =
+        playerMoved ||
+        this.fogLastObstacleCount !== obstacles.length ||
         Math.abs(baseR - this.fogLastBaseR) > 1.0 ||
         Math.abs(bonusR - this.fogLastBonusR) > 1.0 ||
         Math.abs(halfRad - this.fogLastHalfRad) > 0.01 ||
@@ -1345,23 +1529,69 @@ export class ArenaRenderer {
             }
             ctx.restore();
           }
+
           if (scopeR > 0) {
-            const fx = (scopeRelX + extent) * scale;
-            const fy = (scopeRelY + extent) * scale;
-            const sr = scopeR * scale;
-            if (fx + sr >= 0 && fx - sr <= size && fy + sr >= 0 && fy - sr <= size) {
-              ctx.save();
-              ctx.globalCompositeOperation = 'destination-out';
-              const sGrad = ctx.createRadialGradient(fx, fy, sr * 0.55, fx, fy, sr);
-              sGrad.addColorStop(0, 'rgba(0,0,0,1)');
-              sGrad.addColorStop(1, 'rgba(0,0,0,0)');
-              ctx.fillStyle = sGrad;
-              ctx.beginPath();
-              ctx.arc(fx, fy, sr, 0, Math.PI * 2);
-              ctx.fill();
-              ctx.restore();
+            const aimWX = wrapCoord(selfX + scopeRelX / ppm, MAP_SIZE);
+            const aimWY = wrapCoord(selfY + scopeRelY / ppm, MAP_SIZE);
+            if (!clientSegmentBlockedByWall(obstacles, selfX, selfY, aimWX, aimWY)) {
+              const fx = (scopeRelX + extent) * scale;
+              const fy = (scopeRelY + extent) * scale;
+              const sr = scopeR * scale;
+              if (fx + sr >= 0 && fx - sr <= size && fy + sr >= 0 && fy - sr <= size) {
+                ctx.save();
+                ctx.globalCompositeOperation = 'destination-out';
+                const sGrad = ctx.createRadialGradient(fx, fy, sr * 0.55, fx, fy, sr);
+                sGrad.addColorStop(0, 'rgba(0,0,0,1)');
+                sGrad.addColorStop(1, 'rgba(0,0,0,0)');
+                ctx.fillStyle = sGrad;
+                ctx.beginPath();
+                ctx.arc(fx, fy, sr, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+              }
             }
           }
+
+          // Real-time 2D ray shadow volumes cast by solid walls and pillars.
+          const maxRangeM = extent / ppm + 4.0;
+          const projDist = size * 1.6;
+          ctx.save();
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.fillStyle = `rgba(2, 3, 6, ${fogMaxAlpha})`;
+          for (const ob of obstacles) {
+            if (ob.kind !== 'wall' && ob.kind !== 'pillar') continue;
+            const ocx = wrapDelta(ob.x + ob.w * 0.5 - selfX, MAP_SIZE);
+            const ocy = wrapDelta(ob.y + ob.h * 0.5 - selfY, MAP_SIZE);
+            if (Math.hypot(ocx, ocy) > maxRangeM + Math.max(ob.w, ob.h)) continue;
+            const px0 = half + (ocx - ob.w * 0.5) * ppm * scale;
+            const px1 = half + (ocx + ob.w * 0.5) * ppm * scale;
+            const py0 = half + (ocy - ob.h * 0.5) * ppm * scale;
+            const py1 = half + (ocy + ob.h * 0.5) * ppm * scale;
+            if (half > px0 && half < px1 && half > py0 && half < py1) continue;
+
+            const extrudeQuad = (ax: number, ay: number, bx: number, by: number) => {
+              const dax = ax - half;
+              const day = ay - half;
+              const dbx = bx - half;
+              const dby = by - half;
+              const la = Math.hypot(dax, day) || 1;
+              const lb = Math.hypot(dbx, dby) || 1;
+              ctx.beginPath();
+              ctx.moveTo(ax, ay);
+              ctx.lineTo(bx, by);
+              ctx.lineTo(half + (dbx / lb) * projDist, half + (dby / lb) * projDist);
+              ctx.lineTo(half + (dax / la) * projDist, half + (day / la) * projDist);
+              ctx.closePath();
+              ctx.fill();
+            };
+
+            if (half > px0) extrudeQuad(px0, py0, px0, py1); // Left face away from viewer
+            if (half < px1) extrudeQuad(px1, py0, px1, py1); // Right face away from viewer
+            if (half > py0) extrudeQuad(px0, py0, px1, py0); // Top face away from viewer
+            if (half < py1) extrudeQuad(px0, py1, px1, py1); // Bottom face away from viewer
+          }
+          ctx.restore();
+
           this.fogTex.source.update();
         }
         this.fogLastBaseR = baseR;
@@ -1372,6 +1602,34 @@ export class ArenaRenderer {
         this.fogLastScopeR = scopeR;
         this.fogLastScopeRelX = scopeRelX;
         this.fogLastScopeRelY = scopeRelY;
+        this.fogLastSelfX = selfX;
+        this.fogLastSelfY = selfY;
+        this.fogLastMapId = snap.mapId;
+        this.fogLastObstacleCount = obstacles.length;
+      }
+
+      // Draw crisp structural roof caps for visible walls above the fog layer so building silhouettes read clearly.
+      const capRangeM = extent / ppm + 2.0;
+      for (const ob of obstacles) {
+        if (ob.kind !== 'wall' && ob.kind !== 'pillar') continue;
+        const ocx = wrapDelta(ob.x + ob.w * 0.5 - selfX, MAP_SIZE);
+        const ocy = wrapDelta(ob.y + ob.h * 0.5 - selfY, MAP_SIZE);
+        if (Math.hypot(ocx, ocy) > capRangeM + Math.max(ob.w, ob.h)) continue;
+        const ow = ob.w * ppm;
+        const oh = ob.h * ppm;
+        const sx = toScreenX(ob.x + ob.w * 0.5) - ow * 0.5;
+        const sy = toScreenY(ob.y + ob.h * 0.5) - oh * 0.5;
+        if (ob.kind === 'pillar') {
+          const rad = Math.min(ow, oh) * 0.48;
+          this.wallCapGfx
+            .circle(sx + ow * 0.5, sy + oh * 0.5, rad)
+            .stroke({ color: 0xe2e8f0, width: 1.4, alpha: 0.42 });
+        } else {
+          const rimCol = ob.style === 'scifi_bulkhead' ? 0x22d3ee : ob.style === 'shrine_wall' ? 0xf87171 : 0x94a3b8;
+          this.wallCapGfx
+            .rect(sx, sy, ow, oh)
+            .stroke({ color: rimCol, width: 1.5, alpha: 0.46 });
+        }
       }
 
       this.fogSprite.position.set(ix - extent, iy - extent);
@@ -1479,11 +1737,502 @@ export class ArenaRenderer {
     }
   }
 
+  private renderScenery(
+    snap: WorldSnapshot,
+    toScreenX: (x: number) => number,
+    toScreenY: (y: number) => number,
+    ppm: number,
+    nowSec: number,
+  ): void {
+    this.sceneryGfx.clear();
+    const activeTiles = new Set<string>();
+    const activeDecor = new Set<string>();
+
+    const syncFloorTileSprite = (id: string, tex: Texture, sx: number, sy: number, sw: number, sh: number, tint = 0xffffff, alpha = 0.92) => {
+      activeTiles.add(id);
+      let sp = this.sceneryTileSprites.get(id);
+      if (!sp) {
+        sp = new TilingSprite({ texture: tex, width: sw, height: sh });
+        this.sceneryLayer.addChild(sp);
+        this.sceneryTileSprites.set(id, sp);
+      } else if (sp.texture !== tex) {
+        sp.texture = tex;
+      }
+      const ts = ppm / 44;
+      sp.position.set(sx, sy);
+      sp.width = sw;
+      sp.height = sh;
+      sp.tileScale.set(ts, ts);
+      sp.tint = tint;
+      sp.alpha = alpha;
+    };
+
+    for (const sc of snap.scenery ?? []) {
+      const sw = sc.w * ppm;
+      const sh = sc.h * ppm;
+      const sx = toScreenX(sc.x + sc.w * 0.5) - sw * 0.5;
+      const sy = toScreenY(sc.y + sc.h * 0.5) - sh * 0.5;
+      const cx = sx + sw * 0.5;
+      const cy = sy + sh * 0.5;
+
+      switch (sc.kind) {
+        case 'road': {
+          const isSnow = sc.style === 'snow';
+          const isDirt = sc.style === 'dirt';
+          const baseCol = isSnow ? 0x334155 : isDirt ? 0x3f2e21 : 0x1e293b;
+          const borderCol = isSnow ? 0x64748b : isDirt ? 0x6b4f35 : 0x475569;
+          this.sceneryGfx
+            .rect(sx, sy, sw, sh)
+            .fill({ color: baseCol, alpha: 0.72 })
+            .stroke({ color: borderCol, width: 1.5, alpha: 0.48 });
+          if (!isDirt && !isSnow) {
+            if (sc.w >= sc.h) {
+              for (let dx = 10; dx < sw - 10; dx += 24) {
+                this.sceneryGfx.moveTo(sx + dx, cy).lineTo(sx + dx + 10, cy);
+              }
+            } else {
+              for (let dy = 10; dy < sh - 10; dy += 24) {
+                this.sceneryGfx.moveTo(cx, sy + dy).lineTo(cx, sy + dy + 10);
+              }
+            }
+            this.sceneryGfx.stroke({ color: 0x94a3b8, width: 1.4, alpha: 0.3 });
+          }
+          break;
+        }
+        case 'plaza':
+        case 'snow_plaza':
+        case 'ruin_pad': {
+          const fill = sc.kind === 'snow_plaza' ? 0x334155 : sc.kind === 'ruin_pad' ? 0x292524 : 0x273244;
+          const rim = sc.kind === 'snow_plaza' ? 0x93c5fd : sc.kind === 'ruin_pad' ? 0x78716c : 0x64748b;
+          this.sceneryGfx
+            .rect(sx, sy, sw, sh)
+            .fill({ color: fill, alpha: 0.65 })
+            .stroke({ color: rim, width: 2, alpha: 0.52 });
+          const step = Math.max(24, ppm * 4);
+          for (let gx = sx + step; gx < sx + sw - 4; gx += step) {
+            this.sceneryGfx.moveTo(gx, sy).lineTo(gx, sy + sh);
+          }
+          for (let gy = sy + step; gy < sy + sh - 4; gy += step) {
+            this.sceneryGfx.moveTo(sx, gy).lineTo(sx + sw, gy);
+          }
+          this.sceneryGfx.stroke({ color: rim, width: 1, alpha: 0.2 });
+          break;
+        }
+        case 'floor':
+        case 'floor_wood':
+        case 'floor_tile':
+        case 'floor_metal':
+        case 'floor_stone':
+        case 'floor_shrine': {
+          let tex: Texture | undefined;
+          let tint = 0xffffff;
+          let lineCol = 0x5c4738;
+          let fill = 0x2c241d;
+          if (sc.kind === 'floor_wood' || sc.kind === 'floor_shrine' || sc.style === 'shrine') {
+            tex = this.reg.archFloors.wood;
+            tint = sc.kind === 'floor_shrine' ? 0xf5d0c5 : 0xffffff;
+            fill = sc.kind === 'floor_shrine' ? 0x3b1d1a : 0x2c241d;
+            lineCol = sc.kind === 'floor_shrine' ? 0xd97706 : 0x5c4738;
+          } else if (sc.kind === 'floor_metal' || sc.style === 'scifi') {
+            tex = this.reg.archFloors.metal;
+            fill = 0x162230;
+            lineCol = 0x22d3ee;
+          } else {
+            tex = this.reg.archFloors.tile;
+            tint = sc.kind === 'floor_stone' ? 0xcbd5e1 : 0xffffff;
+            fill = sc.kind === 'floor_stone' ? 0x252830 : 0x283142;
+            lineCol = sc.kind === 'floor_stone' ? 0x64748b : 0x4b5c78;
+          }
+          if (tex) {
+            syncFloorTileSprite(sc.id, tex, sx, sy, sw, sh, tint, 0.90);
+            this.sceneryGfx
+              .rect(sx, sy, sw, sh)
+              .stroke({ color: lineCol, width: 1.5, alpha: 0.45 });
+          } else {
+            this.sceneryGfx
+              .rect(sx, sy, sw, sh)
+              .fill({ color: fill, alpha: 0.88 })
+              .stroke({ color: lineCol, width: 1.5, alpha: 0.45 });
+            const spacing = sc.kind === 'floor_wood' ? Math.max(12, ppm * 1.4) : Math.max(20, ppm * 2.5);
+            for (let gy = sy + spacing; gy < sy + sh - 4; gy += spacing) {
+              this.sceneryGfx.moveTo(sx + 2, gy).lineTo(sx + sw - 2, gy);
+            }
+            if (sc.kind !== 'floor_wood') {
+              for (let gx = sx + spacing; gx < sx + sw - 4; gx += spacing) {
+                this.sceneryGfx.moveTo(gx, sy + 2).lineTo(gx, sy + sh - 2);
+              }
+            }
+            this.sceneryGfx.stroke({ color: lineCol, width: 1, alpha: sc.kind === 'floor_metal' ? 0.16 : 0.24 });
+          }
+          break;
+        }
+        case 'water_pond': {
+          const isIce = sc.style === 'ice';
+          const rx = sw * 0.48;
+          const ry = sh * 0.46;
+          this.sceneryGfx
+            .ellipse(cx, cy, rx, ry)
+            .fill({ color: isIce ? 0x1e3a5f : 0x0c4a6e, alpha: 0.86 })
+            .stroke({ color: isIce ? 0xbae6fd : 0x38bdf8, width: 2.2, alpha: 0.65 });
+          const pulse = 0.68 + Math.sin(nowSec * 2.1 + sc.x) * 0.04;
+          this.sceneryGfx
+            .ellipse(cx, cy, rx * pulse, ry * pulse)
+            .stroke({ color: isIce ? 0xe0f2fe : 0x7dd3fc, width: 1.2, alpha: 0.32 });
+          break;
+        }
+        case 'flower_bed': {
+          this.sceneryGfx
+            .roundRect(sx, sy, sw, sh, 6)
+            .fill({ color: 0x14532d, alpha: 0.65 })
+            .stroke({ color: 0x4ade80, width: 1.2, alpha: 0.4 });
+          const cols = [0xfef08a, 0xf9a8d4, 0xf8fafc, 0x93c5fd];
+          const nx = Math.max(2, Math.floor(sc.w * 0.7));
+          const ny = Math.max(2, Math.floor(sc.h * 0.7));
+          for (let ix = 0; ix < nx; ix++) {
+            for (let iy = 0; iy < ny; iy++) {
+              const bx = sx + ((ix + 0.5) / nx) * sw;
+              const by = sy + ((iy + 0.5) / ny) * sh;
+              this.sceneryGfx.circle(bx, by, 2.2).fill({ color: cols[(ix + iy * 3) % cols.length], alpha: 0.75 });
+            }
+          }
+          break;
+        }
+        case 'torii_gate':
+        case 'torii': {
+          const toriiTex = this.reg.archProps.torii;
+          const beamH = Math.max(6, sh * 0.55);
+          this.sceneryGfx
+            .rect(sx + 3, sy + 4, sw, beamH)
+            .fill({ color: 0x020617, alpha: 0.42 });
+          if (toriiTex) {
+            activeDecor.add(sc.id);
+            let sp = this.sceneryDecorSprites.get(sc.id);
+            if (!sp) {
+              sp = new Sprite(toriiTex);
+              sp.anchor.set(0.5);
+              this.sceneryLayer.addChild(sp);
+              this.sceneryDecorSprites.set(sc.id, sp);
+            } else if (sp.texture !== toriiTex) {
+              sp.texture = toriiTex;
+            }
+            sp.position.set(cx, cy);
+            sp.width = sw + 10;
+            sp.height = Math.max(sh + 8, (sw + 10) * 0.34);
+            sp.rotation = 0;
+            sp.alpha = 0.96;
+          } else {
+            this.sceneryGfx
+              .rect(sx - 4, sy, sw + 8, beamH)
+              .fill({ color: 0xdc2626, alpha: 0.94 })
+              .stroke({ color: 0x450a0a, width: 1.5 });
+            this.sceneryGfx
+              .circle(sx + sw * 0.16, cy, Math.max(5, beamH * 0.6))
+              .fill({ color: 0xb91c1c })
+              .stroke({ color: 0x450a0a, width: 1.5 });
+            this.sceneryGfx
+              .circle(sx + sw * 0.84, cy, Math.max(5, beamH * 0.6))
+              .fill({ color: 0xb91c1c })
+              .stroke({ color: 0x450a0a, width: 1.5 });
+          }
+          break;
+        }
+        case 'helipad': {
+          const r = Math.min(sw, sh) * 0.46;
+          this.sceneryGfx
+            .rect(sx, sy, sw, sh)
+            .fill({ color: 0x111827, alpha: 0.76 })
+            .stroke({ color: 0x38bdf8, width: 1.5, alpha: 0.4 });
+          this.sceneryGfx
+            .circle(cx, cy, r)
+            .stroke({ color: 0xfacc15, width: 2.2, alpha: 0.72 });
+          const hs = r * 0.42;
+          this.sceneryGfx
+            .moveTo(cx - hs * 0.6, cy - hs).lineTo(cx - hs * 0.6, cy + hs)
+            .moveTo(cx + hs * 0.6, cy - hs).lineTo(cx + hs * 0.6, cy + hs)
+            .moveTo(cx - hs * 0.6, cy).lineTo(cx + hs * 0.6, cy)
+            .stroke({ color: 0xfacc15, width: 2.5, alpha: 0.78 });
+          break;
+        }
+        case 'runic_circle': {
+          const runicTex = this.reg.archProps.runic_circle;
+          if (runicTex) {
+            activeDecor.add(sc.id);
+            let sp = this.sceneryDecorSprites.get(sc.id);
+            if (!sp) {
+              sp = new Sprite(runicTex);
+              sp.anchor.set(0.5);
+              this.sceneryLayer.addChild(sp);
+              this.sceneryDecorSprites.set(sc.id, sp);
+            } else if (sp.texture !== runicTex) {
+              sp.texture = runicTex;
+            }
+            const d = Math.min(sw, sh) * 0.94;
+            sp.position.set(cx, cy);
+            sp.width = d;
+            sp.height = d;
+            sp.rotation = nowSec * 0.14;
+            sp.alpha = 0.82;
+          } else {
+            const r = Math.min(sw, sh) * 0.46;
+            this.sceneryGfx
+              .circle(cx, cy, r)
+              .fill({ color: 0x090d1a, alpha: 0.72 })
+              .stroke({ color: 0x2dd4bf, width: 1.8, alpha: 0.46 });
+            this.sceneryGfx
+              .circle(cx, cy, r * 0.72)
+              .stroke({ color: 0x818cf8, width: 1.2, alpha: 0.42 });
+            for (let k = 0; k < 6; k++) {
+              const a = (k * Math.PI) / 3 + nowSec * 0.12;
+              this.sceneryGfx
+                .moveTo(cx + Math.cos(a) * r * 0.35, cy + Math.sin(a) * r * 0.35)
+                .lineTo(cx + Math.cos(a) * r * 0.94, cy + Math.sin(a) * r * 0.94);
+            }
+            this.sceneryGfx.stroke({ color: 0x38bdf8, width: 1.1, alpha: 0.34 });
+          }
+          break;
+        }
+        default: {
+          this.sceneryGfx
+            .rect(sx, sy, sw, sh)
+            .fill({ color: 0x1e293b, alpha: 0.42 })
+            .stroke({ color: 0x475569, width: 1, alpha: 0.35 });
+          break;
+        }
+      }
+    }
+
+    for (const [id, sp] of this.sceneryTileSprites.entries()) {
+      if (!activeTiles.has(id)) {
+        this.sceneryLayer.removeChild(sp);
+        this.sceneryTileSprites.delete(id);
+      }
+    }
+    for (const [id, sp] of this.sceneryDecorSprites.entries()) {
+      if (!activeDecor.has(id)) {
+        this.sceneryLayer.removeChild(sp);
+        this.sceneryDecorSprites.delete(id);
+      }
+    }
+  }
+
   private syncObstacles(snap: WorldSnapshot, toScreenX: (x: number) => number, toScreenY: (y: number) => number, ppm: number): void {
-    const active = new Set<string>();
+    this.obstacleGfx.clear();
+    const activeCrates = new Set<string>();
+    const activeWalls = new Set<string>();
+    const activeObsDecor = new Set<string>();
     const coverTex = this.reg.biomeCovers[this.currentBiomeId] ?? this.reg.coverCrate;
+
     for (const ob of snap.obstacles ?? []) {
-      active.add(ob.id);
+      const ow = ob.w * ppm;
+      const oh = ob.h * ppm;
+      const sx = toScreenX(ob.x + ob.w * 0.5) - ow * 0.5;
+      const sy = toScreenY(ob.y + ob.h * 0.5) - oh * 0.5;
+      const kind = ob.kind || 'cover';
+
+      if (kind === 'wall') {
+        let body = 0x334155;
+        let top = 0x475569;
+        let edge = 0x94a3b8;
+        let wallTex = this.reg.archWalls.urban;
+        let tint = 0xffffff;
+        switch (ob.style) {
+          case 'shrine_wall':
+            body = 0x451a03;
+            top = 0x7c2d12;
+            edge = 0xf87171;
+            wallTex = this.reg.archWalls.shrine ?? this.reg.archWalls.urban;
+            break;
+          case 'scifi_bulkhead':
+            body = 0x1e293b;
+            top = 0x334155;
+            edge = 0x22d3ee;
+            wallTex = this.reg.archWalls.scifi ?? this.reg.archWalls.urban;
+            break;
+          case 'snow_wall':
+            body = 0x334155;
+            top = 0xcbd5e1;
+            edge = 0x7dd3fc;
+            wallTex = this.reg.archWalls.urban;
+            tint = 0xe0f2fe;
+            break;
+          case 'ruin_wall':
+            body = 0x44403c;
+            top = 0x57534e;
+            edge = 0xa8a29e;
+            wallTex = this.reg.archWalls.ruin ?? this.reg.archWalls.urban;
+            break;
+          case 'moonless_wall':
+            body = 0x0f172a;
+            top = 0x1e293b;
+            edge = 0x2dd4bf;
+            wallTex = this.reg.archWalls.ruin ?? this.reg.archWalls.scifi;
+            tint = 0xcfd8dc;
+            break;
+          case 'wood_wall':
+            body = 0x422006;
+            top = 0x713f12;
+            edge = 0xd97706;
+            wallTex = this.reg.archWalls.shrine ?? this.reg.archWalls.urban;
+            tint = 0xf5deb3;
+            break;
+          default: // urban_wall
+            body = 0x334155;
+            top = 0x64748b;
+            edge = 0xcbd5e1;
+            wallTex = this.reg.archWalls.urban;
+            break;
+        }
+        this.obstacleGfx
+          .rect(sx + 4, sy + 5, ow, oh)
+          .fill({ color: 0x020617, alpha: 0.45 });
+        if (wallTex) {
+          activeWalls.add(ob.id);
+          let ws = this.wallSprites.get(ob.id);
+          if (!ws) {
+            ws = new TilingSprite({ texture: wallTex, width: ow, height: oh });
+            this.propLayer.addChild(ws);
+            this.wallSprites.set(ob.id, ws);
+          } else if (ws.texture !== wallTex) {
+            ws.texture = wallTex;
+          }
+          const ts = ppm / 56;
+          ws.position.set(sx, sy);
+          ws.width = ow;
+          ws.height = oh;
+          ws.tileScale.set(ts, ts);
+          ws.tint = tint;
+          this.obstacleGfx
+            .rect(sx, sy, ow, oh)
+            .stroke({ color: 0x020617, width: 2, alpha: 0.92 });
+          if (ow > 6 && oh > 6) {
+            this.obstacleGfx
+              .rect(sx + 1, sy + 1, ow - 2, oh - 2)
+              .stroke({ color: edge, width: 1, alpha: 0.36 });
+          }
+        } else {
+          this.obstacleGfx
+            .rect(sx, sy, ow, oh)
+            .fill({ color: body, alpha: 0.96 })
+            .stroke({ color: 0x020617, width: 2, alpha: 0.9 });
+          if (ow > 6 && oh > 6) {
+            this.obstacleGfx
+              .rect(sx + 2, sy + 2, ow - 4, Math.min(oh - 4, Math.max(3, oh * 0.34)))
+              .fill({ color: top, alpha: 0.85 });
+            this.obstacleGfx
+              .rect(sx + 1, sy + 1, ow - 2, oh - 2)
+              .stroke({ color: edge, width: 1, alpha: 0.42 });
+          }
+        }
+        continue;
+      }
+
+      if (kind === 'pillar' || kind === 'fountain') {
+        const cx = sx + ow * 0.5;
+        const cy = sy + oh * 0.5;
+        const rad = Math.min(ow, oh) * 0.48;
+        this.obstacleGfx
+          .circle(cx + 3, cy + 4, rad)
+          .fill({ color: 0x020617, alpha: 0.42 });
+        if (kind === 'fountain') {
+          const fTex = this.reg.archProps.fountain;
+          if (fTex) {
+            activeObsDecor.add(ob.id);
+            let sp = this.obstacleDecorSprites.get(ob.id);
+            if (!sp) {
+              sp = new Sprite(fTex);
+              sp.anchor.set(0.5);
+              this.propLayer.addChild(sp);
+              this.obstacleDecorSprites.set(ob.id, sp);
+            } else if (sp.texture !== fTex) {
+              sp.texture = fTex;
+            }
+            sp.position.set(cx, cy);
+            sp.width = rad * 2.15;
+            sp.height = rad * 2.15;
+          } else {
+            this.obstacleGfx
+              .circle(cx, cy, rad)
+              .fill({ color: 0x0369a1, alpha: 0.9 })
+              .stroke({ color: 0xe2e8f0, width: 2.5 });
+            this.obstacleGfx
+              .circle(cx, cy, rad * 0.42)
+              .fill({ color: 0x94a3b8 });
+          }
+        } else {
+          const fill = ob.style === 'shrine_pillar' ? 0x991b1b : ob.style === 'grave_monolith' ? 0x57534e : 0x475569;
+          const rim = ob.style === 'shrine_pillar' ? 0xfbbf24 : ob.style === 'moonless_wall' ? 0x2dd4bf : 0xcbd5e1;
+          this.obstacleGfx
+            .circle(cx, cy, rad)
+            .fill({ color: fill, alpha: 0.95 })
+            .stroke({ color: 0x020617, width: 2 });
+          this.obstacleGfx
+            .circle(cx, cy, rad * 0.62)
+            .stroke({ color: rim, width: 1.5, alpha: 0.65 });
+        }
+        continue;
+      }
+
+      if (kind === 'tree') {
+        const cx = sx + ow * 0.5;
+        const cy = sy + oh * 0.5;
+        const trunkR = Math.max(4, Math.min(ow, oh) * 0.24);
+        const canopyR = Math.max(10, Math.min(ow, oh) * 0.62);
+        this.obstacleGfx
+          .circle(cx + 4, cy + 5, canopyR * 0.95)
+          .fill({ color: 0x020617, alpha: 0.36 });
+        const treeTex =
+          ob.style === 'sakura'
+            ? this.reg.archProps.tree_sakura
+            : ob.style === 'snow_pine'
+              ? this.reg.archProps.tree_snow
+              : this.reg.archProps.tree_forest;
+        if (treeTex) {
+          activeObsDecor.add(ob.id);
+          let sp = this.obstacleDecorSprites.get(ob.id);
+          if (!sp) {
+            sp = new Sprite(treeTex);
+            sp.anchor.set(0.5);
+            this.propLayer.addChild(sp);
+            this.obstacleDecorSprites.set(ob.id, sp);
+          } else if (sp.texture !== treeTex) {
+            sp.texture = treeTex;
+          }
+          sp.position.set(cx, cy);
+          sp.width = canopyR * 2.25;
+          sp.height = canopyR * 2.25;
+        } else {
+          const leafOuter =
+            ob.style === 'sakura'
+              ? 0xf472b6
+              : ob.style === 'snow_pine'
+                ? 0xbae6fd
+                : 0x166534;
+          const leafInner =
+            ob.style === 'sakura'
+              ? 0xfbcfe8
+              : ob.style === 'snow_pine'
+                ? 0xe0f2fe
+                : 0x22c55e;
+          this.obstacleGfx
+            .circle(cx, cy, trunkR)
+            .fill({ color: 0x451a03 })
+            .stroke({ color: 0x1c1917, width: 1.5 });
+          this.obstacleGfx
+            .circle(cx, cy, canopyR)
+            .fill({ color: leafOuter, alpha: 0.84 })
+            .stroke({ color: 0x052e16, width: 1.5, alpha: 0.55 });
+          this.obstacleGfx
+            .circle(cx - canopyR * 0.16, cy - canopyR * 0.16, canopyR * 0.58)
+            .fill({ color: leafInner, alpha: 0.45 });
+        }
+        continue;
+      }
+
+      // Standard tactical cover (rendered with subtle shadow + biome cover texture)
+      this.obstacleGfx
+        .rect(sx + 3, sy + 4, ow, oh)
+        .fill({ color: 0x020617, alpha: 0.34 });
+      activeCrates.add(ob.id);
       let sp = this.crateSprites.get(ob.id);
       if (!sp) {
         sp = coverTex ? new Sprite(coverTex) : new Sprite();
@@ -1492,17 +2241,26 @@ export class ArenaRenderer {
       } else if (coverTex && sp.texture !== coverTex) {
         sp.texture = coverTex;
       }
-      sp.position.set(
-        toScreenX(ob.x + ob.w * 0.5) - (ob.w * ppm) * 0.5,
-        toScreenY(ob.y + ob.h * 0.5) - (ob.h * ppm) * 0.5,
-      );
-      sp.width = ob.w * ppm;
-      sp.height = ob.h * ppm;
+      sp.position.set(sx, sy);
+      sp.width = ow;
+      sp.height = oh;
     }
     for (const [id, sp] of this.crateSprites.entries()) {
-      if (!active.has(id)) {
+      if (!activeCrates.has(id)) {
         this.propLayer.removeChild(sp);
         this.crateSprites.delete(id);
+      }
+    }
+    for (const [id, ws] of this.wallSprites.entries()) {
+      if (!activeWalls.has(id)) {
+        this.propLayer.removeChild(ws);
+        this.wallSprites.delete(id);
+      }
+    }
+    for (const [id, sp] of this.obstacleDecorSprites.entries()) {
+      if (!activeObsDecor.has(id)) {
+        this.propLayer.removeChild(sp);
+        this.obstacleDecorSprites.delete(id);
       }
     }
   }
@@ -1695,7 +2453,7 @@ export class ArenaRenderer {
     }
   }
 
-  private syncActors(actors: ActorView[], selfId: number, selfTeamId: string, toScreenX: (x: number) => number, toScreenY: (y: number) => number, ppm: number): void {
+  private syncActors(actors: ActorView[], snapTick: number, selfId: number, selfTeamId: string, toScreenX: (x: number) => number, toScreenY: (y: number) => number, ppm: number): void {
     const aliveIDs = new Set<number>();
     this.lastScreenActors = [];
 
@@ -1733,7 +2491,17 @@ export class ArenaRenderer {
 
         root.addChild(ring, portraitMask, hpBg, label, statusLabel);
         this.actorLayer.addChild(root);
-        node = { root, ring, portraitMask, hpBg, label, statusLabel, smoothed: { x: a.x, y: a.y } };
+        node = {
+          root,
+          ring,
+          portraitMask,
+          hpBg,
+          label,
+          statusLabel,
+          smoothed: { x: a.x, y: a.y },
+          history: [{ tick: snapTick, x: a.x, y: a.y }],
+          lastSampleTick: snapTick,
+        };
         this.actorNodes.set(a.id, node);
       }
 
@@ -1741,8 +2509,55 @@ export class ArenaRenderer {
         node.smoothed.x = a.x;
         node.smoothed.y = a.y;
       } else {
-        node.smoothed.x = wrapCoord(node.smoothed.x + wrapDelta(a.x - node.smoothed.x, MAP_SIZE) * 0.45, MAP_SIZE);
-        node.smoothed.y = wrapCoord(node.smoothed.y + wrapDelta(a.y - node.smoothed.y, MAP_SIZE) * 0.45, MAP_SIZE);
+        if (snapTick > node.lastSampleTick) {
+          const lastSample = node.history[node.history.length - 1];
+          if (lastSample) {
+            const jx = wrapDelta(a.x - lastSample.x, MAP_SIZE);
+            const jy = wrapDelta(a.y - lastSample.y, MAP_SIZE);
+            if (Math.hypot(jx, jy) > 4.5) {
+              node.history.length = 0;
+            }
+          }
+          node.history.push({ tick: snapTick, x: a.x, y: a.y });
+          node.lastSampleTick = snapTick;
+          if (node.history.length > 12) {
+            node.history.shift();
+          }
+        }
+
+        const h = node.history;
+        if (h.length === 0) {
+          node.smoothed.x = a.x;
+          node.smoothed.y = a.y;
+        } else if (h.length === 1 || this.interpTick <= h[0].tick) {
+          node.smoothed.x = h[0].x;
+          node.smoothed.y = h[0].y;
+        } else {
+          const last = h[h.length - 1];
+          if (this.interpTick >= last.tick) {
+            const prev = h[h.length - 2];
+            const span = Math.max(1, last.tick - prev.tick);
+            const extraTicks = Math.min(1.5, this.interpTick - last.tick);
+            const vxTick = wrapDelta(last.x - prev.x, MAP_SIZE) / span;
+            const vyTick = wrapDelta(last.y - prev.y, MAP_SIZE) / span;
+            node.smoothed.x = wrapCoord(last.x + vxTick * extraTicks, MAP_SIZE);
+            node.smoothed.y = wrapCoord(last.y + vyTick * extraTicks, MAP_SIZE);
+          } else {
+            let s0 = h[0];
+            let s1 = last;
+            for (let hi = 0; hi < h.length - 1; hi++) {
+              if (h[hi].tick <= this.interpTick && h[hi + 1].tick >= this.interpTick) {
+                s0 = h[hi];
+                s1 = h[hi + 1];
+                break;
+              }
+            }
+            const span = Math.max(1e-4, s1.tick - s0.tick);
+            const t = Math.max(0, Math.min(1, (this.interpTick - s0.tick) / span));
+            node.smoothed.x = wrapCoord(s0.x + wrapDelta(s1.x - s0.x, MAP_SIZE) * t, MAP_SIZE);
+            node.smoothed.y = wrapCoord(s0.y + wrapDelta(s1.y - s0.y, MAP_SIZE) * t, MAP_SIZE);
+          }
+        }
       }
 
       const sx = toScreenX(node.smoothed.x);
@@ -1757,7 +2572,18 @@ export class ArenaRenderer {
       node.portraitMask.circle(0, 0, Math.max(8, radiusPx - 2)).fill({ color: 0xffffff });
 
       node.root.position.set(sx, sy);
-      node.root.alpha = a.invulnerable ? 0.38 : a.stealth ? 0.45 : 1.0;
+      const isMate = a.id !== selfId && !!selfTeamId && a.teamId === selfTeamId;
+      const phaseLeft = a.phaseLeft ?? 0;
+      const windupPct = a.phaseWindupPct ?? 0;
+      const isEnemyMaterializingGhost = a.id !== selfId && !isMate && phaseLeft > 0;
+      let rootAlpha = a.invulnerable ? 0.38 : a.stealth ? 0.45 : 1.0;
+      if (isEnemyMaterializingGhost) {
+        const ghostFrac = Math.max(0, Math.min(1, 1 - phaseLeft / 0.5));
+        rootAlpha = 0.16 + 0.46 * ghostFrac;
+      } else if (phaseLeft > 0) {
+        rootAlpha = phaseLeft <= 0.5 ? 0.52 : 0.35;
+      }
+      node.root.alpha = rootAlpha;
 
       const pTex = getOrLoadPortrait(this.reg, a.avatar);
       if (pTex && !node.portrait) {
@@ -1771,6 +2597,7 @@ export class ArenaRenderer {
         const d = Math.max(16, (radiusPx - 2) * 2);
         node.portrait.width = d;
         node.portrait.height = d;
+        node.portrait.tint = phaseLeft > 0 ? 0x93c5fd : 0xffffff;
       }
 
       const clubColor = CLUB_COLORS[a.clubId] ?? 0x98fb98;
@@ -1790,7 +2617,38 @@ export class ArenaRenderer {
         node.ring.circle(0, 0, radiusPx + 4).stroke({ color: 0x38bdf8, width: 1.5, alpha: 0.72 });
       }
       if (a.sprinting) {
-        node.ring.circle(0, 0, radiusPx + 6).stroke({ color: 0xfb923c, width: 2.2, alpha: 0.85 });
+        node.ring.circle(0, 0, radiusPx + 6).stroke({ color: 0xf8fafc, width: 1.6, alpha: 0.48 });
+      }
+      if (a.dashing) {
+        node.ring.arc(0, 0, radiusPx + 8, a.aimYaw - 1.05, a.aimYaw + 1.05).stroke({ color: 0xf8fafc, width: 2.8, alpha: 0.86 });
+      }
+      if (a.charging) {
+        const fy = a.aimYaw;
+        const rFront = radiusPx + 12;
+        const rSide = radiusPx + 4;
+        node.ring
+          .moveTo(Math.cos(fy) * rFront, Math.sin(fy) * rFront)
+          .lineTo(Math.cos(fy + 1.1) * rSide, Math.sin(fy + 1.1) * rSide)
+          .moveTo(Math.cos(fy) * rFront, Math.sin(fy) * rFront)
+          .lineTo(Math.cos(fy - 1.1) * rSide, Math.sin(fy - 1.1) * rSide)
+          .stroke({ color: 0xfde047, width: 2.5, alpha: 0.85 });
+      }
+      if (windupPct > 0) {
+        const t = performance.now() * 0.005;
+        const haloR = radiusPx + 8 + Math.sin(t * 2.2) * 2.0;
+        node.ring.circle(0, 0, haloR).fill({ color: 0x38bdf8, alpha: 0.14 }).stroke({ color: 0x38bdf8, width: 2.6, alpha: 0.88 });
+        drawArcProgress(node.ring, 0, 0, haloR + 3, windupPct, { color: 0x93c5fd, width: 2.2 });
+        for (let ri = 0; ri < 6; ri++) {
+          const ang = t + (ri * Math.PI) / 3;
+          node.ring.circle(Math.cos(ang) * (haloR + 3), Math.sin(ang) * (haloR + 3), 2.3).fill({ color: 0xbae6fd, alpha: 0.92 });
+        }
+      }
+      if (phaseLeft > 0) {
+        const spectralAlpha = phaseLeft <= 0.5 ? 0.85 : 0.48;
+        node.ring.circle(0, 0, radiusPx + 6).fill({ color: 0x38bdf8, alpha: 0.10 }).stroke({ color: 0x7dd3fc, width: 2.0, alpha: spectralAlpha });
+      }
+      if (a.bushRevealed) {
+        node.ring.circle(0, 0, radiusPx + 5).stroke({ color: 0xf59e0b, width: 2.0, alpha: 0.82 });
       }
       if (a.reloadLeft > 0) {
         drawArcProgress(node.ring, 0, 0, radiusPx + 5, 1 - a.reloadLeft / 1.8, { color: 0xfacc15, width: 2.2 });
@@ -1842,7 +2700,6 @@ export class ArenaRenderer {
       }
 
       node.label.position.set(0, barY - 3);
-      const isMate = a.id !== selfId && !!selfTeamId && a.teamId === selfTeamId;
       const tierPrefix = isMate ? '[队]' : a.tier === 'boss' ? '★' : a.tier === 'artisan' ? '◆' : a.tier === 'hologram' ? '◈' : '';
       const roleTag = a.isBot && a.npcTypeName ? a.npcTypeName : weaponShortLabel(a.weaponKey);
       node.label.text = `${tierPrefix}${a.name} [${roleTag}]`;
@@ -1858,6 +2715,92 @@ export class ArenaRenderer {
         this.actorNodes.delete(id);
       }
     }
+  }
+
+  private syncMobilityFX(
+    actors: ActorView[],
+    dtSec: number,
+    toScreenX: (x: number) => number,
+    toScreenY: (y: number) => number,
+    ppm: number,
+  ): void {
+    const dt = Math.max(0.001, Math.min(0.1, dtSec));
+    for (const a of actors) {
+      if (!a.alive) continue;
+      if (a.dashing || a.sprinting) {
+        if (a.dashing || Math.random() < 0.55) {
+          const backYaw = a.aimYaw + Math.PI;
+          const spreadSide = (Math.random() - 0.5) * 0.72;
+          const rx = -Math.sin(a.aimYaw) * spreadSide;
+          const ry = Math.cos(a.aimYaw) * spreadSide;
+          const speed = a.dashing ? 2.4 : 1.4;
+          const maxLife = a.dashing ? 0.24 : 0.20;
+          this.mobilityParticles.push({
+            kind: 'wind',
+            x: wrapCoord(a.x + Math.cos(backYaw) * 0.25 + rx, MAP_SIZE),
+            y: wrapCoord(a.y + Math.sin(backYaw) * 0.25 + ry, MAP_SIZE),
+            vx: Math.cos(backYaw) * speed,
+            vy: Math.sin(backYaw) * speed,
+            yaw: a.aimYaw,
+            lenM: a.dashing ? 0.85 : 0.55,
+            radM: a.dashing ? 1.8 : 1.2,
+            life: maxLife,
+            maxLife,
+            alpha: a.dashing ? 0.58 : 0.36,
+          });
+        }
+      }
+      if (a.rolling || a.charging) {
+        if (Math.random() < 0.75) {
+          const backYaw = a.aimYaw + Math.PI + (Math.random() - 0.5) * 0.8;
+          const maxLife = 0.34;
+          this.mobilityParticles.push({
+            kind: 'dust',
+            x: wrapCoord(a.x + Math.cos(backYaw) * 0.28 + (Math.random() - 0.5) * 0.32, MAP_SIZE),
+            y: wrapCoord(a.y + Math.sin(backYaw) * 0.28 + (Math.random() - 0.5) * 0.32, MAP_SIZE),
+            vx: Math.cos(backYaw) * (0.9 + Math.random() * 0.6),
+            vy: Math.sin(backYaw) * (0.9 + Math.random() * 0.6),
+            yaw: backYaw,
+            lenM: 0,
+            radM: a.charging ? 0.34 : 0.28,
+            life: maxLife,
+            maxLife,
+            alpha: a.charging ? 0.38 : 0.32,
+          });
+        }
+      }
+    }
+    if (this.mobilityParticles.length > 140) {
+      this.mobilityParticles.splice(0, this.mobilityParticles.length - 140);
+    }
+
+    this.mobilityGfx.clear();
+    const keep: MobilityParticle[] = [];
+    for (const pt of this.mobilityParticles) {
+      pt.life -= dt;
+      if (pt.life <= 0) continue;
+      pt.x = wrapCoord(pt.x + pt.vx * dt, MAP_SIZE);
+      pt.y = wrapCoord(pt.y + pt.vy * dt, MAP_SIZE);
+      const frac = pt.life / pt.maxLife;
+      const sx = toScreenX(pt.x);
+      const sy = toScreenY(pt.y);
+      if (pt.kind === 'wind') {
+        const lenPx = pt.lenM * ppm * (0.55 + 0.45 * frac);
+        const bx = sx - Math.cos(pt.yaw) * lenPx;
+        const by = sy - Math.sin(pt.yaw) * lenPx;
+        this.mobilityGfx
+          .moveTo(bx, by)
+          .lineTo(sx, sy)
+          .stroke({ color: 0xf8fafc, width: pt.radM, alpha: pt.alpha * frac });
+      } else {
+        const radPx = pt.radM * ppm * (1.0 + (1.0 - frac) * 0.9);
+        this.mobilityGfx
+          .circle(sx, sy, radPx)
+          .fill({ color: 0xd6cfc2, alpha: pt.alpha * frac });
+      }
+      keep.push(pt);
+    }
+    this.mobilityParticles = keep;
   }
 
   private syncItemSense(items: GroundItemView[], toScreenX: (x: number) => number, toScreenY: (y: number) => number): void {
